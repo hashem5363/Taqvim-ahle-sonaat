@@ -41,6 +41,7 @@ button{cursor:pointer}
    linear-gradient(160deg,var(--hdr1),var(--hdr2));
   border-radius:0 0 30px 30px;position:relative;overflow:hidden}
 .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hdr-top>.brand{flex:1;min-width:0}.hdr-top>.row{flex-wrap:nowrap;flex-shrink:0}
 .brand{font-family:var(--f-disp);font-size:21px;letter-spacing:0;line-height:1.3;text-wrap:balance}
 .iconbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:var(--onhdr);border-radius:12px;min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
 .iconbtn svg{width:20px;height:20px}
@@ -124,7 +125,25 @@ main{margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .sres{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .sres button{text-align:start;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:7px 10px}
 html.hasbg body{background:transparent}
-html.hasbg::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgimg) center/cover no-repeat;opacity:.22}
+html.hasbg::before{content:"";position:fixed;inset:0;z-index:-1;background-image:var(--bgimg);background-position:center;background-size:var(--bgsz,cover);background-repeat:var(--bgrep,no-repeat);opacity:.22}
+html.tilebg::before{opacity:.9}
+html.tilebg .hdr{background-size:auto!important;background-repeat:repeat!important}
+.pzimgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pzimgs button,.pzup{aspect-ratio:1;border-radius:14px;border:2px solid var(--line);background:center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--turq);cursor:pointer}
+.pzgrid{display:grid;gap:2px;margin:10px 0;aspect-ratio:1;background:var(--line);border-radius:12px;overflow:hidden;width:100%}
+.pzt{border:0;padding:0;background-repeat:no-repeat;transition:transform .12s;aspect-ratio:1}.pzt.sel{outline:3px solid var(--gold);outline-offset:-3px;transform:scale(.94)}.pzgrid:has(.ok){gap:0}
+.pzprev{width:100%;border-radius:12px;margin-top:8px}
+.pzwin{text-align:center;position:relative;overflow:hidden;padding:10px;border-radius:16px;background:color-mix(in srgb,var(--turq) 12%,transparent)}
+.salawat{font-family:var(--f-q),serif;font-size:24px;color:var(--green);margin:8px 0}
+.confetti{position:absolute;inset:0;pointer-events:none}.confetti i{position:absolute;top:-30px;font-style:normal;font-size:22px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(420px) rotate(360deg);opacity:0}}
+.evd{font-size:13px;line-height:1.9;color:var(--muted);margin:6px 0;border-inline-start:3px solid var(--turq);padding-inline-start:8px}
+.alrm{border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px;background:var(--surface2);display:flex;flex-direction:column;gap:8px}.alrm.off{opacity:.55}
+.wdsel{display:flex;gap:4px}.wdsel button{flex:1;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 0;font-size:12px}
+.wdsel button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.taskform{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.taskform #tIn{flex:1 1 100%}
+.csw{width:34px;height:34px;border-radius:50%;border:3px solid transparent}.csw[aria-pressed=true]{border-color:var(--fg)}
+.fontpick{display:flex;flex-direction:column;gap:6px}.fontpick button{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:8px 12px;text-align:start;font-size:16px}
+.fontpick button[aria-pressed=true]{border-color:var(--turq);box-shadow:0 0 0 2px var(--turq)}
 html.hasbg{background:var(--bg)}
 html.hasbg .hdr{background-image:linear-gradient(180deg,rgba(4,48,38,.62),rgba(4,48,38,.82)),var(--bgimg)!important;background-size:cover!important;background-position:center!important}
 .banner{height:150px;border-radius:18px;background:center/cover no-repeat;margin-bottom:12px;display:flex;align-items:flex-end;padding:12px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
@@ -517,6 +536,12 @@ const EVENTS={
  "8-15":{fa:"نیمهٔ شعبان",ps:"د شعبان نیمه",ar:"ليلة النصف من شعبان",en:"Mid-Sha'ban"},
  "9-1":{fa:"آغاز ماه مبارک رمضان",ps:"د روژې د میاشتې پیل",ar:"بداية شهر رمضان المبارك",en:"Start of Ramadan"},
  "9-17":{fa:"سالروز غزوهٔ بدر",ps:"د بدر غزا",ar:"ذكرى غزوة بدر",en:"Battle of Badr"},
+ "9-20":{fa:"سالروز فتح مکه (۸ هجری)",ps:"د مکې فتح (۸ هـ)",ar:"ذكرى فتح مكة (٨ هـ)",en:"Conquest of Makkah (8 AH)"},
+ "10-15":{fa:"سالروز غزوهٔ احد (۳ هجری)",ps:"د احد غزا (۳ هـ)",ar:"ذكرى غزوة أحد (٣ هـ)",en:"Battle of Uhud (3 AH)"},
+ "7-1":{fa:"آغاز ماه رجب (از ماه‌های حرام)",ps:"د رجب میاشتې پیل",ar:"بداية شهر رجب (من الأشهر الحرم)",en:"Start of Rajab (a sacred month)"},
+ "8-1":{fa:"آغاز ماه شعبان",ps:"د شعبان پیل",ar:"بداية شهر شعبان",en:"Start of Sha'ban"},
+ "11-1":{fa:"آغاز ماه ذی‌القعده (از ماه‌های حرام)",ps:"د ذوالقعدې پیل",ar:"بداية شهر ذي القعدة (من الأشهر الحرم)",en:"Start of Dhu al-Qa'dah (a sacred month)"},
+ "12-8":{fa:"روز ترویه",ps:"د ترویې ورځ",ar:"يوم التروية",en:"Day of Tarwiyah"},
  "9-21":{fa:"آغاز دههٔ آخر رمضان (اعتکاف)",ps:"د روژې وروستۍ لسیزه (اعتکاف)",ar:"بداية العشر الأواخر (الاعتكاف)",en:"Last ten nights begin (I'tikaf)"},
  "9-27":{fa:"شب ۲۷ رمضان (امید شب قدر)",ps:"د روژې ۲۷مه شپه (د قدر شپې هیله)",ar:"ليلة ٢٧ رمضان (تُرجى ليلة القدر)",en:"27th night (hoped Laylat al-Qadr)"},
  "10-1":{fa:"عید سعید فطر",ps:"کوچنی اختر (د روژې اختر)",ar:"عيد الفطر المبارك",en:"Eid al-Fitr"},
@@ -528,6 +553,7 @@ const EVENTS={
  "12-12":{fa:"ایام تشریق",ps:"د تشریق ورځې",ar:"أيام التشريق",en:"Days of Tashreeq"},
  "12-13":{fa:"ایام تشریق",ps:"د تشریق ورځې",ar:"أيام التشريق",en:"Days of Tashreeq"}
 };
+const EVD={"h1-1":{fa:"ماه محرم یکی از چهار ماه حرام است. تاریخ هجری از هجرت پیامبر ﷺ از مکه به مدینه آغاز می‌شود.",en:"Muharram is one of the four sacred months; the Hijri calendar starts from the Prophet's ﷺ migration to Madinah."},"h1-9":{fa:"پیامبر ﷺ فرمود: اگر تا سال آینده زنده بمانم، روز نهم را نیز روزه می‌گیرم (مسلم ۱۱۳۴).",en:"The Prophet ﷺ said: if I live until next year I will fast the ninth too (Muslim 1134)."},"h1-10":{fa:"روزهٔ عاشورا کفارهٔ گناهان یک سال گذشته است (مسلم ۱۱۶۲). روز نجات موسی ؑ و بنی‌اسرائیل از فرعون.",en:"Fasting Ashura expiates the sins of the previous year (Muslim 1162); the day Musa was saved from Pharaoh."},"h3-12":{fa:"بنا بر قول مشهور، ولادت پیامبر ﷺ در ربیع‌الاول عام‌الفیل بوده است. وفات ایشان نیز در ربیع‌الاول سال ۱۱ هجری بود.",en:"By the well-known view the Prophet ﷺ was born in Rabi' al-Awwal in the Year of the Elephant; he passed away in Rabi' al-Awwal 11 AH."},"h7-1":{fa:"رجب از ماه‌های حرام است؛ در این ماه‌ها از ستم و گناه بیشتر پرهیز کنید (توبه ۳۶).",en:"Rajab is a sacred month; avoid wrongdoing especially in it (at-Tawbah 36)."},"h7-27":{fa:"بنا بر قول مشهور. سفر شبانهٔ پیامبر ﷺ از مسجدالحرام به مسجدالاقصی و عروج به آسمان‌ها؛ نمازهای پنج‌گانه در این سفر فرض شد.",en:"By the well-known view: the Night Journey to al-Aqsa and the Ascension; the five daily prayers were prescribed."},"h8-1":{fa:"پیامبر ﷺ در هیچ ماهی جز رمضان به اندازهٔ شعبان روزه نمی‌گرفت (بخاری ۱۹۶۹).",en:"The Prophet ﷺ fasted in Sha'ban more than any month other than Ramadan (Bukhari 1969)."},"h8-15":{fa:"شب نیمهٔ شعبان؛ در حدیثی که برخی محدثان آن را حسن دانسته‌اند آمده است که الله در این شب همهٔ بندگان را جز مشرک و کینه‌توز می‌آمرزد.",en:"In a hadith graded hasan by some scholars: Allah forgives all His servants this night except the polytheist and the one who harbours enmity."},"h9-1":{fa:"ماه نزول قرآن و روزه: «شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ» (بقره ۱۸۵).",en:"The month the Qur'an was revealed and of fasting (al-Baqarah 185)."},"h9-17":{fa:"نخستین نبرد بزرگ مسلمانان در سال ۲ هجری؛ حدود ۳۱۳ مسلمان بر لشکر قریش پیروز شدند و قرآن آن را «یوم الفرقان» نامید.",en:"The first major battle (2 AH): about 313 Muslims defeated Quraysh; the Qur'an calls it the Day of Criterion."},"h9-20":{fa:"پیامبر ﷺ بدون جنگ بزرگ وارد مکه شد، بت‌ها را از کعبه بیرون کرد و مردم مکه را عفو فرمود.",en:"The Prophet ﷺ entered Makkah almost without fighting, cleared the idols from the Ka'bah and pardoned its people."},"h9-21":{fa:"پیامبر ﷺ در دههٔ آخر رمضان اعتکاف می‌کرد و فرمود: شب قدر را در شب‌های فرد دههٔ آخر بجویید (بخاری ۲۰۱۷).",en:"The Prophet ﷺ made i'tikaf in the last ten nights and said: seek Laylat al-Qadr in the odd nights of the last ten (Bukhari 2017)."},"h9-27":{fa:"شب قدر از هزار ماه بهتر است (سورهٔ قدر). دعا: «اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي» (ترمذی ۳۵۱۳).",en:"Laylat al-Qadr is better than a thousand months. Du'a: Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni (Tirmidhi 3513)."},"h10-1":{fa:"روزه گرفتن در روز عید حرام است. پرداخت زکات فطر پیش از نماز عید، تکبیر گفتن و خوردن چیزی (مثل خرما) پیش از نماز سنت است.",en:"Fasting on Eid is forbidden. Pay Zakat al-Fitr before the prayer, say takbir, and eat something (e.g. dates) before going out."},"h10-2":{fa:"هر کس رمضان را روزه بگیرد و شش روز از شوال را به دنبال آن، گویی تمام سال را روزه گرفته است (مسلم ۱۱۶۴).",en:"Whoever fasts Ramadan then six days of Shawwal, it is like fasting the whole year (Muslim 1164)."},"h10-15":{fa:"در این نبرد حمزه ؓ، عموی پیامبر ﷺ، به شهادت رسید.",en:"Hamzah, the Prophet's ﷺ uncle, was martyred in this battle."},"h11-1":{fa:"ذی‌القعده از ماه‌های حرام و از ماه‌های حج است.",en:"Dhu al-Qa'dah is a sacred month and one of the months of Hajj."},"h12-1":{fa:"بهترین روزهای دنیا؛ کار نیک در این روزها نزد الله محبوب‌تر از روزهای دیگر است (بخاری ۹۶۹). تکبیر، تهلیل و تحمید فراوان بگویید.",en:"The best days of the year; good deeds in them are most beloved to Allah (Bukhari 969). Say takbir, tahlil and tahmid often."},"h12-8":{fa:"حاجیان در این روز به منا می‌روند.",en:"Pilgrims go to Mina on this day."},"h12-9":{fa:"روزهٔ روز عرفه کفارهٔ گناهان یک سال گذشته و یک سال آینده است (مسلم ۱۱۶۲). تکبیرهای تشریق از صبح عرفه آغاز می‌شود.",en:"Fasting the Day of Arafah expiates the previous and coming year (Muslim 1162). Takbirat al-Tashreeq start from Fajr of Arafah."},"h12-10":{fa:"نماز عید و قربانی. روزه گرفتن در روز عید حرام است.",en:"Eid prayer and sacrifice; fasting on Eid is forbidden."},"h12-11":{fa:"روزهای خوردن، نوشیدن و یاد الله (مسلم ۱۱۴۱). تکبیر تشریق تا عصر روز سیزدهم ادامه دارد.",en:"Days of eating, drinking and remembering Allah (Muslim 1141); takbir continues until Asr of the 13th."},"h12-12":{fa:"روزهای خوردن، نوشیدن و یاد الله (مسلم ۱۱۴۱).",en:"Days of eating, drinking and remembering Allah (Muslim 1141)."},"h12-13":{fa:"آخرین روز ایام تشریق؛ تکبیر تشریق تا نماز عصر امروز.",en:"Last day of Tashreeq; takbir until Asr today."},"s1-1":{fa:"آغاز سال نو هجری شمسی.",en:"Start of the solar Hijri new year."}};
 const WHITE={fa:"ایام البیض (روزهٔ سنت ۱۳ تا ۱۵ قمری)",ps:"ایام البیض (د سنتو روژه)",ar:"الأيام البيض (صيام سنة)",en:"White days (sunnah fast)"};
 const MONTHU={fa:"روزهٔ سنت دوشنبه",ps:"د دوشنبې سنت روژه",ar:"صيام الاثنين (سنة)",en:"Monday sunnah fast"};
 const THURS={fa:"روزهٔ سنت پنجشنبه",ps:"د پنجشنبې سنت روژه",ar:"صيام الخميس (سنة)",en:"Thursday sunnah fast"};
@@ -677,8 +703,8 @@ let TASKS=load("sc_tasks",{}), PLOG=load("sc_plog",{}), ZC={};
 const saveS=()=>save("sc_settings",S);
 
 const XT={
-fa:{toolsT:"ابزارها",tools:"ابزارها",aiT:"دستیار هوشیار",searchT:"جستجوی گوگل",transT:"مترجم",convT:"تبدیل تاریخ",hadithT:"احادیث صحیح",guideT:"آموزش نماز و احکام (حنفی)",langT:"آموزش زبان",placesT:"اماکن اسلامی و تاریخی",fbT:"نظرات، پیشنهادات و انتقادات",searchPh:"چه چیزی را جستجو کنم؟",gAi:"هوش مصنوعی گوگل",gImg:"تصاویر",gMap:"نقشه",onlineNote:"جستجو در گوگل نیاز به اینترنت دارد و در مرورگر باز می‌شود.",transPh:"متن را بنویسید…",toLang:"به زبان",translate:"ترجمه کن",transNote:"ترجمه با Google Translate و نیاز به اینترنت است. برای ترجمهٔ بدون اینترنت، در اپ Google Translate زبان‌ها را دانلود کنید.",yearW:"سال",monthW:"ماه",dayW:"روز",todayW:"امروز",daysLater:"روز بعد",daysAgo:"روز قبل",badDate:"این تاریخ معتبر نیست.",hOff:"بدون اینترنت",hOnl:"آنلاین (بخاری و مسلم)",hBuk:"حدیث تصادفی از صحیح بخاری",hMus:"حدیث تصادفی از صحیح مسلم",hNote:"احادیث آنلاین از متن کامل صحیح بخاری و صحیح مسلم (بیش از ۱۴ هزار حدیث) با ترجمهٔ انگلیسی می‌آید.",guideNote:"بر اساس فقه حنفی، به‌صورت خلاصه. برای مسائل خاص از عالم دین بپرسید.",langNote:"روی 🔊 بزنید تا تلفظ را بشنوید. دوره‌های رایگان آنلاین:",noTts:"پخش صدا در این دستگاه پشتیبانی نمی‌شود",street:"نمای خیابان",placesNote:"نمای ماهواره‌ای و ۳۶۰ درجه نیاز به اینترنت دارد.",fbSug:"پیشنهاد",fbCrit:"انتقاد",fbOpin:"نظر",fbBug:"گزارش مشکل",fbName:"نام شما (اختیاری)",fbMsg:"متن پیام",fbEmail:"ارسال با ایمیل",fbNote:"پیام شما مستقیم برای هاشم محمدی ارسال می‌شود.",aiPh:"سؤال خود را بنویسید…",aiNote:"بدون اینترنت به سؤالات برنامه پاسخ می‌دهد؛ برای سؤالات دیگر، Claude یا هوش مصنوعی گوگل باز می‌شود.",botHi:"سلام علیکم! من دستیار هوشیار هستم. بپرسید: اوقات نماز، قبله، تاریخ امروز، مناسبت‌ها، حدیث، آیه، ذکر یا روش وضو و نماز.",botWeb:"این سؤال را بدون اینترنت نمی‌دانم. برای پاسخ کامل با هوش مصنوعی آنلاین بپرسید:",open:"باز کن",sugT:"اوقات نماز امروز",sugQ:"جهت قبله",sugD:"تاریخ امروز",sugH:"یک حدیث",sugE:"مناسبت‌های پیش رو",bgT:"تصویر پس‌زمینه",noneBg:"بدون تصویر",myLoc:"موقعیت من (GPS)",locating:"در حال یافتن موقعیت…",locFail:"موقعیت پیدا نشد؛ GPS و اجازهٔ مکان را روشن کنید",around:"حوالی",citySearch:"جستجوی شهر یا روستا…",noCity:"پیدا نشد؛ از «موقعیت من» یا مختصات دستی استفاده کنید",
- compassStart:"روشن کردن قطب‌نمای زنده",compassOn:"گوشی را صاف و افقی نگه دارید",compassNo:"حسگر قطب‌نما پیدا نشد؛ از درجهٔ بالا با قطب‌نمای معمولی استفاده کنید",facing:"رو به قبله هستید ✓",turnR:"کمی به راست بچرخید ↻",turnL:"کمی به چپ بچرخید ↺",calib:"دقت کم است؛ گوشی را چند بار به شکل ۸ در هوا بچرخانید و از فلز و آهنربا دور باشید",
+fa:{puzzle:"پازل",pzT:"پازل تصاویر اسلامی",pzIntro:"تصویر را انتخاب کنید، سطح را مشخص کنید و با جابه‌جا کردن قطعه‌ها تصویر را کامل کنید. روی دو قطعه بزنید تا جایشان عوض شود.",pzStars:"ستاره‌های شما",pzPick:"انتخاب تصویر (یا عکس دلخواه از گالری)",pzLevel:"سطح",pzEasy:"آسان",pzMed:"متوسط",pzHard:"سخت",pzPro:"خیلی سخت",pzStart:"شروع بازی",pzMoves:"حرکت",pzWin:"پازل را با %m حرکت در %s ثانیه کامل کردید!",pzSal:"به شکرانهٔ این پیروزی، درود بفرستید ﷺ",pzNext:"سطح بعدی",pzHint:"دیدن تصویر",pzShuffle:"از نو",bankW:"بانک سؤال:",sunT:"قبله‌یابی با خورشید (بدون قطب‌نما)",sunIntro:"اگر گوشی شما حسگر قطب‌نما ندارد (مثل Galaxy A12)، از خورشید استفاده کنید:",sunFace:"ساعتی که خورشید دقیقاً در جهت قبله است؛ رو به خورشید بایستید",sunBack:"ساعتی که سایهٔ شما دقیقاً به سمت قبله است؛ پشت به خورشید بایستید",sunNone:"امروز خورشید در جهت قبله قرار نمی‌گیرد.",sunNow:"جهت خورشید الان",sunNowQ:"خورشید الان در جهت قبله است؛ رو به خورشید بایستید ✓",sunL:"رو به خورشید بایستید، سپس % درجه به چپ بچرخید",sunR:"رو به خورشید بایستید، سپس % درجه به راست بچرخید",sunDown:"خورشید الان بالای افق نیست.",locOff:"مکان‌یاب (GPS) گوشی خاموش است. تنظیمات باز شود تا روشنش کنید؟",locDenied:"اجازهٔ دسترسی به مکان داده نشد. از تنظیمات گوشی ← برنامه‌ها ← این برنامه ← مجوزها، «مکان» را روشن کنید.",locTimeout:"موقعیت پیدا نشد. GPS را روشن کنید، کنار پنجره یا بیرون بروید و دوباره امتحان کنید. یا شهر خود را از جستجو انتخاب کنید.",midnightS:"نیمه‌شب",alarmT:"آلارم بیداری",alAdd:"آلارم جدید",alFajr:"بیداری قبل از اذان صبح",alFajrL:"بیداری برای نماز صبح",alBefore:"چند دقیقه قبل از اذان صبح",minW:"دقیقه",alLabel:"نام آلارم (اختیاری)",alTone:"زنگ آلارم گوشی",alAdhan:"صدای اذان",alEmpty:"هنوز آلارمی نساخته‌اید.",alNote:"اگر هیچ روزی انتخاب نشود، آلارم هر روز زنگ می‌زند. برای اطمینان، «بهینه‌سازی باتری» را برای این برنامه خاموش کنید.",tasksT:"کارها و یادداشت‌ها",remind:"یادآور",created:"ثبت",noTasks:"برای این روز کاری ثبت نشده است.",upcoming:"کارهای پیش رو",nasheedT:"اناشید اسلامی",nasheedPh:"نام نشید یا منشد…",nasheedNote:"اناشید در یوتیوب باز می‌شوند (نیاز به اینترنت).",otdT:"رویدادهای تاریخی این روز",otdSrc:"منبع: ویکی‌پدیا",hbNo:"احادیث کامل فقط در اپ نصب‌شده (نسخهٔ جدید) هست.",hbSearch:"جستجو در متن عربی یا انگلیسی، یا شمارهٔ حدیث",hbRandom:"حدیث تصادفی",hadithW:"حدیث",hSel:"منتخب",hBukF:"صحیح بخاری",hMusF:"صحیح مسلم",nOpts:"شکل اعلان‌ها",nNext:"نماز بعدی",nCard:"کارت تاریخ (رنگی)",nTimes:"جدول اوقات",nEv:"مناسبت روز",nDay:"عدد روز در نوار بالای گوشی",nColor:"رنگ اعلان و ابزارک",battery:"خاموش کردن بهینه‌سازی باتری",appNotif:"تنظیمات اعلان گوشی",widgetNote:"ابزارک: صفحهٔ اصلی گوشی را نگه دارید ← ابزارک‌ها ← «تقویم و اعمال روزانه اهل‌سنت».",fontT:"فونت و اندازهٔ متن",fontSize:"اندازهٔ متن",compassNo:"این گوشی حسگر قطب‌نما ندارد؛ از «قبله‌یابی با خورشید» پایین همین صفحه استفاده کنید.",newsBbc:"بی‌بی‌سی فارسی",newsDari:"دری",toolsT:"ابزارها",tools:"ابزارها",aiT:"دستیار هوشیار",searchT:"جستجوی گوگل",transT:"مترجم",convT:"تبدیل تاریخ",hadithT:"احادیث صحیح",guideT:"آموزش نماز و احکام (حنفی)",langT:"آموزش زبان",placesT:"اماکن اسلامی و تاریخی",fbT:"نظرات، پیشنهادات و انتقادات",searchPh:"چه چیزی را جستجو کنم؟",gAi:"هوش مصنوعی گوگل",gImg:"تصاویر",gMap:"نقشه",onlineNote:"جستجو در گوگل نیاز به اینترنت دارد و در مرورگر باز می‌شود.",transPh:"متن را بنویسید…",toLang:"به زبان",translate:"ترجمه کن",transNote:"ترجمه با Google Translate و نیاز به اینترنت است. برای ترجمهٔ بدون اینترنت، در اپ Google Translate زبان‌ها را دانلود کنید.",yearW:"سال",monthW:"ماه",dayW:"روز",todayW:"امروز",daysLater:"روز بعد",daysAgo:"روز قبل",badDate:"این تاریخ معتبر نیست.",hOff:"بدون اینترنت",hOnl:"آنلاین (بخاری و مسلم)",hBuk:"حدیث تصادفی از صحیح بخاری",hMus:"حدیث تصادفی از صحیح مسلم",hNote:"احادیث آنلاین از متن کامل صحیح بخاری و صحیح مسلم (بیش از ۱۴ هزار حدیث) با ترجمهٔ انگلیسی می‌آید.",guideNote:"بر اساس فقه حنفی، به‌صورت خلاصه. برای مسائل خاص از عالم دین بپرسید.",langNote:"روی 🔊 بزنید تا تلفظ را بشنوید. دوره‌های رایگان آنلاین:",noTts:"پخش صدا در این دستگاه پشتیبانی نمی‌شود",street:"نمای خیابان",placesNote:"نمای ماهواره‌ای و ۳۶۰ درجه نیاز به اینترنت دارد.",fbSug:"پیشنهاد",fbCrit:"انتقاد",fbOpin:"نظر",fbBug:"گزارش مشکل",fbName:"نام شما (اختیاری)",fbMsg:"متن پیام",fbEmail:"ارسال با ایمیل",fbNote:"پیام شما مستقیم برای هاشم محمدی ارسال می‌شود.",aiPh:"سؤال خود را بنویسید…",aiNote:"بدون اینترنت به سؤالات برنامه پاسخ می‌دهد؛ برای سؤالات دیگر، Claude یا هوش مصنوعی گوگل باز می‌شود.",botHi:"سلام علیکم! من دستیار هوشیار هستم. بپرسید: اوقات نماز، قبله، تاریخ امروز، مناسبت‌ها، حدیث، آیه، ذکر یا روش وضو و نماز.",botWeb:"این سؤال را بدون اینترنت نمی‌دانم. برای پاسخ کامل با هوش مصنوعی آنلاین بپرسید:",open:"باز کن",sugT:"اوقات نماز امروز",sugQ:"جهت قبله",sugD:"تاریخ امروز",sugH:"یک حدیث",sugE:"مناسبت‌های پیش رو",bgT:"تصویر پس‌زمینه",noneBg:"بدون تصویر",myLoc:"موقعیت من (GPS)",locating:"در حال یافتن موقعیت…",locFail:"موقعیت پیدا نشد؛ GPS و اجازهٔ مکان را روشن کنید",around:"حوالی",citySearch:"جستجوی شهر یا روستا…",noCity:"پیدا نشد؛ از «موقعیت من» یا مختصات دستی استفاده کنید",
+ compassStart:"روشن کردن قطب‌نمای زنده",compassOn:"گوشی را صاف و افقی نگه دارید",compassNo0:"x",facing:"رو به قبله هستید ✓",turnR:"کمی به راست بچرخید ↻",turnL:"کمی به چپ بچرخید ↺",calib:"دقت کم است؛ گوشی را چند بار به شکل ۸ در هوا بچرخانید و از فلز و آهنربا دور باشید",
  reader:"قرائت قرآن",radio:"رادیو",surahs:"سوره‌ها",juzs:"جزءها",juz:"جزء",back:"بازگشت",playAll:"پخش همه",transl:"ترجمه",none:"بدون ترجمه",qLoadErr:"بارگیری نشد؛ اینترنت را بررسی کنید",retry:"تلاش دوباره",qNote:"متن عثمانی با اعراب کامل · ترجمهٔ فولادوند · صوت: مشاری العفاسی. بعد از یک‌بار باز کردن، بدون اینترنت هم خوانده می‌شود.",
  news:"اخبار روز",newsIr:"ایران",newsAf:"افغانستان",newsWorld:"جهان",newsIsl:"جهان اسلام",newsApp:"اخبار فقط در اپ نصب‌شده و با اینترنت کار می‌کند.",newsSrc:"منبع: Google News",
  bgTitle:"اعلان و اذان پس‌زمینه",bgAdhan:"اذان حتی با صفحهٔ خاموش یا اپ بسته",statusBar:"تاریخ و نماز بعدی در نوار وضعیت",keepOn:"صفحه هنگام استفاده روشن بماند",notifPerm:"اجازهٔ اعلان",exactPerm:"اجازهٔ هشدار دقیق",nativeOnly:"این بخش فقط در اپ اندروید نصب‌شده کار می‌کند.",nextPrayer:"نماز بعدی",bgNote:"اذان پس‌زمینه از اذان پیش‌فرض (assabile) استفاده می‌کند؛ اگر اینترنت نباشد صدای اعلان گوشی پخش می‌شود. در بعضی گوشی‌ها «بهینه‌سازی باتری» را برای این اپ خاموش کنید."},
@@ -687,7 +713,7 @@ ar:{myLoc:"موقعي (GPS)",locating:"جارٍ تحديد الموقع…",locF
  reader:"تلاوة القرآن",radio:"الإذاعة",surahs:"السور",juzs:"الأجزاء",juz:"الجزء",back:"رجوع",playAll:"تشغيل الكل",transl:"الترجمة",none:"بدون ترجمة",qLoadErr:"تعذّر التحميل؛ تحقق من الإنترنت",retry:"إعادة المحاولة",qNote:"الرسم العثماني مع التشكيل · القارئ مشاري العفاسي · يُحفظ للقراءة دون إنترنت بعد فتحه مرة.",
  news:"أخبار اليوم",newsIr:"إيران",newsAf:"أفغانستان",newsWorld:"العالم",newsIsl:"العالم الإسلامي",newsApp:"الأخبار تعمل فقط في التطبيق المثبّت مع الإنترنت.",newsSrc:"المصدر: Google News",
  bgTitle:"الإشعار والأذان في الخلفية",bgAdhan:"الأذان حتى مع إطفاء الشاشة",statusBar:"التاريخ والصلاة القادمة في شريط الحالة",keepOn:"إبقاء الشاشة مضاءة",notifPerm:"إذن الإشعارات",exactPerm:"إذن المنبه الدقيق",nativeOnly:"يعمل هذا فقط في تطبيق أندرويد المثبّت.",nextPrayer:"الصلاة القادمة",bgNote:"أذان الخلفية يستخدم الأذان الافتراضي؛ دون إنترنت يُشغَّل صوت الإشعار."},
-en:{toolsT:"Tools",tools:"Tools",aiT:"Smart assistant",searchT:"Google search",transT:"Translator",convT:"Date converter",hadithT:"Authentic hadith",guideT:"Prayer & rulings (Hanafi)",langT:"Learn languages",placesT:"Islamic & historic places",fbT:"Feedback & suggestions",searchPh:"What should I search?",gAi:"Google AI",gImg:"Images",gMap:"Map",onlineNote:"Google search needs internet and opens in the browser.",transPh:"Type text…",toLang:"To",translate:"Translate",transNote:"Uses Google Translate (internet). For offline use, download languages in the Google Translate app.",yearW:"Year",monthW:"Month",dayW:"Day",todayW:"Today",daysLater:"days later",daysAgo:"days ago",badDate:"Invalid date.",hOff:"Offline",hOnl:"Online (Bukhari & Muslim)",hBuk:"Random hadith from Sahih al-Bukhari",hMus:"Random hadith from Sahih Muslim",hNote:"Online hadith come from the full Sahih al-Bukhari and Sahih Muslim (14,000+ hadith) with English translation.",guideNote:"Summary based on Hanafi fiqh. Ask a scholar about specific cases.",langNote:"Tap 🔊 to hear pronunciation. Free online courses=",noTts:"Speech not supported on this device",street:"Street view",placesNote:"Satellite and 360° views need internet.",fbSug:"Suggestion",fbCrit:"Criticism",fbOpin:"Opinion",fbBug:"Report a problem",fbName:"Your name (optional)",fbMsg:"Message",fbEmail:"Send by email",fbNote:"Your message goes directly to Hashem Mohammadi.",aiPh:"Type your question…",aiNote:"Answers app questions offline; for anything else it opens Claude or Google AI.",botHi:"Assalamu alaikum! I'm the smart assistant. Ask about prayer times, qibla, today's date, events, a hadith, an ayah, dhikr, or how to make wudu and pray.",botWeb:"I can't answer this offline. Ask an online AI for a full answer=",open:"Open",sugT:"Prayer times today",sugQ:"Qibla direction",sugD:"Today's date",sugH:"A hadith",sugE:"Upcoming events",bgT:"Background image",noneBg:"None",myLoc:"My location (GPS)",locating:"Finding your location…",locFail:"Location not found; turn on GPS and allow location",around:"near",citySearch:"Search city or village…",noCity:"No match; use My location or manual coordinates",compassStart:"Start live compass",compassOn:"Hold the phone flat",compassNo:"No compass sensor; use the bearing above with a regular compass",facing:"You are facing the Qibla ✓",turnR:"Turn a little right ↻",turnL:"Turn a little left ↺",calib:"Low accuracy: wave the phone in a figure 8 and keep away from metal",
+en:{puzzle:"Puzzle",pzT:"Islamic picture puzzle",pzIntro:"Pick a picture and level, then tap two pieces to swap them until the picture is complete.",pzStars:"Your stars",pzPick:"Choose a picture (or your own from gallery)",pzLevel:"Level",pzEasy:"Easy",pzMed:"Medium",pzHard:"Hard",pzPro:"Expert",pzStart:"Start",pzMoves:"Moves",pzWin:"You solved it in %m moves and %s seconds!",pzSal:"Give thanks — send salawat upon the Prophet ﷺ",pzNext:"Next level",pzHint:"Show picture",pzShuffle:"Reshuffle",bankW:"Question bank:",sunT:"Qibla by the sun (no compass)",sunIntro:"If your phone has no compass sensor (e.g. Galaxy A12), use the sun:",sunFace:"Time when the sun is exactly in the Qibla direction — face the sun",sunBack:"Time when your shadow points to the Qibla — stand with your back to the sun",sunNone:"The sun doesn't reach the Qibla direction today.",sunNow:"Sun direction now",sunNowQ:"The sun is in the Qibla direction now — face it ✓",sunL:"Face the sun, then turn % degrees left",sunR:"Face the sun, then turn % degrees right",sunDown:"The sun is below the horizon.",locOff:"Location (GPS) is off. Open settings to turn it on?",locDenied:"Location permission denied. Enable it in Settings → Apps → this app → Permissions.",locTimeout:"Location not found. Turn on GPS, go near a window or outside and retry, or pick your city from search.",midnightS:"Midnight",alarmT:"Wake-up alarm",alAdd:"New alarm",alFajr:"Wake before Fajr",alFajrL:"Wake for Fajr",alBefore:"Minutes before Fajr adhan",minW:"min",alLabel:"Alarm name (optional)",alTone:"Phone alarm tone",alAdhan:"Adhan sound",alEmpty:"No alarms yet.",alNote:"If no day is selected the alarm rings every day. Turn off battery optimisation for this app for reliability.",tasksT:"Tasks & notes",remind:"Remind",created:"Added",noTasks:"No tasks for this day.",upcoming:"Upcoming tasks",nasheedT:"Islamic nasheeds",nasheedPh:"Nasheed or munshid name…",nasheedNote:"Nasheeds open on YouTube (internet needed).",otdT:"On this day in history",otdSrc:"Source: Wikipedia",hbNo:"The full hadith collections are only in the installed (new) app.",hbSearch:"Search Arabic/English text or hadith number",hbRandom:"Random hadith",hadithW:"hadith",hSel:"Selected",hBukF:"Sahih al-Bukhari",hMusF:"Sahih Muslim",nOpts:"Notification style",nNext:"Next prayer",nCard:"Date card (colour)",nTimes:"Prayer times table",nEv:"Today's events",nDay:"Day number in status bar",nColor:"Notification & widget colour",battery:"Turn off battery optimisation",appNotif:"Phone notification settings",widgetNote:"Widget: long-press your home screen → Widgets → this app.",fontT:"Font & text size",fontSize:"Text size",compassNo:"This phone has no compass sensor; use \"Qibla by the sun\" below.",newsBbc:"BBC Persian",newsDari:"Dari",toolsT:"Tools",tools:"Tools",aiT:"Smart assistant",searchT:"Google search",transT:"Translator",convT:"Date converter",hadithT:"Authentic hadith",guideT:"Prayer & rulings (Hanafi)",langT:"Learn languages",placesT:"Islamic & historic places",fbT:"Feedback & suggestions",searchPh:"What should I search?",gAi:"Google AI",gImg:"Images",gMap:"Map",onlineNote:"Google search needs internet and opens in the browser.",transPh:"Type text…",toLang:"To",translate:"Translate",transNote:"Uses Google Translate (internet). For offline use, download languages in the Google Translate app.",yearW:"Year",monthW:"Month",dayW:"Day",todayW:"Today",daysLater:"days later",daysAgo:"days ago",badDate:"Invalid date.",hOff:"Offline",hOnl:"Online (Bukhari & Muslim)",hBuk:"Random hadith from Sahih al-Bukhari",hMus:"Random hadith from Sahih Muslim",hNote:"Online hadith come from the full Sahih al-Bukhari and Sahih Muslim (14,000+ hadith) with English translation.",guideNote:"Summary based on Hanafi fiqh. Ask a scholar about specific cases.",langNote:"Tap 🔊 to hear pronunciation. Free online courses=",noTts:"Speech not supported on this device",street:"Street view",placesNote:"Satellite and 360° views need internet.",fbSug:"Suggestion",fbCrit:"Criticism",fbOpin:"Opinion",fbBug:"Report a problem",fbName:"Your name (optional)",fbMsg:"Message",fbEmail:"Send by email",fbNote:"Your message goes directly to Hashem Mohammadi.",aiPh:"Type your question…",aiNote:"Answers app questions offline; for anything else it opens Claude or Google AI.",botHi:"Assalamu alaikum! I'm the smart assistant. Ask about prayer times, qibla, today's date, events, a hadith, an ayah, dhikr, or how to make wudu and pray.",botWeb:"I can't answer this offline. Ask an online AI for a full answer=",open:"Open",sugT:"Prayer times today",sugQ:"Qibla direction",sugD:"Today's date",sugH:"A hadith",sugE:"Upcoming events",bgT:"Background image",noneBg:"None",myLoc:"My location (GPS)",locating:"Finding your location…",locFail:"Location not found; turn on GPS and allow location",around:"near",citySearch:"Search city or village…",noCity:"No match; use My location or manual coordinates",compassStart:"Start live compass",compassOn:"Hold the phone flat",compassNo0:"x",facing:"You are facing the Qibla ✓",turnR:"Turn a little right ↻",turnL:"Turn a little left ↺",calib:"Low accuracy: wave the phone in a figure 8 and keep away from metal",
  reader:"Read Quran",radio:"Radio",surahs:"Surahs",juzs:"Juz'",juz:"Juz'",back:"Back",playAll:"Play all",transl:"Translation",none:"No translation",qLoadErr:"Could not load; check your internet",retry:"Retry",qNote:"Uthmani script with full diacritics · Saheeh International · recitation by Mishary Alafasy. Saved for offline reading after first open.",
  news:"Today's news",newsIr:"Iran",newsAf:"Afghanistan",newsWorld:"World",newsIsl:"Muslim world",newsApp:"News works only in the installed app with internet.",newsSrc:"Source: Google News",
  bgTitle:"Background notification & adhan",bgAdhan:"Adhan even with the screen off or app closed",statusBar:"Date and next prayer in the status bar",keepOn:"Keep screen on while using",notifPerm:"Allow notifications",exactPerm:"Allow exact alarms",nativeOnly:"This works only in the installed Android app.",nextPrayer:"Next prayer",bgNote:"Background adhan uses the default adhan; without internet the phone's notification sound plays. On some phones, turn off battery optimisation for this app."}};
@@ -1050,18 +1076,21 @@ function qKey(){return "q3_"+qSel.k+qSel.n+"_"+trCode()}
 async function qJson(u){const j=JSON.parse(await httpText(u));if(j.code!==200)throw 0;return j.data}
 async function loadQ(){
   qData=null;qErr=false;const ck=qKey();
-  try{const c=localStorage.getItem(ck);if(c){qData=JSON.parse(c);renderView();return}}catch(e){}
+  try{const c=localStorage.getItem(ck);if(c){qData=JSON.parse(c);renderView();if(qAuto){qAuto=false;setTimeout(()=>qPlay(0,true),400)}return}}catch(e){}
   try{const tr=trCode();let ar,trs=null;
     if(qSel.k==="s"){const d=await qJson(`https://api.alquran.cloud/v1/surah/${qSel.n}/editions/quran-uthmani${tr?","+tr:""}`);ar=d[0].ayahs.map(a=>({g:a.number,s:qSel.n,n:a.numberInSurah,x:a.text}));if(tr)trs=d[1].ayahs.map(a=>a.text)}
     else{const d=await qJson(`https://api.alquran.cloud/v1/juz/${qSel.n}/quran-uthmani`);ar=d.ayahs.map(a=>({g:a.number,s:a.surah.number,n:a.numberInSurah,x:a.text}));
       if(tr){const e=await qJson(`https://api.alquran.cloud/v1/juz/${qSel.n}/${tr}`);trs=e.ayahs.map(a=>a.text)}}
     ar.forEach((a,i)=>{a.x=a.x.replace(/^﻿/,"");if(a.n===1&&a.s!==1&&a.s!==9){const w=a.x.split(" ");if(w[0].startsWith("بِسْمِ")&&w.length>4)a.x=w.slice(4).join(" ");a.b=1}if(trs)a.t=trs[i]});
     qData=ar;try{localStorage.setItem(ck,JSON.stringify(ar))}catch(e){}
-  }catch(e){qErr=true}
+  }catch(e){qErr=true;qAuto=false}
   if(S.tab==="quran")renderView();
+  if(qAuto&&qData){qAuto=false;setTimeout(()=>qPlay(0,true),400)}
 }
 const arNum=n=>String(n).replace(/[0-9]/g,c=>"٠١٢٣٤٥٦٧٨٩"[c]);
+let qAuto=false;
 function qPlay(i,all){
+  if(qData&&i>=qData.length&&all&&qSel&&qSel.n<(qSel.k==="s"?114:30)){qAuto=true;qSel={k:qSel.k,n:qSel.n+1};qData=null;qCur=-1;loadQ();if(S.tab==="quran")renderView();return}
   if(!qData||i<0||i>=qData.length){qCur=-1;hlAy();return}
   try{radioAudio&&radioAudio.pause();ayAudio&&ayAudio.pause()}catch(e){}
   if(!qAud)qAud=new Audio();qCur=i;hlAy();
@@ -1102,7 +1131,7 @@ function bindReader(v){
 
 /* ================= NEWS ================= */
 let nTab="ir",nData={},nErr={};
-const FEEDS={ir:"https://news.google.com/rss?hl=fa&gl=IR&ceid=IR:fa",af:"https://news.google.com/rss/search?q=%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86&hl=fa&gl=IR&ceid=IR:fa",
+const FEEDS={bbc:"https://feeds.bbci.co.uk/persian/rss.xml",dari:"https://news.google.com/rss/search?q=%DA%A9%D8%A7%D8%A8%D9%84+OR+%D9%87%D8%B1%D8%A7%D8%AA+OR+%D9%85%D8%B2%D8%A7%D8%B1+%D8%B4%D8%B1%DB%8C%D9%81+OR+%D9%82%D9%86%D8%AF%D9%87%D8%A7%D8%B1&hl=fa&gl=IR&ceid=IR:fa",ir:"https://news.google.com/rss?hl=fa&gl=IR&ceid=IR:fa",af:"https://news.google.com/rss/search?q=%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86&hl=fa&gl=IR&ceid=IR:fa",
  isl:"https://news.google.com/rss/search?q=%D8%AC%D9%87%D8%A7%D9%86+%D8%A7%D8%B3%D9%84%D8%A7%D9%85&hl=fa&gl=IR&ceid=IR:fa",world:"https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"};
 async function loadNews(k){nErr[k]=false;
   try{const x=await httpText(FEEDS[k]);const doc=new DOMParser().parseFromString(x,"text/xml");
@@ -1114,7 +1143,7 @@ async function loadNews(k){nErr[k]=false;
 function vNews(v){
   const d=nData[nTab];if((!d||Date.now()-d.at>15*60000)&&!nErr[nTab]&&!d?.loading){nData[nTab]=Object.assign(d||{},{loading:1});loadNews(nTab)}
   const fmt=s=>{try{return new Date(s).toLocaleString(S.lang==="en"?"en-GB":"fa-IR",{dateStyle:"short",timeStyle:"short"})}catch(e){return ""}};
-  v.innerHTML=`<section class="card"><h2>📰 ${esc(t("news"))}</h2><div class="chips" style="margin-bottom:10px">${[["ir","newsIr"],["af","newsAf"],["isl","newsIsl"],["world","newsWorld"]].map(([k,l])=>`<button class="chip" data-n="${k}" aria-pressed="${nTab===k}">${esc(t(l))}</button>`).join("")}</div>
+  v.innerHTML=`<section class="card"><h2>📰 ${esc(t("news"))}</h2><div class="chips" style="margin-bottom:10px">${[["ir","newsIr"],["af","newsAf"],["dari","newsDari"],["bbc","newsBbc"],["isl","newsIsl"],["world","newsWorld"]].map(([k,l])=>`<button class="chip" data-n="${k}" aria-pressed="${nTab===k}">${esc(t(l))}</button>`).join("")}</div>
    ${nErr[nTab]?`<p class="muted">${esc(t("newsApp"))}</p><button class="btn" id="nRetry">${esc(t("retry"))}</button>`:!d||!d.items?`<p class="muted">${esc(t("loading"))}</p>`:
    `<div class="news" ${nTab==="world"?'dir="ltr"':""}>${d.items.map(i=>`<a href="${esc(i.l)}" target="_blank" rel="noopener">${esc(i.t)}<small>${esc(i.s)} · ${esc(fmt(i.d))}</small></a>`).join("")}</div>`}
    <p class="muted">${esc(t("newsSrc"))}</p></section>`;
@@ -1127,7 +1156,7 @@ function speak(text,lang){
   if(NATIVE){try{AppBridge.speak(text,lang);return}catch(e){}}
   try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==="ar"?"ar-SA":"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast(t("noTts"))}
 }
-const TOOLS=[["t_ai","🤖","aiT"],["t_search","🔎","searchT"],["t_trans","🌐","transT"],["t_conv","📅","convT"],["t_hadith","📜","hadithT"],["t_guide","🕌","guideT"],["t_lang","🗣️","langT"],["t_places","🕋","placesT"],["news","📰","news"],["t_fb","💬","fbT"],["settings","⚙️","settings"],["about","👤","about"]];
+const TOOLS=[["t_alarm","⏰","alarmT"],["t_nasheed","🎵","nasheedT"],["t_ai","🤖","aiT"],["t_search","🔎","searchT"],["t_trans","🌐","transT"],["t_conv","📅","convT"],["t_hadith","📜","hadithT"],["t_guide","🕌","guideT"],["t_lang","🗣️","langT"],["t_places","🕋","placesT"],["news","📰","news"],["t_fb","💬","fbT"],["settings","⚙️","settings"],["about","👤","about"]];
 function sub(v,title,body,banner){
   v.innerHTML=`${banner!=null?`<div class="banner" style="background-image:url(${BG[banner]})"></div>`:""}<section class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${title}</h2><button class="btn sm alt" id="tBack">${esc(t("back"))}</button></div>${body}</section>`;
   $("tBack").onclick=()=>go("tools");
@@ -1195,11 +1224,13 @@ function vHadith(v){
   const card=h=>`<div class="zk"><div class="ar">${h[0]}</div><div class="tr">${esc(en?h[2]:h[1])}</div>${!en?`<div class="tr" dir="ltr" style="text-align:left">${esc(h[2])}</div>`:""}<span class="ref">${esc(h[3])}</span></div>`;
   let body;
   if(hTab==="off")body=`<div style="display:flex;flex-direction:column;gap:10px">${HADITH.map(card).join("")}</div>`;
+  else if(hTab==="bukhari"||hTab==="muslim")body=`<div id="hbBox"></div>`;
   else body=`<div class="row" style="gap:8px"><button class="btn" data-hb="bukhari">${esc(t("hBuk"))}</button><button class="btn alt" data-hb="muslim">${esc(t("hMus"))}</button></div>
     ${hBusy?`<p class="muted">${esc(t("loading"))}</p>`:hOn?(hOn.err?`<p class="muted">${esc(t("qLoadErr"))}</p>`:`<div class="zk" style="margin-top:10px"><div class="ar" style="font-size:20px">${esc(hOn.ar)}</div><div class="tr" dir="ltr" style="text-align:left">${esc(hOn.en)}</div><span class="ref">${esc(hOn.ref)}</span></div>`):""}
     <p class="muted">${esc(t("hNote"))}</p>`;
-  sub(v,"📜 "+esc(t("hadithT")),`<div class="chips" style="margin-bottom:10px"><button class="chip" data-ht="off" aria-pressed="${hTab==="off"}">${esc(t("hOff"))} (${N(HADITH.length)})</button><button class="chip" data-ht="on" aria-pressed="${hTab==="on"}">${esc(t("hOnl"))}</button></div>${body}`,4);
-  v.querySelectorAll("[data-ht]").forEach(b=>b.onclick=()=>{hTab=b.dataset.ht;renderView()});
+  sub(v,"📜 "+esc(t("hadithT")),`<div class="chips" style="margin-bottom:10px"><button class="chip" data-ht="off" aria-pressed="${hTab==="off"}">${esc(t("hSel"))} (${N(HADITH.length)})</button><button class="chip" data-ht="bukhari" aria-pressed="${hTab==="bukhari"}">${esc(t("hBukF"))}</button><button class="chip" data-ht="muslim" aria-pressed="${hTab==="muslim"}">${esc(t("hMusF"))}</button><button class="chip" data-ht="on" aria-pressed="${hTab==="on"}">${esc(t("hOnl"))}</button></div>${body}`,4);
+  v.querySelectorAll("[data-ht]").forEach(b=>b.onclick=()=>{hTab=b.dataset.ht;if(hTab!==hbBook){hbBook=hTab;hbRes=null;hbQ="";hbPage=0}renderView()});
+  if(hTab==="bukhari"||hTab==="muslim"){hbBook=hTab;vHadithOff($("hbBox"))}
   v.querySelectorAll("[data-hb]").forEach(b=>b.onclick=()=>loadOnlineHadith(b.dataset.hb));
 }
 /* --- prayer guide --- */
@@ -1290,7 +1321,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_fb:vFb,t_ai:vAi}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -1357,9 +1388,11 @@ function vCal(v){
    </section>
    <section class="card"><h2><span class="wdchip" style="background:${WDC[wdIndex(calSel)]}">${esc(L().wd[wdIndex(calSel)])}</span> ${esc(dateLine(cal,calSel))}</h2>
     <div class="muted">${others.map(c=>esc(t(c)+": "+dateLine(c,calSel))).join(" &nbsp;|&nbsp; ")}</div>
-    <h3>${esc(t("events"))}</h3>${selEv.length?`<div class="evlist">${selEv.map(e=>`<div class="ev">${esc(e)}</div>`).join("")}</div>`:`<div class="muted">${esc(t("noEvents"))}</div>`}
+    <h3>${esc(t("events"))}</h3>${selEv.length?`<div class="evlist">${selEv.map(e=>`<div class="ev">${esc(e)}</div>`).join("")}</div>`:`<div class="muted">${esc(t("noEvents"))}</div>`}${evDescs(calSel).map(d=>`<p class="evd">${esc(d)}</p>`).join("")}
     <h3>${esc(t("timesOf"))}</h3><div class="minitimes">${PKEYS.map((k,i)=>`<div>${esc(L().p[i])}<b>${hm(tt[i])}</b></div>`).join("")}</div>
+    <div style="margin-top:12px">${otdBlock(calSel)}</div>
    </section>`;
+  {const og=$("otdGo");if(og)og.onclick=()=>loadOTD(calSel)}
   v.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{S.calBase=b.dataset.c;saveS();calCursor=calSel;renderView()});
   v.querySelectorAll(".day[data-k]").forEach(b=>b.onclick=()=>{const [y,m,d]=b.dataset.k.split("-").map(Number);calSel=dayUTC(y,m,d);renderView()});
   $("prevM").onclick=()=>{calCursor=addDays(first,-1);renderView()};
@@ -1410,6 +1443,7 @@ function vQibla(v){
     ${st.back!=null?`<p>${esc(t("qSunBack"))} <b style="font-size:20px">${hm(st.back)}</b></p>`:""}
     ${st.front==null&&st.back==null?`<p class="muted">${esc(t("qSunNone"))}</p>`:""}
    </section>
+   ${sunCard(L0,q)}
    <section class="card"><h2>${esc(t("qKaaba"))}</h2><p class="muted">${esc(t("qKaabaTxt"))}</p><div class="evlist">${kaabaT.map(s=>`<div class="ev">${esc(s)}</div>`).join("")}</div></section>`;
   $("cmpGo").onclick=startCompass;$("qGps").onclick=getMyLoc;
   if(cmp.on){cmp.h=null;startCompass()}
@@ -1423,12 +1457,13 @@ function vAdhkar(v){
     <div class="chips">${[33,99,100,1000].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${tasGoal===g}">${N(g)}</button>`).join("")}<button class="chip" id="tasR">${esc(t("reset"))}</button></div></div></section>
    <section class="card"><div class="chips" style="margin-bottom:12px">${["morning","evening","afterPrayer","sleep"].map(k=>`<button class="chip" data-z="${k}" aria-pressed="${zTab===k}">${esc(t(k))}</button>`).join("")}</div>
    <div style="display:flex;flex-direction:column;gap:10px">${list.map((z,i)=>{const c=ZC[zTab+i]||0;return `<div class="zk"><div class="ar">${z[0]}</div>
-     <div class="tr">${esc(S.lang==="en"?z[3]:S.lang==="ar"?"":z[2])}</div>${S.lang!=="en"?`<div class="tr" style="direction:ltr;text-align:left">${esc(z[3])}</div>`:""}<div class="row" style="justify-content:space-between"><span class="ref">${esc(z[4])}</span>
+     <div class="tr">${esc(S.lang==="en"?z[3]:S.lang==="ar"?"":z[2])}</div>${S.lang!=="en"?`<div class="tr" style="direction:ltr;text-align:left">${esc(z[3])}</div>`:""}<div class="row" style="justify-content:space-between"><span class="ref">${esc(z[4])} <button class="btn sm alt" data-zs="${i}" aria-label="play">🔊</button></span>
      <div class="cnt"><button class="tap ${c>=z[1]?"done":""}" data-zi="${i}">${c>=z[1]?"✓":N(c)+" / "+N(z[1])}</button></div></div></div>`}).join("")}</div></section>`;
   $("bead").onclick=()=>{tas++;if(navigator.vibrate&&tas%tasGoal===0)try{navigator.vibrate(120)}catch(e){};renderView()};
   $("tasR").onclick=()=>{tas=0;renderView()};
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{tasGoal=+b.dataset.g;renderView()});
   v.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{zTab=b.dataset.z;renderView()});
+  v.querySelectorAll("[data-zs]").forEach(b=>b.onclick=()=>speak(list[+b.dataset.zs][0].replace(/[۝ۚۗۖۛ]/g," "),"ar"));
   v.querySelectorAll("[data-zi]").forEach(b=>b.onclick=()=>{const k=zTab+b.dataset.zi,max=list[+b.dataset.zi][1];ZC[k]=Math.min(max,(ZC[k]||0)+1);
     const c=ZC[k];b.textContent=c>=max?"✓":N(c)+" / "+N(max);b.classList.toggle("done",c>=max)});
 }
@@ -1453,17 +1488,18 @@ function vTasks(v){
 }
 
 let fTab="quiz",qz=null;
-function newQuiz(){const idx=QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,15);qz={idx,pos:0,score:0,ans:null}}
+function newQuiz(){const idx=genQuiz().map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,15);qz={idx,pos:0,score:0,ans:null}}
 function vFun(v){
   if(!qz)newQuiz();
   let body="";
   if(fTab==="quiz"){
     const en=S.lang==="en";
     if(qz.pos>=qz.idx.length){body=`<div class="qz" style="text-align:center"><h2>${esc(t("score"))}</h2><div class="qdeg">${N(qz.score)} / ${N(qz.idx.length)}</div><button class="btn" id="qAgain" style="margin-top:10px">${esc(t("again"))}</button></div>`}
-    else{const q=QUIZ[qz.idx[qz.pos]],opts=en?q[3]:q[2];
-      body=`<div class="qz"><div class="muted">${N(qz.pos+1)} / ${N(qz.idx.length)} · ${esc(t("score"))}: ${N(qz.score)}</div><div class="q">${esc(en?q[1]:q[0])}</div>
+    else{const q=genQuiz()[qz.idx[qz.pos]],opts=en?q[3]:q[2];
+      body=`<div class="qz"><div class="muted">${N(qz.pos+1)} / ${N(qz.idx.length)} · ${esc(t("score"))}: ${N(qz.score)} · ${esc(t("bankW"))} ${N(genQuiz().length)}</div><div class="q">${esc(en?q[1]:q[0])}</div>
        <div class="opts">${opts.map((o,i)=>`<button class="opt ${qz.ans!=null?(i===q[4]?"ok":i===qz.ans?"no":""):""}" data-o="${i}" ${qz.ans!=null?"disabled":""}>${esc(N(o))}</button>`).join("")}</div>
        ${qz.ans!=null?`<button class="btn" id="qNext" style="margin-top:12px">${esc(t("nextQ"))}</button>`:""}</div>`}
+  }else if(fTab==="puzzle"){body=vPuzzle();
   }else if(fTab==="names"){
     body=`<div class="names">${NAMES.map((n,i)=>`<div>${n}<small>${N(i+1)} · ${esc(S.lang==="en"?NAMES_EN[i]:NAMES_FA[i])}</small>${S.lang!=="en"&&S.lang!=="fa"&&S.lang!=="prs"?`<small>${esc(NAMES_EN[i])}</small>`:""}</div>`).join("")}</div>`;
   }else{
@@ -1471,10 +1507,11 @@ function vFun(v){
     body=AYAT.map((a,i)=>`<div class="zk" ${i===day%AYAT.length?'style="border-color:var(--turq)"':""}><div class="ar" style="font-family:var(--f-q)">${a[0]}</div><div class="tr">${esc(S.lang==="en"?a[2]:S.lang==="ar"?"":a[1])}</div>${S.lang!=="en"?`<div class="tr">${esc(a[2])}</div>`:""}<div class="row" style="justify-content:space-between"><span class="ref">${esc(a[3])}</span><button class="btn sm alt" data-ay="${i}">▶</button></div></div>`).join("");
     body=`<div style="display:flex;flex-direction:column;gap:10px">${body}</div>`;
   }
-  v.innerHTML=`<section class="card"><div class="chips" style="margin-bottom:12px">${[["quiz"],["names"],["ayah"]].map(([k])=>`<button class="chip" data-f="${k}" aria-pressed="${fTab===k}">${esc(t(k))}</button>`).join("")}</div>${body}</section>`;
+  v.innerHTML=`<section class="card"><div class="chips" style="margin-bottom:12px">${[["quiz"],["puzzle"],["names"],["ayah"]].map(([k])=>`<button class="chip" data-f="${k}" aria-pressed="${fTab===k}">${esc(t(k))}</button>`).join("")}</div>${body}</section>`;
   v.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{fTab=b.dataset.f;renderView()});
   v.querySelectorAll("[data-ay]").forEach(b=>b.onclick=()=>playAyah(AYAT[+b.dataset.ay]));
-  v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qz.ans=+b.dataset.o;if(qz.ans===QUIZ[qz.idx[qz.pos]][4])qz.score++;renderView()});
+  if(fTab==="puzzle")bindPuzzle(v);
+  v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qz.ans=+b.dataset.o;if(qz.ans===genQuiz()[qz.idx[qz.pos]][4])qz.score++;renderView()});
   const n=$("qNext");if(n)n.onclick=()=>{qz.pos++;qz.ans=null;renderView()};
   const a=$("qAgain");if(a)a.onclick=()=>{newQuiz();renderView()};
 }
@@ -1513,23 +1550,34 @@ function vSettings(v){
     <details class="dl"><summary>${esc(t("moreAdhan"))} (${N(ADHAN_LIST.length)})</summary><p class="muted">${esc(t("dlHint"))}</p>
      <div class="dlist">${ADHAN_LIST.map(x=>`<a href="https://www.assabile.com/download/adhan/${x[0]}" target="_blank" rel="noopener"><span>${x[2]?esc(t("holy"))+" · ":""}${esc(x[1]||t("unknownM")+" #"+x[0])}</span><b>${esc(t("dl"))} ↓</b></a>`).join("")}</div></details>
    </section>
-   <section class="card"><h2>${esc(t("bgT"))}</h2><div class="bgpick">${BG.map((b,i)=>`<button data-bg="${i}" aria-pressed="${(S.bg==null?1:+S.bg)===i}" style="background-image:url(${b})" aria-label="bg ${i+1}"></button>`).join("")}<button data-bg="-1" aria-pressed="${+S.bg===-1}">${esc(t("noneBg"))}</button></div></section>
+   <section class="card"><h2>${esc(t("bgT"))}</h2><div class="bgpick">${bgList().map((b,i)=>`<button data-bg="${i}" aria-pressed="${(S.bg==null?1:+S.bg)===i}" style="background-image:url(&quot;${b.u}&quot;);background-size:${b.tile?"auto":"cover"}" aria-label="bg ${i+1}"></button>`).join("")}<button data-bg="-1" aria-pressed="${+S.bg===-1}">${esc(t("noneBg"))}</button></div></section>
    <section class="card"><h2>${esc(t("bgTitle"))}</h2>
     ${NATIVE?`<label class="row" style="gap:8px"><input type="checkbox" id="sBg" ${S.bgAdhan?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t("bgAdhan"))}</label>
     <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="sSt" ${S.statusBar?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t("statusBar"))}</label>
     <div class="row" style="margin-top:10px;gap:8px"><button class="btn sm alt" id="sNp">${esc(t("notifPerm"))}</button><button class="btn sm alt" id="sEx">${esc(t("exactPerm"))}</button></div>
-    <p class="muted">${esc(t("bgNote"))}</p>`:`<p class="muted">${esc(t("nativeOnly"))}</p>`}
+    <p class="muted">${esc(t("bgNote"))}</p>
+    <h3>${esc(t("nOpts"))}</h3>${[["nNext","nNext"],["nCard","nCard"],["nTimes","nTimes"],["nEv","nEv"],["nDay","nDay"]].map(([k,l])=>`<label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-no="${k}" ${S[k]!==false?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t(l))}</label>`).join("")}
+    <h3>${esc(t("nColor"))}</h3><div class="row" style="gap:8px">${NCOLORS.map(c=>`<button class="csw" data-nc="${c}" aria-pressed="${(S.nColor||NCOLORS[0])===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm alt" id="sBat">🔋 ${esc(t("battery"))}</button><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button></div>
+    <p class="muted">${esc(t("widgetNote"))}</p>`:`<p class="muted">${esc(t("nativeOnly"))}</p>`}
    </section>
+   <section class="card"><h2>${esc(t("fontT"))}</h2><div class="fontpick">${FONTS.map(([f,l])=>`<button data-font="${esc(f)}" aria-pressed="${(S.font||"Vazirmatn")===f}" style="font-family:'${f}',Vazirmatn">${esc(l)} — بسم الله</button>`).join("")}</div>
+    <label class="f" style="margin-top:8px">${esc(t("fontSize"))}: ${N(S.fsize||15)}<input type="range" id="sFs" min="13" max="20" value="${S.fsize||15}"></label></section>
    <section class="card"><button class="btn alt" id="goAbout2" style="width:100%">${esc(t("about"))}</button></section>`;
   const after=()=>{saveS();lastDayKey="";renderTabs();applyDir();renderHeader();renderView();syncNative()};
   $("sGps").onclick=getMyLoc;
   v.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{S.bg=+b.dataset.bg;saveS();applyBg();renderView()});
+  v.querySelectorAll("[data-font]").forEach(b=>b.onclick=()=>{S.font=b.dataset.font;saveS();applyFont();renderView()});
+  $("sFs").onchange=e=>{S.fsize=+e.target.value;saveS();applyFont();renderView()};
   const cs=$("cSearch");cs.oninput=()=>{const q=cs.value.trim().toLowerCase();const box=$("cRes");if(q.length<2){box.innerHTML="";return}
     const hits=[];for(const k in CITY){const c=CITY[k];if(c.fa.includes(q)||c.en.toLowerCase().includes(q)){hits.push(k);if(hits.length>=12)break}}
     box.innerHTML=hits.length?hits.map(k=>{const c=CITY[k],co=COUNTRIES.find(x=>x[0]===c.cc);return `<button data-ck="${k}">${esc(cityLabel(c))} — <span class="muted">${esc(S.lang==="en"?co[2]:co[1])}</span></button>`}).join(""):`<p class="muted">${esc(t("noCity"))}</p>`;
     box.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const c=CITY[b.dataset.ck];S.city=c.id;S.method=c.method;S.madhhab=c.madhhab;S.useCustom=false;after()})};
   if(NATIVE){$("sBg").onchange=e=>{S.bgAdhan=e.target.checked;saveS();syncNative()};$("sSt").onchange=e=>{S.statusBar=e.target.checked;saveS();syncNative()};
-    $("sNp").onclick=()=>{try{AppBridge.requestNotifications()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
+    $("sNp").onclick=()=>{try{AppBridge.requestNotifications()}catch(e){}};
+    v.querySelectorAll("[data-no]").forEach(c=>c.onchange=()=>{S[c.dataset.no]=c.checked;saveS();syncNative()});
+    v.querySelectorAll("[data-nc]").forEach(b=>b.onclick=()=>{S.nColor=b.dataset.nc;saveS();syncNative();renderView()});
+    $("sBat").onclick=()=>{try{AppBridge.openBatterySettings()}catch(e){}};$("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
   $("sLang").onchange=e=>{S.lang=e.target.value;after()};
   $("sCountry").onchange=e=>{const c=COUNTRIES.find(x=>x[0]===e.target.value);S.city=c[0]+"-0";S.method=c[4];S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
   $("sCity").onchange=e=>{S.city=e.target.value;S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
@@ -1575,7 +1623,295 @@ function applyDir(){const a=$("app");a.dir=RTL()?"rtl":"ltr";a.lang=S.lang==="pr
 $("setBtn").onclick=()=>go("settings");
 $("cityBtn").onclick=()=>go("settings");
 $("langBtn").onclick=()=>{const i=LANGS.findIndex(l=>l[0]===S.lang);S.lang=LANGS[(i+1)%LANGS.length][0];saveS();lastDayKey="";applyDir();renderTabs();renderHeader();renderView()};
-applyBg();applyDir();renderTabs();renderHeader();renderView();loadAdhanFiles();
+/* ================= v3.2 ================= */
+/* --- sun position & qibla by sun --- */
+function solarAA(lat,lng,ms){
+  const r=Math.PI/180,d=ms/86400000+2440587.5-2451545.0;
+  const g=(357.529+0.98560028*d)*r,q=280.459+0.98564736*d,Lm=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*r,e=(23.439-0.00000036*d)*r;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(Lm),Math.cos(Lm)),dec=Math.asin(Math.sin(e)*Math.sin(Lm));
+  const gmst=((18.697374558+24.06570982441908*d)%24+24)%24,H=(gmst*15+lng)*r-ra,ph=lat*r;
+  const alt=Math.asin(Math.sin(ph)*Math.sin(dec)+Math.cos(ph)*Math.cos(dec)*Math.cos(H));
+  const az=Math.atan2(-Math.cos(dec)*Math.sin(H),Math.sin(dec)*Math.cos(ph)-Math.cos(dec)*Math.sin(ph)*Math.cos(H));
+  return {az:(az/r+360)%360,alt:alt/r};
+}
+function sunQTimes(L0,q){
+  const now=Date.now(),today=dayUTC(...ymd(localNow(L0)));let base=today.getTime();base-=offsetFor(L0,base)*3600000;
+  const out={face:null,back:null};let prev=null;
+  for(let m=0;m<=1440;m+=2){const ms=base+m*60000,s=solarAA(L0.lat,L0.lng,ms);
+    if(prev&&s.alt>3&&prev.alt>3){for(const [k,tg] of [["face",q],["back",(q+180)%360]]){const a=((prev.az-tg+540)%360)-180,b=((s.az-tg+540)%360)-180;if(!out[k]&&a<=0&&b>0&&Math.abs(a-b)<20)out[k]=ms}}
+    prev=s}
+  return out;
+}
+function fmtMs(L0,ms){const d=new Date(ms+offsetFor(L0,ms)*3600000);return hm(d.getUTCHours()*60+d.getUTCMinutes())}
+function sunCard(L0,q){
+  const st=sunQTimes(L0,q),s=solarAA(L0.lat,L0.lng,Date.now());
+  const rel=((s.az-q+540)%360)-180;
+  return `<section class="card"><h2>☀️ ${esc(t("sunT"))}</h2><p class="muted">${esc(t("sunIntro"))}</p>
+   ${st.face?`<div class="ev">🕋 ${esc(t("sunFace"))}: <b>${fmtMs(L0,st.face)}</b></div>`:""}
+   ${st.back?`<div class="ev">👤 ${esc(t("sunBack"))}: <b>${fmtMs(L0,st.back)}</b></div>`:""}
+   ${!st.face&&!st.back?`<p class="muted">${esc(t("sunNone"))}</p>`:""}
+   ${s.alt>0?`<p>${esc(t("sunNow"))}: ${N(Math.round(s.az))}° — ${esc(Math.abs(rel)<3?t("sunNowQ"):(rel>0?t("sunL").replace("%",N(Math.round(Math.abs(rel)))):t("sunR").replace("%",N(Math.round(Math.abs(rel))))))}</p>`:`<p class="muted">${esc(t("sunDown"))}</p>`}
+  </section>`;
+}
+/* --- location with clear errors --- */
+async function getMyLoc(){
+  toast(t("locating"));
+  let la,lo,why="";
+  if(NATIVE){try{const d=String(await nCall("getLocation")).split(",");la=+d[0];lo=+d[1]}catch(e){why=String(e||"")}}
+  if(!isFinite(la)&&why!=="off"&&why!=="denied"){try{const p=await new Promise((res,rej)=>{if(!navigator.geolocation)return rej(0);navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:30000,maximumAge:3600000})});la=p.coords.latitude;lo=p.coords.longitude}catch(e){if(!why)why=e&&e.code===1?"denied":"timeout"}}
+  if(!isFinite(la)||!isFinite(lo)){
+    if(why==="off"){if(confirm(t("locOff"))){try{AppBridge.openLocationSettings()}catch(e){}}}
+    else if(why==="denied")alert(t("locDenied"));else alert(t("locTimeout"));
+    return;
+  }
+  const [nk,nd]=nearestCity(la,lo);
+  Object.assign(S,{useCustom:true,cLat:+la.toFixed(4),cLng:+lo.toFixed(4),cNear:nk,cNearD:nd,cName:null});
+  try{S.cTzName=Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch(e){S.cTzName=null}
+  S.cTz=-new Date().getTimezoneOffset()/60;
+  if(nk&&nd<300&&S.madhhab!=="j"){const c=CITY[nk];S.madhhab=c.madhhab;S.method=c.method}
+  saveS();lastDayKey="";renderHeader();renderView();syncNative();toast("📍 "+loc().name);
+}
+/* --- native sync (v2) --- */
+const NCOLORS=["#14a3a0","#1f7a4d","#0b5b47","#3b7fc4","#8a5cc2","#d0546e","#c98a1a","#22332e"];
+function dayStartMs(L0,dt){let ms=dt.getTime();return ms-offsetFor(L0,ms)*3600000}
+function syncNative(){
+  if(!NATIVE)return;
+  try{
+    const L0=loc(),today=dayUTC(...ymd(localNow(L0))),nowMs=Date.now(),al=[],stt=[];
+    for(let d=0;d<8;d++){const dt=addDays(today,d),tt=timesFor(dt),d0=dayStartMs(L0,dt),d1=dayStartMs(L0,addDays(dt,1)),wi=wdIndex(dt);
+      const sd=L().wd[wi]+" "+dateLine("solar",dt)+" · "+dateLine("hijri",dt)+" · "+L0.name;
+      const at=m=>{let ms=dt.getTime()+Math.floor(m)*60000;return ms-offsetFor(L0,ms)*3600000};
+      for(const i of [0,2,3,4,5]){const ms=at(tt[i]);if(ms<=nowMs)continue;al.push({t:ms,k:"p",n:L().p[i],u:ADHAN_URLS[i]||"",a:!!S.adhan[i],st:t("nextPrayer")+": "+L().p[i]+" "+hm(tt[i]),sd})}
+      if(d0>nowMs)al.push({t:d0+5000,k:"tick",n:"",a:false});
+      for(const a of (S.alarms||[])){if(!a.on)continue;const any=a.days&&a.days.some(Boolean);if(any&&!a.days[wi])continue;
+        const m=a.fajr?tt[0]-(+a.before||0):a.h*60+a.m;const ms=at(m);if(ms<=nowMs)continue;
+        al.push({t:ms,k:"alarm",n:"⏰ "+(a.label||t("alarmT")),u:a.snd==="adhan"?(ADHAN_URLS[0]||""):"",a:true})}
+      for(const x of (TASKS[key(dt)]||[])){if(!x.tm||x.d||x.rem===false)continue;const [h,m]=x.tm.split(":").map(Number);const ms=at(h*60+m);if(ms>nowMs)al.push({t:ms,k:"task",n:x.s,a:false})}
+      const cb=S.calBase,others=["solar","hijri","greg"].filter(c=>c!==cb),ev=eventsFor(dt);
+      const mid=(tt[4]+tt[0]+1440)/2;
+      stt.push({d0,d1,num:N(CALF[cb](dt)[2]),l1:L().wd[wi]+" "+dateLine(cb,dt),l2:others.map(c=>dateLine(c,dt)).join(" · "),
+        names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),ev:ev.length?ev.join(" · "):t("noEvents")});
+    }
+    al.sort((a,b)=>a.t-b.t);
+    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,dayIcon:S.nDay!==false,color:S.nColor||NCOLORS[0]};
+    if(typeof AppBridge.schedule2==="function")AppBridge.schedule2(JSON.stringify(al),JSON.stringify(stt),JSON.stringify(opts));
+    else AppBridge.schedule(JSON.stringify(al.filter(x=>x.k==="p")),!!S.bgAdhan,!!S.statusBar);
+  }catch(e){}
+}
+/* --- alarms --- */
+function vAlarm(v){
+  const A=S.alarms=S.alarms||[];const L0=loc(),tt=timesFor(dayUTC(...ymd(localNow(L0))));
+  sub(v,"⏰ "+esc(t("alarmT")),`${!NATIVE?`<p class="muted">${esc(t("nativeOnly"))}</p>`:""}
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn" id="alAdd">＋ ${esc(t("alAdd"))}</button><button class="btn alt" id="alFajr">🌅 ${esc(t("alFajr"))}</button></div>
+   ${A.length?A.map((a,i)=>`<div class="alrm ${a.on?"":"off"}">
+     <div class="row" style="justify-content:space-between"><label class="row" style="gap:8px"><input type="checkbox" data-aon="${i}" ${a.on?"checked":""} style="width:22px;height:22px;accent-color:var(--green)">
+      <b style="font-size:26px">${a.fajr?hm(tt[0]-(+a.before||0)):N(String(a.h).padStart(2,"0")+":"+String(a.m).padStart(2,"0"))}</b></label><button class="x" data-adel="${i}" aria-label="delete">×</button></div>
+     ${a.fajr?`<label class="f">${esc(t("alBefore"))}<select data-abf="${i}">${[0,10,15,20,30,45,60,90].map(m=>`<option value="${m}" ${+a.before===m?"selected":""}>${N(m)} ${esc(t("minW"))}</option>`).join("")}</select></label>`:`<input type="time" data-atm="${i}" value="${String(a.h).padStart(2,"0")}:${String(a.m).padStart(2,"0")}">`}
+     <div class="wdsel">${L().wd.map((w,j)=>`<button data-awd="${i}-${j}" aria-pressed="${!!(a.days&&a.days[j])}" style="--c:${WDC[j]}">${esc(w.slice(0,S.lang==="en"?2:1))}</button>`).join("")}</div>
+     <div class="row" style="gap:8px;flex-wrap:wrap"><input data-alb="${i}" value="${esc(a.label||"")}" placeholder="${esc(t("alLabel"))}" maxlength="40" style="flex:1">
+      <select data-asn="${i}"><option value="alarm" ${a.snd!=="adhan"?"selected":""}>🔔 ${esc(t("alTone"))}</option><option value="adhan" ${a.snd==="adhan"?"selected":""}>🕌 ${esc(t("alAdhan"))}</option></select></div>
+   </div>`).join(""):`<p class="muted">${esc(t("alEmpty"))}</p>`}
+   <p class="muted">${esc(t("alNote"))}</p>`);
+  const sv=()=>{saveS();syncNative()};
+  $("alAdd").onclick=()=>{A.push({id:Date.now(),on:true,h:5,m:0,days:[],label:"",fajr:false,before:0,snd:"alarm"});sv();renderView()};
+  $("alFajr").onclick=()=>{A.push({id:Date.now(),on:true,h:0,m:0,days:[],label:t("alFajrL"),fajr:true,before:30,snd:"alarm"});sv();renderView()};
+  v.querySelectorAll("[data-aon]").forEach(c=>c.onchange=()=>{A[+c.dataset.aon].on=c.checked;sv();renderView()});
+  v.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>{A.splice(+b.dataset.adel,1);sv();renderView()});
+  v.querySelectorAll("[data-atm]").forEach(c=>c.onchange=()=>{const [h,m]=c.value.split(":").map(Number);Object.assign(A[+c.dataset.atm],{h,m});sv();renderView()});
+  v.querySelectorAll("[data-abf]").forEach(c=>c.onchange=()=>{A[+c.dataset.abf].before=+c.value;sv();renderView()});
+  v.querySelectorAll("[data-awd]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.awd.split("-").map(Number),a=A[i];a.days=a.days&&a.days.length?a.days:[0,0,0,0,0,0,0].map(()=>false);a.days[j]=!a.days[j];sv();renderView()});
+  v.querySelectorAll("[data-alb]").forEach(c=>c.onchange=()=>{A[+c.dataset.alb].label=c.value.trim();sv()});
+  v.querySelectorAll("[data-asn]").forEach(c=>c.onchange=()=>{A[+c.dataset.asn].snd=c.value;sv()});
+}
+/* --- tasks with date --- */
+let tDay=null;
+function vTasks(v){
+  const L0=loc(),today=dayUTC(...ymd(localNow(L0)));if(!tDay)tDay=today;const k=key(tDay),tk=key(today);
+  const list=TASKS[k]||[],pl=PLOG[tk]||{};
+  const pi=[0,2,3,4,5];
+  let week="";for(let i=6;i>=0;i--){const d=addDays(today,-i),p=PLOG[key(d)]||{},n=pi.filter(j=>p[j]).length;
+    week+=`<div><div class="bar"><i style="height:${n/5*100}%"></i></div>${esc(L().wd[wdIndex(d)].slice(0,S.lang==="en"?3:2))}<br>${N(n)}/${N(5)}</div>`}
+  const up=[];for(let d=0;d<60;d++){const dt=addDays(today,d),l=TASKS[key(dt)]||[];l.forEach(x=>{if(!x.d)up.push([dt,x])});if(up.length>=12)break}
+  const prevI=RTL()?'<path d="M9 6l6 6-6 6"/>':'<path d="M15 6l-6 6 6 6"/>',nextI=RTL()?'<path d="M15 6l-6 6 6 6"/>':'<path d="M9 6l6 6-6 6"/>';
+  v.innerHTML=`<section class="card"><h2>${esc(t("prayLog"))}</h2><div class="track">${pi.map(i=>`<button data-p="${i}" aria-pressed="${!!pl[i]}">${esc(L().p[i].split(" ")[0])}</button>`).join("")}</div>
+    <h3>${esc(t("week7"))}</h3><div class="week">${week}</div></section>
+   <section class="card"><h2>📝 ${esc(t("tasksT"))}</h2>
+    <div class="calhead"><button class="btn alt sm" id="tPrev">${svg(prevI,2.2)}</button><b><span class="wdchip" style="background:${WDC[wdIndex(tDay)]}">${esc(L().wd[wdIndex(tDay)])}</span> ${esc(dateLine(S.calBase,tDay))}<span class="sub">${esc(["solar","hijri","greg"].filter(c=>c!==S.calBase).map(c=>dateLine(c,tDay)).join(" · "))}</span></b><button class="btn alt sm" id="tNext">${svg(nextI,2.2)}</button></div>
+    <div class="row" style="gap:8px;margin:6px 0 10px;flex-wrap:wrap"><input type="date" id="tPick" value="${tDay.toISOString().slice(0,10)}"><button class="btn sm alt" id="tToday">${esc(t("gotoToday"))}</button></div>
+    <form class="taskform" id="tf"><input id="tIn" placeholder="${esc(t("addTask"))}" maxlength="200" autocomplete="off"><input id="tTm" type="time"><label class="row" style="gap:4px;font-size:13px"><input type="checkbox" id="tRem" checked>🔔 ${esc(t("remind"))}</label><button class="btn">${esc(t("add"))}</button></form>
+    ${list.length?`<ul class="tasks">${list.map((x,i)=>`<li class="${x.d?"done":""}"><input type="checkbox" data-t="${i}" ${x.d?"checked":""} aria-label="done"><span>${x.tm?`<b style="font-variant-numeric:tabular-nums">${N(esc(x.tm))}</b>${x.rem!==false?" 🔔":""} · `:""}${esc(x.s)}${x.c?`<small class="muted" style="display:block;font-size:11px">${esc(t("created"))}: ${esc(x.c)}</small>`:""}</span><button class="x" data-del="${i}" aria-label="delete">×</button></li>`).join("")}</ul>`:`<p class="muted">${esc(t("noTasks"))}</p>`}
+   </section>
+   ${up.length?`<section class="card"><h3>${esc(t("upcoming"))}</h3><div class="evlist">${up.map(([dt,x])=>`<div class="ev">${esc(L().wd[wdIndex(dt)])} ${esc(dateLine(S.calBase,dt))}${x.tm?" · "+N(esc(x.tm)):""} — ${esc(x.s)}</div>`).join("")}</div></section>`:""}`;
+  v.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=PLOG[tk]=PLOG[tk]||{};p[b.dataset.p]=!p[b.dataset.p];save("sc_plog",PLOG);renderView()});
+  const sv=()=>{save("sc_tasks",TASKS);syncNative();renderView()};
+  $("tPrev").onclick=()=>{tDay=addDays(tDay,-1);renderView()};$("tNext").onclick=()=>{tDay=addDays(tDay,1);renderView()};
+  $("tToday").onclick=()=>{tDay=today;renderView()};
+  $("tPick").onchange=e=>{const [y,m,d]=e.target.value.split("-").map(Number);if(y)tDay=dayUTC(y,m,d);renderView()};
+  $("tf").onsubmit=e=>{e.preventDefault();const s=$("tIn").value.trim();if(!s)return;const n=localNow(L0);
+    (TASKS[k]=TASKS[k]||[]).push({s,tm:$("tTm").value,d:false,rem:$("tRem").checked,c:dateLine(S.calBase,today)+" "+hm(n.getUTCHours()*60+n.getUTCMinutes())});
+    TASKS[k].sort((a,b)=>(a.tm||"99").localeCompare(b.tm||"99"));sv();setTimeout(()=>{const i=$("tIn");if(i)i.focus()},0)};
+  v.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{TASKS[k][+c.dataset.t].d=c.checked;sv()});
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{TASKS[k].splice(+b.dataset.del,1);sv()});
+}
+/* --- anasheed --- */
+const NASHEED=[["طَلَعَ الْبَدْرُ عَلَيْنَا","Tala'a al-Badru Alayna"],["يا طيبة","Ya Taybah nasheed"],["حسبي ربي جل الله","Hasbi Rabbi nasheed"],["أسماء الله الحسنى نشيد","Asma ul Husna nasheed"],["مولاي صل وسلم دائما أبدا","Mawlaya nasheed"],["نشید فارسی اهل سنت","نشید فارسی اهل سنت"],["نعت دری","نعت دری افغانستان"],["نعت پشتو","نعت پشتو"],["نشید عربی بدون موسیقی","Arabic nasheed without music"],["Maher Zain","Maher Zain nasheed"],["Sami Yusuf","Sami Yusuf nasheed"],["Mishary Alafasy nasheed","Mishary Alafasy nasheed"],["نشیدهای کودکانه اسلامی","Islamic nasheed for kids"],["مدیح نبوی","مديح نبوي"]];
+function vNasheed(v){
+  sub(v,"🎵 "+esc(t("nasheedT")),`<div class="tgrid">${NASHEED.map((n,i)=>`<button data-ns="${i}"><span>🎧</span>${esc(n[0])}</button>`).join("")}</div>
+   <form class="addrow" id="nsF" style="margin-top:10px"><input id="nsQ" placeholder="${esc(t("nasheedPh"))}"><button class="btn">🔎</button></form>
+   <p class="muted">${esc(t("nasheedNote"))}</p>`);
+  const yt=q=>openUrl("https://www.youtube.com/results?search_query="+encodeURIComponent(q));
+  v.querySelectorAll("[data-ns]").forEach(b=>b.onclick=()=>yt(NASHEED[+b.dataset.ns][1]));
+  $("nsF").onsubmit=e=>{e.preventDefault();const q=$("nsQ").value.trim();if(q)yt(q+" نشید")};
+}
+/* --- on this day (Wikipedia) --- */
+const OTD={};
+async function loadOTD(dt){
+  const mm=String(dt.getUTCMonth()+1).padStart(2,"0"),dd=String(dt.getUTCDate()).padStart(2,"0"),k=mm+dd;
+  OTD[k]={loading:1};renderView();
+  const langs=S.lang==="en"?["en"]:S.lang==="ar"?["ar","en"]:["fa","en"];
+  for(const lg of langs){try{const j=JSON.parse(await httpText(`https://${lg}.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`));
+    if(j.events&&j.events.length){OTD[k]={lg,items:j.events.sort((a,b)=>b.year-a.year).slice(0,40).map(e=>({y:e.year,t:e.text,u:e.pages&&e.pages[0]&&e.pages[0].content_urls?e.pages[0].content_urls.mobile.page:""}))};break}}catch(e){}}
+  if(!OTD[k].items)OTD[k]={err:1};
+  if(S.tab==="cal")renderView();
+}
+function otdBlock(dt){
+  const k=String(dt.getUTCMonth()+1).padStart(2,"0")+String(dt.getUTCDate()).padStart(2,"0"),o=OTD[k];
+  if(!o)return `<button class="btn sm alt" id="otdGo">📖 ${esc(t("otdT"))}</button>`;
+  if(o.loading)return `<p class="muted">${esc(t("loading"))}</p>`;
+  if(o.err)return `<p class="muted">${esc(t("newsApp"))}</p>`;
+  return `<h3>📖 ${esc(t("otdT"))}</h3><div class="news" ${o.lg==="en"?'dir="ltr"':""}>${o.items.map(i=>`<a ${/^https:\/\//.test(i.u)?`href="${esc(i.u)}" target="_blank" rel="noopener"`:""}><b>${N(i.y)}</b> — ${esc(i.t)}</a>`).join("")}</div><p class="muted">${esc(t("otdSrc"))}</p>`;
+}
+/* --- event descriptions --- */
+function evDescs(dt){
+  const [,hmn,hd]=hijri(dt),[,smn,sd]=solar(dt),o=[];
+  const a=EVD["h"+hmn+"-"+hd],b=EVD["s"+smn+"-"+sd];
+  for(const x of [a,b])if(x)o.push(S.lang==="en"?x.en:x.fa);
+  return o;
+}
+/* --- quiz generator (1000+) --- */
+const AYC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const MEDINAN=[2,3,4,5,8,9,24,33,48,49,57,58,59,60,61,62,63,64,65,66,110];
+const MECCAN_SURE=[1,6,7,10,11,12,14,15,16,17,18,19,20,21,23,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,50,51,52,53,54,56,67,68,69,70,71,72,73,74,75,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,100,101,102,103,104,105,106,107,108,109,111];
+const JUZ_START=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+function juzOf(s,a){let j=1;JUZ_START.forEach(([ss,aa],i)=>{if(ss<s||(ss===s&&aa<=a))j=i+1});return j}
+let GENQ=null;
+function genQuiz(){
+  if(GENQ)return GENQ;const Q=[],rnd=n=>Math.floor(Math.random()*n);
+  const pick=(correct,pool,k=4)=>{const s=new Set([correct]);let g=0;while(s.size<k&&g++<200)s.add(pool[rnd(pool.length)]);const a=[...s].sort(()=>Math.random()-.5);return [a,a.indexOf(correct)]};
+  const nums=Array.from({length:114},(_,i)=>i+1);
+  for(let i=1;i<=114;i++){const nm=SURAHS[i-1];
+    {const [o,c]=pick(nm,SURAHS);Q.push([`سورهٔ شمارهٔ ${N(i)} در قرآن کدام است؟`,`Which surah is number ${i}?`,o,o,c])}
+    {const [o,c]=pick(i,nums);Q.push([`سورهٔ «${nm}» چندمین سورهٔ قرآن است؟`,`What is the number of Surah ${nm}?`,o.map(x=>N(x)),o.map(String),c])}
+    {const pool=[...new Set(AYC)];const [o,c]=pick(AYC[i-1],pool);Q.push([`سورهٔ «${nm}» چند آیه دارد؟`,`How many verses does Surah ${nm} have?`,o.map(x=>N(x)),o.map(String),c])}
+    {const j=juzOf(i,1),[o,c]=pick(j,Array.from({length:30},(_,k)=>k+1));Q.push([`سورهٔ «${nm}» در کدام جزء قرآن آغاز می‌شود؟`,`In which juz' does Surah ${nm} begin?`,o.map(x=>N(x)),o.map(String),c])}
+    {const j=juzOf(i,AYC[i-1]),[o,c]=pick(j,Array.from({length:30},(_,k)=>k+1));Q.push([`سورهٔ «${nm}» در کدام جزء قرآن به پایان می‌رسد؟`,`In which juz' does Surah ${nm} end?`,o.map(x=>N(x)),o.map(String),c])}
+    if(i<114){const [o,c]=pick(SURAHS[i],SURAHS);Q.push([`کدام سوره بلافاصله پس از سورهٔ «${nm}» آمده است؟`,`Which surah comes right after Surah ${nm}?`,o,o,c])}
+    const md=MEDINAN.includes(i),mk=MECCAN_SURE.includes(i);
+    if(md||mk)Q.push([`سورهٔ «${nm}» مکی است یا مدنی؟`,`Is Surah ${nm} Makki or Madani?`,["مکی","مدنی"],["Makki","Madani"],md?1:0]);
+  }
+  for(let i=0;i<99;i++){
+    {const [o,c]=pick(NAMES_FA[i],NAMES_FA);Q.push([`معنای نام «${NAMES[i]}» چیست؟`,`What does «${NAMES[i]}» mean?`,o,o.map(x=>NAMES_EN[NAMES_FA.indexOf(x)]||x),c])}
+    if(NAMES_FA.indexOf(NAMES_FA[i])===NAMES_FA.lastIndexOf(NAMES_FA[i])){const [o,c]=pick(NAMES[i],NAMES);Q.push([`کدام نام الله به معنای «${NAMES_FA[i]}» است؟`,`Which Name of Allah means "${NAMES_EN[i]}"?`,o,o,c])}
+  }
+  HADITH.forEach(h=>{const src=h[3].includes("بخاری")&&h[3].includes("مسلم")?"بخاری و مسلم":h[3].includes("بخاری")?"بخاری":"مسلم";const opts=["بخاری و مسلم","فقط بخاری","فقط مسلم","موطأ مالک"];const map={"بخاری و مسلم":0,"بخاری":1,"مسلم":2};
+    Q.push([`حدیث «${h[1]}» در کدام منبع آمده است؟`,`"${h[2]}" — where is this hadith recorded?`,opts,["Bukhari & Muslim","Bukhari only","Muslim only","Muwatta Malik"],map[src]])});
+  const HM=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>monthName("hijri",m));
+  HM.forEach((m,i)=>{const [o,c]=pick(i+1,[1,2,3,4,5,6,7,8,9,10,11,12]);Q.push([`ماه «${m}» چندمین ماه سال قمری است؟`,`"${m}" is which month of the Hijri year?`,o.map(x=>N(x)),o.map(String),c])});
+  GENQ=QUIZ.concat(Q);return GENQ;
+}
+/* --- offline hadith (assets) --- */
+const HB={};let hbBook="bukhari",hbPage=0,hbQ="",hbRes=null;
+function loadHB(b){return new Promise(res=>{if(HB[b])return res(HB[b]);try{const x=new XMLHttpRequest();x.open("GET","hadith/"+b+".json");x.onload=()=>{try{HB[b]=JSON.parse(x.responseText);res(HB[b])}catch(e){res(null)}};x.onerror=()=>res(null);x.send()}catch(e){res(null)}})}
+function vHadithOff(box){
+  const d=HB[hbBook];
+  if(d===undefined){box.innerHTML=`<p class="muted">${esc(t("loading"))}</p>`;loadHB(hbBook).then(r=>{if(!r)HB[hbBook]=null;renderView()});return}
+  if(!d){box.innerHTML=`<p class="muted">${esc(t("hbNo"))}</p>`;return}
+  const list=hbRes||d,per=10,pages=Math.ceil(list.length/per),items=list.slice(hbPage*per,hbPage*per+per);
+  box.innerHTML=`<form class="addrow" id="hbF"><input id="hbQ" value="${esc(hbQ)}" placeholder="${esc(t("hbSearch"))}"><button class="btn">🔎</button></form>
+   <div class="row" style="gap:8px;margin:8px 0;flex-wrap:wrap"><button class="btn sm" id="hbRnd">🎲 ${esc(t("hbRandom"))}</button><span class="muted">${N(list.length)} ${esc(t("hadithW"))}</span></div>
+   <div style="display:flex;flex-direction:column;gap:10px">${items.map(h=>`<div class="zk"><div class="ar" style="font-size:19px;line-height:2">${esc(h[1])}</div>${h[2]?`<div class="tr" dir="ltr" style="text-align:left">${esc(h[2])}</div>`:""}<span class="ref">${esc(hbBook==="bukhari"?"صحیح بخاری":"صحیح مسلم")} ${N(h[0])}</span></div>`).join("")}</div>
+   <div class="calhead" style="margin-top:10px"><button class="btn alt sm" id="hbP" ${hbPage<=0?"disabled":""}>‹</button><b>${N(hbPage+1)} / ${N(pages||1)}</b><button class="btn alt sm" id="hbN" ${hbPage>=pages-1?"disabled":""}>›</button></div>`;
+  $("hbF").onsubmit=e=>{e.preventDefault();hbQ=$("hbQ").value.trim();const q=hbQ.toLowerCase();const strip=s=>s.replace(/[ً-ْٰ]/g,"");
+    hbRes=q?(/^\d+$/.test(q)?d.filter(h=>h[0]===+q):d.filter(h=>strip(h[1]).includes(strip(q))||(h[2]&&h[2].toLowerCase().includes(q)))):null;hbPage=0;renderView()};
+  $("hbRnd").onclick=()=>{hbRes=[d[Math.floor(Math.random()*d.length)]];hbPage=0;renderView()};
+  $("hbP").onclick=()=>{hbPage--;renderView();window.scrollTo(0,0)};$("hbN").onclick=()=>{hbPage++;renderView();window.scrollTo(0,0)};
+}
+/* --- patterns (backgrounds) --- */
+const PATS=[["star8","#0b5b47","#d4af37"],["star8","#0f2a4a","#7fd3e6"],["hex","#123d36","#14a3a0"],["flower","#3a1430","#e6b8d0"],["arch","#0e3b2e","#f3d68a"],["girih","#2b1d0e","#d9a441"],["flower","#0b3b5b","#ffffff"],["star8","#5b0b2a","#f5c6d6"],["hex","#1d1440","#b9a6ff"],["arch","#10302a","#9fe2c9"],["girih","#0b4a45","#e8f7f4"],["dots","#0a2f26","#d4af37"]];
+function patURL(p){
+  const [ty,bg,fg]=p;let s="";
+  if(ty==="star8")s=`<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='${bg}'/><g fill='none' stroke='${fg}' stroke-width='1.6' opacity='.55'><rect x='20' y='20' width='40' height='40'/><rect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/><circle cx='40' cy='40' r='9'/><path d='M0 0L20 20M80 0L60 20M0 80L20 60M80 80L60 60'/></g></svg>`;
+  if(ty==="hex")s=`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='97'><rect width='56' height='97' fill='${bg}'/><g fill='none' stroke='${fg}' stroke-width='1.4' opacity='.5'><path d='M28 0L56 16V48L28 64L0 48V16Z'/><path d='M28 64V97M0 48L-28 64M56 48L84 64'/><path d='M28 16L42 24V40L28 48L14 40V24Z'/></g></svg>`;
+  if(ty==="flower")s=`<svg xmlns='http://www.w3.org/2000/svg' width='60' height='104'><rect width='60' height='104' fill='${bg}'/><g fill='none' stroke='${fg}' stroke-width='1.2' opacity='.45'>${[[30,0],[0,52],[60,52],[30,104],[30,52],[0,0],[60,0],[0,104],[60,104],[15,26],[45,26],[15,78],[45,78]].map(([x,y])=>`<circle cx='${x}' cy='${y}' r='30'/>`).join("")}</g></svg>`;
+  if(ty==="arch")s=`<svg xmlns='http://www.w3.org/2000/svg' width='60' height='90'><rect width='60' height='90' fill='${bg}'/><g fill='none' stroke='${fg}' stroke-width='1.5' opacity='.5'><path d='M8 90V40Q8 18 30 6Q52 18 52 40V90'/><path d='M18 90V46Q18 30 30 22Q42 30 42 46V90'/><circle cx='30' cy='4' r='2' fill='${fg}'/></g></svg>`;
+  if(ty==="girih")s=`<svg xmlns='http://www.w3.org/2000/svg' width='70' height='70'><rect width='70' height='70' fill='${bg}'/><g fill='none' stroke='${fg}' stroke-width='1.4' opacity='.5'><path d='M35 5L45 25L65 35L45 45L35 65L25 45L5 35L25 25Z'/><path d='M0 0L25 25M70 0L45 25M0 70L25 45M70 70L45 45'/><circle cx='35' cy='35' r='6'/></g></svg>`;
+  if(ty==="dots")s=`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect width='48' height='48' fill='${bg}'/><g fill='${fg}' opacity='.55'><path d='M14 10a6 6 0 1 0 5 9a5 5 0 1 1-5-9z'/><circle cx='36' cy='34' r='1.6'/><circle cx='38' cy='12' r='1'/><circle cx='10' cy='38' r='1'/></g></svg>`;
+  return "data:image/svg+xml,"+encodeURIComponent(s);
+}
+function bgList(){return BG.map(u=>({u,tile:false})).concat(PATS.map(p=>({u:patURL(p),tile:true})))}
+function applyBg(){
+  const L2=bgList(),i=S.bg==null?1:+S.bg,h=document.documentElement,b=L2[i];
+  if(i>=0&&b){h.style.setProperty("--bgimg",`url("${b.u}")`);h.style.setProperty("--bgsz",b.tile?"auto":"cover");h.style.setProperty("--bgrep",b.tile?"repeat":"no-repeat");h.classList.add("hasbg");h.classList.toggle("tilebg",b.tile)}
+  else h.classList.remove("hasbg","tilebg");
+}
+/* --- fonts --- */
+const FONTS=[["Vazirmatn","وزیر"],["Noto Naskh Arabic","نسخ"],["Noto Sans Arabic","نوتو سنس"],["Markazi Text","مرکزی"],["Amiri","امیری"],["Lateef","لطیف"],["Harmattan","هرمتان"],["Scheherazade New","شهرزاد"],["Reem Kufi","کوفی ریم"],["Lalezar","لاله‌زار"]];
+function applyFont(){
+  const f=S.font||"Vazirmatn",r=document.documentElement;
+  if(f!=="Vazirmatn"&&!document.getElementById("fx_"+f.replace(/ /g,""))){const l=document.createElement("link");l.rel="stylesheet";l.id="fx_"+f.replace(/ /g,"");l.href="https://fonts.googleapis.com/css2?family="+f.replace(/ /g,"+")+":wght@400;700&display=swap";document.head.appendChild(l)}
+  r.style.setProperty("--f-body",`"${f}","Vazirmatn","Noto Naskh Arabic",Tahoma,sans-serif`);
+  r.style.fontSize=(S.fsize||15)+"px";document.body.style.fontSize=(S.fsize||15)+"px";
+}
+/* --- Islamic picture puzzle --- */
+let pz=null,pzImg=null;
+const PZ_LV=[[3,"pzEasy"],[4,"pzMed"],[5,"pzHard"],[6,"pzPro"]];
+const PZ_PRAISE=["ماشاءالله! آفرین 🌟","بارک‌الله فیک! 🎉","عالی بود! الله به شما برکت دهد 🌙","تبارک‌الله! شما قهرمان هستید 🏆"];
+function pzNew(n,img){
+  const N2=n*n,a=[...Array(N2).keys()];
+  do{for(let i=N2-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));
+  pz={n,img,cells:a,sel:-1,moves:0,t0:Date.now(),done:false};
+}
+function vPuzzle(){
+  const imgs=BG.concat(pzImg?[pzImg]:[]),best=load("sc_pzbest",{}),stars=load("sc_pzstars",0);
+  if(!pz)return `<h2>🧩 ${esc(t("pzT"))}</h2><p class="muted">${esc(t("pzIntro"))}</p>
+    <div class="muted">⭐ ${esc(t("pzStars"))}: <b>${N(stars)}</b></div>
+    <h3>${esc(t("pzPick"))}</h3><div class="pzimgs">${imgs.map((u,i)=>`<button data-pzi="${i}" style="background-image:url(${u})" aria-label="img ${i+1}"></button>`).join("")}<label class="pzup">＋<input type="file" accept="image/*" id="pzFile" hidden></label></div>
+    <h3>${esc(t("pzLevel"))}</h3><div class="chips">${PZ_LV.map(([n,l])=>`<button class="chip" data-pzn="${n}" aria-pressed="${(S.pzN||3)===n}">${esc(t(l))} ${N(n)}×${N(n)}${best[n]?` · 🏅${N(best[n])}`:""}</button>`).join("")}</div>
+    <button class="btn" id="pzGo" style="margin-top:12px;width:100%">▶ ${esc(t("pzStart"))}</button>`;
+  const n=pz.n,sz=100/(n-1||1);
+  const tiles=pz.cells.map((v,i)=>{const r=Math.floor(v/n),c=v%n;return `<button class="pzt ${pz.sel===i?"sel":""} ${pz.done?"ok":""}" data-pt="${i}" style="background-image:url(${pz.img});background-size:${n*100}% ${n*100}%;background-position:${c*sz}% ${r*sz}%"></button>`}).join("");
+  const sec=Math.floor(((pz.done?pz.t1:Date.now())-pz.t0)/1000);
+  return `<div class="row" style="justify-content:space-between"><b>🧩 ${N(n)}×${N(n)}</b><span class="muted">${esc(t("pzMoves"))}: ${N(pz.moves)} · ⏱ <span id="pzSec">${N(sec)}</span></span><button class="btn sm alt" id="pzBack">${esc(t("back"))}</button></div>
+   <div class="pzgrid" style="grid-template-columns:repeat(${n},1fr)">${tiles}</div>
+   ${pz.done?`<div class="pzwin"><div class="confetti">${Array.from("🎉🌟🌙✨⭐".repeat(4)).map((e,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%7)*.15}s">${e}</i>`).join("")}</div>
+     <h2>${esc(PZ_PRAISE[pz.moves%PZ_PRAISE.length])}</h2><p>${esc(t("pzWin").replace("%m",N(pz.moves)).replace("%s",N(sec)))}</p><div class="muted">+${N(pz.n-1)} ⭐</div>
+     <div class="ar salawat">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div><p class="muted">${esc(t("pzSal"))}</p>
+     <div class="row" style="justify-content:center;gap:8px"><button class="btn" id="pzAgain">${esc(t("again"))}</button>${n<6?`<button class="btn alt" id="pzUp">${esc(t("pzNext"))}</button>`:""}</div></div>`:`<div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn sm alt" id="pzHint">👁 ${esc(t("pzHint"))}</button><button class="btn sm alt" id="pzShuf">🔀 ${esc(t("pzShuffle"))}</button></div>
+     <img src="${pz.img}" id="pzPrev" class="pzprev" hidden alt="">`}`;
+}
+let pzTimer=null;
+function bindPuzzle(v){
+  clearInterval(pzTimer);
+  v.querySelectorAll("[data-pzi]").forEach(b=>b.onclick=()=>{const imgs=BG.concat(pzImg?[pzImg]:[]);pzNew(S.pzN||3,imgs[+b.dataset.pzi]);renderView()});
+  v.querySelectorAll("[data-pzn]").forEach(b=>b.onclick=()=>{S.pzN=+b.dataset.pzn;saveS();renderView()});
+  const f=$("pzFile");if(f)f.onchange=()=>{const fl=f.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),m=Math.min(im.width,im.height),k=Math.min(720,m)/m;c.width=c.height=Math.round(m*k);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,c.width,c.height);pzImg=c.toDataURL("image/jpeg",.8);pzNew(S.pzN||3,pzImg);renderView()};im.src=r.result};r.readAsDataURL(fl)};
+  const g=$("pzGo");if(g)g.onclick=()=>{pzNew(S.pzN||3,BG[Math.floor(Math.random()*BG.length)]);renderView()};
+  if(!pz)return;
+  const bk=$("pzBack");if(bk)bk.onclick=()=>{pz=null;renderView()};
+  v.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{if(pz.done)return;const i=+b.dataset.pt;
+    if(pz.sel<0){pz.sel=i;renderView();return}
+    if(pz.sel!==i){[pz.cells[pz.sel],pz.cells[i]]=[pz.cells[i],pz.cells[pz.sel]];pz.moves++;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+    pz.sel=-1;
+    if(pz.cells.every((x,k)=>x===k)){pz.done=true;pz.t1=Date.now();const best=load("sc_pzbest",{});if(!best[pz.n]||pz.moves<best[pz.n])best[pz.n]=pz.moves;save("sc_pzbest",best);save("sc_pzstars",load("sc_pzstars",0)+pz.n-1);try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}}
+    renderView()});
+  const a=$("pzAgain");if(a)a.onclick=()=>{pzNew(pz.n,pz.img);renderView()};
+  const u=$("pzUp");if(u)u.onclick=()=>{S.pzN=pz.n+1;saveS();pzNew(pz.n+1,pz.img);renderView()};
+  const h=$("pzHint");if(h)h.onclick=()=>{const im=$("pzPrev");im.hidden=!im.hidden};
+  const sh=$("pzShuf");if(sh)sh.onclick=()=>{pzNew(pz.n,pz.img);renderView()};
+  if(!pz.done)pzTimer=setInterval(()=>{const e=$("pzSec");if(!e||!pz){clearInterval(pzTimer);return}e.textContent=N(Math.floor((Date.now()-pz.t0)/1000))},1000);
+}
+
+applyFont();applyBg();applyDir();renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
 if(S.wake)applyWake();
