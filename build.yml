@@ -29,7 +29,7 @@ jobs:
           HTML=$(ls *.html | head -n 1)
           echo "Using $HTML"
           P=android
-          mkdir -p $P/app/src/main/java/ir/hashem/taqvim $P/app/src/main/assets $P/app/src/main/res/mipmap-xxhdpi $P/app/src/main/res/drawable $P/app/src/main/res/layout $P/app/src/main/res/xml $P/app/src/main/assets/hadith
+          mkdir -p $P/app/src/main/java/ir/hashem/taqvim $P/app/src/main/assets $P/app/src/main/res/mipmap-xxhdpi $P/app/src/main/res/drawable $P/app/src/main/res/layout $P/app/src/main/res/xml $P/app/src/main/assets/hadith $P/app/src/main/res/raw
           cp "$HTML" $P/app/src/main/assets/index.html
           mkdir -p $P/app/src/main/res/mipmap-mdpi
           echo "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" | base64 -d > $P/app/src/main/res/mipmap-mdpi/ic_launcher.png
@@ -105,11 +105,13 @@ jobs:
               <uses-permission android:name="android.permission.VIBRATE" />
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-              <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+                  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
               <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
               <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
               <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+              <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
               <uses-feature android:name="android.hardware.location.gps" android:required="false" />
               <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
@@ -142,6 +144,9 @@ jobs:
                       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
                       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
                   </receiver>
+                  <service android:name=".KeepAliveService" android:exported="false" android:foregroundServiceType="specialUse">
+                      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="prayer time reminders" />
+                  </service>
                   <service android:name=".AdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
               </application>
           </manifest>
@@ -336,6 +341,7 @@ jobs:
                       stopSelf();
                       return START_NOT_STICKY;
                   }
+                  rawTried = false;
                   name = in != null ? in.getStringExtra("n") : null;
                   url = in != null ? in.getStringExtra("u") : null;
                   alarm = in != null && in.getBooleanExtra("alarm", false);
@@ -348,6 +354,9 @@ jobs:
                           .setContentIntent(Scheduler.openApp(this))
                           .addAction(new Notification.Action.Builder(null, "توقف", sp).build())
                           .setDeleteIntent(sp);
+                  b.setVisibility(Notification.VISIBILITY_PUBLIC);
+                  b.setPriority(Notification.PRIORITY_MAX);
+                  if (!alarm) b.setFullScreenIntent(Scheduler.openApp(this), true);
                   if (alarm) {
                       PendingIntent sz = PendingIntent.getService(this, 10, new Intent(this, AdhanService.class).setAction("SNOOZE"), Scheduler.piFlags());
                       b.addAction(new Notification.Action.Builder(null, "۱۰ دقیقه بعد", sz).build());
@@ -358,13 +367,35 @@ jobs:
                       if (Build.VERSION.SDK_INT >= 29) startForeground(Scheduler.ADHAN_ID, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
                       else startForeground(Scheduler.ADHAN_ID, b.build());
                   } catch (Exception e) { }
-                  if (url != null && url.length() > 0) play(Uri.parse(url), false);
-                  else if (alarm) playAlarmTone();
-                  else fallback();
+                  if (!alarm || (url != null && url.length() > 0)) playRaw();
+                  else playAlarmTone();
                   h.removeCallbacksAndMessages(null);
                   h.postDelayed(this::stopSelf, alarm ? 10 * 60000L : 8 * 60000L);
                   return START_NOT_STICKY;
               }
+
+              private boolean online() {
+                  try {
+                      android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                      android.net.NetworkInfo ni = cm.getActiveNetworkInfo();
+                      return ni != null && ni.isConnected();
+                  } catch (Exception e) { return false; }
+              }
+
+              // offline adhan bundled in the APK (res/raw); falls back to alarm/notification tone
+              private void playRaw() {
+                  int id = getResources().getIdentifier("adhan_user", "raw", getPackageName());
+                  if (id == 0) {
+                      String nm = (name != null && (name.contains("صبح") || name.contains("فجر"))) ? "adhan_fajr" : "adhan_makkah";
+                      id = getResources().getIdentifier(nm, "raw", getPackageName());
+                  }
+                  if (id == 0) id = getResources().getIdentifier("adhan_makkah", "raw", getPackageName());
+                  if (id == 0) { if (alarm) playAlarmTone(); else fallback(); return; }
+                  rawTried = true;
+                  play(Uri.parse("android.resource://" + getPackageName() + "/" + id), false);
+              }
+
+              private boolean rawTried = false;
 
               private void playAlarmTone() {
                   Uri u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
@@ -385,9 +416,9 @@ jobs:
                       mp.setLooping(loop);
                       mp.setOnPreparedListener(MediaPlayer::start);
                       mp.setOnCompletionListener(m -> { if (alarm) playAlarmTone(); else stopSelf(); });
-                      mp.setOnErrorListener((m, w, e) -> { if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
+                      mp.setOnErrorListener((m, w, e) -> { if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
                       mp.prepareAsync();
-                  } catch (Exception e) { if (alarm && !loop) playAlarmTone(); else fallback(); }
+                  } catch (Exception e) { if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); }
               }
 
               private void fallback() {
@@ -533,7 +564,47 @@ jobs:
 
               @JavascriptInterface
               public void openBatterySettings() {
-                  try { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e) { }
+                  try {
+                      Intent i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:" + act.getPackageName()));
+                      act.startActivity(i);
+                  } catch (Exception e) {
+                      try { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e2) { }
+                  }
+              }
+
+              @JavascriptInterface
+              public void openFullScreenSettings() {
+                  try {
+                      if (Build.VERSION.SDK_INT >= 34) act.startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", Uri.parse("package:" + act.getPackageName())));
+                      else act.openNotifSettings();
+                  } catch (Exception e) { act.openNotifSettings(); }
+              }
+
+              @JavascriptInterface
+              public boolean fullScreenOk() {
+                  try {
+                      if (Build.VERSION.SDK_INT < 34) return true;
+                      return ((android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE)).canUseFullScreenIntent();
+                  } catch (Exception e) { return true; }
+              }
+
+              @JavascriptInterface
+              public void setKeepAlive(boolean on) { KeepAliveService.apply(act, on); }
+
+              @JavascriptInterface
+              public boolean keepAliveOn() { return act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getBoolean("keep", false); }
+
+              @JavascriptInterface
+              public boolean batteryOk() {
+                  try {
+                      if (android.os.Build.VERSION.SDK_INT < 23) return true;
+                      return ((android.os.PowerManager) act.getSystemService(android.content.Context.POWER_SERVICE)).isIgnoringBatteryOptimizations(act.getPackageName());
+                  } catch (Exception e) { return false; }
+              }
+
+              @JavascriptInterface
+              public boolean notifOk() {
+                  try { return ((android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE)).areNotificationsEnabled(); } catch (Exception e) { return true; }
               }
 
               @JavascriptInterface
@@ -544,7 +615,7 @@ jobs:
                       i.putExtra("app_package", act.getPackageName());
                       i.putExtra("app_uid", act.getApplicationInfo().uid);
                       act.startActivity(i);
-                  } catch (Exception e) { }
+                  } catch (Exception e) { act.openNotifSettings(); }
               }
 
               @JavascriptInterface
@@ -575,7 +646,9 @@ jobs:
                       try {
                           Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + act.getPackageName()));
                           act.startActivity(i);
-                      } catch (Exception e) { }
+                      } catch (Exception e) {
+                          try { act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + act.getPackageName()))); } catch (Exception e2) { }
+                      }
                   }
               }
 
@@ -618,7 +691,7 @@ jobs:
 
           public class BootReceiver extends BroadcastReceiver {
               @Override
-              public void onReceive(Context c, Intent in) { Scheduler.scheduleNext(c); }
+              public void onReceive(Context c, Intent in) { Scheduler.scheduleNext(c); try { KeepAliveService.resume(c); } catch (Exception e) { } }
           }
           EOF
 
@@ -791,6 +864,10 @@ jobs:
               @Override
               protected void onCreate(Bundle state) {
                   super.onCreate(state);
+                  try {
+                      if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true); }
+                      else getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+                  } catch (Exception e) { }
                   getWindow().setStatusBarColor(Color.parseColor("#0b5b47"));
                   web = new WebView(this);
                   setContentView(web);
@@ -856,6 +933,23 @@ jobs:
               void askNotifications() {
                   if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
                       requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, PERM_NOTIF);
+                  } else {
+                      openNotifSettings();
+                  }
+              }
+
+              void openNotifSettings() {
+                  try {
+                      Intent i = new Intent("android.settings.APP_NOTIFICATION_SETTINGS");
+                      i.putExtra("android.provider.extra.APP_PACKAGE", getPackageName());
+                      i.putExtra("app_package", getPackageName());
+                      i.putExtra("app_uid", getApplicationInfo().uid);
+                      startActivity(i);
+                  } catch (Exception e) {
+                      try {
+                          Intent i = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()));
+                          startActivity(i);
+                      } catch (Exception e2) { }
                   }
               }
 
@@ -868,7 +962,12 @@ jobs:
                       if (ok) Loc.get(this, cb);
                       else js("window.__nativeCb&&window.__nativeCb(" + AppBridge.q(cb) + ",false,'denied')");
                   }
-                  if (req == PERM_NOTIF) Scheduler.scheduleNext(this);
+                  if (req == PERM_NOTIF) {
+                      Scheduler.scheduleNext(this);
+                      boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+                      if (!ok) openNotifSettings();
+                      js("window.__resume&&window.__resume()");
+                  }
               }
 
               @Override
@@ -909,6 +1008,52 @@ jobs:
           }
           EOF
 
+          cat > $P/app/src/main/java/ir/hashem/taqvim/KeepAliveService.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.app.Notification;
+          import android.app.Service;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.pm.ServiceInfo;
+          import android.os.Build;
+          import android.os.IBinder;
+
+          public class KeepAliveService extends Service {
+              @Override
+              public IBinder onBind(Intent i) { return null; }
+
+              @Override
+              public int onStartCommand(Intent in, int flags, int id) {
+                  try {
+                      Scheduler.channels(this);
+                      Notification.Builder b = Scheduler.builder(this, Scheduler.CH_INFO)
+                              .setContentTitle("تقویم اهل سنت")
+                              .setContentText("اذان و یادآورها فعال است")
+                              .setOngoing(true)
+                              .setContentIntent(Scheduler.openApp(this));
+                      if (Build.VERSION.SDK_INT >= 34) startForeground(7771, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+                      else startForeground(7771, b.build());
+                      Scheduler.scheduleNext(this);
+                  } catch (Exception e) { stopSelf(); }
+                  return START_STICKY;
+              }
+
+              static void apply(Context c, boolean on) {
+                  c.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).edit().putBoolean("keep", on).apply();
+                  Intent s = new Intent(c, KeepAliveService.class);
+                  try {
+                      if (on) { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s); }
+                      else c.stopService(s);
+                  } catch (Exception e) { }
+              }
+
+              static void resume(Context c) {
+                  if (c.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getBoolean("keep", false)) apply(c, true);
+              }
+          }
+          EOF
+
           cat > $P/app/src/main/java/ir/hashem/taqvim/Scheduler.java <<'EOF'
           package ir.hashem.taqvim;
 
@@ -938,7 +1083,7 @@ jobs:
               static final String PREFS = "taqvim";
               static final String CH_STATUS = "status";
               static final String CH_INFO = "info";
-              static final String CH_ADHAN = "adhan2";
+              static final String CH_ADHAN = "adhan3";
               static final String CH_REMIND = "remind";
               static final int STATUS_ID = 1001;
               static final int ADHAN_ID = 1002;
@@ -967,6 +1112,7 @@ jobs:
                   inf.setShowBadge(false);
                   nm.createNotificationChannel(inf);
                   NotificationChannel ad = new NotificationChannel(CH_ADHAN, "اذان و آلارم", NotificationManager.IMPORTANCE_HIGH);
+                  ad.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
                   ad.setSound(null, null);
                   nm.createNotificationChannel(ad);
                   NotificationChannel rm = new NotificationChannel(CH_REMIND, "یادآور کارها", NotificationManager.IMPORTANCE_HIGH);
@@ -1192,32 +1338,52 @@ jobs:
           }
           EOF
 
-      - name: Download offline hadith (Bukhari, Muslim)
+      - name: Download offline hadith (Bukhari, Muslim, Nawawi 40)
         continue-on-error: true
         run: |
-          set -e
           D=android/app/src/main/assets/hadith
           mkdir -p $D
-          for b in bukhari muslim; do
-            for l in ara eng; do
-              curl -fsSL --retry 3 -o /tmp/$l-$b.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/$l-$b.min.json" || curl -fsSL --retry 3 -o /tmp/$l-$b.json "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/$l-$b.min.json"
-            done
-            python3 - "$b" "$D" <<'PY'
-          import json,sys
-          b,D=sys.argv[1],sys.argv[2]
-          ar=json.load(open(f"/tmp/ara-{b}.json"))["hadiths"]
-          en={h["hadithnumber"]:h.get("text","") for h in json.load(open(f"/tmp/eng-{b}.json"))["hadiths"]}
-          out=[]
-          for h in ar:
-              n=h["hadithnumber"];t=(h.get("text") or "").strip()
-              if not t: continue
-              n2=int(n) if float(n).is_integer() else n
-              out.append([n2,t,(en.get(n) or "").strip()])
-          json.dump(out,open(f"{D}/{b}.json","w"),ensure_ascii=False,separators=(",",":"))
-          print(b,len(out))
+          dl() { curl -fsSL --retry 3 -o "/tmp/$1.json" "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/$1.min.json" || curl -fsSL --retry 3 -o "/tmp/$1.json" "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/$1.min.json" || true; }
+          for b in bukhari muslim; do for l in ara eng urd; do dl $l-$b; done; done
+          for l in ara eng tur fra ben; do dl $l-nawawi; done
+          cat > /tmp/conv.py <<'PY'
+          import json,sys,os
+          D=sys.argv[1]
+          def load(ed):
+              try:
+                  return {h["hadithnumber"]:(h.get("text") or "").strip() for h in json.load(open(f"/tmp/{ed}.json"))["hadiths"]}
+              except Exception:
+                  return {}
+          for b,langs in (("bukhari",["eng","urd"]),("muslim",["eng","urd"]),("nawawi",["eng","tur","fra","ben"])):
+              ar=load("ara-"+b)
+              if not ar: continue
+              others=[load(l+"-"+b) for l in langs]
+              out=[]
+              for n,t in ar.items():
+                  if not t: continue
+                  n2=int(n) if float(n).is_integer() else n
+                  out.append([n2,t]+[o.get(n,"") for o in others])
+              json.dump(out,open(f"{D}/{b}.json","w"),ensure_ascii=False,separators=(",",":"))
+              print(b,len(out))
           PY
-          done
+          python3 /tmp/conv.py $D
           ls -la $D
+
+      - name: Add custom adhan (offline)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          if [ -f adhan_user.mp3 ]; then cp adhan_user.mp3 android/app/src/main/res/raw/adhan_user.mp3; fi
+          ls -la android/app/src/main/res/raw
+
+      - name: Download offline adhan audio
+        continue-on-error: true
+        run: |
+          R=android/app/src/main/res/raw
+          mkdir -p $R
+          B="https://raw.githubusercontent.com/abodehq/Athan-MP3/master/Sounds"
+          curl -fsSL --retry 3 -o $R/adhan_makkah.mp3 "$B/Athan%20Makkah.mp3"
+          curl -fsSL --retry 3 -o $R/adhan_fajr.mp3 "$B/Athan%20Al-fajer%20-%20Malek%20chebae.mp3"
+          ls -la $R
 
       - name: Prepare signing key
         env:
