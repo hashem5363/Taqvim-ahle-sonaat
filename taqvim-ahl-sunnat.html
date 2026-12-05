@@ -952,7 +952,7 @@ function syncNative(){
     AppBridge.schedule(JSON.stringify(out),!!S.bgAdhan,!!S.statusBar);
   }catch(e){}
 }
-window.__resume=()=>{lastDayKey="";tick();syncNative();if(S.tab==="settings")renderView()};
+window.__resume=()=>{lastDayKey="";tick();syncNative();permShown=false;setTimeout(permFlow,800);if(S.tab==="settings")renderView()};
 
 /* ================= LIVE COMPASS ================= */
 let cmp={on:false,h:null,acc:3,src:"",buzz:0};
@@ -2333,6 +2333,20 @@ function addTrSpeak(v){
   v.querySelectorAll(".ay .tr2").forEach(e=>{if(e.querySelector(".trsp"))return;const b=document.createElement("button");b.className="btn sm alt trsp";b.textContent="🔊";b.style.cssText="margin-inline-start:6px;padding:0 8px";
     b.onclick=ev=>{ev.stopPropagation();speak(e.textContent.replace("🔊","").replace(/^\d+\.\s*/,""),lc)};e.appendChild(b)});
 }
+
+/* --- permission assistant --- */
+let permShown=false;
+function permFlow(){
+  if(!NATIVE||permShown||$("overlay")&&!$("overlay").hidden||(S.permN||0)>=12)return;
+  const steps=[["notifOk","requestNotifications",tx("اجازهٔ اعلان","Notifications permission")],["canExact","openExactSettings",tx("اجازهٔ هشدار دقیق (آلارم و یادآوری)","Alarms & reminders permission")],["fullScreenOk","openFullScreenSettings",tx("نمایش اذان روی صفحهٔ قفل","Show adhan on lock screen")],["batteryOk","openBatterySettings",tx("خاموش کردن بهینه‌سازی باتری","Disable battery optimization")]];
+  const bad=steps.find(x=>{try{return !AppBridge[x[0]]()}catch(e){return false}});
+  if(!bad)return;permShown=true;S.permN=(S.permN||0)+1;saveS();
+  const o=$("overlay");o.className="overlay";o.hidden=false;
+  o.innerHTML=`<div class="box" dir="${RTL()?"rtl":"ltr"}"><div style="font-size:42px">🔔</div><h3>${esc(tx("برای کار کردن اذان لازم است","Needed for the adhan to work"))}</h3><p>${esc(bad[2])}</p><div class="row" style="gap:8px;justify-content:center;margin-top:10px"><button class="btn" id="pfGo">${esc(tx("فعال کن","Enable"))}</button><button class="btn alt" id="pfNo">${esc(tx("بعداً","Later"))}</button></div></div>`;
+  $("pfGo").onclick=()=>{o.hidden=true;o.className="";o.innerHTML="";try{AppBridge[bad[1]]()}catch(e){}};
+  $("pfNo").onclick=()=>{o.hidden=true;o.className="";o.innerHTML=""};
+}
+setTimeout(permFlow,2500);
 
 applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
