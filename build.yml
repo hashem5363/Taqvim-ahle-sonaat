@@ -342,6 +342,7 @@ jobs:
                       return START_NOT_STICKY;
                   }
                   rawTried = false;
+                  pidx = in != null ? in.getIntExtra("pi", -1) : -1;
                   name = in != null ? in.getStringExtra("n") : null;
                   url = in != null ? in.getStringExtra("u") : null;
                   alarm = in != null && in.getBooleanExtra("alarm", false);
@@ -367,7 +368,9 @@ jobs:
                       if (Build.VERSION.SDK_INT >= 29) startForeground(Scheduler.ADHAN_ID, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
                       else startForeground(Scheduler.ADHAN_ID, b.build());
                   } catch (Exception e) { }
-                  if (!alarm || (url != null && url.length() > 0)) playRaw();
+                  java.io.File cf = alarm ? null : customFile();
+                  if (cf != null) { rawTried = true; play(Uri.fromFile(cf), false); }
+                  else if (!alarm || (url != null && url.length() > 0)) playRaw();
                   else playAlarmTone();
                   h.removeCallbacksAndMessages(null);
                   h.postDelayed(this::stopSelf, alarm ? 10 * 60000L : 8 * 60000L);
@@ -396,6 +399,15 @@ jobs:
               }
 
               private boolean rawTried = false;
+              private int pidx = -1;
+
+              private java.io.File customFile() {
+                  try {
+                      java.io.File f = new java.io.File(getFilesDir(), "adhan_" + pidx + ".bin");
+                      if (pidx >= 0 && f.exists() && f.length() > 1000) return f;
+                  } catch (Exception e) { }
+                  return null;
+              }
 
               private void playAlarmTone() {
                   Uri u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
@@ -488,6 +500,7 @@ jobs:
                   s.putExtra("n", in.getStringExtra("n"));
                   s.putExtra("u", in.getStringExtra("u"));
                   s.putExtra("alarm", alarm);
+                  s.putExtra("pi", in.getIntExtra("pi", -1));
                   try {
                       if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s);
                   } catch (Exception e) {
@@ -593,6 +606,27 @@ jobs:
 
               @JavascriptInterface
               public boolean keepAliveOn() { return act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getBoolean("keep", false); }
+
+              @JavascriptInterface
+              public boolean saveAdhan(int idx, String b64) {
+                  try {
+                      byte[] d = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                      if (d.length < 1000 || d.length > 12 * 1024 * 1024) return false;
+                      java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(act.getFilesDir(), "adhan_" + idx + ".bin"));
+                      o.write(d); o.close();
+                      return true;
+                  } catch (Exception e) { return false; }
+              }
+
+              @JavascriptInterface
+              public void clearAdhan(int idx) {
+                  try { new java.io.File(act.getFilesDir(), "adhan_" + idx + ".bin").delete(); } catch (Exception e) { }
+              }
+
+              @JavascriptInterface
+              public boolean hasAdhan(int idx) {
+                  try { return new java.io.File(act.getFilesDir(), "adhan_" + idx + ".bin").exists(); } catch (Exception e) { return false; }
+              }
 
               @JavascriptInterface
               public boolean batteryOk() {
@@ -1196,6 +1230,7 @@ jobs:
                       it.putExtra("u", next.optString("u"));
                       it.putExtra("a", next.optBoolean("a"));
                       it.putExtra("k", next.optString("k", "p"));
+                      it.putExtra("pi", next.optInt("pi", -1));
                       it.putExtra("snz", next.optBoolean("snz"));
                   }
                   PendingIntent pi = PendingIntent.getBroadcast(c, 7, it, piFlags());
