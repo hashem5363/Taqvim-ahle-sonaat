@@ -705,7 +705,7 @@ let TASKS=load("sc_tasks",{}), PLOG=load("sc_plog",{}), ZC={};
 const saveS=()=>save("sc_settings",S);
 
 const XT={
-fa:{weatherT:"آب‌وهوا",puzzle:"پازل",pzT:"پازل تصاویر اسلامی",pzIntro:"تصویر را انتخاب کنید، سطح را مشخص کنید و با جابه‌جا کردن قطعه‌ها تصویر را کامل کنید. روی دو قطعه بزنید تا جایشان عوض شود.",pzStars:"ستاره‌های شما",pzPick:"انتخاب تصویر (یا عکس دلخواه از گالری)",pzLevel:"سطح",pzEasy:"آسان",pzMed:"متوسط",pzHard:"سخت",pzPro:"خیلی سخت",pzStart:"شروع بازی",pzMoves:"حرکت",pzWin:"پازل را با %m حرکت در %s ثانیه کامل کردید!",pzSal:"به شکرانهٔ این پیروزی، درود بفرستید ﷺ",pzNext:"سطح بعدی",pzHint:"دیدن تصویر",pzShuffle:"از نو",bankW:"بانک سؤال:",sunT:"قبله‌یابی با خورشید (بدون قطب‌نما)",sunIntro:"اگر گوشی شما حسگر قطب‌نما ندارد (مثل Galaxy A12)، از خورشید استفاده کنید:",sunFace:"ساعتی که خورشید دقیقاً در جهت قبله است؛ رو به خورشید بایستید",sunBack:"ساعتی که سایهٔ شما دقیقاً به سمت قبله است؛ پشت به خورشید بایستید",sunNone:"امروز خورشید در جهت قبله قرار نمی‌گیرد.",sunNow:"جهت خورشید الان",sunNowQ:"خورشید الان در جهت قبله است؛ رو به خورشید بایستید ✓",sunL:"رو به خورشید بایستید، سپس % درجه به چپ بچرخید",sunR:"رو به خورشید بایستید، سپس % درجه به راست بچرخید",sunDown:"خورشید الان بالای افق نیست.",locOff:"مکان‌یاب (GPS) گوشی خاموش است. تنظیمات باز شود تا روشنش کنید؟",locDenied:"اجازهٔ دسترسی به مکان داده نشد. از تنظیمات گوشی ← برنامه‌ها ← این برنامه ← مجوزها، «مکان» را روشن کنید.",locTimeout:"موقعیت پیدا نشد. GPS را روشن کنید، کنار پنجره یا بیرون بروید و دوباره امتحان کنید. یا شهر خود را از جستجو انتخاب کنید.",midnightS:"نیمه‌شب",alarmT:"آلارم بیداری",alAdd:"آلارم جدید",alFajr:"بیداری قبل از اذان صبح",alFajrL:"بیداری برای نماز صبح",alBefore:"چند دقیقه قبل از اذان صبح",minW:"دقیقه",alLabel:"نام آلارم (اختیاری)",alTone:"زنگ آلارم گوشی",alAdhan:"صدای اذان",alEmpty:"هنوز آلارمی نساخته‌اید.",alNote:"اگر هیچ روزی انتخاب نشود، آلارم هر روز زنگ می‌زند. برای اطمینان، «بهینه‌سازی باتری» را برای این برنامه خاموش کنید.",tasksT:"کارها و یادداشت‌ها",remind:"یادآور",created:"ثبت",noTasks:"برای این روز کاری ثبت نشده است.",upcoming:"کارهای پیش رو",nasheedT:"اناشید اسلامی",nasheedPh:"نام نشید یا منشد…",nasheedNote:"اناشید در یوتیوب باز می‌شوند (نیاز به اینترنت).",otdT:"رویدادهای تاریخی این روز",otdSrc:"منبع: ویکی‌پدیا",hbNo:"احادیث کامل فقط در اپ نصب‌شده (نسخهٔ جدید) هست.",hbSearch:"جستجو در متن عربی یا انگلیسی، یا شمارهٔ حدیث",hbRandom:"حدیث تصادفی",hadithW:"حدیث",hSel:"منتخب",hBukF:"صحیح بخاری",hMusF:"صحیح مسلم",nOpts:"شکل اعلان‌ها",nNext:"نماز بعدی",nCard:"کارت تاریخ (رنگی)",nTimes:"جدول اوقات",nEv:"مناسبت روز",nDay:"عدد روز در نوار بالای گوشی",nColor:"رنگ اعلان و ابزارک",battery:"خاموش کردن بهینه‌سازی باتری",appNotif:"تنظیمات اعلان گوشی",widgetNote:"ابزارک: صفحهٔ اصلی گوشی را نگه دارید ← ابزارک‌ها ← «تقویم و اعمال روزانه اهل‌سنت».",fontT:"فونت و اندازهٔ متن",fontSize:"اندازهٔ متن",compassNo:"این گوشی حسگر قطب‌نما ندارد؛ از «قبله‌یابی با خورشید» پایین همین صفحه استفاده کنید.",newsBbc:"بی‌بی‌سی فارسی",newsDari:"دری",toolsT:"ابزارها",tools:"ابزارها",aiT:"دستیار هوشیار",searchT:"جستجوی گوگل",transT:"مترجم",convT:"تبدیل تاریخ",hadithT:"احادیث صحیح",guideT:"آموزش نماز و احکام (حنفی)",langT:"آموزش زبان",placesT:"اماکن اسلامی و تاریخی",fbT:"نظرات، پیشنهادات و انتقادات",searchPh:"چه چیزی را جستجو کنم؟",gAi:"هوش مصنوعی گوگل",gImg:"تصاویر",gMap:"نقشه",onlineNote:"جستجو در گوگل نیاز به اینترنت دارد و در مرورگر باز می‌شود.",transPh:"متن را بنویسید…",toLang:"به زبان",translate:"ترجمه کن",transNote:"ترجمه با Google Translate و نیاز به اینترنت است. برای ترجمهٔ بدون اینترنت، در اپ Google Translate زبان‌ها را دانلود کنید.",yearW:"سال",monthW:"ماه",dayW:"روز",todayW:"امروز",daysLater:"روز بعد",daysAgo:"روز قبل",badDate:"این تاریخ معتبر نیست.",hOff:"بدون اینترنت",hOnl:"آنلاین (بخاری و مسلم)",hBuk:"حدیث تصادفی از صحیح بخاری",hMus:"حدیث تصادفی از صحیح مسلم",hNote:"احادیث آنلاین از متن کامل صحیح بخاری و صحیح مسلم (بیش از ۱۴ هزار حدیث) با ترجمهٔ انگلیسی می‌آید.",guideNote:"بر اساس فقه حنفی، به‌صورت خلاصه. برای مسائل خاص از عالم دین بپرسید.",langNote:"روی 🔊 بزنید تا تلفظ را بشنوید. دوره‌های رایگان آنلاین:",noTts:"پخش صدا در این دستگاه پشتیبانی نمی‌شود",street:"نمای خیابان",placesNote:"نمای ماهواره‌ای و ۳۶۰ درجه نیاز به اینترنت دارد.",fbSug:"پیشنهاد",fbCrit:"انتقاد",fbOpin:"نظر",fbBug:"گزارش مشکل",fbName:"نام شما (اختیاری)",fbMsg:"متن پیام",fbEmail:"ارسال با ایمیل",fbNote:"پیام شما مستقیم برای هاشم محمدی ارسال می‌شود.",aiPh:"سؤال خود را بنویسید…",aiNote:"بدون اینترنت به سؤالات برنامه پاسخ می‌دهد؛ برای سؤالات دیگر، Claude یا هوش مصنوعی گوگل باز می‌شود.",botHi:"سلام علیکم! من دستیار هوشیار هستم. بپرسید: اوقات نماز، قبله، تاریخ امروز، مناسبت‌ها، حدیث، آیه، ذکر یا روش وضو و نماز.",botWeb:"این سؤال را بدون اینترنت نمی‌دانم. برای پاسخ کامل با هوش مصنوعی آنلاین بپرسید:",open:"باز کن",sugT:"اوقات نماز امروز",sugQ:"جهت قبله",sugD:"تاریخ امروز",sugH:"یک حدیث",sugE:"مناسبت‌های پیش رو",bgT:"تصویر پس‌زمینه",noneBg:"بدون تصویر",myLoc:"موقعیت من (GPS)",locating:"در حال یافتن موقعیت…",locFail:"موقعیت پیدا نشد؛ GPS و اجازهٔ مکان را روشن کنید",around:"حوالی",citySearch:"جستجوی شهر یا روستا…",noCity:"پیدا نشد؛ از «موقعیت من» یا مختصات دستی استفاده کنید",
+fa:{recT:"ضبط صوت حرفه‌ای",nWx:"آب‌وهوا (کارت جدا)",weatherT:"آب‌وهوا",puzzle:"پازل",pzT:"پازل تصاویر اسلامی",pzIntro:"تصویر را انتخاب کنید، سطح را مشخص کنید و با جابه‌جا کردن قطعه‌ها تصویر را کامل کنید. روی دو قطعه بزنید تا جایشان عوض شود.",pzStars:"ستاره‌های شما",pzPick:"انتخاب تصویر (یا عکس دلخواه از گالری)",pzLevel:"سطح",pzEasy:"آسان",pzMed:"متوسط",pzHard:"سخت",pzPro:"خیلی سخت",pzStart:"شروع بازی",pzMoves:"حرکت",pzWin:"پازل را با %m حرکت در %s ثانیه کامل کردید!",pzSal:"به شکرانهٔ این پیروزی، درود بفرستید ﷺ",pzNext:"سطح بعدی",pzHint:"دیدن تصویر",pzShuffle:"از نو",bankW:"بانک سؤال:",sunT:"قبله‌یابی با خورشید (بدون قطب‌نما)",sunIntro:"اگر گوشی شما حسگر قطب‌نما ندارد (مثل Galaxy A12)، از خورشید استفاده کنید:",sunFace:"ساعتی که خورشید دقیقاً در جهت قبله است؛ رو به خورشید بایستید",sunBack:"ساعتی که سایهٔ شما دقیقاً به سمت قبله است؛ پشت به خورشید بایستید",sunNone:"امروز خورشید در جهت قبله قرار نمی‌گیرد.",sunNow:"جهت خورشید الان",sunNowQ:"خورشید الان در جهت قبله است؛ رو به خورشید بایستید ✓",sunL:"رو به خورشید بایستید، سپس % درجه به چپ بچرخید",sunR:"رو به خورشید بایستید، سپس % درجه به راست بچرخید",sunDown:"خورشید الان بالای افق نیست.",locOff:"مکان‌یاب (GPS) گوشی خاموش است. تنظیمات باز شود تا روشنش کنید؟",locDenied:"اجازهٔ دسترسی به مکان داده نشد. از تنظیمات گوشی ← برنامه‌ها ← این برنامه ← مجوزها، «مکان» را روشن کنید.",locTimeout:"موقعیت پیدا نشد. GPS را روشن کنید، کنار پنجره یا بیرون بروید و دوباره امتحان کنید. یا شهر خود را از جستجو انتخاب کنید.",midnightS:"نیمه‌شب",alarmT:"آلارم بیداری",alAdd:"آلارم جدید",alFajr:"بیداری قبل از اذان صبح",alFajrL:"بیداری برای نماز صبح",alBefore:"چند دقیقه قبل از اذان صبح",minW:"دقیقه",alLabel:"نام آلارم (اختیاری)",alTone:"زنگ آلارم گوشی",alAdhan:"صدای اذان",alEmpty:"هنوز آلارمی نساخته‌اید.",alNote:"اگر هیچ روزی انتخاب نشود، آلارم هر روز زنگ می‌زند. برای اطمینان، «بهینه‌سازی باتری» را برای این برنامه خاموش کنید.",tasksT:"کارها و یادداشت‌ها",remind:"یادآور",created:"ثبت",noTasks:"برای این روز کاری ثبت نشده است.",upcoming:"کارهای پیش رو",nasheedT:"اناشید اسلامی",nasheedPh:"نام نشید یا منشد…",nasheedNote:"اناشید در یوتیوب باز می‌شوند (نیاز به اینترنت).",otdT:"رویدادهای تاریخی این روز",otdSrc:"منبع: ویکی‌پدیا",hbNo:"احادیث کامل فقط در اپ نصب‌شده (نسخهٔ جدید) هست.",hbSearch:"جستجو در متن عربی یا انگلیسی، یا شمارهٔ حدیث",hbRandom:"حدیث تصادفی",hadithW:"حدیث",hSel:"منتخب",hBukF:"صحیح بخاری",hMusF:"صحیح مسلم",nOpts:"شکل اعلان‌ها",nNext:"نماز بعدی",nCard:"کارت تاریخ (رنگی)",nTimes:"جدول اوقات",nEv:"مناسبت روز",nDay:"عدد روز در نوار بالای گوشی",nColor:"رنگ اعلان و ابزارک",battery:"خاموش کردن بهینه‌سازی باتری",appNotif:"تنظیمات اعلان گوشی",widgetNote:"ابزارک: صفحهٔ اصلی گوشی را نگه دارید ← ابزارک‌ها ← «تقویم و اعمال روزانه اهل‌سنت».",fontT:"فونت و اندازهٔ متن",fontSize:"اندازهٔ متن",compassNo:"این گوشی حسگر قطب‌نما ندارد؛ از «قبله‌یابی با خورشید» پایین همین صفحه استفاده کنید.",newsBbc:"بی‌بی‌سی فارسی",newsDari:"دری",toolsT:"ابزارها",tools:"ابزارها",aiT:"دستیار هوشیار",searchT:"جستجوی گوگل",transT:"مترجم",convT:"تبدیل تاریخ",hadithT:"احادیث صحیح",guideT:"آموزش نماز و احکام (حنفی)",langT:"آموزش زبان",placesT:"اماکن اسلامی و تاریخی",fbT:"نظرات، پیشنهادات و انتقادات",searchPh:"چه چیزی را جستجو کنم؟",gAi:"هوش مصنوعی گوگل",gImg:"تصاویر",gMap:"نقشه",onlineNote:"جستجو در گوگل نیاز به اینترنت دارد و در مرورگر باز می‌شود.",transPh:"متن را بنویسید…",toLang:"به زبان",translate:"ترجمه کن",transNote:"ترجمه با Google Translate و نیاز به اینترنت است. برای ترجمهٔ بدون اینترنت، در اپ Google Translate زبان‌ها را دانلود کنید.",yearW:"سال",monthW:"ماه",dayW:"روز",todayW:"امروز",daysLater:"روز بعد",daysAgo:"روز قبل",badDate:"این تاریخ معتبر نیست.",hOff:"بدون اینترنت",hOnl:"آنلاین (بخاری و مسلم)",hBuk:"حدیث تصادفی از صحیح بخاری",hMus:"حدیث تصادفی از صحیح مسلم",hNote:"احادیث آنلاین از متن کامل صحیح بخاری و صحیح مسلم (بیش از ۱۴ هزار حدیث) با ترجمهٔ انگلیسی می‌آید.",guideNote:"بر اساس فقه حنفی، به‌صورت خلاصه. برای مسائل خاص از عالم دین بپرسید.",langNote:"روی 🔊 بزنید تا تلفظ را بشنوید. دوره‌های رایگان آنلاین:",noTts:"پخش صدا در این دستگاه پشتیبانی نمی‌شود",street:"نمای خیابان",placesNote:"نمای ماهواره‌ای و ۳۶۰ درجه نیاز به اینترنت دارد.",fbSug:"پیشنهاد",fbCrit:"انتقاد",fbOpin:"نظر",fbBug:"گزارش مشکل",fbName:"نام شما (اختیاری)",fbMsg:"متن پیام",fbEmail:"ارسال با ایمیل",fbNote:"پیام شما مستقیم برای هاشم محمدی ارسال می‌شود.",aiPh:"سؤال خود را بنویسید…",aiNote:"بدون اینترنت به سؤالات برنامه پاسخ می‌دهد؛ برای سؤالات دیگر، Claude یا هوش مصنوعی گوگل باز می‌شود.",botHi:"سلام علیکم! من دستیار هوشیار هستم. بپرسید: اوقات نماز، قبله، تاریخ امروز، مناسبت‌ها، حدیث، آیه، ذکر یا روش وضو و نماز.",botWeb:"این سؤال را بدون اینترنت نمی‌دانم. برای پاسخ کامل با هوش مصنوعی آنلاین بپرسید:",open:"باز کن",sugT:"اوقات نماز امروز",sugQ:"جهت قبله",sugD:"تاریخ امروز",sugH:"یک حدیث",sugE:"مناسبت‌های پیش رو",bgT:"تصویر پس‌زمینه",noneBg:"بدون تصویر",myLoc:"موقعیت من (GPS)",locating:"در حال یافتن موقعیت…",locFail:"موقعیت پیدا نشد؛ GPS و اجازهٔ مکان را روشن کنید",around:"حوالی",citySearch:"جستجوی شهر یا روستا…",noCity:"پیدا نشد؛ از «موقعیت من» یا مختصات دستی استفاده کنید",
  compassStart:"روشن کردن قطب‌نمای زنده",compassOn:"گوشی را صاف و افقی نگه دارید",compassNo0:"x",facing:"رو به قبله هستید ✓",turnR:"کمی به راست بچرخید ↻",turnL:"کمی به چپ بچرخید ↺",calib:"دقت کم است؛ گوشی را چند بار به شکل ۸ در هوا بچرخانید و از فلز و آهنربا دور باشید",
  reader:"قرائت قرآن",radio:"رادیو",surahs:"سوره‌ها",juzs:"جزءها",juz:"جزء",back:"بازگشت",playAll:"پخش همه",transl:"ترجمه",none:"بدون ترجمه",qLoadErr:"بارگیری نشد؛ اینترنت را بررسی کنید",retry:"تلاش دوباره",qNote:"متن عثمانی با اعراب کامل · ترجمهٔ فولادوند · صوت: مشاری العفاسی. بعد از یک‌بار باز کردن، بدون اینترنت هم خوانده می‌شود.",
  news:"اخبار روز",newsIr:"ایران",newsAf:"افغانستان",newsWorld:"جهان",newsIsl:"جهان اسلام",newsApp:"اخبار فقط در اپ نصب‌شده و با اینترنت کار می‌کند.",newsSrc:"منبع: Google News",
@@ -715,7 +715,7 @@ ar:{myLoc:"موقعي (GPS)",locating:"جارٍ تحديد الموقع…",locF
  reader:"تلاوة القرآن",radio:"الإذاعة",surahs:"السور",juzs:"الأجزاء",juz:"الجزء",back:"رجوع",playAll:"تشغيل الكل",transl:"الترجمة",none:"بدون ترجمة",qLoadErr:"تعذّر التحميل؛ تحقق من الإنترنت",retry:"إعادة المحاولة",qNote:"الرسم العثماني مع التشكيل · القارئ مشاري العفاسي · يُحفظ للقراءة دون إنترنت بعد فتحه مرة.",
  news:"أخبار اليوم",newsIr:"إيران",newsAf:"أفغانستان",newsWorld:"العالم",newsIsl:"العالم الإسلامي",newsApp:"الأخبار تعمل فقط في التطبيق المثبّت مع الإنترنت.",newsSrc:"المصدر: Google News",
  bgTitle:"الإشعار والأذان في الخلفية",bgAdhan:"الأذان حتى مع إطفاء الشاشة",statusBar:"التاريخ والصلاة القادمة في شريط الحالة",keepOn:"إبقاء الشاشة مضاءة",notifPerm:"إذن الإشعارات",exactPerm:"إذن المنبه الدقيق",nativeOnly:"يعمل هذا فقط في تطبيق أندرويد المثبّت.",nextPrayer:"الصلاة القادمة",bgNote:"أذان الخلفية يستخدم الأذان الافتراضي؛ دون إنترنت يُشغَّل صوت الإشعار."},
-en:{weatherT:"Weather",puzzle:"Puzzle",pzT:"Islamic picture puzzle",pzIntro:"Pick a picture and level, then tap two pieces to swap them until the picture is complete.",pzStars:"Your stars",pzPick:"Choose a picture (or your own from gallery)",pzLevel:"Level",pzEasy:"Easy",pzMed:"Medium",pzHard:"Hard",pzPro:"Expert",pzStart:"Start",pzMoves:"Moves",pzWin:"You solved it in %m moves and %s seconds!",pzSal:"Give thanks — send salawat upon the Prophet ﷺ",pzNext:"Next level",pzHint:"Show picture",pzShuffle:"Reshuffle",bankW:"Question bank:",sunT:"Qibla by the sun (no compass)",sunIntro:"If your phone has no compass sensor (e.g. Galaxy A12), use the sun:",sunFace:"Time when the sun is exactly in the Qibla direction — face the sun",sunBack:"Time when your shadow points to the Qibla — stand with your back to the sun",sunNone:"The sun doesn't reach the Qibla direction today.",sunNow:"Sun direction now",sunNowQ:"The sun is in the Qibla direction now — face it ✓",sunL:"Face the sun, then turn % degrees left",sunR:"Face the sun, then turn % degrees right",sunDown:"The sun is below the horizon.",locOff:"Location (GPS) is off. Open settings to turn it on?",locDenied:"Location permission denied. Enable it in Settings → Apps → this app → Permissions.",locTimeout:"Location not found. Turn on GPS, go near a window or outside and retry, or pick your city from search.",midnightS:"Midnight",alarmT:"Wake-up alarm",alAdd:"New alarm",alFajr:"Wake before Fajr",alFajrL:"Wake for Fajr",alBefore:"Minutes before Fajr adhan",minW:"min",alLabel:"Alarm name (optional)",alTone:"Phone alarm tone",alAdhan:"Adhan sound",alEmpty:"No alarms yet.",alNote:"If no day is selected the alarm rings every day. Turn off battery optimisation for this app for reliability.",tasksT:"Tasks & notes",remind:"Remind",created:"Added",noTasks:"No tasks for this day.",upcoming:"Upcoming tasks",nasheedT:"Islamic nasheeds",nasheedPh:"Nasheed or munshid name…",nasheedNote:"Nasheeds open on YouTube (internet needed).",otdT:"On this day in history",otdSrc:"Source: Wikipedia",hbNo:"The full hadith collections are only in the installed (new) app.",hbSearch:"Search Arabic/English text or hadith number",hbRandom:"Random hadith",hadithW:"hadith",hSel:"Selected",hBukF:"Sahih al-Bukhari",hMusF:"Sahih Muslim",nOpts:"Notification style",nNext:"Next prayer",nCard:"Date card (colour)",nTimes:"Prayer times table",nEv:"Today's events",nDay:"Day number in status bar",nColor:"Notification & widget colour",battery:"Turn off battery optimisation",appNotif:"Phone notification settings",widgetNote:"Widget: long-press your home screen → Widgets → this app.",fontT:"Font & text size",fontSize:"Text size",compassNo:"This phone has no compass sensor; use \"Qibla by the sun\" below.",newsBbc:"BBC Persian",newsDari:"Dari",toolsT:"Tools",tools:"Tools",aiT:"Smart assistant",searchT:"Google search",transT:"Translator",convT:"Date converter",hadithT:"Authentic hadith",guideT:"Prayer & rulings (Hanafi)",langT:"Learn languages",placesT:"Islamic & historic places",fbT:"Feedback & suggestions",searchPh:"What should I search?",gAi:"Google AI",gImg:"Images",gMap:"Map",onlineNote:"Google search needs internet and opens in the browser.",transPh:"Type text…",toLang:"To",translate:"Translate",transNote:"Uses Google Translate (internet). For offline use, download languages in the Google Translate app.",yearW:"Year",monthW:"Month",dayW:"Day",todayW:"Today",daysLater:"days later",daysAgo:"days ago",badDate:"Invalid date.",hOff:"Offline",hOnl:"Online (Bukhari & Muslim)",hBuk:"Random hadith from Sahih al-Bukhari",hMus:"Random hadith from Sahih Muslim",hNote:"Online hadith come from the full Sahih al-Bukhari and Sahih Muslim (14,000+ hadith) with English translation.",guideNote:"Summary based on Hanafi fiqh. Ask a scholar about specific cases.",langNote:"Tap 🔊 to hear pronunciation. Free online courses=",noTts:"Speech not supported on this device",street:"Street view",placesNote:"Satellite and 360° views need internet.",fbSug:"Suggestion",fbCrit:"Criticism",fbOpin:"Opinion",fbBug:"Report a problem",fbName:"Your name (optional)",fbMsg:"Message",fbEmail:"Send by email",fbNote:"Your message goes directly to Hashem Mohammadi.",aiPh:"Type your question…",aiNote:"Answers app questions offline; for anything else it opens Claude or Google AI.",botHi:"Assalamu alaikum! I'm the smart assistant. Ask about prayer times, qibla, today's date, events, a hadith, an ayah, dhikr, or how to make wudu and pray.",botWeb:"I can't answer this offline. Ask an online AI for a full answer=",open:"Open",sugT:"Prayer times today",sugQ:"Qibla direction",sugD:"Today's date",sugH:"A hadith",sugE:"Upcoming events",bgT:"Background image",noneBg:"None",myLoc:"My location (GPS)",locating:"Finding your location…",locFail:"Location not found; turn on GPS and allow location",around:"near",citySearch:"Search city or village…",noCity:"No match; use My location or manual coordinates",compassStart:"Start live compass",compassOn:"Hold the phone flat",compassNo0:"x",facing:"You are facing the Qibla ✓",turnR:"Turn a little right ↻",turnL:"Turn a little left ↺",calib:"Low accuracy: wave the phone in a figure 8 and keep away from metal",
+en:{recT:"Pro voice recorder",nWx:"Weather (separate card)",weatherT:"Weather",puzzle:"Puzzle",pzT:"Islamic picture puzzle",pzIntro:"Pick a picture and level, then tap two pieces to swap them until the picture is complete.",pzStars:"Your stars",pzPick:"Choose a picture (or your own from gallery)",pzLevel:"Level",pzEasy:"Easy",pzMed:"Medium",pzHard:"Hard",pzPro:"Expert",pzStart:"Start",pzMoves:"Moves",pzWin:"You solved it in %m moves and %s seconds!",pzSal:"Give thanks — send salawat upon the Prophet ﷺ",pzNext:"Next level",pzHint:"Show picture",pzShuffle:"Reshuffle",bankW:"Question bank:",sunT:"Qibla by the sun (no compass)",sunIntro:"If your phone has no compass sensor (e.g. Galaxy A12), use the sun:",sunFace:"Time when the sun is exactly in the Qibla direction — face the sun",sunBack:"Time when your shadow points to the Qibla — stand with your back to the sun",sunNone:"The sun doesn't reach the Qibla direction today.",sunNow:"Sun direction now",sunNowQ:"The sun is in the Qibla direction now — face it ✓",sunL:"Face the sun, then turn % degrees left",sunR:"Face the sun, then turn % degrees right",sunDown:"The sun is below the horizon.",locOff:"Location (GPS) is off. Open settings to turn it on?",locDenied:"Location permission denied. Enable it in Settings → Apps → this app → Permissions.",locTimeout:"Location not found. Turn on GPS, go near a window or outside and retry, or pick your city from search.",midnightS:"Midnight",alarmT:"Wake-up alarm",alAdd:"New alarm",alFajr:"Wake before Fajr",alFajrL:"Wake for Fajr",alBefore:"Minutes before Fajr adhan",minW:"min",alLabel:"Alarm name (optional)",alTone:"Phone alarm tone",alAdhan:"Adhan sound",alEmpty:"No alarms yet.",alNote:"If no day is selected the alarm rings every day. Turn off battery optimisation for this app for reliability.",tasksT:"Tasks & notes",remind:"Remind",created:"Added",noTasks:"No tasks for this day.",upcoming:"Upcoming tasks",nasheedT:"Islamic nasheeds",nasheedPh:"Nasheed or munshid name…",nasheedNote:"Nasheeds open on YouTube (internet needed).",otdT:"On this day in history",otdSrc:"Source: Wikipedia",hbNo:"The full hadith collections are only in the installed (new) app.",hbSearch:"Search Arabic/English text or hadith number",hbRandom:"Random hadith",hadithW:"hadith",hSel:"Selected",hBukF:"Sahih al-Bukhari",hMusF:"Sahih Muslim",nOpts:"Notification style",nNext:"Next prayer",nCard:"Date card (colour)",nTimes:"Prayer times table",nEv:"Today's events",nDay:"Day number in status bar",nColor:"Notification & widget colour",battery:"Turn off battery optimisation",appNotif:"Phone notification settings",widgetNote:"Widget: long-press your home screen → Widgets → this app.",fontT:"Font & text size",fontSize:"Text size",compassNo:"This phone has no compass sensor; use \"Qibla by the sun\" below.",newsBbc:"BBC Persian",newsDari:"Dari",toolsT:"Tools",tools:"Tools",aiT:"Smart assistant",searchT:"Google search",transT:"Translator",convT:"Date converter",hadithT:"Authentic hadith",guideT:"Prayer & rulings (Hanafi)",langT:"Learn languages",placesT:"Islamic & historic places",fbT:"Feedback & suggestions",searchPh:"What should I search?",gAi:"Google AI",gImg:"Images",gMap:"Map",onlineNote:"Google search needs internet and opens in the browser.",transPh:"Type text…",toLang:"To",translate:"Translate",transNote:"Uses Google Translate (internet). For offline use, download languages in the Google Translate app.",yearW:"Year",monthW:"Month",dayW:"Day",todayW:"Today",daysLater:"days later",daysAgo:"days ago",badDate:"Invalid date.",hOff:"Offline",hOnl:"Online (Bukhari & Muslim)",hBuk:"Random hadith from Sahih al-Bukhari",hMus:"Random hadith from Sahih Muslim",hNote:"Online hadith come from the full Sahih al-Bukhari and Sahih Muslim (14,000+ hadith) with English translation.",guideNote:"Summary based on Hanafi fiqh. Ask a scholar about specific cases.",langNote:"Tap 🔊 to hear pronunciation. Free online courses=",noTts:"Speech not supported on this device",street:"Street view",placesNote:"Satellite and 360° views need internet.",fbSug:"Suggestion",fbCrit:"Criticism",fbOpin:"Opinion",fbBug:"Report a problem",fbName:"Your name (optional)",fbMsg:"Message",fbEmail:"Send by email",fbNote:"Your message goes directly to Hashem Mohammadi.",aiPh:"Type your question…",aiNote:"Answers app questions offline; for anything else it opens Claude or Google AI.",botHi:"Assalamu alaikum! I'm the smart assistant. Ask about prayer times, qibla, today's date, events, a hadith, an ayah, dhikr, or how to make wudu and pray.",botWeb:"I can't answer this offline. Ask an online AI for a full answer=",open:"Open",sugT:"Prayer times today",sugQ:"Qibla direction",sugD:"Today's date",sugH:"A hadith",sugE:"Upcoming events",bgT:"Background image",noneBg:"None",myLoc:"My location (GPS)",locating:"Finding your location…",locFail:"Location not found; turn on GPS and allow location",around:"near",citySearch:"Search city or village…",noCity:"No match; use My location or manual coordinates",compassStart:"Start live compass",compassOn:"Hold the phone flat",compassNo0:"x",facing:"You are facing the Qibla ✓",turnR:"Turn a little right ↻",turnL:"Turn a little left ↺",calib:"Low accuracy: wave the phone in a figure 8 and keep away from metal",
  reader:"Read Quran",radio:"Radio",surahs:"Surahs",juzs:"Juz'",juz:"Juz'",back:"Back",playAll:"Play all",transl:"Translation",none:"No translation",qLoadErr:"Could not load; check your internet",retry:"Retry",qNote:"Uthmani script with full diacritics · Saheeh International · recitation by Mishary Alafasy. Saved for offline reading after first open.",
  news:"Today's news",newsIr:"Iran",newsAf:"Afghanistan",newsWorld:"World",newsIsl:"Muslim world",newsApp:"News works only in the installed app with internet.",newsSrc:"Source: Google News",
  bgTitle:"Background notification & adhan",bgAdhan:"Adhan even with the screen off or app closed",statusBar:"Date and next prayer in the status bar",keepOn:"Keep screen on while using",notifPerm:"Allow notifications",exactPerm:"Allow exact alarms",nativeOnly:"This works only in the installed Android app.",nextPrayer:"Next prayer",bgNote:"Background adhan uses the default adhan; without internet the phone's notification sound plays. On some phones, turn off battery optimisation for this app."}};
@@ -1324,7 +1324,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -1346,19 +1346,21 @@ function vHome(v){
      <span class="muted">${esc(t("mNames")[S.method]||"")} · ${esc(S.madhhab==="h"?t("hanafi"):S.madhhab==="j"?t("jafari_m"):t("shafii"))}</span>
      <span class="row" style="gap:6px"><button class="btn sm" id="aMng">⚙️ ${esc(tx("مدیریت اذان","Manage adhan"))}</button><button class="btn sm ${S.audioOn?"alt":""}" id="aOn">${esc(S.audioOn?t("adhanReady"):t("adhanOn"))}</button></span>
     </div></section>
-   ${evs.length||wxLine()?`<section class="card"><h2>${esc(t("events"))}</h2><div class="evlist">${wxLine()?`<div class="ev" id="wxEv">${esc(wxLine().replace(/ · $/,""))}</div>`:""}${evs.map(e=>`<div class="ev">${esc(e)}</div>`).join("")}</div></section>`:""}
+   ${wxLine()?`<section class="card" id="wxCard" style="cursor:pointer"><div class="row" style="justify-content:space-between"><b>🌦️ ${esc(t("weatherT"))}</b><span class="muted" id="wxEv" style="font-size:13px">${esc(wxLine().replace(/ · $/,""))}</span></div></section>`:""}
+   ${evs.length?`<section class="card"><h2>${esc(t("events"))}</h2><div class="evlist">${evs.map(e=>`<div class="ev">${esc(e)}</div>`).join("")}</div></section>`:""}
    <section class="ayah"><div class="muted" style="color:inherit;opacity:.8">${esc(t("ayah"))}</div><div class="ar" style="font-family:var(--f-q)">${a[0]}</div><div class="tr">${esc(S.lang==="en"?a[2]:S.lang==="ar"?"":a[1])}</div>${S.lang!=="en"?`<div class="tr" style="opacity:.8;font-size:12.5px">${esc(a[2])}</div>`:""}<div class="row" style="justify-content:center;margin-top:8px"><span class="tr" style="opacity:.7;font-size:12px">${esc(a[3])}</span><button class="btn sm alt" id="ayPlay">▶ ${esc(t("play"))}</button></div></section>
    <section class="card"><div class="row" style="justify-content:space-between"><b>📰 ${esc(t("news"))}</b><button class="btn sm" id="goNews">${esc(t("news"))} ←</button></div></section>
    <section class="card"><div class="row" style="justify-content:space-between"><span class="muted">${esc(t("offline"))}</span><button class="btn sm alt" id="goAbout">${esc(t("about"))}</button></div></section>`;
   bindBells(v);
   $("aOn").onclick=()=>{unlockAudio();saveS();renderView();toast(t("adhanReady"))};
   $("aMng").onclick=adhanPanel;
+  {const wc=$("wxCard");if(wc)wc.onclick=()=>go("t_weather")}
   $("goAbout").onclick=()=>go("about");
   $("ayPlay").onclick=()=>playAyah(a);
   $("goNews").onclick=()=>go("news");
 }
 
-function eventsFor(dt){
+function eventsCore(dt){
   const out=[],[hy,hmn,hd]=hijri(dt),[sy,smn,sd]=solar(dt),w=wdIndex(dt);
   const e=EVENTS[hmn+"-"+hd];if(e)out.push(evName(e));
   const se=SOLAR_EV[smn+"-"+sd];if(se)out.push(evName(se));
@@ -1368,6 +1370,7 @@ function eventsFor(dt){
   if(hmn!==9&&!(hmn===10&&hd===1)&&!(hmn===12&&hd>=10&&hd<=13)){if(w===2)out.push(evName(MONTHU));if(w===5)out.push(evName(THURS));}
   return out;
 }
+function eventsFor(dt){const o=eventsCore(dt);try{catEvents(dt).forEach(e=>o.push(CATN[e.c][0]+" "+e.txt))}catch(x){}return o}
 let calCursor=null,calSel=null;
 function vCal(v){
   const L0=loc(),today=dayUTC(...ymd(localNow(L0)));
@@ -1379,10 +1382,10 @@ function vCal(v){
   let cells="";for(let i=0;i<wdIndex(first);i++)cells+=`<div class="day blank"></div>`;
   for(let i=0;i<len;i++){const dt=addDays(first,i),k=key(dt);
     const sec=others.map(c=>N(CALF[c](dt)[2])).join(" · ");
-    const hasEv=(()=>{const [,a,b]=hijri(dt),[,c,d]=solar(dt);return !!(EVENTS[a+"-"+b]||SOLAR_EV[c+"-"+d])})();
+    const hasEv=(()=>{const [,a,b]=hijri(dt),[,c,d]=solar(dt);return !!(EVENTS[a+"-"+b]||SOLAR_EV[c+"-"+d]||catEvents(dt).length)})();
     cells+=`<button style="--wdc:${WDC[wdIndex(dt)]}" class="day ${wdIndex(dt)===6?"fri":""} ${k===key(today)?"today":""} ${k===key(calSel)?"sel":""}" data-k="${k}">${hasEv?'<i class="dot"></i>':""}<span class="m">${N(i+1)}</span><span class="s">${sec}</span></button>`}
   const subMonths=others.map(c=>{const a=CALF[c](first),b=CALF[c](addDays(first,len-1));return a[1]===b[1]?monthName(c,a[1])+" "+N(a[0]):monthName(c,a[1])+"–"+monthName(c,b[1])+" "+N(b[0])}).join(" · ");
-  const selEv=eventsFor(calSel),tt=timesFor(calSel);
+  const selEv=eventsCore(calSel),tt=timesFor(calSel);
   const prevI=RTL()?'<path d="M9 6l6 6-6 6"/>':'<path d="M15 6l-6 6 6 6"/>',nextI=RTL()?'<path d="M15 6l-6 6 6 6"/>':'<path d="M9 6l6 6-6 6"/>';
   v.innerHTML=`<section class="card">
     <div class="chips" style="margin-bottom:12px" role="group" aria-label="${esc(t("calBase"))}">${["solar","hijri","greg"].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${cal===c}">${esc(t(c))}</button>`).join("")}</div>
@@ -1393,10 +1396,12 @@ function vCal(v){
    <section class="card"><h2><span class="wdchip" style="background:${WDC[wdIndex(calSel)]}">${esc(L().wd[wdIndex(calSel)])}</span> ${esc(dateLine(cal,calSel))}</h2>
     <div class="muted">${others.map(c=>esc(t(c)+": "+dateLine(c,calSel))).join(" &nbsp;|&nbsp; ")}</div>
     <h3>${esc(t("events"))}</h3>${selEv.length?`<div class="evlist">${selEv.map(e=>`<div class="ev">${esc(e)}</div>`).join("")}</div>`:`<div class="muted">${esc(t("noEvents"))}</div>`}${evDescs(calSel).map(d=>`<p class="evd">${esc(d)}</p>`).join("")}
+    ${catEvBlock(calSel)}
     <h3>${esc(t("timesOf"))}</h3><div class="minitimes">${PKEYS.map((k,i)=>`<div>${esc(L().p[i])}<b>${hm(tt[i])}</b></div>`).join("")}</div>
     <div style="margin-top:12px">${otdBlock(calSel)}</div>
    </section>`;
   {const og=$("otdGo");if(og)og.onclick=()=>loadOTD(calSel)}
+  v.querySelectorAll("[data-ec]").forEach(b=>b.onclick=()=>{S.evCat=S.evCat||{};S.evCat[b.dataset.ec]=S.evCat[b.dataset.ec]===false;saveS();syncNative();renderView()});
   v.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{S.calBase=b.dataset.c;saveS();calCursor=calSel;renderView()});
   v.querySelectorAll(".day[data-k]").forEach(b=>b.onclick=()=>{const [y,m,d]=b.dataset.k.split("-").map(Number);calSel=dayUTC(y,m,d);renderView()});
   $("prevM").onclick=()=>{calCursor=addDays(first,-1);renderView()};
@@ -1526,7 +1531,7 @@ function vSettings(v){
   const cc=cur.cc,country=COUNTRIES.find(c=>c[0]===cc);
   v.innerHTML=`<section class="card"><h2>${esc(t("settings"))}</h2><div class="fgrid">
     <label class="f">${esc(t("lang"))}<select id="sLang">${LANGS.concat(UIL).map(l=>`<option value="${l[0]}" ${(S.ui||S.lang)===l[0]?"selected":""}>${(FLAG[l[0]]||l[2]||"")} ${l[1]}</option>`).join("")}</select></label>
-    <label class="f">${esc(t("country"))}<select id="sCountry">${COUNTRIES.map(c=>`<option value="${c[0]}" ${c[0]===cc?"selected":""}>${esc(S.lang==="en"?c[2]:c[1])}</option>`).join("")}</select></label>
+    <label class="f">${esc(t("country"))}<select id="sCountry">${COUNTRIES.map(c=>`<option value="${c[0]}" ${c[0]===cc?"selected":""}>${esc(flagOf(c[0])+" "+(S.lang==="en"?c[2]:c[1]))}</option>`).join("")}</select></label>
     <label class="f">${esc(t("city"))}<select id="sCity">${country[6].map((x,i)=>`<option value="${cc}-${i}" ${S.city===cc+"-"+i?"selected":""}>${esc(S.lang==="en"?x[1]:x[0])}</option>`).join("")}</select></label>
     <label class="f">${esc(t("method"))}<select id="sMethod">${Object.keys(METHODS).map(m=>`<option value="${m}" ${S.method===m?"selected":""}>${esc(t("mNames")[m])}</option>`).join("")}</select></label>
     <label class="f">${esc(t("madhhab"))}<select id="sMad"><option value="h" ${S.madhhab==="h"?"selected":""}>${esc(t("hanafi"))}</option><option value="s" ${S.madhhab==="s"?"selected":""}>${esc(t("shafii"))}</option><option value="j" ${S.madhhab==="j"?"selected":""}>${esc(t("jafari_m"))}</option></select></label>
@@ -1563,7 +1568,7 @@ function vSettings(v){
     <div class="row" style="margin-top:10px;gap:8px"><button class="btn sm alt" id="sNp">${esc(t("notifPerm"))}</button><button class="btn sm alt" id="sEx">${esc(t("exactPerm"))}</button></div>
     <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="sKeep"> 🔒 ${esc(tx("همیشه فعال بماند (اذان در هر حال)","Always keep running (adhan in all cases)"))}</label><div id="permSt" class="muted" style="margin-top:8px;line-height:1.9"></div>
     <p class="muted">${esc(t("bgNote"))}</p>
-    <h3>${esc(t("nOpts"))}</h3>${[["nNext","nNext"],["nCard","nCard"],["nTimes","nTimes"],["nEv","nEv"],["nDay","nDay"]].map(([k,l])=>`<label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-no="${k}" ${S[k]!==false?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t(l))}</label>`).join("")}
+    <h3>${esc(t("nOpts"))}</h3>${[["nNext","nNext"],["nCard","nCard"],["nTimes","nTimes"],["nEv","nEv"],["nWx","nWx"],["nDay","nDay"]].map(([k,l])=>`<label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-no="${k}" ${S[k]!==false?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t(l))}</label>`).join("")}
     <h3>${esc(t("nColor"))}</h3><div class="row" style="gap:8px">${NCOLORS.map(c=>`<button class="csw" data-nc="${c}" aria-pressed="${(S.nColor||NCOLORS[0])===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
     <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><label class="row" style="gap:8px"><input type="checkbox" id="sBatSw" style="width:20px;height:20px;accent-color:var(--green)"> 🔋 ${esc(t("battery"))}</label><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button><button class="btn sm alt" id="sFs2">🔒 ${esc(tx("نمایش روی صفحهٔ قفل","Show on lock screen"))}</button></div>
     <p class="muted">${esc(t("widgetNote"))}</p>`:`<p class="muted">${esc(t("nativeOnly"))}</p>`}
@@ -1702,10 +1707,10 @@ function syncNative(){
       const cb=S.calBase,others=["solar","hijri","greg"].filter(c=>c!==cb),ev=eventsFor(dt);
       const mid=(tt[4]+tt[0]+1440)/2;
       stt.push({d0,d1,num:N(CALF[cb](dt)[2]),l1:L().wd[wi]+" "+dateLine(cb,dt),l2:others.map(c=>dateLine(c,dt)).join(" · "),
-        names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),ev:(d===0?wxLine():"")+asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
+        names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),wx:(d===0?wxLine().replace(/ · $/,""):""),wxh:tx("آب‌وهوا","Weather"),ev:asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
     }
     al.sort((a,b)=>a.t-b.t);
-    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,dayIcon:S.nDay!==false,color:S.nColor||NCOLORS[0]};
+    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,dayIcon:S.nDay!==false,color:S.nColor||NCOLORS[0]};
     if(typeof AppBridge.schedule2==="function")AppBridge.schedule2(JSON.stringify(al),JSON.stringify(stt),JSON.stringify(opts));
     else AppBridge.schedule(JSON.stringify(al.filter(x=>x.k==="p")),!!S.bgAdhan,!!S.statusBar);
   }catch(e){}
@@ -2415,6 +2420,209 @@ function vWeather(v){
 TOOLS.unshift(["t_weather","🌦️","weatherT"]);
 setInterval(()=>{wxLoad(false).then(()=>{if(NATIVE&&S.statusBar)syncNative();if(S.tab==="home"){const e=$("wxEv");if(e&&wxLine())e.textContent=wxLine().replace(/ · $/,"")}})},20*60000);
 setTimeout(()=>wxLoad(true).then(()=>{syncNative();if(S.tab==="home")renderView()}),1500);
+/* ===== v3.9 categorized events ===== */
+const CATN={dini:["🕌",{fa:"دینی",ps:"دیني",en:"Religious"}],shia:["🌙",{fa:"مذاهب دیگر (شیعه)",ps:"نور مذهبونه (شیعه)",en:"Other madhhabs (Shia)"}],siasi:["🏛️",{fa:"سیاسی",ps:"سیاسي",en:"Political"}],ejtemai:["🤝",{fa:"اجتماعی",ps:"ټولنیز",en:"Social"}],farhangi:["📚",{fa:"فرهنگی",ps:"کلتوري",en:"Cultural"}]};
+const CATEV_RAW=[
+["h","6-22","dini","وفات ابوبکر صدیق رضی‌الله‌عنه (۱۳ هـ)","د ابوبکر صدیق رضي الله عنه وفات (۱۳ هـ)","Death of Abu Bakr as-Siddiq (13 AH)"],
+["h","12-26","dini","ضربت خوردن عمر فاروق رضی‌الله‌عنه (۲۳ هـ)","د عمر فاروق رضي الله عنه ټپي کېدل (۲۳ هـ)","Umar ibn al-Khattab fatally wounded (23 AH)"],
+["h","12-18","dini","شهادت عثمان ذوالنورین رضی‌الله‌عنه (۳۵ هـ)","د عثمان ذوالنورین رضي الله عنه شهادت (۳۵ هـ)","Martyrdom of Uthman ibn Affan (35 AH)"],
+["h","9-10","dini","وفات ام‌المؤمنین خدیجه رضی‌الله‌عنها","د ام المومنینو خدیجې رضي الله عنها وفات","Death of Khadijah (may Allah be pleased with her)"],
+["h","12-9","dini","خطبهٔ حجة‌الوداع (۱۰ هـ)","د حجة الوداع خطبه (۱۰ هـ)","Farewell Pilgrimage sermon (10 AH)"],
+["h","3-6","farhangi","ولادت مولانا جلال‌الدین بلخی (۶۰۴ هـ)","د مولانا جلال الدین بلخي زېږدنه (۶۰۴ هـ)","Birth of Mawlana Jalaluddin Balkhi (604 AH)"],
+["h","7-27","siasi","فتح بیت‌المقدس به دست صلاح‌الدین ایوبی (۵۸۳ هـ)","د صلاح الدین ایوبي لخوا د بیت المقدس فتح (۵۸۳ هـ)","Saladin conquers Jerusalem (583 AH)"],
+["h","9-25","siasi","نبرد عین جالوت (۶۵۸ هـ)","د عین جالوت جګړه (۶۵۸ هـ)","Battle of Ain Jalut (658 AH)"],
+["h","6-20","ejtemai","روز مادر (در ایران)","د مور ورځ (په ایران کې)","Mother's Day (in Iran)"],
+["h","7-13","ejtemai","روز پدر (در ایران)","د پلار ورځ (په ایران کې)","Father's Day (in Iran)"],
+["h","1-9","shia","تاسوعا (نزد شیعیان)","تاسوعا (شیعه ګانو سره)","Tasu'a (Shia observance)"],
+["h","1-10","shia","عاشورا؛ شهادت امام حسین علیه‌السلام (نزد شیعیان)","عاشورا؛ د امام حسین علیه السلام شهادت (شیعه ګانو سره)","Ashura; martyrdom of Imam Husayn (Shia)"],
+["h","1-25","shia","شهادت امام سجاد علیه‌السلام (نزد شیعیان)","د امام سجاد شهادت (شیعه ګانو سره)","Martyrdom of Imam Sajjad (Shia)"],
+["h","2-20","shia","اربعین حسینی (نزد شیعیان)","اربعین حسیني (شیعه ګانو سره)","Arbaeen (Shia)"],
+["h","2-28","shia","رحلت پیامبر ﷺ و شهادت امام حسن (نزد شیعیان)","د پیغمبر ﷺ رحلت او د امام حسن شهادت (شیعه ګانو سره)","Passing of the Prophet ﷺ and Imam Hasan (Shia)"],
+["h","2-30","shia","شهادت امام رضا علیه‌السلام (نزد شیعیان)","د امام رضا شهادت (شیعه ګانو سره)","Martyrdom of Imam Reza (Shia)"],
+["h","3-8","shia","شهادت امام حسن عسکری (نزد شیعیان)","د امام حسن عسکري شهادت (شیعه ګانو سره)","Martyrdom of Imam Hasan al-Askari (Shia)"],
+["h","3-17","shia","میلاد پیامبر ﷺ و امام جعفر صادق (نزد شیعیان)","د پیغمبر ﷺ او امام جعفر صادق زېږدنه (شیعه ګانو سره)","Mawlid of the Prophet ﷺ and Imam Ja'far (Shia date)"],
+["h","6-3","shia","شهادت حضرت فاطمه علیها‌السلام (نزد شیعیان)","د فاطمې شهادت (شیعه ګانو سره)","Martyrdom of Fatimah (Shia)"],
+["h","7-13","shia","ولادت امام علی علیه‌السلام (نزد شیعیان)","د امام علي زېږدنه (شیعه ګانو سره)","Birth of Imam Ali (Shia)"],
+["h","7-27","shia","مبعث پیامبر ﷺ (نزد شیعیان)","د پیغمبر ﷺ بعثت (شیعه ګانو سره)","Mab'ath of the Prophet ﷺ (Shia)"],
+["h","8-3","shia","ولادت امام حسین علیه‌السلام (نزد شیعیان)","د امام حسین زېږدنه (شیعه ګانو سره)","Birth of Imam Husayn (Shia)"],
+["h","8-15","shia","ولادت امام مهدی (نزد شیعیان)","د امام مهدي زېږدنه (شیعه ګانو سره)","Birth of Imam al-Mahdi (Shia)"],
+["h","9-15","shia","ولادت امام حسن مجتبی (نزد شیعیان)","د امام حسن زېږدنه (شیعه ګانو سره)","Birth of Imam Hasan (Shia)"],
+["h","9-21","shia","شهادت امام علی علیه‌السلام (نزد شیعیان)","د امام علي شهادت (شیعه ګانو سره)","Martyrdom of Imam Ali (Shia)"],
+["h","10-25","shia","شهادت امام جعفر صادق (نزد شیعیان)","د امام جعفر صادق شهادت (شیعه ګانو سره)","Martyrdom of Imam Ja'far al-Sadiq (Shia)"],
+["h","12-18","shia","عید غدیر خم (نزد شیعیان)","د غدیر خم اختر (شیعه ګانو سره)","Eid al-Ghadir (Shia)"],
+["s","1-12","siasi","روز جمهوری اسلامی ایران","د ایران اسلامي جمهوریت ورځ","Islamic Republic Day (Iran)"],
+["s","3-3","siasi","آزادسازی خرمشهر (ایران)","د خرمشهر آزادېدل (ایران)","Liberation of Khorramshahr (Iran)"],
+["s","3-14","siasi","سالروز رحلت امام خمینی (ایران)","د امام خمیني وفات (ایران)","Death anniversary of Imam Khomeini (Iran)"],
+["s","3-15","siasi","قیام ۱۵ خرداد (ایران)","د ۱۵ خرداد پاڅون (ایران)","15 Khordad uprising (Iran)"],
+["s","11-22","siasi","پیروزی انقلاب اسلامی ایران","د ایران د اسلامي انقلاب بریا","Victory of the Islamic Revolution (Iran)"],
+["s","12-29","siasi","ملی شدن صنعت نفت ایران","د ایران د تېلو صنعت ملي کېدل","Nationalization of Iran's oil industry"],
+["s","6-31","siasi","آغاز هفتهٔ دفاع مقدس (ایران)","د ایران د سپېڅلي دفاع اونۍ پیل","Start of Sacred Defence Week (Iran)"],
+["s","2-8","siasi","پیروزی جهاد مسلمانان افغانستان (۸ ثور)","د افغانستان د مسلمانانو د جهاد بریا (۸ ثور)","Victory of the Afghan Jihad (8 Saur)"],
+["s","5-28","siasi","روز استقلال افغانستان (۲۸ اسد)","د افغانستان د خپلواکۍ ورځ (۲۸ اسد)","Afghanistan Independence Day (28 Asad)"],
+["s","6-9","siasi","روز پشتونستان (۹ سنبله)","د پښتونستان ورځ (۹ سنبله)","Pashtunistan Day (9 Sunbula)"],
+["s","6-18","siasi","سالروز شهادت احمدشاه مسعود (۱۸ سنبله)","د احمدشاه مسعود د شهادت کلیزه (۱۸ سنبله)","Anniversary of Ahmad Shah Massoud's martyrdom (18 Sunbula)"],
+["g","3-23","siasi","روز پاکستان","د پاکستان ورځ","Pakistan Day"],
+["g","8-14","siasi","روز استقلال پاکستان","د پاکستان د خپلواکۍ ورځ","Pakistan Independence Day"],
+["g","9-23","siasi","روز ملی عربستان سعودی","د سعودي عربستان ملي ورځ","Saudi National Day"],
+["g","10-29","siasi","روز جمهوری ترکیه","د ترکیې د جمهوریت ورځ","Republic Day (Turkey)"],
+["g","12-2","siasi","روز ملی امارات","د امارات ملي ورځ","UAE National Day"],
+["g","9-9","siasi","روز استقلال تاجیکستان","د تاجکستان د خپلواکۍ ورځ","Tajikistan Independence Day"],
+["g","9-1","siasi","روز استقلال ازبکستان","د ازبکستان د خپلواکۍ ورځ","Uzbekistan Independence Day"],
+["g","10-27","siasi","روز استقلال ترکمنستان","د ترکمنستان د خپلواکۍ ورځ","Turkmenistan Independence Day"],
+["g","5-28","siasi","روز جمهوری آذربایجان","د اذربایجان جمهوریت ورځ","Republic Day (Azerbaijan)"],
+["g","12-10","ejtemai","روز جهانی حقوق بشر","د بشري حقونو نړیواله ورځ","Human Rights Day"],
+["g","9-21","ejtemai","روز جهانی صلح","د سولې نړیواله ورځ","International Day of Peace"],
+["s","2-12","ejtemai","روز معلم (ایران)","د ښوونکي ورځ (ایران)","Teacher's Day (Iran)"],
+["s","9-16","ejtemai","روز دانشجو (ایران)","د محصل ورځ (ایران)","Student Day (Iran)"],
+["g","3-8","ejtemai","روز جهانی زن","د ښځې نړیواله ورځ","International Women's Day"],
+["g","5-1","ejtemai","روز جهانی کارگر","د کارګر نړیواله ورځ","International Workers' Day"],
+["g","5-15","ejtemai","روز جهانی خانواده","د کورنۍ نړیواله ورځ","International Day of Families"],
+["g","6-5","ejtemai","روز جهانی محیط زیست","د چاپېریال نړیواله ورځ","World Environment Day"],
+["g","6-20","ejtemai","روز جهانی پناهنده","د کډوال نړیواله ورځ","World Refugee Day"],
+["g","11-20","ejtemai","روز جهانی کودک","د ماشوم نړیواله ورځ","Universal Children's Day"],
+["g","12-3","ejtemai","روز جهانی معلولان","د معلولینو نړیواله ورځ","Int'l Day of Persons with Disabilities"],
+["g","4-7","ejtemai","روز جهانی بهداشت","د روغتیا نړیواله ورځ","World Health Day"],
+["g","3-22","ejtemai","روز جهانی آب","د اوبو نړیواله ورځ","World Water Day"],
+["g","4-22","ejtemai","روز جهانی زمین","د ځمکې نړیواله ورځ","Earth Day"],
+["g","10-1","ejtemai","روز جهانی سالمندان","د بوډاګانو نړیواله ورځ","Int'l Day of Older Persons"],
+["g","10-5","ejtemai","روز جهانی معلم","د ښوونکو نړیواله ورځ","World Teachers' Day"],
+["g","9-8","ejtemai","روز جهانی سوادآموزی","د سواد نړیواله ورځ","International Literacy Day"],
+["g","8-12","ejtemai","روز جهانی جوانان","د ځوانانو نړیواله ورځ","International Youth Day"],
+["g","10-16","ejtemai","روز جهانی غذا","د خوړو نړیواله ورځ","World Food Day"],
+["g","1-24","ejtemai","روز جهانی آموزش","د زده کړې نړیواله ورځ","Int'l Day of Education"],
+["g","5-3","ejtemai","روز جهانی آزادی مطبوعات","د رسنیو د آزادۍ نړیواله ورځ","World Press Freedom Day"],
+["g","1-1","ejtemai","آغاز سال نو میلادی","د میلادي نوي کال پیل","New Year's Day (Gregorian)"],
+["s","1-13","farhangi","سیزده‌به‌در","سیزده‌به‌در","Sizdah Bedar"],
+["s","1-25","farhangi","روز بزرگداشت عطار نیشابوری","د عطار نیشاپوري ورځ","Attar of Nishapur Day"],
+["s","2-1","farhangi","روز بزرگداشت سعدی","د سعدي ورځ","Saadi Day"],
+["s","2-25","farhangi","روز بزرگداشت فردوسی","د فردوسي ورځ","Ferdowsi Day"],
+["s","2-28","farhangi","روز بزرگداشت حکیم عمر خیام","د عمر خیام ورځ","Omar Khayyam Day"],
+["s","7-6","farhangi","روز بزرگداشت رودکی","د رودکي ورځ","Rudaki Day"],
+["s","7-8","farhangi","روز بزرگداشت مولوی","د مولوي ورځ","Rumi (Mawlana) Day"],
+["s","7-20","farhangi","روز بزرگداشت حافظ","د حافظ ورځ","Hafez Day"],
+["s","9-30","farhangi","شب یلدا","د یلدا شپه","Yalda Night"],
+["g","3-21","farhangi","نوروز جهانی و روز جهانی شعر","نړیواله نوروز او د شعر نړیواله ورځ","International Nowruz & World Poetry Day"],
+["g","2-21","farhangi","روز جهانی زبان مادری","د مورنۍ ژبې نړیواله ورځ","International Mother Language Day"],
+["g","4-23","farhangi","روز جهانی کتاب","د کتاب نړیواله ورځ","World Book Day"],
+["g","12-18","farhangi","روز جهانی زبان عربی","د عربي ژبې نړیواله ورځ","World Arabic Language Day"],
+["g","12-17","farhangi","شب عروس مولانا","د مولانا د وصال شپه","Mawlana's Shab-i Arus"],
+["g","11-9","farhangi","روز علامه اقبال","د علامه اقبال ورځ","Allama Iqbal Day"]
+];
+const CATEV={h:{},s:{},g:{}};
+CATEV_RAW.forEach(r=>{(CATEV[r[0]][r[1]]=CATEV[r[0]][r[1]]||[]).push({c:r[2],fa:r[3],ps:r[4],en:r[5]})});
+function cevName(e){return S.lang==="ps"?e.ps:(S.lang==="en"||S.lang==="ar")?e.en:e.fa}
+function catEvents(dt){
+  const [,hm_,hd_]=hijri(dt),[,sm_,sd_]=solar(dt),gm=dt.getUTCMonth()+1,gd=dt.getUTCDate();
+  const all=[].concat(CATEV.h[hm_+"-"+hd_]||[],CATEV.s[sm_+"-"+sd_]||[],CATEV.g[gm+"-"+gd]||[]);
+  const on=S.evCat||{};
+  return all.filter(e=>on[e.c]!==false).map(e=>({c:e.c,txt:cevName(e)}));
+}
+function catEvBlock(dt){
+  const on=S.evCat||{};
+  const chips=Object.keys(CATN).map(k=>`<button class="chip" data-ec="${k}" aria-pressed="${on[k]!==false}">${CATN[k][0]} ${esc(CATN[k][1][S.lang==="ps"?"ps":(S.lang==="en"||S.lang==="ar")?"en":"fa"])}</button>`).join("");
+  const ev=catEvents(dt),g={};ev.forEach(e=>(g[e.c]=g[e.c]||[]).push(e.txt));
+  const body=Object.keys(CATN).filter(k=>g[k]).map(k=>`<div style="margin-top:8px"><b>${CATN[k][0]} ${esc(CATN[k][1][S.lang==="ps"?"ps":(S.lang==="en"||S.lang==="ar")?"en":"fa"])}</b><div class="evlist">${g[k].map(x=>`<div class="ev">${esc(x)}</div>`).join("")}</div></div>`).join("");
+  return `<h3>🗓️ ${esc(tx("مناسبت‌های دینی، سیاسی، اجتماعی و فرهنگی","Religious, political, social & cultural occasions"))}</h3><div class="chips" style="margin-bottom:6px">${chips}</div>${body||`<div class="muted">${esc(t("noEvents"))}</div>`}`;
+}
+function flagOf(cc){try{return /^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(ch=>127397+ch.charCodeAt(0))):"🏳️"}catch(e){return ""}}
+/* ===== v3.9 professional recorder ===== */
+function rdb(){return new Promise((res,rej)=>{try{const r=indexedDB.open("sc_rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("r",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function rAll(){try{const db=await rdb();return await new Promise(res=>{const q=db.transaction("r").objectStore("r").getAll();q.onsuccess=()=>res((q.result||[]).sort((a,b)=>b.ts-a.ts));q.onerror=()=>res([])})}catch(e){return []}}
+async function rPut(o){try{const db=await rdb();await new Promise(res=>{const q=db.transaction("r","readwrite").objectStore("r").put(o);q.onsuccess=q.onerror=()=>res()})}catch(e){}}
+async function rDel(id){try{const db=await rdb();await new Promise(res=>{const q=db.transaction("r","readwrite").objectStore("r").delete(id);q.onsuccess=q.onerror=()=>res()})}catch(e){}}
+const REC={st:"idle",stream:null,ctx:null,mr:null,chunks:[],t0:0,acc:0,timer:null,raf:null,an:null,gate:null,pcm:[],proc:null,peak:0,urls:{}};
+function rcfg(){const d={ns:true,ec:true,agc:false,hp:true,gain:1,gate:false,thr:-55,q:192,wav:false,stereo:false};S.rec=Object.assign(d,S.rec||{});return S.rec}
+function rfmt(sec){sec=Math.floor(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60,p=x=>String(x).padStart(2,"0");return (h?p(h)+":":"")+p(m)+":"+p(s)}
+function rEl(){return REC.st==="rec"?REC.acc+(Date.now()-REC.t0)/1000:REC.acc}
+function wavBlob(chunks,sr,ch){let n=0;chunks.forEach(c=>n+=c.length);const buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  let o=44;chunks.forEach(c=>{for(let i=0;i<c.length;i++){const x=Math.max(-1,Math.min(1,c[i]));v.setInt16(o,x<0?x*32768:x*32767,true);o+=2}});return new Blob([buf],{type:"audio/wav"})}
+async function recStart(){
+  const c=rcfg();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(tx("ضبط در این دستگاه پشتیبانی نمی‌شود","Recording not supported"));return}
+  try{
+    REC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:c.ec,noiseSuppression:c.ns,autoGainControl:c.agc,channelCount:c.stereo?2:1,sampleRate:48000}});
+  }catch(e){toast(tx("اجازهٔ میکروفون داده نشد","Microphone permission denied"));return}
+  const AC=window.AudioContext||window.webkitAudioContext;REC.ctx=new AC({sampleRate:48000});try{await REC.ctx.resume()}catch(e){}
+  const x=REC.ctx,src=x.createMediaStreamSource(REC.stream);let node=src;
+  if(c.hp){const f=x.createBiquadFilter();f.type="highpass";f.frequency.value=80;f.Q.value=.7;node.connect(f);node=f}
+  const g=x.createGain();g.gain.value=+c.gain||1;REC.g=g;node.connect(g);node=g;
+  REC.gate=x.createGain();node.connect(REC.gate);node=REC.gate;
+  const lim=x.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.003;lim.release.value=.1;node.connect(lim);node=lim;
+  REC.an=x.createAnalyser();REC.an.fftSize=1024;node.connect(REC.an);
+  const dest=x.createMediaStreamDestination();node.connect(dest);
+  REC.chunks=[];REC.pcm=[];REC.peak=0;REC.acc=0;REC.t0=Date.now();REC.st="rec";
+  if(c.wav){const ch=c.stereo?2:1;REC.proc=x.createScriptProcessor(4096,ch,ch);node.connect(REC.proc);REC.proc.connect(x.destination);
+    REC.proc.onaudioprocess=e=>{if(REC.st!=="rec")return;const a=e.inputBuffer;if(ch===1)REC.pcm.push(new Float32Array(a.getChannelData(0)));else{const l=a.getChannelData(0),r=a.getChannelData(1),o=new Float32Array(l.length*2);for(let i=0;i<l.length;i++){o[2*i]=l[i];o[2*i+1]=r[i]}REC.pcm.push(o)}};
+    const mute=x.createGain();mute.gain.value=0;REC.proc.disconnect();REC.proc.connect(mute);mute.connect(x.destination);
+  }else{
+    const types=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4","audio/webm"];const mt=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
+    REC.mr=new MediaRecorder(dest.stream,Object.assign(mt?{mimeType:mt}:{},{audioBitsPerSecond:(+c.q||192)*1000}));REC.mime=REC.mr.mimeType||mt||"audio/webm";
+    REC.mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};REC.mr.start(1000);
+  }
+  try{NATIVE&&AppBridge.keepScreenOn(true)}catch(e){}
+  REC.timer=setInterval(recTick,100);renderView();
+}
+function recTick(){
+  const el=$("rcT");if(el)el.textContent=rfmt(rEl());
+  if(!REC.an)return;const d=new Float32Array(REC.an.fftSize);REC.an.getFloatTimeDomainData(d);let s=0,pk=0;for(const v of d){s+=v*v;const a=Math.abs(v);if(a>pk)pk=a}
+  const rms=Math.sqrt(s/d.length),db=rms>0?20*Math.log10(rms):-100,c=rcfg();
+  if(REC.gate){const open=!c.gate||db>c.thr;const tg=open?1:0;const cur=REC.gate.gain.value;REC.gate.gain.setTargetAtTime(tg,REC.ctx.currentTime,open?.01:.25)}
+  if(pk>REC.peak)REC.peak=pk;
+  const m=$("rcM");if(m){m.style.width=Math.max(0,Math.min(100,(db+60)/60*100))+"%";m.style.background=pk>.98?"#d33":db>-12?"#e6a700":"var(--green)"}
+  const w=$("rcW");if(w)w.textContent=pk>.98?"⚠️ "+tx("صدا زیاد بلند است؛ بهره را کم کنید","Too loud – lower the gain"):""
+}
+function recPause(){if(REC.st==="rec"){REC.acc+=(Date.now()-REC.t0)/1000;REC.st="pause";try{REC.mr&&REC.mr.pause()}catch(e){}}else if(REC.st==="pause"){REC.t0=Date.now();REC.st="rec";try{REC.mr&&REC.mr.resume()}catch(e){}}renderView()}
+async function recStop(){
+  if(REC.st==="idle")return;const dur=rEl(),c=rcfg();REC.st="idle";clearInterval(REC.timer);
+  let blob,ext,mime;
+  if(c.wav){blob=wavBlob(REC.pcm,REC.ctx.sampleRate,c.stereo?2:1);ext="wav";mime="audio/wav";REC.pcm=[]}
+  else{await new Promise(res=>{REC.mr.onstop=res;try{REC.mr.stop()}catch(e){res()}});mime=(REC.mime||"audio/webm").split(";")[0];ext=mime.includes("mp4")?"m4a":mime.includes("ogg")?"ogg":"webm";blob=new Blob(REC.chunks,{type:mime});REC.chunks=[]}
+  try{REC.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{REC.ctx.close()}catch(e){}REC.an=null;REC.gate=null;REC.proc=null;
+  try{NATIVE&&AppBridge.keepScreenOn(!!S.wake)}catch(e){}
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  await rPut({id:"r"+Date.now(),name:"Recording "+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+"-"+p(d.getMinutes()),blob,dur,ts:Date.now(),mime,ext,size:blob.size});
+  toast(tx("ضبط ذخیره شد","Recording saved"));renderView();
+}
+function b64Of(blob){return new Promise(res=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]||"");f.readAsDataURL(blob)})}
+async function recExport(r){
+  const nm=(r.name.replace(/[^\w؀-ۿ .-]/g,"_"))+"."+r.ext;
+  try{if(NATIVE&&typeof AppBridge.saveFile==="function"){const ok=AppBridge.saveFile(nm,r.mime,await b64Of(r.blob));toast(ok?tx("در پوشهٔ Download/TaqvimRecordings ذخیره شد","Saved to Download/TaqvimRecordings"):tx("ذخیره نشد","Save failed"));return}}catch(e){}
+  const u=URL.createObjectURL(r.blob),a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)
+}
+async function vRecorder(v){
+  const c=rcfg(),list=await rAll();if(S.tab!=="t_rec")return;
+  const busy=REC.st!=="idle";
+  const chk=(k,l)=>`<label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-rc="${k}" ${c[k]?"checked":""} ${busy?"disabled":""} style="width:20px;height:20px;accent-color:var(--green)"> ${esc(l)}</label>`;
+  sub(v,"🎙️ "+esc(t("recT")),`
+   <div style="text-align:center"><div class="big" id="rcT" style="font-size:40px">${rfmt(rEl())}</div>
+    <div style="height:14px;background:var(--surface2);border-radius:8px;overflow:hidden;margin:10px 0"><div id="rcM" style="height:100%;width:0;background:var(--green);transition:width .08s"></div></div><div id="rcW" class="muted" style="min-height:18px"></div>
+    <div class="row" style="justify-content:center;gap:8px">${REC.st==="idle"?`<button class="btn" id="rcStart">⏺ ${esc(tx("شروع ضبط","Record"))}</button>`:`<button class="btn alt" id="rcPause">${REC.st==="rec"?"⏸ "+esc(tx("توقف موقت","Pause")):"▶ "+esc(tx("ادامه","Resume"))}</button><button class="btn" id="rcStop">⏹ ${esc(tx("پایان و ذخیره","Stop & save"))}</button>`}</div></div>
+   <h3>${esc(tx("تنظیمات حرفه‌ای","Pro settings"))}</h3>
+   ${chk("ns",tx("حذف نویز محیط","Noise suppression"))}${chk("ec",tx("حذف اکو و پژواک","Echo cancellation"))}${chk("agc",tx("تنظیم خودکار بلندی (AGC)","Auto gain (AGC)"))}${chk("hp",tx("فیلتر صداهای بم مزاحم (۸۰ هرتز)","Low-cut filter (80 Hz)"))}${chk("stereo",tx("استریو (دو کاناله)","Stereo"))}${chk("wav",tx("بدون فشرده‌سازی WAV (بیشترین کیفیت، حجم زیاد)","Lossless WAV (max quality, large files)"))}${chk("gate",tx("گیت نویز (قطع صدای خیلی آرام)","Noise gate"))}
+   <label class="f" style="margin-top:8px">${esc(tx("بلندی میکروفون","Mic gain"))}: <b id="rgV">${(+c.gain).toFixed(1)}×</b><input type="range" min="0.5" max="4" step="0.1" value="${c.gain}" id="rcGain"></label>
+   <label class="f">${esc(tx("آستانهٔ گیت","Gate threshold"))}: <b id="rtV">${c.thr} dB</b><input type="range" min="-80" max="-30" step="1" value="${c.thr}" id="rcThr"></label>
+   <label class="f">${esc(tx("کیفیت فشرده (Opus)","Compressed quality (Opus)"))}<select id="rcQ" ${busy?"disabled":""}>${[64,128,192,256,320].map(q=>`<option value="${q}" ${+c.q===q?"selected":""}>${q} kbps</option>`).join("")}</select></label>
+   <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn sm alt" id="rcPre1">🕌 ${esc(tx("حالت مراسم و قرآن‌خوانی","Ceremony / Quran preset"))}</button><button class="btn sm alt" id="rcPre2">🗣️ ${esc(tx("حالت سخنرانی","Speech preset"))}</button></div>
+   <small class="muted">${esc(tx("بدون اینترنت هم کار می‌کند. هنگام ضبط صفحه روشن می‌ماند. برای مراسم، گوشی را نزدیک سخنران بگذارید.","Works offline. Screen stays on while recording. Place the phone close to the speaker."))}</small>
+   <h3>${esc(tx("ضبط‌های من","My recordings"))} (${list.length})</h3>
+   ${list.map(r=>`<div class="adrow" style="padding:8px 0;border-bottom:1px solid var(--line,#0001)"><b>${esc(r.name)}</b><br><small class="muted">${rfmt(r.dur)} · ${(r.size/1048576).toFixed(1)} MB · ${r.ext.toUpperCase()}</small>
+    <audio controls preload="none" style="width:100%;margin-top:4px" data-au="${r.id}"></audio>
+    <div class="row" style="gap:6px;margin-top:4px"><button class="btn sm alt" data-rn="${r.id}">✏️</button><button class="btn sm alt" data-rs="${r.id}">💾</button><button class="btn sm alt" data-rx="${r.id}">🗑️</button></div></div>`).join("")||`<div class="muted">${esc(tx("هنوز ضبطی نیست","No recordings yet"))}</div>`}`,2);
+  const byId=id=>list.find(r=>r.id===id);
+  v.querySelectorAll("[data-au]").forEach(a=>{const r=byId(a.dataset.au);if(r){if(REC.urls[r.id])URL.revokeObjectURL(REC.urls[r.id]);a.src=REC.urls[r.id]=URL.createObjectURL(r.blob)}});
+  v.querySelectorAll("[data-rc]").forEach(i=>i.onchange=()=>{rcfg()[i.dataset.rc]=i.checked;saveS()});
+  $("rcGain").oninput=e=>{rcfg().gain=+e.target.value;$("rgV").textContent=(+e.target.value).toFixed(1)+"×";saveS();if(REC.g&&REC.st!=="idle")REC.g.gain.value=+e.target.value};
+  $("rcThr").oninput=e=>{rcfg().thr=+e.target.value;$("rtV").textContent=e.target.value+" dB";saveS()};
+  $("rcQ").onchange=e=>{rcfg().q=+e.target.value;saveS()};
+  $("rcPre1").onclick=()=>{Object.assign(rcfg(),{ns:true,ec:true,agc:false,hp:true,gain:1.5,gate:false,q:256,wav:false,stereo:false});saveS();renderView()};
+  $("rcPre2").onclick=()=>{Object.assign(rcfg(),{ns:true,ec:true,agc:true,hp:true,gain:1,gate:true,thr:-50,q:128,wav:false,stereo:false});saveS();renderView()};
+  if($("rcStart"))$("rcStart").onclick=recStart;if($("rcPause"))$("rcPause").onclick=recPause;if($("rcStop"))$("rcStop").onclick=recStop;
+  v.querySelectorAll("[data-rn]").forEach(b=>b.onclick=async()=>{const r=byId(b.dataset.rn),n=prompt(tx("نام ضبط","Recording name"),r.name);if(n){r.name=n;await rPut(r);renderView()}});
+  v.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>recExport(byId(b.dataset.rs)));
+  v.querySelectorAll("[data-rx]").forEach(b=>b.onclick=async()=>{if(confirm(tx("این ضبط حذف شود؟","Delete this recording?"))){await rDel(b.dataset.rx);renderView()}});
+}
+TOOLS.unshift(["t_rec","🎙️","recT"]);
 applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
