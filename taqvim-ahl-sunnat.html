@@ -85,7 +85,7 @@ main{margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .bell{background:none;border:0;padding:4px;color:var(--muted);border-radius:8px}
 .bell[aria-pressed="true"]{color:var(--gold)}
 .pr.now .bell{color:rgba(255,255,255,.7)}.pr.now .bell[aria-pressed="true"]{color:#fff3c4}
-.bell svg{width:22px;height:22px}
+.bell svg{width:22px;height:22px}.bell{position:relative}.bell[aria-pressed="false"]{opacity:.55}.bell[aria-pressed="false"]::after{content:"";position:absolute;inset:50% 4px auto 4px;border-top:2.5px solid #d33;transform:rotate(-40deg)}.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.ck{padding:14px 0;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:17px;color:inherit}.ck.num{font-weight:700}.ck.op{background:color-mix(in srgb,var(--turq) 18%,transparent)}.ck.dl{background:color-mix(in srgb,#d33 18%,transparent)}.ck.eq{background:var(--green);color:#fff;font-size:22px}
 
 /* calendar */
 .calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -780,7 +780,7 @@ ar:[["سلام علیکم","السَّلَامُ عَلَيْكُمْ"],["و ع�
 const PLACES=[["مسجدالحرام، مکه","Masjid al-Haram, Makkah",21.4225,39.8262],["مسجدالنبی، مدینه","Prophet's Mosque, Madinah",24.4672,39.6111],["مسجد قبا، مدینه","Quba Mosque, Madinah",24.4393,39.6172],["کوه احد، مدینه","Mount Uhud, Madinah",24.5027,39.6169],["مسجدالاقصی، قدس","Al-Aqsa Mosque, Jerusalem",31.7761,35.2358],["قبةالصخره، قدس","Dome of the Rock, Jerusalem",31.7780,35.2354],["مسجد اموی، دمشق","Umayyad Mosque, Damascus",33.5116,36.3066],["الازهر، قاهره","Al-Azhar, Cairo",30.0457,31.2627],["مسجد سلطان احمد (مسجد آبی)، استانبول","Blue Mosque, Istanbul",41.0054,28.9768],["ایاصوفیه، استانبول","Hagia Sophia, Istanbul",41.0086,28.9802],["مسجد کبود (روضهٔ شریف)، مزار شریف","Blue Mosque, Mazar-i-Sharif",36.7090,67.1109],["مسجد جامع هرات","Great Mosque of Herat",34.3429,62.1959],["منار جام، غور","Minaret of Jam, Ghor",34.3966,64.5160],["بامیان","Bamiyan",34.8320,67.8270],["مسجد جامع یزد","Jameh Mosque of Yazd",31.9015,54.3686],["میدان نقش جهان، اصفهان","Naqsh-e Jahan Square, Isfahan",32.6575,51.6776],["مسجد شاه فیصل، اسلام‌آباد","Faisal Mosque, Islamabad",33.7299,73.0372],["مسجد بادشاهی، لاهور","Badshahi Mosque, Lahore",31.5880,74.3100],["میدان ریگستان، سمرقند","Registan, Samarkand",39.6548,66.9757],["مسجد شیخ زاید، ابوظبی","Sheikh Zayed Mosque, Abu Dhabi",24.4128,54.4750],["مسجد جامع قرطبه، اسپانیا","Mosque of Cordoba, Spain",37.8789,-4.7794],["الحمرا، غرناطه","Alhambra, Granada",37.1761,-3.5881]];
 /* ================= HELPERS ================= */
 const L=()=>T[S.lang]||T.fa;
-const t=k=>{if(S.ui&&S.lang==="en"&&typeof UIT!=="undefined"){const u=UIT[S.ui];if(u&&u[k]!==undefined)return u[k]}const v=L()[k];if(v!==undefined)return v;const x=(XT[S.lang]||XT.fa)[k];if(x!==undefined)return x;return T.fa[k]!==undefined?T.fa[k]:XT.fa[k]};
+const t=k=>{if(S.ui&&S.lang==="en"&&typeof UIT!=="undefined"){const u=UIT[S.ui];if(u&&u[k]!==undefined)return u[k];if(typeof DYN!=="undefined"){const d=DYN[S.ui];if(d&&d[k]!==undefined&&d[k]!=="")return d[k]}}const v=L()[k];if(v!==undefined)return v;const x=(XT[S.lang]||XT.fa)[k];if(x!==undefined)return x;return T.fa[k]!==undefined?T.fa[k]:XT.fa[k]};
 const evName=o=>o[S.lang==="prs"?"fa":S.lang]||o.fa;
 const RTL=()=>S.lang!=="en";
 function N(x){x=String(x);if(S.lang==="en")return x;const d=S.lang==="ar"?"٠١٢٣٤٥٦٧٨٩":"۰۱۲۳۴۵۶۷۸۹";return x.replace(/[0-9]/g,c=>d[c])}
@@ -1016,7 +1016,7 @@ function checkAdhan(today,nowMin,tt){
   for(const i of [0,2,3,4,5]){
     if(!S.adhan[i])continue;
     const k=key(today)+"-"+i;
-    if(nowMin>=tt[i]&&nowMin<tt[i]+1&&!fired[k]){fired[k]=1;showAdhan(i);if(!(NATIVE&&S.bgAdhan&&!customUrl[i]))playAdhan(i)}
+    if(nowMin>=tt[i]&&nowMin<tt[i]+1&&!fired[k]){fired[k]=1;showAdhan(i);if(!(NATIVE&&S.bgAdhan))playAdhan(i)}
   }
 }
 function showAdhan(i){
@@ -1128,7 +1128,7 @@ function bindReader(v){
   const al=$("qAll");if(al)al.onclick=()=>qPlay(qCur>=0?qCur:0,true);
   const sp=$("qStp");if(sp)sp.onclick=qStop;
   const rt=$("qRetry");if(rt)rt.onclick=()=>{loadQ();renderView()};
-  v.querySelectorAll(".ay").forEach(el=>el.onclick=()=>{qPlay(+el.dataset.i,false)});const rc=$("qRec");if(rc)rc.onchange=()=>{S.rec=rc.value;saveS()};
+  v.querySelectorAll(".ay").forEach(el=>el.onclick=()=>{qPlay(+el.dataset.i,false)});addTrSpeak(v);const rc=$("qRec");if(rc)rc.onchange=()=>{S.rec=rc.value;saveS()};
   if(qCur>=0)hlAy();
 }
 
@@ -1324,7 +1324,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -1334,7 +1334,7 @@ function prayerRows(dt,isToday){
     <div class="tm">${hm(tt[i])}</div>
     ${i===1?"<span></span>":`<button class="bell" data-b="${i}" aria-pressed="${!!S.adhan[i]}" aria-label="${esc(t("adhan"))}">${svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>')}</button>`}</div>`).join("")}</div>`;
 }
-function bindBells(v){v.querySelectorAll(".bell").forEach(b=>b.onclick=()=>{const i=b.dataset.b;S.adhan[i]=!S.adhan[i];saveS();b.setAttribute("aria-pressed",!!S.adhan[i]);syncNative()})}
+function bindBells(v){v.querySelectorAll(".bell").forEach(b=>b.onclick=()=>{const i=b.dataset.b;S.adhan[i]=!S.adhan[i];saveS();b.setAttribute("aria-pressed",!!S.adhan[i]);toast(L().p[i].split(" ")[0]+": "+(S.adhan[i]?"🔊 ON":"🔇 OFF"));syncNative()})}
 
 function vHome(v){
   const L0=loc(),today=dayUTC(...ymd(localNow(L0)));
@@ -1504,7 +1504,7 @@ function vFun(v){
        ${qz.ans!=null?`<button class="btn" id="qNext" style="margin-top:12px">${esc(t("nextQ"))}</button>`:""}</div>`}
   }else if(fTab==="puzzle"){body=vPuzzle();
   }else if(fTab==="names"){
-    body=`<div class="row" style="gap:8px;margin-bottom:8px"><button class="btn sm" id="asAll">▶ ${esc(tx("پخش همه","Play all"))}</button><button class="btn sm alt" id="asStop">■</button></div><div class="names">${NAMES.map((n,i)=>`<div>${n} <button class="btn sm alt" data-nsp="${i}" aria-label="play">🔊</button><small>${N(i+1)} · ${esc(S.lang==="en"?NAMES_EN[i]:NAMES_FA[i])}</small>${S.lang!=="en"&&S.lang!=="fa"&&S.lang!=="prs"?`<small>${esc(NAMES_EN[i])}</small>`:""}</div>`).join("")}</div>`;
+    body=`<div class="row" style="gap:8px;margin-bottom:8px"><button class="btn sm" id="asAll">▶ ${esc(tx("پخش همه","Play all"))}</button><button class="btn sm alt" id="asStop">■</button><button class="btn sm alt" id="asYt">▶ YouTube</button><button class="btn sm alt" id="asYt2">🎧 SoundCloud</button></div><div class="names">${NAMES.map((n,i)=>`<div>${n} <button class="btn sm alt" data-nsp="${i}" aria-label="play">🔊</button><small>${N(i+1)} · ${esc(S.lang==="en"?NAMES_EN[i]:NAMES_FA[i])}</small>${S.lang!=="en"&&S.lang!=="fa"&&S.lang!=="prs"?`<small>${esc(NAMES_EN[i])}</small>`:""}</div>`).join("")}</div>`;
   }else{
     const day=Math.floor(Date.now()/86400000);
     body=AYAT.map((a,i)=>`<div class="zk" ${i===day%AYAT.length?'style="border-color:var(--turq)"':""}><div class="ar" style="font-family:var(--f-q)">${a[0]}</div><div class="tr">${esc(S.lang==="en"?a[2]:S.lang==="ar"?"":a[1])}</div>${S.lang!=="en"?`<div class="tr">${esc(a[2])}</div>`:""}<div class="row" style="justify-content:space-between"><span class="ref">${esc(a[3])}</span><button class="btn sm alt" data-ay="${i}">▶</button></div></div>`).join("");
@@ -1514,7 +1514,7 @@ function vFun(v){
   v.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{fTab=b.dataset.f;renderView()});
   v.querySelectorAll("[data-ay]").forEach(b=>b.onclick=()=>playAyah(AYAT[+b.dataset.ay]));
   if(fTab==="puzzle")bindPuzzle(v);
-  v.querySelectorAll("[data-nsp]").forEach(b=>b.onclick=()=>speak(NAMES[+b.dataset.nsp],"ar"));const aa=$("asAll");if(aa){aa.onclick=()=>asmaPlayAll(0);$("asStop").onclick=()=>{clearTimeout(asmaTm);try{speechSynthesis.cancel()}catch(e){}}}
+  v.querySelectorAll("[data-nsp]").forEach(b=>b.onclick=()=>speak(NAMES[+b.dataset.nsp],"ar"));const y1=$("asYt");if(y1){y1.onclick=()=>openUrl("https://www.youtube.com/results?search_query="+encodeURIComponent("أسماء الله الحسنى مكتوبة"));$("asYt2").onclick=()=>openUrl("https://soundcloud.com/search?q="+encodeURIComponent("asma ul husna"))}const aa=$("asAll");if(aa){aa.onclick=()=>asmaPlayAll(0);$("asStop").onclick=()=>{clearTimeout(asmaTm);try{speechSynthesis.cancel()}catch(e){}}}
   v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qz.ans=+b.dataset.o;if(qz.ans===genQuiz()[qz.idx[qz.pos]][4])qz.score++;renderView()});
   const n=$("qNext");if(n)n.onclick=()=>{qz.pos++;qz.ans=null;renderView()};
   const a=$("qAgain");if(a)a.onclick=()=>{newQuiz();renderView()};
@@ -1524,7 +1524,7 @@ function vSettings(v){
   const cur=CITY[S.city];
   const cc=cur.cc,country=COUNTRIES.find(c=>c[0]===cc);
   v.innerHTML=`<section class="card"><h2>${esc(t("settings"))}</h2><div class="fgrid">
-    <label class="f">${esc(t("lang"))}<select id="sLang">${LANGS.concat(UIL).map(l=>`<option value="${l[0]}" ${(S.ui||S.lang)===l[0]?"selected":""}>${l[1]}</option>`).join("")}</select></label>
+    <label class="f">${esc(t("lang"))}<select id="sLang">${LANGS.concat(UIL).map(l=>`<option value="${l[0]}" ${(S.ui||S.lang)===l[0]?"selected":""}>${(FLAG[l[0]]||l[2]||"")} ${l[1]}</option>`).join("")}</select></label>
     <label class="f">${esc(t("country"))}<select id="sCountry">${COUNTRIES.map(c=>`<option value="${c[0]}" ${c[0]===cc?"selected":""}>${esc(S.lang==="en"?c[2]:c[1])}</option>`).join("")}</select></label>
     <label class="f">${esc(t("city"))}<select id="sCity">${country[6].map((x,i)=>`<option value="${cc}-${i}" ${S.city===cc+"-"+i?"selected":""}>${esc(S.lang==="en"?x[1]:x[0])}</option>`).join("")}</select></label>
     <label class="f">${esc(t("method"))}<select id="sMethod">${Object.keys(METHODS).map(m=>`<option value="${m}" ${S.method===m?"selected":""}>${esc(t("mNames")[m])}</option>`).join("")}</select></label>
@@ -1564,7 +1564,7 @@ function vSettings(v){
     <p class="muted">${esc(t("bgNote"))}</p>
     <h3>${esc(t("nOpts"))}</h3>${[["nNext","nNext"],["nCard","nCard"],["nTimes","nTimes"],["nEv","nEv"],["nDay","nDay"]].map(([k,l])=>`<label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-no="${k}" ${S[k]!==false?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t(l))}</label>`).join("")}
     <h3>${esc(t("nColor"))}</h3><div class="row" style="gap:8px">${NCOLORS.map(c=>`<button class="csw" data-nc="${c}" aria-pressed="${(S.nColor||NCOLORS[0])===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
-    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm alt" id="sBat">🔋 ${esc(t("battery"))}</button><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button></div>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm alt" id="sBat">🔋 ${esc(t("battery"))}</button><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button><button class="btn sm alt" id="sFs2">🔒 ${esc(tx("نمایش روی صفحهٔ قفل","Show on lock screen"))}</button></div>
     <p class="muted">${esc(t("widgetNote"))}</p>`:`<p class="muted">${esc(t("nativeOnly"))}</p>`}
    </section>
    <section class="card"><h2>${esc(t("fontT"))}</h2><div class="fontpick">${FONTS.map(([f,l])=>`<button data-font="${esc(f)}" aria-pressed="${(S.font||"Vazirmatn")===f}" style="font-family:'${f}',Vazirmatn">${esc(l)} — بسم الله</button>`).join("")}</div>
@@ -1581,11 +1581,11 @@ function vSettings(v){
     box.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const c=CITY[b.dataset.ck];S.city=c.id;S.method=c.method;S.madhhab=c.madhhab;S.useCustom=false;after()})};
   if(NATIVE){$("sBg").onchange=e=>{S.bgAdhan=e.target.checked;saveS();syncNative()};$("sSt").onchange=e=>{S.statusBar=e.target.checked;saveS();syncNative()};
     $("sNp").onclick=()=>{try{AppBridge.requestNotifications()}catch(e){}};
-    try{const ok=x=>x?"✅":"❌";$("permSt").innerHTML=`${ok(AppBridge.notifOk())} اجازهٔ اعلان<br>${ok(AppBridge.canExact())} هشدار دقیق<br>${ok(AppBridge.batteryOk())} خاموش بودن بهینه‌سازی باتری (برای اذان لازم است)`}catch(e){}
+    try{const ok=x=>x?"✅":"❌";$("permSt").innerHTML=`${ok(AppBridge.notifOk())} اجازهٔ اعلان<br>${ok(AppBridge.canExact())} هشدار دقیق<br>${ok(AppBridge.fullScreenOk())} نمایش اذان روی صفحهٔ قفل<br>${ok(AppBridge.batteryOk())} خاموش بودن بهینه‌سازی باتری (برای اذان لازم است)`}catch(e){}
     v.querySelectorAll("[data-no]").forEach(c=>c.onchange=()=>{S[c.dataset.no]=c.checked;saveS();syncNative()});
     v.querySelectorAll("[data-nc]").forEach(b=>b.onclick=()=>{S.nColor=b.dataset.nc;saveS();syncNative();renderView()});
-    $("sBat").onclick=()=>{try{AppBridge.openBatterySettings()}catch(e){}};$("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
-  $("sLang").onchange=e=>{const c=e.target.value;if(UIL.some(x=>x[0]===c)){S.lang="en";S.ui=c}else{S.lang=c;S.ui=null}after()};
+    $("sBat").onclick=()=>{try{AppBridge.openBatterySettings()}catch(e){}};$("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};if($("sFs2"))$("sFs2").onclick=()=>{try{AppBridge.openFullScreenSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
+  $("sLang").onchange=e=>{const c=e.target.value;if(UIL.some(x=>x[0]===c)){S.lang="en";S.ui=c;loadDyn(c)}else{S.lang=c;S.ui=null}after()};
   $("sCountry").onchange=e=>{const c=COUNTRIES.find(x=>x[0]===e.target.value);S.city=c[0]+"-0";S.method=c[4];S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
   $("sCity").onchange=e=>{S.city=e.target.value;S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
   $("sMethod").onchange=e=>{S.method=e.target.value;after()};
@@ -2184,8 +2184,157 @@ Object.assign(XT.fa,{newsPs:"پښتو",newsAr:"عربی",newsEn:"English",agoM:"
 Object.assign(XT.en,{newsPs:"Pashto",newsAr:"Arabic",newsEn:"English",agoM:"min ago",agoH:"h ago"});
 setInterval(()=>{if(S.tab==="news"&&document.visibilityState==="visible"&&nData[nTab]&&Date.now()-nData[nTab].at>300000){delete nData[nTab];renderView()}},60000);
 /* --- UI language helpers --- */
+/* ===== v3.6 additions ===== */
+/* --- languages (92) with flags --- */
+const FLAG={fa:"🇮🇷",en:"🇬🇧",ar:"🇸🇦",ps:"🇦🇫",prs:"🇦🇫",ur:"🇵🇰",tr:"🇹🇷",hi:"🇮🇳",ru:"🇷🇺",zh:"🇨🇳",he:"🇮🇱",el:"🇬🇷",tg:"🇹🇯",uz:"🇺🇿",id:"🇮🇩",fr:"🇫🇷",de:"🇩🇪",es:"🇪🇸",az:"🇦🇿",bn:"🇧🇩"};
+/* [code, native name, flag, machine-translation code, rtl] */
+const UIX=[["pt","Português","🇧🇷","pt"],["ja","日本語","🇯🇵","ja"],["pa-pk","پنجابی (غربی)","🇵🇰","pa",1],["mr","मराठी","🇮🇳","mr"],["te","తెలుగు","🇮🇳","te"],["wuu","吴语","🇨🇳","zh-CN"],["vi","Tiếng Việt","🇻🇳","vi"],["ta","தமிழ்","🇮🇳","ta"],["yue","粵語","🇭🇰","zh-TW"],["jv","Basa Jawa","🇮🇩","jv"],["it","Italiano","🇮🇹","it"],["ar-eg","العربية (مصر)","🇪🇬","ar",1],["gu","ગુજરાતી","🇮🇳","gu"],["bho","भोजपुरी","🇮🇳","bho"],["nan","閩南語","🇹🇼","zh-TW"],["hak","客家話","🇨🇳","zh-CN"],["cjy","晋语","🇨🇳","zh-CN"],["ha","Hausa","🇳🇬","ha"],["kn","ಕನ್ನಡ","🇮🇳","kn"],["pl","Polski","🇵🇱","pl"],["yo","Yorùbá","🇳🇬","yo"],["hsn","湘语","🇨🇳","zh-CN"],["ml","മലയാളം","🇮🇳","ml"],["or","ଓଡ଼ିଆ","🇮🇳","or"],["mai","मैथिली","🇮🇳","mai"],["my","မြန်မာ","🇲🇲","my"],["pa","ਪੰਜਾਬੀ (ਪੂਰਬੀ)","🇮🇳","pa"],["su","Basa Sunda","🇮🇩","su"],["ar-sd","العربية (السودان)","🇸🇩","ar",1],["ar-dz","العربية (الجزائر)","🇩🇿","ar",1],["ar-ma","العربية (المغرب)","🇲🇦","ar",1],["uk","Українська","🇺🇦","uk"],["ig","Igbo","🇳🇬","ig"],["sd","سنڌي","🇵🇰","sd",1],["ar-sy","العربية (الشام)","🇸🇾","ar",1],["ro","Română","🇷🇴","ro"],["tl","Tagalog","🇵🇭","tl"],["nl","Nederlands","🇳🇱","nl"],["ar-sai","العربية (صعيدي)","🇪🇬","ar",1],["gan","赣语","🇨🇳","zh-CN"],["am","አማርኛ","🇪🇹","am"],["mag","मगही","🇮🇳","hi"],["th","ไทย","🇹🇭","th"],["skr","سرائیکی","🇵🇰","ur",1],["km","ខ្មែរ","🇰🇭","km"],["hne","छत्तीसगढ़ी","🇮🇳","hi"],["so","Soomaali","🇸🇴","so"],["ms","Bahasa Melayu","🇲🇾","ms"],["ceb","Cebuano","🇵🇭","ceb"],["ne","नेपाली","🇳🇵","ne"],["ar-iq","العربية (العراق)","🇮🇶","ar",1],["as","অসমীয়া","🇮🇳","as"],["si","සිංහල","🇱🇰","si"],["ku","Kurdî","🇹🇷","ku"],["ar-hj","العربية (الحجاز)","🇸🇦","ar",1],["ff","Fulfulde","🇳🇬","en"],["bar","Boarisch","🇩🇪","de"],["az-ir","آذربایجانی (جنوبی)","🇮🇷","az",1],["ctg","চাটগাঁইয়া","🇧🇩","bn"],["kk","Қазақша","🇰🇿","kk"],["dcc","دکنی","🇮🇳","ur",1],["hu","Magyar","🇭🇺","hu"],["rw","Kinyarwanda","🇷🇼","rw"],["zu","isiZulu","🇿🇦","zu"],["ar-jo","العربية (الأردن)","🇯🇴","ar",1],["ar-tn","العربية (تونس)","🇹🇳","ar",1],["ar-ye","العربية (صنعاء)","🇾🇪","ar",1],["mnp","闽北语","🇨🇳","zh-CN"],["ps-s","پښتو (سویلي)","🇵🇰","ps",1],["rn","Ikirundi","🇧🇮","rw"],["cs","Čeština","🇨🇿","cs"],["ar-ye2","العربية (تعز/عدن)","🇾🇪","ar",1],["ug","ئۇيغۇرچە","🇨🇳","ug",1],["syl","সিলেটি","🇧🇩","bn"]];
+UIL.forEach(l=>{l[2]=FLAG[l[0]]||""});
+const MTC={zh:"zh-CN",he:"iw"};
+const UIM={};UIL.forEach(l=>UIM[l[0]]=MTC[l[0]]||l[0]);
+UIX.forEach(x=>{if(!UIL.some(l=>l[0]===x[0])){UIL.push([x[0],x[1],x[2]]);UIM[x[0]]=x[3];if(x[4])UIRTL.push(x[0])}});
+UIRTL.push("sd","ug");
+const DYN={};
+const dynKey=c=>"sc_dyn2_"+c;
+function dynKeys(){const o={};for(const [k,v] of Object.entries(XT.en))if(typeof v==="string")o[k]=v;for(const [k,v] of Object.entries(T.en))if(typeof v==="string"&&!(k in o))o[k]=v;return o}
+async function trBatch(arr,tl){
+  const q=arr.join("\n");
+  try{const j=JSON.parse(await httpText(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`));
+    const out=j[0].map(x=>x[0]).join("").split("\n");if(out.length===arr.length)return out}catch(e){}
+  if(arr.length===1)return arr;
+  const m=arr.length>>1;return (await trBatch(arr.slice(0,m),tl)).concat(await trBatch(arr.slice(m),tl));
+}
+let dynBusy=false;
+async function loadDyn(code){
+  if(DYN[code]||dynBusy||!UIM[code])return;
+  try{const c=JSON.parse(localStorage.getItem(dynKey(code))||"null");if(c){DYN[code]=c;return}}catch(e){}
+  if(UIT[code]&&Object.keys(UIT[code]).length>30)return;
+  dynBusy=true;toast("⏳ …");
+  try{const keys=dynKeys(),ks=Object.keys(keys),res={};let i=0;
+    while(i<ks.length){let n=0,len=0;const grp=[];while(i+n<ks.length&&len<1400&&n<40){const s=keys[ks[i+n]].replace(/\n/g," ");len+=s.length+1;grp.push(s);n++}
+      const out=await trBatch(grp,UIM[code]);out.forEach((s,j)=>{res[ks[i+j]]=s.trim()});i+=n}
+    DYN[code]=res;try{localStorage.setItem(dynKey(code),JSON.stringify(res))}catch(e){}
+    if(S.ui===code){lastDayKey="";renderTabs();renderHeader();renderView()}toast("✓")}
+  catch(e){toast(tx("برای ترجمهٔ زبان به اینترنت نیاز است.","Internet is needed to translate the interface."))}
+  dynBusy=false;
+}
+/* --- scientific calculator --- */
+let calcExpr="",calcDeg=true,calcMem=0,calcHist=[],calcAns=0;
+function calcEval(src){
+  const s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/g,"pi").replace(/√/g,"sqrt").replace(/\s+/g,"");
+  let i=0;const rad=x=>calcDeg?x*Math.PI/180:x,deg=x=>calcDeg?x*180/Math.PI:x;
+  const F={sin:x=>Math.sin(rad(x)),cos:x=>Math.cos(rad(x)),tan:x=>Math.tan(rad(x)),asin:x=>deg(Math.asin(x)),acos:x=>deg(Math.acos(x)),atan:x=>deg(Math.atan(x)),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,log:Math.log10,ln:Math.log,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round};
+  const C={pi:Math.PI,e:Math.E,ans:calcAns};
+  const fact=n=>{if(n<0||n!==Math.floor(n)||n>170)return NaN;let r=1;for(let k=2;k<=n;k++)r*=k;return r};
+  function ex(){let v=tm();while(s[i]==="+"||s[i]==="-"){const o=s[i++],r=tm();v=o==="+"?v+r:v-r}return v}
+  function tm(){let v=un();while(s[i]==="*"||s[i]==="/"||s[i]==="%"&&/[\d(a-z.]/.test(s[i+1]||"")){const o=s[i++],r=un();v=o==="*"?v*r:o==="/"?v/r:v%r}return v}
+  function un(){if(s[i]==="-"){i++;return -un()}if(s[i]==="+"){i++;return un()}return pw()}
+  function pw(){let b=po();if(s[i]==="^"){i++;const e=un();return Math.pow(b,e)}return b}
+  function po(){let v=pr();while(true){if(s[i]==="!"){i++;v=fact(v)}else if(s[i]==="%"){i++;v=v/100}else break}return v}
+  function pr(){
+    if(s[i]==="("){i++;const v=ex();if(s[i]!==")")throw 0;i++;return v}
+    let m=/^\d*\.?\d+(e[+-]?\d+)?/i.exec(s.slice(i));
+    if(m){i+=m[0].length;return parseFloat(m[0])}
+    m=/^[a-z]+/.exec(s.slice(i));
+    if(m){const w=m[0];i+=w.length;if(w in C)return C[w];if(w in F){if(s[i]!=="(")throw 0;i++;const v=ex();if(s[i]!==")")throw 0;i++;return F[w](v)}}
+    throw 0}
+  const v=ex();if(i!==s.length)throw 0;return v;
+}
+const calcFmt=v=>{if(!isFinite(v))return"∞/NaN";const r=Math.round(v*1e12)/1e12;return Math.abs(r)>=1e15||(Math.abs(r)<1e-9&&r!==0)?r.toExponential(9):String(r)};
+function vCalc(v){
+  const keys=[["sin","cos","tan","DEG"],["asin","acos","atan","π"],["ln","log","√","x²"],["xʸ","1/x","n!","e"],["(",")","%","⌫"],["7","8","9","÷"],["4","5","6","×"],["1","2","3","−"],["0",".","ANS","+"],["MC","MR","M+","C"]];
+  let res="";try{if(calcExpr){const r=calcEval(calcExpr);res=calcFmt(r)}}catch(e){res=""}
+  sub(v,"🧮 "+esc(tx("ماشین حساب مهندسی","Scientific calculator")),`<input id="cE" dir="ltr" value="${esc(calcExpr)}" inputmode="decimal" style="width:100%;font-size:22px;text-align:right;padding:10px" autocomplete="off">
+   <div id="cR" dir="ltr" style="text-align:right;font-size:28px;font-weight:700;min-height:40px;color:var(--green)">${esc(res)}</div>
+   <div class="calcgrid">${keys.map(r=>r.map(k=>`<button class="ck ${/^\d$|\./.test(k)?"num":/[÷×−+]/.test(k)?"op":k==="C"||k==="⌫"?"dl":""}" data-k="${k}">${k==="DEG"?(calcDeg?"DEG":"RAD"):k}</button>`).join("")).join("")}<button class="ck eq" data-k="=" style="grid-column:1/-1">=</button></div>
+   <h3>${esc(tx("تبدیل مبنا","Base converter"))}</h3><input id="cB" dir="ltr" placeholder="255 / 0xFF / 0b1010" style="width:100%"><div id="cBo" dir="ltr" class="muted" style="margin-top:6px;line-height:1.8"></div>
+   ${calcHist.length?`<h3>${esc(tx("تاریخچه","History"))}</h3><div dir="ltr" style="text-align:right">${calcHist.slice(-10).reverse().map((h,i)=>`<div class="muted" data-h="${esc(h[1])}" style="cursor:pointer">${esc(h[0])} = <b>${esc(h[1])}</b></div>`).join("")}</div>`:""}`);
+  const E=$("cE"),upd=()=>{calcExpr=E.value;let r="";try{if(calcExpr)r=calcFmt(calcEval(calcExpr))}catch(e){}$("cR").textContent=r};
+  E.oninput=upd;
+  const FN=["sin","cos","tan","asin","acos","atan","ln","log"];
+  v.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==="C")calcExpr="";else if(k==="⌫")calcExpr=calcExpr.slice(0,-1);
+    else if(k==="DEG"){calcDeg=!calcDeg}
+    else if(k==="="){try{const r=calcEval(calcExpr);calcHist.push([calcExpr,calcFmt(r)]);calcAns=r;calcExpr=calcFmt(r)}catch(e){toast("⚠")}}
+    else if(k==="x²")calcExpr+="^2";else if(k==="xʸ")calcExpr+="^";else if(k==="1/x")calcExpr="1/("+calcExpr+")";else if(k==="n!")calcExpr+="!";
+    else if(k==="ANS")calcExpr+="ans";else if(k==="MC")calcMem=0;else if(k==="MR")calcExpr+=String(calcMem);else if(k==="M+"){try{calcMem+=calcEval(calcExpr)}catch(e){}}
+    else if(FN.includes(k)||k==="√")calcExpr+=k+"(";else calcExpr+=k;
+    renderView()});
+  v.querySelectorAll("[data-h]").forEach(d=>d.onclick=()=>{calcExpr=d.dataset.h;renderView()});
+  $("cB").oninput=e=>{let t=e.target.value.trim().toLowerCase(),n=NaN;try{n=/^0x/.test(t)?parseInt(t,16):/^0b/.test(t)?parseInt(t.slice(2),2):/^0o/.test(t)?parseInt(t.slice(2),8):parseInt(t,10)}catch(x){}
+    $("cBo").innerHTML=isFinite(n)?`DEC ${n}<br>HEX ${n.toString(16).toUpperCase()}<br>BIN ${n.toString(2)}<br>OCT ${n.toString(8)}`:""};
+}
+TOOLS.push(["t_calc","🧮","calcT"]);
+Object.assign(XT.fa,{calcT:"ماشین حساب مهندسی"});Object.assign(XT.en,{calcT:"Scientific calculator"});
+/* --- tasks: unlimited, day/week/month/year, overtime & shifts --- */
+let tMode="day";
+const TKIND=[["t","📝"],["ot","⏱️"],["d","☀️"],["n","🌙"]];
+const TKN=()=>({t:tx("کار/یادداشت","Task / note"),ot:tx("اضافه‌کاری","Overtime"),d:tx("شیفت روز","Day shift"),n:tx("شیفت شب","Night shift")});
+function tmHours(a,b){if(!a||!b)return 0;const [h1,m1]=a.split(":").map(Number),[h2,m2]=b.split(":").map(Number);let d=(h2*60+m2)-(h1*60+m1);if(d<0)d+=1440;return d/60}
+function tRange(mode,d){
+  const F=CALF[S.calBase];
+  if(mode==="day")return [d,1];
+  if(mode==="week"){const s=addDays(d,-wdIndex(d));return [s,7]}
+  if(mode==="month"){const [y,m,dd]=F(d);const s=addDays(d,-(dd-1));let n=0;while(F(addDays(s,n))[1]===m&&n<40)n++;return [s,n]}
+  const [y,m,dd]=F(d);let s=d;while(F(addDays(s,-1))[0]===y)s=addDays(s,-1);let n=0;while(F(addDays(s,n))[0]===y&&n<400)n++;return [s,n];
+}
+function vTasks(v){
+  const L0=loc(),today=dayUTC(...ymd(localNow(L0)));if(!tDay)tDay=today;const tk=key(today);
+  const [st,len]=tRange(tMode,tDay),k=key(tDay),pl=PLOG[tk]||{},pi=[0,2,3,4,5];
+  let week="";for(let i=6;i>=0;i--){const d=addDays(today,-i),p=PLOG[key(d)]||{},n=pi.filter(j=>p[j]).length;week+=`<div><div class="bar"><i style="height:${n/5*100}%"></i></div>${esc(L().wd[wdIndex(d)].slice(0,S.lang==="en"?3:2))}<br>${N(n)}/${N(5)}</div>`}
+  const items=[];let tot={t:0,done:0,ot:0,d:0,n:0};
+  for(let i=0;i<len;i++){const dt=addDays(st,i),l=TASKS[key(dt)]||[];l.forEach((x,j)=>{items.push([dt,x,j]);const kd=x.k||"t";if(kd==="t"){tot.t++;if(x.d)tot.done++}else tot[kd]+=(+x.h||0)})}
+  const prevI=RTL()?'<path d="M9 6l6 6-6 6"/>':'<path d="M15 6l-6 6 6 6"/>',nextI=RTL()?'<path d="M15 6l-6 6 6 6"/>':'<path d="M9 6l6 6-6 6"/>';
+  const rangeTxt=tMode==="day"?`<span class="wdchip" style="background:${WDC[wdIndex(tDay)]}">${esc(L().wd[wdIndex(tDay)])}</span> ${esc(dateLine(S.calBase,tDay))}`:`${esc(dateLine(S.calBase,st))} → ${esc(dateLine(S.calBase,addDays(st,len-1)))}`;
+  const modes=[["day",tx("روز","Day")],["week",tx("هفته","Week")],["month",tx("ماه","Month")],["year",tx("سال","Year")]];
+  const kn=TKN();
+  const fmtH=h=>N(Math.round(h*100)/100);
+  const list=tMode==="day"?items:items;
+  v.innerHTML=`<section class="card"><h2>${esc(t("prayLog"))}</h2><div class="track">${pi.map(i=>`<button data-p="${i}" aria-pressed="${!!pl[i]}">${esc(L().p[i].split(" ")[0])}</button>`).join("")}</div>
+    <h3>${esc(t("week7"))}</h3><div class="week">${week}</div></section>
+   <section class="card"><h2>📝 ${esc(t("tasksT"))}</h2>
+    <div class="chips" style="margin-bottom:8px">${modes.map(([m,l])=>`<button class="chip" data-tm="${m}" aria-pressed="${tMode===m}">${esc(l)}</button>`).join("")}</div>
+    <div class="calhead"><button class="btn alt sm" id="tPrev" aria-label="prev" style="min-width:48px">${svg(prevI,2.4)}</button><b style="text-align:center">${rangeTxt}</b><button class="btn alt sm" id="tNext" aria-label="next" style="min-width:48px">${svg(nextI,2.4)}</button></div>
+    <div class="row" style="gap:8px;margin:6px 0 10px;flex-wrap:wrap"><input type="date" id="tPick" value="${tDay.toISOString().slice(0,10)}"><button class="btn sm alt" id="tToday">${esc(t("gotoToday"))}</button></div>
+    <div class="evlist" style="margin-bottom:8px"><div class="ev">${esc(tx("کارها","Tasks"))}: ${N(tot.done)}/${N(tot.t)} · ⏱️ ${esc(kn.ot)}: <b>${fmtH(tot.ot)}</b> ${esc(tx("ساعت","h"))} · ☀️ ${esc(kn.d)}: <b>${fmtH(tot.d)}</b> · 🌙 ${esc(kn.n)}: <b>${fmtH(tot.n)}</b></div></div>
+    ${tMode==="day"?`<form class="taskform" id="tf"><select id="tKd">${TKIND.map(([c,ic])=>`<option value="${c}">${ic} ${esc(kn[c])}</option>`).join("")}</select>
+     <textarea id="tIn" rows="2" placeholder="${esc(t("addTask"))}" maxlength="3000" style="width:100%"></textarea>
+     <div class="row" style="gap:6px;flex-wrap:wrap"><label class="muted">${esc(tx("از","From"))}<input id="tTm" type="time"></label><label class="muted">${esc(tx("تا","To"))}<input id="tTm2" type="time"></label><label class="muted">${esc(tx("ساعت","Hours"))}<input id="tH" type="number" step="0.25" min="0" max="24" style="width:70px"></label>
+     <label class="row" style="gap:4px;font-size:13px"><input type="checkbox" id="tRem" checked> ${esc(t("remind"))}</label><button class="btn">${esc(t("add"))}</button></div></form>`:""}
+    ${list.length?`<ul class="tasks">${list.map(([dt,x,j])=>{const kd=x.k||"t",ic=(TKIND.find(a=>a[0]===kd)||TKIND[0])[1];return `<li class="${x.d?"done":""}">${kd==="t"?`<input type="checkbox" data-t="${key(dt)}|${j}" ${x.d?"checked":""} aria-label="done">`:`<span>${ic}</span>`}<span>${tMode!=="day"?`<small class="muted" data-go="${key(dt)}" style="cursor:pointer">${esc(L().wd[wdIndex(dt)])} ${esc(dateLine(S.calBase,dt))}</small><br>`:""}${x.tm?`<b style="font-variant-numeric:tabular-nums">${N(esc(x.tm))}${x.tm2?"–"+N(esc(x.tm2)):""}</b> `:""}${esc(x.s)}${kd!=="t"&&x.h?` <b>(${fmtH(+x.h)} ${esc(tx("ساعت","h"))})</b>`:""}</span><button class="del" data-del="${key(dt)}|${j}" aria-label="delete">×</button></li>`}).join("")}</ul>`:`<p class="muted">${esc(t("noTasks")||"")}</p>`}
+   </section>`;
+  const keyDate=ks=>{const [y,m,d]=ks.split("-").map(Number);return null};
+  v.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=PLOG[tk]=PLOG[tk]||{};p[b.dataset.p]=!p[b.dataset.p];save("sc_plog",PLOG);renderView()});
+  const sv=()=>{save("sc_tasks",TASKS);syncNative();renderView()};
+  v.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{tMode=b.dataset.tm;renderView()});
+  const step=dir=>{if(tMode==="day")tDay=addDays(tDay,dir);else if(tMode==="week")tDay=addDays(tDay,7*dir);else tDay=dir<0?addDays(st,-1):addDays(st,len);renderView()};
+  $("tPrev").onclick=()=>step(-1);$("tNext").onclick=()=>step(1);
+  $("tToday").onclick=()=>{tDay=today;renderView()};
+  $("tPick").onchange=e=>{const [y,m,d]=e.target.value.split("-").map(Number);if(y)tDay=dayUTC(y,m,d);renderView()};
+  const byKey=ks=>{for(let i=0;i<len;i++){const dt=addDays(st,i);if(key(dt)===ks)return dt}return null};
+  v.querySelectorAll("[data-go]").forEach(s=>s.onclick=()=>{const dt=byKey(s.dataset.go);if(dt){tDay=dt;tMode="day";renderView()}});
+  const f=$("tf");if(f){
+    $("tTm").onchange=$("tTm2").onchange=()=>{const h=tmHours($("tTm").value,$("tTm2").value);if(h)$("tH").value=h};
+    f.onsubmit=e=>{e.preventDefault();const s=$("tIn").value.trim();if(!s)return;const n=localNow(L0),kd=$("tKd").value;
+      const h=+$("tH").value||tmHours($("tTm").value,$("tTm2").value);
+      (TASKS[k]=TASKS[k]||[]).push({s,tm:$("tTm").value,tm2:$("tTm2").value,k:kd,h:kd==="t"?0:h,d:false,rem:$("tRem").checked&&kd==="t",c:dateLine(S.calBase,today)+" "+hm(n.getUTCHours()*60+n.getUTCMinutes())});
+      TASKS[k].sort((a,b)=>(a.tm||"99").localeCompare(b.tm||"99"));sv()}}
+  v.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{const [ks,j]=c.dataset.t.split("|");TASKS[ks][+j].d=c.checked;sv()});
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const [ks,j]=b.dataset.del.split("|");TASKS[ks].splice(+j,1);if(!TASKS[ks].length)delete TASKS[ks];sv()});
+  // swipe
+  let x0=null;v.ontouchstart=e=>{x0=e.touches[0].clientX};v.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>90&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||"")){step((dx>0)===RTL()?1:-1)}};
+}
+/* --- calendar swipe --- */
+(function(){let x0=null;document.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(x0==null||S.tab!=="cal")return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<110)return;if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;const b=$((dx>0)===RTL()?"nextM":"prevM");if(b)b.click()},{passive:true})})();
+/* --- translation audio in the Quran reader --- */
+function addTrSpeak(v){
+  const code=(trCode()||"").split(".")[0],lc=code==="zh"?"zh-CN":code;
+  v.querySelectorAll(".ay .tr2").forEach(e=>{if(e.querySelector(".trsp"))return;const b=document.createElement("button");b.className="btn sm alt trsp";b.textContent="🔊";b.style.cssText="margin-inline-start:6px;padding:0 8px";
+    b.onclick=ev=>{ev.stopPropagation();speak(e.textContent.replace("🔊","").replace(/^\d+\.\s*/,""),lc)};e.appendChild(b)});
+}
 
-applyFont();applyBg();applyDir();renderTabs();renderHeader();renderView();loadAdhanFiles();
+applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
 if(S.wake)applyWake();
