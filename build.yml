@@ -99,6 +99,9 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+              <uses-feature android:name="android.hardware.microphone" android:required="false" />
               <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
               <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
               <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -341,6 +344,7 @@ jobs:
                       stopSelf();
                       return START_NOT_STICKY;
                   }
+                  running = true;
                   rawTried = false;
                   pidx = in != null ? in.getIntExtra("pi", -1) : -1;
                   name = in != null ? in.getStringExtra("n") : null;
@@ -398,6 +402,7 @@ jobs:
                   play(Uri.parse("android.resource://" + getPackageName() + "/" + id), false);
               }
 
+              static volatile boolean running = false;
               private boolean rawTried = false;
               private int pidx = -1;
 
@@ -447,6 +452,9 @@ jobs:
 
               @Override
               public void onDestroy() {
+                  boolean wasAdhan = running && !alarm;
+                  running = false;
+                  if (wasAdhan) MainActivity.closeAfterAdhan();
                   h.removeCallbacksAndMessages(null);
                   release();
                   if (rt != null) try { rt.stop(); } catch (Exception e) { }
@@ -606,6 +614,28 @@ jobs:
 
               @JavascriptInterface
               public boolean keepAliveOn() { return act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getBoolean("keep", false); }
+
+              @JavascriptInterface
+              public boolean saveFile(String name, String mime, String b64) {
+                  try {
+                      byte[] d = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                      if (android.os.Build.VERSION.SDK_INT >= 29) {
+                          android.content.ContentValues v = new android.content.ContentValues();
+                          v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+                          v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mime);
+                          v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Download/TaqvimRecordings");
+                          android.net.Uri u = act.getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                          if (u == null) return false;
+                          java.io.OutputStream o = act.getContentResolver().openOutputStream(u);
+                          o.write(d); o.close();
+                      } else {
+                          java.io.File dir = act.getExternalFilesDir(android.os.Environment.DIRECTORY_MUSIC);
+                          java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(dir, name));
+                          o.write(d); o.close();
+                      }
+                      return true;
+                  } catch (Exception e) { return false; }
+              }
 
               @JavascriptInterface
               public boolean saveAdhan(int idx, String b64) {
@@ -837,7 +867,7 @@ jobs:
                   tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "u1");
               }
               @Override
-              protected void onDestroy() { if (tts != null) tts.shutdown(); super.onDestroy(); }
+              protected void onDestroy() { if (cur == this) cur = null; if (tts != null) tts.shutdown(); super.onDestroy(); }
               SensorManager sm; boolean compassOn = false; long lastSend = 0;
               final float[] rot = new float[9], ori = new float[3], grav = new float[3], mag = new float[3];
               boolean hasG = false, hasM = false;
@@ -889,6 +919,20 @@ jobs:
               protected void onResume() { super.onResume(); if (compassOn) startCompass(); js("window.__resume&&window.__resume()"); }
 
               WebView web;
+              static MainActivity cur;
+              static final int PERM_MIC = 4;
+              android.webkit.PermissionRequest micReq = null;
+
+              static void closeAfterAdhan() {
+                  final MainActivity a = cur;
+                  if (a == null) return;
+                  a.runOnUiThread(() -> {
+                      try {
+                          android.app.KeyguardManager km = (android.app.KeyguardManager) a.getSystemService(KEYGUARD_SERVICE);
+                          if (km != null && km.isKeyguardLocked()) a.finishAndRemoveTask();
+                      } catch (Exception e) { }
+                  });
+              }
               private ValueCallback<Uri[]> fileCb;
               static final int FILE_REQ = 1;
               static final int PERM_LOC = 2;
@@ -898,6 +942,7 @@ jobs:
               @Override
               protected void onCreate(Bundle state) {
                   super.onCreate(state);
+                  cur = this;
                   try {
                       if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true); }
                       else getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
@@ -928,6 +973,16 @@ jobs:
                       @Override
                       public void onGeolocationPermissionsShowPrompt(String origin, android.webkit.GeolocationPermissions.Callback cb) {
                           cb.invoke(origin, true, false);
+                      }
+                      @Override
+                      public void onPermissionRequest(final android.webkit.PermissionRequest r) {
+                          runOnUiThread(() -> {
+                              boolean mic = false;
+                              for (String x : r.getResources()) if (android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x)) mic = true;
+                              if (!mic) { r.deny(); return; }
+                              if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                              else { micReq = r; requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, PERM_MIC); }
+                          });
                       }
                       @Override
                       public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
@@ -996,6 +1051,11 @@ jobs:
                       if (ok) Loc.get(this, cb);
                       else js("window.__nativeCb&&window.__nativeCb(" + AppBridge.q(cb) + ",false,'denied')");
                   }
+                  if (req == PERM_MIC && micReq != null) {
+                      boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+                      try { if (ok) micReq.grant(new String[]{android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else micReq.deny(); } catch (Exception e) { }
+                      micReq = null;
+                  }
                   if (req == PERM_NOTIF) {
                       Scheduler.scheduleNext(this);
                       boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
@@ -1022,6 +1082,12 @@ jobs:
 
               @Override
               public void onBackPressed() {
+                  if (AdhanService.running) {
+                      try { startService(new Intent(this, AdhanService.class).setAction("STOP")); } catch (Exception e) { }
+                      js("window.stopAdhan&&stopAdhan()");
+                      closeAfterAdhan();
+                      return;
+                  }
                   if (web.canGoBack()) web.goBack(); else super.onBackPressed();
               }
           }
@@ -1124,6 +1190,7 @@ jobs:
               static final int DATE_ID = 1003;
               static final int TIMES_ID = 1004;
               static final int EV_ID = 1005;
+              static final int WX_ID = 1006;
               static final int REMIND_ID = 1100;
 
               static final int[] NT_N = {R.id.nt_n0, R.id.nt_n1, R.id.nt_n2, R.id.nt_n3, R.id.nt_n4, R.id.nt_n5, R.id.nt_n6};
@@ -1289,6 +1356,18 @@ jobs:
                               nm.notify(TIMES_ID, b.build());
                           } catch (Exception e) { }
                       } else nm.cancel(TIMES_ID);
+                      // weather (separate card, between times and events)
+                      if (statusOn && day != null && o.optBoolean("wxOn", true) && day.optString("wx").length() > 0) {
+                          try {
+                              RemoteViews rv = wxViews(c, day, col), rb = wxViews(c, day, col);
+                              Notification.Builder b = builder(c, CH_INFO).setContentTitle(day.optString("wx"))
+                                      .setOngoing(true).setShowWhen(false).setGroup("g_wx").setSortKey("bb").setColor(col)
+                                      .setContentIntent(openApp(c));
+                              custom(b, rv, rb);
+                              if (Build.VERSION.SDK_INT < 26) b.setPriority(Notification.PRIORITY_MIN);
+                              nm.notify(WX_ID, b.build());
+                          } catch (Exception e) { }
+                      } else nm.cancel(WX_ID);
                       // events
                       if (statusOn && day != null && o.optBoolean("ev", true)) {
                           try {
@@ -1333,6 +1412,14 @@ jobs:
                       rv.setTextColor(NT_N[i], col);
                       rv.setTextViewText(NT_T[i], t != null ? t.optString(i) : "");
                   }
+                  return rv;
+              }
+
+              static RemoteViews wxViews(Context c, JSONObject d, int col) {
+                  RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.n_ev);
+                  rv.setTextViewText(R.id.ne_t, d.optString("wx"));
+                  rv.setTextViewText(R.id.ne_h, d.optString("wxh", "آب‌وهوا"));
+                  rv.setTextColor(R.id.ne_h, col);
                   return rv;
               }
 
