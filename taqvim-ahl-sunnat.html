@@ -1033,7 +1033,7 @@ function playAdhan(i){
   adhanAudio.src=src;adhanAudio.currentTime=0;
   adhanAudio.play().catch(()=>chime());
   adhanAudio.onerror=()=>chime();
-  adhanAudio.onended=()=>{if(S.duaOn&&!(NATIVE&&S.bgAdhan)){try{speak(duaText(),"ar")}catch(e){}}};
+  adhanAudio.onended=()=>{if(S.duaOn&&!(NATIVE&&S.bgAdhan))playDua()};
 }
 function stopAdhan(){try{NATIVE&&AppBridge.stopAdhan()}catch(e){} try{adhanAudio&&adhanAudio.pause()}catch(e){} try{if(actx){actx.close();actx=null}}catch(e){} $("overlay").hidden=true;$("overlay").className="";$("overlay").innerHTML=""}
 function checkAdhan(today,nowMin,tt){
@@ -1667,12 +1667,7 @@ function vAbout(v){
     <img class="avatar" src="${PHOTO}" alt="${nm}" style="margin-top:12px">
     <div class="muted" style="font-size:12px">${nm}</div>
    </section>
-   <section class="card"><h2>⬇️ ${esc(tx("دانلود و اشتراک برنامه","Download & share the app"))}</h2>
-    ${DL_LINKS.map((l,i)=>`<div class="zk" style="margin:6px 0"><b>${esc(tx(l[0],l[1]))}</b><div dir="ltr" class="muted" style="word-break:break-all;font-size:12px">${esc(l[2])}</div><div class="row" style="gap:6px;margin-top:4px"><button class="btn sm" data-dlo="${i}">⬇️ ${esc(tx("دانلود / باز کردن","Download / open"))}</button><button class="btn sm alt" data-dls="${i}">📤 ${esc(tx("اشتراک","Share"))}</button><button class="btn sm alt" data-cp="${esc(l[2])}">${esc(t("copy")||"Copy")}</button></div></div>`).join("")}
-    <button class="btn" id="dlAll" style="margin-top:6px">📤 ${esc(tx("اشتراک همهٔ لینک‌ها","Share all links"))}</button></section>`;
-  v.querySelectorAll("[data-dlo]").forEach(b=>b.onclick=()=>openUrl(DL_LINKS[+b.dataset.dlo][2]));
-  v.querySelectorAll("[data-dls]").forEach(b=>b.onclick=()=>{const l=DL_LINKS[+b.dataset.dls];shareText(tx(l[0],l[1])+"\n"+l[2])});
-  $("dlAll").onclick=()=>shareText(tx("تقویم و اعمال روزانه اهل‌سنت — لینک‌ها","Sunni Calendar & Daily Deeds — links")+"\n\n"+DL_LINKS.map(l=>tx(l[0],l[1])+":\n"+l[2]).join("\n\n"));
+`;
   v.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{const s=b.dataset.cp;
     const fb=()=>{const sp=b.parentElement.querySelector("span");const r=document.createRange();r.selectNodeContents(sp);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
     try{navigator.clipboard.writeText(s).then(()=>toast(t("copied")),fb)}catch(e){fb()}});
@@ -1754,7 +1749,7 @@ function syncNative(){
         names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),wx:(d===0?wxLine().replace(/ · $/,""):""),wxh:tx("آب‌وهوا","Weather"),ev:asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
     }
     al.sort((a,b)=>a.t-b.t);
-    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,duaOn:!!S.duaOn,duaTxt:S.duaOn?duaText():"",dayIcon:S.nDay!==false,color:S.nColor||NCOLORS[0]};
+    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,duaOn:!!S.duaOn,duaTxt:S.duaOn?duaText():"",duaFa:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).fa:"",duaEn:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).en:"",duaSrc:((S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts")?"bundle":"tts",lng:S.lang==="en"?"en":"fa",dayIcon:S.nDay!==false,color:S.nColor||NCOLORS[0]};
     if(typeof AppBridge.schedule2==="function")AppBridge.schedule2(JSON.stringify(al),JSON.stringify(stt),JSON.stringify(opts));
     else AppBridge.schedule(JSON.stringify(al.filter(x=>x.k==="p")),!!S.bgAdhan,!!S.statusBar);
   }catch(e){}
@@ -2965,7 +2960,7 @@ async function vNotes(v){
 .apf{margin:8px 0;font-size:14px;color:var(--muted);word-break:break-all}.apb{display:flex;gap:8px;flex-wrap:wrap}.apb .btn{flex:1;min-width:92px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;margin:0}
 .apm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-weight:700;font-size:16px}`;document.head.appendChild(st)})();
 const DUAS=[
- {a:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",fa:"خدایا! پروردگار این دعوت کامل و نمازی که برپا می‌شود، به محمد ﷺ وسیله و فضیلت عطا کن و او را به مقام ستوده‌ای که وعده داده‌ای برسان. (بخاری)",en:"O Allah, Lord of this perfect call and established prayer, grant Muhammad ﷺ the Wasilah and Fadilah and raise him to the praised station You promised him. (Bukhari)"},
+ {a:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ، إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ",fa:"خدایا! ای پروردگار این دعوت کامل و نمازی که برپا می‌شود، به محمد ﷺ «وسیله» و «فضیلت» عطا کن و او را به مقام ستوده‌ای که وعده داده‌ای برسان؛ بی‌گمان تو خلاف وعده نمی‌کنی.",en:"O Allah, Lord of this perfect call and the prayer to be established, grant Muhammad ﷺ the wasilah and the virtue, and raise him to the praised station You have promised him; indeed You do not break Your promise."},
  {a:"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ رَضِيتُ بِاللَّهِ رَبًّا وَبِمُحَمَّدٍ رَسُولًا وَبِالْإِسْلَامِ دِينًا",fa:"گواهی می‌دهم که معبودی جز الله نیست، یگانه و بی‌شریک است و محمد ﷺ بنده و فرستادهٔ اوست. به خدایی الله، پیامبری محمد و دین اسلام راضی هستم. (مسلم)",en:"I bear witness that there is no god but Allah alone, without partner, and that Muhammad is His servant and messenger. I am pleased with Allah as Lord, Muhammad as messenger and Islam as religion. (Muslim)"},
  {a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",fa:"پروردگارا! در دنیا و در آخرت به ما نیکی عطا کن و ما را از عذاب آتش نگه دار. (بقره ۲۰۱)",en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire. (2:201)"},
  {a:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",fa:"پروردگارا! مرا برپادارندهٔ نماز قرار ده و از فرزندانم نیز؛ پروردگارا دعایم را بپذیر. (ابراهیم ۴۰)",en:"My Lord, make me an establisher of prayer, and from my descendants. Our Lord, accept my supplication. (14:40)"},
@@ -2999,7 +2994,7 @@ function adhanPanel(){
   ov.querySelectorAll("[data-mf]").forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(f)storeAdhanFile(+inp.dataset.mf,f).then(()=>{toast(t("saved"));adhanPanel()})});
   ov.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>clearAdhanFile(+b.dataset.mc).then(()=>adhanPanel()));
   $("mDua").onchange=e=>{S.duaOn=e.target.checked;done()};
-  $("duaPl").onclick=()=>speak(duaText(),"ar");
+  $("duaPl").onclick=()=>playDua();
   $("duaNx").onclick=()=>{S.duaCustom="";S.duaIdx=((S.duaIdx||0)+1)%DUAS.length;done();adhanPanel()};
   $("duaOn").onclick=()=>duaOnline();
   const df=$("duaF");if(df)df.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const ok=AppBridge.saveAdhan(100,await fileB64(f));toast(ok?"✓":tx("ذخیره نشد","Failed"))}catch(x){}};
@@ -3195,7 +3190,7 @@ function bindSkin(v){v.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{S
 /* ===== v4.1 global stop button ===== */
 function showStop(on){let b=$("stopFab");if(!b){b=document.createElement("button");b.id="stopFab";b.className="btn";b.style.cssText="position:fixed;bottom:84px;inset-inline-end:14px;z-index:60;box-shadow:0 4px 14px #0006;border-radius:24px;padding:10px 16px";b.onclick=stopAll;document.body.appendChild(b)}
  b.textContent="■ "+tx("توقف پخش","Stop");b.hidden=!on}
-function stopAll(){try{dariAud&&dariAud.pause();dariCur=-1}catch(e){}try{ayAudio&&ayAudio.pause()}catch(e){}try{radioAudio&&radioAudio.pause()}catch(e){}try{window.__qa&&window.__qa.pause()}catch(e){}
+function stopAll(){try{duaAud&&duaAud.pause()}catch(e){}try{dariAud&&dariAud.pause();dariCur=-1}catch(e){}try{ayAudio&&ayAudio.pause()}catch(e){}try{radioAudio&&radioAudio.pause()}catch(e){}try{window.__qa&&window.__qa.pause()}catch(e){}
  try{speechSynthesis.cancel()}catch(e){}clearTimeout(asmaTm);clearTimeout(window.__spT);if(NATIVE)try{AppBridge.stopSpeak()}catch(e){}try{qStop()}catch(e){}ayKey="";showStop(false);document.querySelectorAll(".names>div.cur").forEach(d=>d.classList.remove("cur"))}
 /* ===== v4.1 Rabbana + Hadith of the day ===== */
 let dyH=null;
@@ -3386,6 +3381,12 @@ function veBind(v){
   const cv=$("veCv"),[W,H]=VE_AR[VE.ar];cv.width=W;cv.height=H;const cx=cv.getContext("2d");cx.fillStyle="#000";cx.fillRect(0,0,W,H);
   if(k)veDraw(cx,k,W,H,0,1,0);veThumbs();
 }
+/* ===== v4.2 dua after adhan: bundled audio (sent by user), pause/resume ===== */
+let duaAud=null;
+function playDua(){const useFile=(S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts";
+  if(useFile){try{if(duaAud){duaAud.pause()}duaAud=new Audio("dua_user.mp3");duaAud.onerror=()=>{try{speak(duaText(),"ar")}catch(e){}};duaAud.play().catch(()=>{try{speak(duaText(),"ar")}catch(e){}});showStop(true);duaAud.onended=()=>showStop(false);return}catch(e){}}
+  try{speak(duaText(),"ar")}catch(e){}}
+if(S.duaOn===undefined){S.duaOn=true;try{saveS()}catch(e){}}
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
