@@ -1194,7 +1194,7 @@ function sub(v,title,body,banner){
   $("tBack").onclick=()=>go("tools");
 }
 function vTools(v){
-  v.innerHTML=`<div class="banner sky" style="background-image:url(${BG[2]})"><b>${esc(t("toolsT"))}</b></div><section class="card"><div class="tgrid">${TOOLS.map(([k,ic,l])=>`<button data-tl="${k}"><span>${ic}</span>${esc(t(l))}</button>`).join("")}</div></section>`;
+  v.innerHTML=`<div class="banner sky" style="background-image:url(${BG[2]})"><b>${esc(t("toolsT"))}</b></div><section class="card"><div class="tgrid">${TOOLS.map(([k,ic,l])=>`<button data-tl="${k}"><span>${ic}</span>${esc((typeof TLBL!=="undefined"&&TLBL[l])||t(l))}</button>`).join("")}</div></section>`;
   v.querySelectorAll("[data-tl]").forEach(b=>b.onclick=()=>go(b.dataset.tl));
 }
 /* --- search --- */
@@ -1353,7 +1353,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -1749,7 +1749,7 @@ function syncNative(){
         names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),wx:(d===0?wxLine().replace(/ · $/,""):""),wxh:tx("آب‌وهوا","Weather"),ev:asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
     }
     al.sort((a,b)=>a.t-b.t);
-    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,duaOn:!!S.duaOn,duaTxt:S.duaOn?duaText():"",duaFa:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).fa:"",duaEn:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).en:"",duaSrc:((S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts")?"bundle":"tts",lng:S.lang==="en"?"en":"fa",dayIcon:S.nDay!==false,color:S.nColor||NCOLORS[0]};
+    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,duaOn:!!S.duaOn,duaTxt:S.duaOn?duaText():"",duaFa:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).fa:"",duaEn:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).en:"",duaSrc:((S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts")?"bundle":"tts",lng:S.lang==="en"?"en":"fa",dayIcon:S.nDay!==false,silentOk:S.silentOk!==false,keepOn:S.keepOn!==false,autoClose:S.autoClose!==false,fade:!!S.fade,duaLock:S.duaLock!==false,color:S.nColor||NCOLORS[0]};
     if(typeof AppBridge.schedule2==="function")AppBridge.schedule2(JSON.stringify(al),JSON.stringify(stt),JSON.stringify(opts));
     else AppBridge.schedule(JSON.stringify(al.filter(x=>x.k==="p")),!!S.bgAdhan,!!S.statusBar);
   }catch(e){}
@@ -2976,7 +2976,7 @@ function adhanPanel(){
     <div class="apf">${customName[i]?"♪ "+esc(customName[i]):"🔔 "+esc(tx("اذان پیش‌فرض برنامه","App default adhan"))}</div>
     <div class="apb"><button class="btn sm alt" data-mp="${i}">▶ ${esc(tx("پخش","Play"))}</button><label class="btn sm alt">🎵 ${esc(tx("انتخاب فایل","Choose"))}<input type="file" accept="audio/*" data-mf="${i}" style="display:none"></label>${customName[i]?`<button class="btn sm alt" data-mc="${i}">↺ ${esc(tx("پیش‌فرض","Default"))}</button>`:""}</div></div>`;
   const dua=DUAS[S.duaIdx||0];
-  ov.innerHTML=`<div class="box" style="text-align:start;max-height:92vh;overflow:auto;width:min(96vw,520px)"><h2 style="margin:0">⚙️ ${esc(tx("مدیریت اذان","Manage adhan"))}</h2>
+  ov.innerHTML=`<div class="box" style="text-align:start;max-height:92vh;overflow:auto;width:min(96vw,520px)"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--card,#fff);padding:4px 0;z-index:2"><h2 style="margin:0">⚙️ ${esc(tx("مدیریت اذان","Manage adhan"))}</h2><button class="btn alt sm" id="apBack" type="button">↩ ${esc(tx("بازگشت","Back"))}</button></div>
    <div class="apc" style="margin-top:12px"><div class="apm"><span>${esc(tx("اذان حتی با صفحهٔ خاموش یا برنامهٔ بسته","Adhan even with screen off / app closed"))}</span><label class="sw"><input type="checkbox" id="mBg" ${S.bgAdhan?"checked":""}><i></i></label></div>
     <div class="apm"><span>${esc(tx("همهٔ اذان‌ها","All adhans"))}</span><label class="sw"><input type="checkbox" id="mAll" ${[0,2,3,4,5].every(i=>S.adhan[i])?"checked":""}><i></i></label></div></div>
    ${[0,2,3,4,5].map(card).join("")}
@@ -3387,6 +3387,139 @@ function playDua(){const useFile=(S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tt
   if(useFile){try{if(duaAud){duaAud.pause()}duaAud=new Audio("dua_user.mp3");duaAud.onerror=()=>{try{speak(duaText(),"ar")}catch(e){}};duaAud.play().catch(()=>{try{speak(duaText(),"ar")}catch(e){}});showStop(true);duaAud.onended=()=>showStop(false);return}catch(e){}}
   try{speak(duaText(),"ar")}catch(e){}}
 if(S.duaOn===undefined){S.duaOn=true;try{saveS()}catch(e){}}
+/* ===== v4.4: live streams, Dari radio, event search, advanced settings, bismillah ===== */
+const TLBL={t_live:tx("پخش زنده و رادیو","Live & Radio"),t_evsearch:tx("جستجوی مناسبت‌ها","Search occasions")};
+TOOLS.unshift(["t_live","📡","t_live"],["t_evsearch","🔍","t_evsearch"]);
+const LIVE_PL=[
+ ["🕋",tx("مسجدالحرام — مکه (زنده)","Masjid al-Haram — Makkah (live)"),"makkah live masjid al haram"],
+ ["🕌",tx("مسجد نبوی — مدینه (زنده)","Masjid an-Nabawi — Madinah (live)"),"madinah live masjid nabawi"],
+ ["🕌",tx("مسجد الاقصی — بیت‌المقدس","Al-Aqsa — Bayt al-Maqdis"),"al aqsa mosque live jerusalem"],
+ ["📖",tx("شبکهٔ قرآن کریم سعودی","Saudi Quran TV"),"saudi quran tv live"],
+ ["📜",tx("شبکهٔ سنت نبوی سعودی","Saudi Sunnah TV"),"saudi sunnah tv live"]];
+const LIVE_TV=[
+ ["📖","Saudi Quran TV","saudi quran tv live"],["📜","Saudi Sunnah TV","saudi sunnah tv live"],
+ ["📺","Iqra TV","iqra tv live"],["📺","Peace TV","peace tv live"],["📺","Al Majd Holy Quran","almajd holy quran live"],
+ ["📺","Al Resalah","alresalah tv live"],["📺","Al-Azhar TV","azhar tv live"],["📺","Noor Dubai","noor dubai tv live"],
+ ["📺",tx("شبکه‌های اسلامی افغانستان","Afghan Islamic channels"),"afghanistan islamic tv live"]];
+const ytLive=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q)+"&sp=EgJAAQ%253D%253D";
+let liveAud=null,liveOn="",liveRadios=null;
+function liveStop(){try{liveAud&&liveAud.pause()}catch(e){}liveOn="";}
+function liveBtns(a){return a.map((x,i)=>`<button class="btn alt" data-lv="${x[2]}" style="width:100%;justify-content:flex-start;margin-bottom:6px">${x[0]} ${esc(x[1])}</button>`).join("")}
+async function liveJson(u){const tx_=(NATIVE&&typeof httpText==="function")?await httpText(u):await (await fetch(u)).text();return JSON.parse(tx_)}
+function vLive(v){
+  const rl=(liveRadios||[]).map((r,i)=>`<div class="adrow"><b>📻 ${esc(r.name)}</b><div class="acts"><button class="btn sm" data-rp="${i}">${liveOn===r.url?"■":"▶"}</button></div><small>${esc((r.tags||"").split(",").slice(0,3).join(" · "))}</small></div>`).join("");
+  sub(v,"📡 "+esc(TLBL.t_live),`
+   <h3>🕋 ${esc(tx("پخش زنده اماکن مقدس","Live holy places"))}</h3>${liveBtns(LIVE_PL)}
+   <p class="muted">${esc(tx("با زدن هر مورد، پخش‌های زندهٔ همان مکان در یوتیوب باز می‌شود. نیاز به اینترنت دارد.","Opens that place's live streams on YouTube. Needs internet."))}</p>
+   <h3>📻 ${esc(tx("رادیو اسلامی افغانستان (دری)","Afghan Islamic radio (Dari)"))}</h3>
+   <div class="row" style="gap:8px;margin-bottom:8px"><button class="btn" id="lvLoad">🔄 ${esc(tx("بارگذاری رادیوها","Load stations"))}</button><button class="btn alt" id="lvStop">■ ${esc(tx("توقف","Stop"))}</button></div>
+   <div id="lvRad">${rl||`<p class="muted">${esc(tx("برای دیدن فهرست، «بارگذاری رادیوها» را بزنید.","Tap Load to list stations."))}</p>`}</div>
+   <h3>📺 ${esc(tx("شبکه‌های ماهواره‌ای اسلامی","Islamic satellite channels"))}</h3>${liveBtns(LIVE_TV)}
+   <p class="muted">${esc(tx("این پیوندها فقط جستجوی پخش زنده را باز می‌کنند؛ پخش وابسته به خود شبکه است.","These open live-stream searches; availability depends on each channel."))}</p>`);
+  $("tBack").onclick=()=>{liveStop();go("tools")};
+  v.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>openUrl(ytLive(b.dataset.lv)));
+  $("lvStop").onclick=()=>{liveStop();renderView()};
+  const play=i=>{const r=liveRadios[i];if(liveOn===r.url){liveStop();renderView();return}
+    try{radioAudio&&radioAudio.pause()}catch(e){}
+    if(!liveAud)liveAud=new Audio();liveAud.src=r.url;liveAud.play().catch(()=>toast(tx("این رادیو اکنون پخش نمی‌شود","Station unavailable")));liveOn=r.url;showStop&&showStop();renderView()};
+  v.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>play(+b.dataset.rp));
+  $("lvLoad").onclick=async()=>{
+    $("lvRad").innerHTML=`<p class="muted">…</p>`;
+    try{
+      const base="https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=40";
+      const [a,b]=await Promise.all([liveJson(base+"&countrycode=AF&tag=islam").catch(()=>[]),liveJson(base+"&countrycode=AF").catch(()=>[])]);
+      const seen={},all=[];[].concat(a,b).forEach(r=>{const u=r.url_resolved||r.url;if(!u||seen[u])return;seen[u]=1;all.push({name:r.name,url:u,tags:r.tags||""})});
+      liveRadios=all.slice(0,40);
+    }catch(e){liveRadios=[]}
+    renderView();
+    if(!liveRadios.length)toast(tx("رادیویی پیدا نشد؛ اینترنت را بررسی کنید","No stations; check internet"));
+  };
+}
+/* --- occasion search --- */
+function evAll(){
+  const out=[];
+  const pick=e=>S.lang==="en"?(e.en||e.fa):S.lang==="ps"?(e.ps||e.fa):(e.fa||e.en);
+  const all=e=>[e.fa,e.ps,e.ar,e.en].filter(Boolean).join(" ");
+  try{for(const k in EVENTS){const [m,d]=k.split("-").map(Number);const e=EVENTS[k];out.push({cal:"hijri",m,d,txt:evName(e),q:all(e)})}}catch(x){}
+  try{for(const k in SOLAR_EV){const [m,d]=k.split("-").map(Number);const e=SOLAR_EV[k];out.push({cal:"solar",m,d,txt:evName(e),q:all(e)})}}catch(x){}
+  try{const map={h:"hijri",s:"solar",g:"greg"};CATEV_RAW.forEach(r=>{const [m,d]=r[1].split("-").map(Number);const e={fa:r[3],ps:r[4],en:r[5]};out.push({cal:map[r[0]],m,d,txt:(CATN[r[2]]?CATN[r[2]][0]+" ":"")+pick(e),q:all(e)})})}catch(x){}
+  return out;
+}
+function evNext(x){ // days until next occurrence
+  const t0=dayUTC(...ymd(localNow(loc())));
+  for(let i=0;i<400;i++){const dt=addDays(t0,i);let m,d;
+    if(x.cal==="hijri"){const h=hijri(dt);m=h[1];d=h[2]}else if(x.cal==="solar"){const s=solar(dt);m=s[1];d=s[2]}else{m=dt.getUTCMonth()+1;d=dt.getUTCDate()}
+    if(m===x.m&&d===x.d)return {i,dt}}
+  return null;
+}
+function vEvSearch(v){
+  sub(v,"🔍 "+esc(TLBL.t_evsearch),`<input id="evQ" placeholder="${esc(tx("نام مناسبت (مثلاً عید، رمضان، هجرت…)","Occasion name (e.g. Eid, Ramadan…)"))}" autocomplete="off" style="width:100%"><div id="evR" style="margin-top:10px"></div>`);
+  $("tBack").onclick=()=>go("tools");
+  const ALL=evAll();
+  const run=()=>{const q=$("evQ").value.trim().toLowerCase();
+    let L=ALL.filter(x=>!q||x.q.toLowerCase().includes(q));
+    L=L.map(x=>({x,n:evNext(x)})).sort((a,b)=>(a.n?a.n.i:999)-(b.n?b.n.i:999)).slice(0,60);
+    $("evR").innerHTML=L.length?L.map(({x,n})=>`<div class="adrow"><b>${esc(x.txt)}</b><small>${esc(N(x.d)+" "+monthName(x.cal,x.m))} · ${esc({hijri:tx("هجری قمری","Hijri"),solar:tx("هجری شمسی","Solar Hijri"),greg:tx("میلادی","Gregorian")}[x.cal])}${n?" · "+esc(n.i===0?tx("امروز","Today"):N(n.i)+" "+tx("روز دیگر","days left")):""}</small></div>`).join(""):`<p class="muted">${esc(tx("چیزی پیدا نشد","Nothing found"))}</p>`};
+  $("evQ").oninput=run;run();
+}
+/* --- bismillah on entry --- */
+function bismillah(){
+  try{if(S.bism===false||sessionStorage.getItem("sc_bism"))return;sessionStorage.setItem("sc_bism","1")}catch(e){}
+  setTimeout(()=>{
+    try{
+      const a=new Audio("https://everyayah.com/data/Alafasy_128kbps/001001.mp3");
+      a.onerror=()=>{try{NATIVE&&AppBridge.speak("بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","ar")}catch(e){}};
+      const p=a.play();if(p&&p.catch)p.catch(()=>{try{NATIVE&&AppBridge.speak("بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","ar")}catch(e){}});
+    }catch(e){}
+  },900);
+}
+/* --- advanced settings (modeled on the screenshots) --- */
+function swRow(id,title,desc,on){return `<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>${esc(title)}</b><br><small>${esc(desc)}</small></div><label class="sw"><input type="checkbox" id="${id}" ${on?"checked":""}><i></i></label></div>`}
+function permState(){
+  const b=NATIVE?AppBridge:{};const f=(n,d)=>{try{return typeof b[n]==="function"?!!b[n]():d}catch(e){return d}};
+  return {notif:f("notifOk",true),exact:f("canExact",true),batt:f("batteryOk",false),over:f("overlayOk",true)};
+}
+function advHtml(){
+  const P=permState(),d=(k,def)=>S[k]===undefined?def:!!S[k];
+  return `<section class="card" id="advSet"><h2>🛡️ ${esc(tx("مدیریت دسترسی‌ها","Permissions"))}</h2>
+   ${swRow("pGps",tx("دسترسی به موقعیت (GPS)","Location (GPS)"),tx("برای تعیین دقیق اوقات نماز و قبله","For exact prayer times and qibla"),!!S.gpsAsked)}
+   ${swRow("pBat",tx("بهینه‌سازی باتری (خاموش = بهتر)","Battery optimization (off = better)"),tx("برای اذان دقیق، بهینه‌سازی باتری باید خاموش باشد","Turn off so adhan is never delayed"),P.batt)}
+   ${swRow("pOver",tx("نمایش روی سایر برنامه‌ها","Appear on top"),tx("نمایش صفحهٔ اذان روی برنامه‌های دیگر","Show the adhan screen over other apps"),P.over)}
+   ${swRow("pNot",tx("نمایش اعلان‌ها","Show notifications"),tx("اعلان اذان، دعا و تاریخ","Adhan, dua and date notifications"),P.notif)}
+   ${swRow("pAl",tx("هشدارها و یادآورها","Alarms & reminders"),tx("زمان‌بندی دقیق اذان و آلارم","Exact adhan and alarm timing"),P.exact)}
+   <p class="muted">${esc(tx("اندروید اجازه نمی‌دهد برنامه خودش این‌ها را تغییر دهد؛ با زدن کلید، صفحهٔ تنظیمات همان مورد باز می‌شود.","Android lets only you change these; tapping opens the matching system page."))}</p></section>
+  <section class="card"><h2>🔔 ${esc(tx("مدیریت اعلان‌ها","Notifications"))}</h2>
+   ${swRow("nSt",tx("نوار تاریخ در نوار وضعیت","Date bar in status bar"),tx("تاریخ و نماز بعدی","Date and next prayer"),d("statusBar",true))}
+   ${swRow("nNx",tx("نماز بعدی","Next prayer"),"",d("nNext",true))}
+   ${swRow("nTm",tx("اوقات نماز","Prayer times"),"",d("nTimes",true))}
+   ${swRow("nEv2",tx("مناسبت‌ها","Occasions"),"",d("nEv",true))}
+   ${swRow("nWx2",tx("آب‌وهوا","Weather"),"",d("nWx",true))}</section>
+  <section class="card"><h2>🕌 ${esc(tx("تنظیمات اذان و دعا","Adhan & dua"))}</h2>
+   ${swRow("aBg",tx("اذان و دعا در پس‌زمینه","Adhan & dua in background"),tx("حتی با بستن برنامه یا صفحهٔ خاموش","Even when closed or screen off"),d("bgAdhan",true))}
+   ${swRow("aSil",tx("پخش در حالت بی‌صدا","Play in silent mode"),tx("اذان حتی وقتی گوشی بی‌صدا یا لرزشی است","Even in silent/vibrate mode"),d("silentOk",true))}
+   ${swRow("aKeep",tx("روشنایی صفحه در پخش اذان","Keep screen on during adhan"),"",d("keepOn",true))}
+   ${swRow("aClose",tx("بسته شدن خودکار صفحهٔ اذان","Auto-close adhan screen"),tx("بعد از پایان اذان و دعا","After adhan and dua"),d("autoClose",true))}
+   ${swRow("aFade",tx("پخش افزایشی اذان","Gradually increasing volume"),tx("صدا آرام آرام بلند می‌شود","Volume rises slowly"),d("fade",false))}
+   ${swRow("aDua",tx("دعای بعد از اذان","Dua after adhan"),"",d("duaOn",true))}
+   ${swRow("aLock",tx("دعا در صفحهٔ قفل و خاموش","Dua on lock / screen off"),tx("اگر خاموش باشد، دعا فقط وقتی گوشی باز است خوانده می‌شود","If off, dua plays only when the phone is unlocked"),d("duaLock",true))}
+   ${swRow("aBis",tx("«بسم الله» هنگام ورود به برنامه","Bismillah on app entry"),"",d("bism",true))}</section>`;
+}
+function advBind(root){
+  const q=id=>root.querySelector("#"+id);
+  const tog=(id,key,after)=>{const e=q(id);if(e)e.onchange=()=>{S[key]=e.checked;saveS();syncNative();after&&after()}};
+  tog("nSt","statusBar");tog("nNx","nNext");tog("nTm","nTimes");tog("nEv2","nEv");tog("nWx2","nWx");
+  tog("aBg","bgAdhan");tog("aSil","silentOk");tog("aKeep","keepOn");tog("aClose","autoClose");tog("aFade","fade");tog("aDua","duaOn");tog("aLock","duaLock");tog("aBis","bism");
+  const op=(id,fn)=>{const e=q(id);if(e)e.onchange=()=>{try{NATIVE&&AppBridge[fn]()}catch(x){};setTimeout(()=>renderView(),600)}};
+  op("pBat","openBatterySettings");op("pOver","openOverlaySettings");op("pNot","openAppNotifSettings");op("pAl","openExactSettings");
+  const g=q("pGps");if(g)g.onchange=()=>{try{navigator.geolocation.getCurrentPosition(()=>{S.gpsAsked=true;saveS();renderView()},()=>toast(tx("اجازهٔ موقعیت داده نشد","Location denied")))}catch(e){}};
+}
+const _vSet0=vSettings;
+vSettings=function(v){_vSet0(v);const w=document.createElement("div");w.innerHTML=advHtml();v.insertBefore(w,v.firstChild);advBind(w)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.tab==="settings")try{renderView()}catch(e){}});
+setTimeout(bismillah,0);
+
+(function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
+
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
