@@ -833,8 +833,12 @@ const key=dt=>ymd(dt).join("-");
 const fP=new Intl.DateTimeFormat("en-u-ca-persian-nu-latn",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"});
 const fH=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"});
 function parts(f,dt){const o={};f.formatToParts(dt).forEach(x=>{if(x.type==="day"||x.type==="month"||x.type==="year")o[x.type]=parseInt(x.value,10)});return [o.year,o.month,o.day]}
-const solar=dt=>parts(fP,dt);
-const hijri=dt=>parts(fH,addDays(dt,S.hijriOff));
+var FB={p:false,h:false};
+function jalArith(dt){const gy=dt.getUTCFullYear(),gm=dt.getUTCMonth()+1,gd=dt.getUTCDate(),g=[0,31,59,90,120,151,181,212,243,273,304,334];let gy2=gm>2?gy+1:gy;let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+g[gm-1];let jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);const jd=1+(days<186?days%31:(days-186)%30);return [jy,jm,jd]}
+function civilHijri(dt){const jd=Math.floor(dt.getTime()/86400000)+2440588;let l=jd-1948440+10632;const n=Math.floor((l-1)/10631);l=l-10631*n+354;const j=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);l=l-Math.floor((30-j)/15)*Math.floor((17719*j)/50)-Math.floor(j/16)*Math.floor((15238*j)/43)+29;const m=Math.floor((24*l)/709);const d=l-Math.floor((709*m)/24);return [30*n+j-30,m,d]}
+const solar=dt=>FB.p?jalArith(dt):parts(fP,dt);
+const hijri=dt=>{const x=addDays(dt,S.hijriOff);return (FB.h||S.hMethod==="civil")?civilHijri(x):parts(fH,x)};
+try{const a=parts(fP,new Date(Date.UTC(2026,2,21))),b=parts(fH,new Date(Date.UTC(2026,5,16)));FB.p=!(a[0]===1405&&a[1]===1&&a[2]===1);FB.h=!(b[0]===1448&&b[1]===1&&b[2]===1)}catch(e){FB.p=FB.h=true}
 const greg=dt=>ymd(dt);
 const CALF={solar,hijri,greg};
 const monthName=(cal,m)=>(cal==="solar"?L().sm:cal==="hijri"?L().hm:L().gm)[m-1];
@@ -1353,7 +1357,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_comm:vComm,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -1742,8 +1746,8 @@ function syncNative(){
       for(const a of (S.alarms||[])){if(!a.on)continue;const any=a.days&&a.days.some(Boolean);if(any&&!a.days[wi])continue;
         const m=a.fajr?tt[0]-(+a.before||0):a.h*60+a.m;const ms=at(m);if(ms<=nowMs)continue;
         al.push({t:ms,k:"alarm",n:"⏰ "+(a.label||t("alarmT")),u:a.snd==="adhan"?(ADHAN_URLS[0]||""):"",a:true})}
-      for(const x of itemsOn(dt).map(o=>o.x)){if(!x.tm||x.d||!x.rem||!["t","rm","ap","md","bd"].includes(x.k||"t"))continue;const [h,m]=x.tm.split(":").map(Number);const ms=at(h*60+m);if(ms>nowMs)al.push({t:ms,k:"task",n:((TKIND.find(a=>a[0]===(x.k||"t"))||[])[1]||"")+" "+x.s,a:false})}
-      const cb=S.calBase,others=["solar","hijri","greg"].filter(c=>c!==cb),ev=eventsFor(dt);
+      for(const x of itemsOn(dt).map(o=>o.x)){if(!x.tm||x.d||!x.rem||!["t","rm","ap","md","bd"].includes(x.k||"t")||(S.ngK||{})[x.k||"t"]===false)continue;const [h,m]=x.tm.split(":").map(Number);const ms=at(h*60+m);if(ms>nowMs)al.push({t:ms,k:"task",n:((TKIND.find(a=>a[0]===(x.k||"t"))||[])[1]||"")+" "+x.s,a:false})}
+      const cb=S.calBase,others=["solar","hijri","greg"].filter(c=>c!==cb),ev=evForNotif(dt);
       const mid=(tt[4]+tt[0]+1440)/2;
       stt.push({d0,d1,num:N(CALF[cb](dt)[2]),l1:L().wd[wi]+" "+dateLine(cb,dt),l2:others.map(c=>dateLine(c,dt)).join(" · "),
         names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),wx:(d===0?wxLine().replace(/ · $/,""):""),wxh:tx("آب‌وهوا","Weather"),ev:asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
@@ -3427,8 +3431,10 @@ function vLive(v){
     $("lvRad").innerHTML=`<p class="muted">…</p>`;
     try{
       const base="https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=40";
-      const [a,b]=await Promise.all([liveJson(base+"&countrycode=AF&tag=islam").catch(()=>[]),liveJson(base+"&countrycode=AF").catch(()=>[])]);
-      const seen={},all=[];[].concat(a,b).forEach(r=>{const u=r.url_resolved||r.url;if(!u||seen[u])return;seen[u]=1;all.push({name:r.name,url:u,tags:r.tags||""})});
+      const qs=["&tag=islam","&tag=islamic","&tag=quran","&tag=religious","&name=islam","&name=quran","&name=%D9%82%D8%B1%D8%A2%D9%86","&name=%D8%A7%D8%B3%D9%84%D8%A7%D9%85"];
+      const rs=await Promise.all(qs.map(q=>liveJson(base+"&countrycode=AF"+q).catch(()=>[])));
+      const ISL=/islam|quran|qur'an|koran|religio|muslim|sunn|hadith|nasheed|azan|adhan|dars|قرآن|اسلام|دین|مذهب|مسلم|اذان|نشید|سنت|حدیث|درس/i;
+      const seen={},all=[];[].concat(...rs).filter(r=>ISL.test((r.name||"")+" "+(r.tags||""))).forEach(r=>{const u=r.url_resolved||r.url;if(!u||seen[u])return;seen[u]=1;all.push({name:r.name,url:u,tags:r.tags||""})});
       liveRadios=all.slice(0,40);
     }catch(e){liveRadios=[]}
     renderView();
@@ -3519,6 +3525,222 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.tab==="
 setTimeout(bismillah,0);
 
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
+
+/* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
+const APP_VER="4.6";
+/* --- Google Calendar (device calendars incl. Google) --- */
+const GC={map:{},at:0};
+function gcKey(y,m,d){return y+"-"+m+"-"+d}
+function gcLoad(force){
+  if(!NATIVE||!S.gcal||typeof AppBridge.calEvents!=="function")return;
+  try{if(!AppBridge.calOk())return}catch(e){return}
+  if(!force&&Date.now()-GC.at<300000)return;GC.at=Date.now();
+  try{
+    const t0=Date.now()-2*86400000,t1=Date.now()+75*86400000;
+    const L1=JSON.parse(AppBridge.calEvents(t0,t1)||"[]"),m={};
+    L1.forEach(e=>{const d=new Date(e.b),y=e.a?d.getUTCFullYear():d.getFullYear(),mo=(e.a?d.getUTCMonth():d.getMonth())+1,dd=e.a?d.getUTCDate():d.getDate();
+      const tm=e.a?"":String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+      (m[gcKey(y,mo,dd)]=m[gcKey(y,mo,dd)]||[]).push("📆 "+(e.t||"")+(tm?" "+tm:""))});
+    GC.map=m;
+  }catch(e){}
+}
+function gcFor(dt){if(!S.gcal)return[];gcLoad();const [y,m,d]=ymd(dt);return GC.map[gcKey(y,m,d)]||[]}
+const _ef0=eventsFor;
+eventsFor=function(dt){const o=_ef0(dt);try{gcFor(dt).forEach(x=>o.push(x))}catch(e){}return o};
+/* notification-only filtered events */
+function evForNotif(dt){
+  const o=[];
+  if(S.ngBase!==false)eventsCore(dt).forEach(x=>o.push(x));
+  const ng=S.ngCat||{},nk=S.ngK||{};
+  try{catEvents(dt).forEach(e=>{if(ng[e.c]!==false)o.push(CATN[e.c][0]+" "+e.txt)})}catch(e){}
+  try{itemsOn(dt).forEach(it=>{const k=it.x.k||"t";if((k==="bd"||k==="ap")&&nk[k]!==false)o.push((k==="bd"?"🎂 ":"🤝 ")+it.x.s+(it.x.tm?" "+it.x.tm:""))})}catch(e){}
+  if(S.ngG!==false)try{gcFor(dt).forEach(x=>o.push(x))}catch(e){}
+  return o;
+}
+function ngHtml(){
+  const ng=S.ngCat||{},nk=S.ngK||{};let gp="",gok=false;try{gok=NATIVE&&AppBridge.calOk()}catch(e){}
+  const cat=Object.keys(CATN).map(c=>swRow("ngc_"+c,CATN[c][0]+" "+cevName({fa:CATN[c][1].fa,ps:CATN[c][1].ps,en:CATN[c][1].en}),"",ng[c]!==false)).join("");
+  const kd=[["t",tx("کارها","Tasks")],["rm",tx("یادآوری‌ها","Reminders")],["ap",tx("قرار ملاقات","Appointments")],["md",tx("دارو","Medicine")],["bd",tx("تولدها","Birthdays")]].map(([k,n])=>swRow("ngk_"+k,(TKIND.find(a=>a[0]===k)||[,""])[1]+" "+n,"",nk[k]!==false)).join("");
+  return `<section class="card"><h2>📣 ${esc(tx("تنظیم گروه‌های دریافت اطلاعیه","Notification groups"))}</h2>
+   ${swRow("ngBase",tx("🕌 مناسبت‌های اصلی دینی","🕌 Main religious occasions"),tx("عید، رمضان، روزهای مهم","Eid, Ramadan, key days"),S.ngBase!==false)}
+   ${cat}<h3 style="margin:10px 0 4px">${esc(tx("یادآوری‌ها","Reminders"))}</h3>${kd}
+   <h3 style="margin:10px 0 4px">📆 Google Calendar</h3>
+   ${swRow("gcOn",tx("نمایش رویدادهای Google Calendar","Show Google Calendar events"),tx("رویدادهای تقویم گوشی (از جمله گوگل) در تقویم و اعلان‌ها",
+     "Events of the phone's calendars (incl. Google) in calendar & notifications")+(S.gcal&&!gok?" — "+tx("اجازهٔ تقویم داده نشده","calendar permission not granted"):""),!!S.gcal)}
+   ${swRow("ngG",tx("اعلان رویدادهای تقویم گوشی","Notify phone calendar events"),"",S.ngG!==false)}</section>`;
+}
+function ngBind(root){
+  const q=id=>root.querySelector("#"+id),sv=()=>{saveS();syncNative()};
+  const b=q("ngBase");if(b)b.onchange=()=>{S.ngBase=b.checked;sv()};
+  const g=q("ngG");if(g)g.onchange=()=>{S.ngG=g.checked;sv()};
+  Object.keys(CATN).forEach(c=>{const e=q("ngc_"+c);if(e)e.onchange=()=>{S.ngCat=S.ngCat||{};S.ngCat[c]=e.checked;sv()}});
+  ["t","rm","ap","md","bd"].forEach(k=>{const e=q("ngk_"+k);if(e)e.onchange=()=>{S.ngK=S.ngK||{};S.ngK[k]=e.checked;sv()}});
+  const gc=q("gcOn");if(gc)gc.onchange=()=>{S.gcal=gc.checked;saveS();
+    if(gc.checked&&NATIVE){let ok=false;try{ok=AppBridge.calOk()}catch(e){}
+      if(!ok){try{AppBridge.askCal()}catch(e){}toast(tx("اجازهٔ تقویم را بدهید، سپس به برنامه برگردید","Allow calendar access, then return"))}else{GC.at=0;gcLoad(true)}}
+    else if(gc.checked)toast(tx("این قابلیت فقط در برنامهٔ اندروید کار می‌کند","Android app only"));
+    syncNative();setTimeout(()=>renderView(),700)};
+}
+/* --- calendar standard check + online sync --- */
+function hcalHtml(){
+  const bh=parts(fH,addDays(dayUTC(...ymd(localNow(loc()))),0));
+  return `<section class="card"><h2>🗓️ ${esc(tx("تاریخ‌ها و استاندارد جهانی","Dates & world standard"))}</h2>
+   <p class="muted">${esc(tx("میلادی: استاندارد گرگوری (ISO 8601). شمسی: تقویم جلالی ایران/افغانستان. قمری: ام‌القری (مرجع جهانی)، یا حسابی.","Gregorian: ISO 8601. Solar Hijri: Jalali. Hijri: Umm al-Qura (world reference) or tabular."))}</p>
+   <label class="f">${esc(tx("روش هجری قمری","Hijri method"))}<select id="hcM"><option value="uq" ${S.hMethod!=="civil"?"selected":""}>${esc(tx("ام‌القری (پیش‌فرض)","Umm al-Qura (default)"))}</option><option value="civil" ${S.hMethod==="civil"?"selected":""}>${esc(tx("حسابی (جدولی)","Tabular (civil)"))}</option></select></label>
+   <p class="muted" id="hcSt">${esc(tx("وضعیت موتور تاریخ: ","Date engine: ")+(FB.p||FB.h?tx("حالت پشتیبان فعال (دستگاه از تقویم‌ها پشتیبانی کامل نمی‌کند)","fallback active"):tx("استاندارد دستگاه ✓","device standard ✓")))}</p>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="hcSync">🌐 ${esc(tx("تطبیق آنلاین قمری با مرجع","Sync Hijri online"))}</button><button class="btn alt" id="hcZero">↺ ${esc(tx("بازنشانی تعدیل","Reset offset"))}</button></div>
+   <p class="muted" id="hcOut"></p></section>`;
+}
+function hcalBind(root){
+  const q=id=>root.querySelector("#"+id);
+  q("hcM").onchange=e=>{S.hMethod=e.target.value;saveS();syncNative();renderView()};
+  q("hcZero").onclick=()=>{S.hijriOff=0;saveS();syncNative();renderView()};
+  q("hcSync").onclick=async()=>{
+    const o=q("hcOut");o.textContent="…";
+    try{
+      const L0=loc(),td=dayUTC(...ymd(localNow(L0))),[Y,M,D]=ymd(td);
+      const u="https://api.aladhan.com/v1/gToH/"+String(D).padStart(2,"0")+"-"+String(M).padStart(2,"0")+"-"+Y+"?calendarMethod=UAQ";
+      const txt=(NATIVE&&typeof httpText==="function")?await httpText(u):await (await fetch(u)).text();
+      const h=JSON.parse(txt).data.hijri,ref=[+h.year,+h.month.number,+h.day];
+      let base=(S.hMethod==="civil"||FB.h)?civilHijri(td):parts(fH,td);
+      const dd=(a,b)=>Math.round((Date.UTC(a[0],a[1]-1,a[2])-Date.UTC(b[0],b[1]-1,b[2]))/86400000);
+      // distance in days between ref and base using 30/29 approx is unsafe; search offset -2..2
+      let best=null;for(const k of [0,-1,1,-2,2]){const c=(S.hMethod==="civil"||FB.h)?civilHijri(addDays(td,k)):parts(fH,addDays(td,k));if(c[0]===ref[0]&&c[1]===ref[1]&&c[2]===ref[2]){best=k;break}}
+      if(best===null){o.textContent=tx("مرجع آنلاین: ","Online: ")+N(ref.join("/"))+tx(" — با روش فعلی تطابق نداشت؛ تعدیل دستی در تنظیمات.","  — no match within ±2 days.");return}
+      S.hijriOff=best;saveS();syncNative();
+      o.textContent=tx("مرجع آنلاین: ","Online: ")+N(ref.join("/"))+" ✓ "+(best===0?tx("تاریخ شما درست است.","Your date matches."):tx("تعدیل خودکار: ","Auto offset: ")+N((best>0?"+":"")+best));
+      setTimeout(()=>renderView(),1500);
+    }catch(e){o.textContent=tx("اتصال برقرار نشد؛ اینترنت را بررسی کنید.","Could not reach the server.")}
+  };
+}
+/* --- visit / install / download statistics --- */
+const CNT_NS="taqvim-sunni-h5363",CNT_BASE="https://abacus.jasoncameron.dev/";
+function cntParts(){
+  const n=new Date(),y=n.getFullYear(),m=String(n.getMonth()+1).padStart(2,"0"),d=String(n.getDate()).padStart(2,"0");
+  const t=new Date(Date.UTC(y,n.getMonth(),n.getDate())),dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);
+  const w=Math.ceil(((t-new Date(Date.UTC(t.getUTCFullYear(),0,1)))/86400000+1)/7);
+  return {y,m,d,w:t.getUTCFullYear()+"-W"+String(w).padStart(2,"0")};
+}
+function cntKeys(){const p=cntParts();return {
+  vAll:"v-all",vY:"v-y-"+p.y,vM:"v-m-"+p.y+"-"+p.m,vW:"v-w-"+p.w,vD:"v-d-"+p.y+"-"+p.m+"-"+p.d,
+  uD:"u-d-"+p.y+"-"+p.m+"-"+p.d,uM:"u-m-"+p.y+"-"+p.m,uY:"u-y-"+p.y,inst:"inst"}}
+async function cntCall(kind,key){
+  try{const u=CNT_BASE+kind+"/"+CNT_NS+"/"+key;
+    const txt=(NATIVE&&typeof httpText==="function")?await httpText(u):await (await fetch(u)).text();
+    const j=JSON.parse(txt);if(typeof j.value==="number")return j.value;return /not found/i.test(String(j.error||""))?0:null}catch(e){return null}
+}
+async function trackVisit(){
+  try{
+    if(sessionStorage.getItem("sc_vis"))return;sessionStorage.setItem("sc_vis","1");
+    const k=cntKeys(),p=cntParts();
+    if(!localStorage.getItem("sc_inst")){localStorage.setItem("sc_inst","1");await cntCall("hit",k.inst)}
+    for(const x of [k.vAll,k.vY,k.vM,k.vW,k.vD])await cntCall("hit",x);
+    const day=p.y+"-"+p.m+"-"+p.d,mon=p.y+"-"+p.m;
+    if(localStorage.getItem("sc_ud")!==day){localStorage.setItem("sc_ud",day);await cntCall("hit",k.uD)}
+    if(localStorage.getItem("sc_um")!==mon){localStorage.setItem("sc_um",mon);await cntCall("hit",k.uM)}
+    if(localStorage.getItem("sc_uy")!==String(p.y)){localStorage.setItem("sc_uy",String(p.y));await cntCall("hit",k.uY)}
+  }catch(e){}
+}
+async function ghDownloads(){
+  try{const u="https://api.github.com/repos/hashem5363/Taqvim-ahle-sonaat/releases?per_page=30";
+    const txt=(NATIVE&&typeof httpText==="function")?await httpText(u):await (await fetch(u)).text();
+    const j=JSON.parse(txt);let sum=0,last=0;
+    j.forEach((r,i)=>{let s=0;(r.assets||[]).forEach(a=>{if(/\.apk$/i.test(a.name))s+=a.download_count||0});sum+=s;if(i===0)last=s});
+    return {sum,last,n:j.length}}catch(e){return null}
+}
+function statsHtml(){return `<section class="card" id="statsCard"><h2>📊 ${esc(tx("آمار آنلاین برنامه","Online statistics"))}</h2><div id="statsBody"><p class="muted">…</p></div>
+ <button class="btn alt sm" id="stRef" type="button">🔄 ${esc(tx("تازه‌سازی","Refresh"))}</button>
+ <p class="muted">${esc(tx("آمار از همهٔ گوشی‌هایی که برنامه را باز می‌کنند جمع می‌شود. فقط یک شمارنده افزوده می‌شود و هیچ اطلاعات شخصی ارسال نمی‌شود. نصب‌های قبل از نسخهٔ ۴٫۵ و بازدیدهای بدون اینترنت شمرده نمی‌شوند؛ پاک‌کردن اطلاعات برنامه ممکن است یک نصب را دوباره بشمارد.","Counted from every phone that opens the app. Only counters are incremented; no personal data is sent. Installs before v4.5 and offline opens are not counted; clearing app data may count an install again."))}</p></section>`}
+async function statsLoad(root){
+  const body=root.querySelector("#statsBody");if(!body)return;
+  await trackVisit();
+  const k=cntKeys();
+  const ks=["vD","vW","vM","vY","vAll","uD","uM","uY","inst"];
+  const res={};await Promise.all(ks.map(async x=>{res[x]=await cntCall("get",k[x])}));
+  const gh=await ghDownloads();
+  const f=v=>v==null?"—":N(String(v));
+  const row=(a,b)=>`<div class="adrow" style="display:flex;justify-content:space-between"><span>${esc(a)}</span><b>${b}</b></div>`;
+  const cur=document.getElementById("statsBody");if(!cur)return;
+  cur.innerHTML=`<h3 style="margin:4px 0">👁️ ${esc(tx("بازدید (دفعات باز کردن)","Visits (app opens)"))}</h3>
+   ${row(tx("امروز","Today"),f(res.vD))}${row(tx("این هفته","This week"),f(res.vW))}${row(tx("این ماه","This month"),f(res.vM))}${row(tx("امسال","This year"),f(res.vY))}${row(tx("کل","Total"),f(res.vAll))}
+   <h3 style="margin:8px 0 4px">📱 ${esc(tx("دستگاه‌های فعال","Active devices"))}</h3>
+   ${row(tx("امروز","Today"),f(res.uD))}${row(tx("این ماه","This month"),f(res.uM))}${row(tx("امسال","This year"),f(res.uY))}
+   <h3 style="margin:8px 0 4px">⬇️ ${esc(tx("نصب و دانلود","Installs & downloads"))}</h3>
+   ${row(tx("نصب‌های ثبت‌شده","Registered installs"),f(res.inst))}${row(tx("دانلود APK از گیت‌هاب (کل)","APK downloads (GitHub, total)"),gh?f(gh.sum):"—")}${row(tx("دانلود آخرین نسخه","Latest release downloads"),gh?f(gh.last):"—")}`;
+  const r=root.querySelector("#stRef");if(r)r.onclick=()=>statsLoad(root);
+}
+/* --- about: story & timeline --- */
+function storyHtml(){
+  const T=[
+   ["۵ آذر ۱۴۰۵ · ۲۶ نوامبر ۲۰۲۶","Nov 26, 2026",tx("شروع پروژه: تقویم و اعمال روزانهٔ اهل‌سنت با تقویم شمسی، قمری و میلادی، اوقات نماز و قبله.","Project start: Sunni calendar with solar, hijri and gregorian dates, prayer times and qibla.")],
+   ["آذر ۱۴۰۵","Dec 2026",tx("نسخه‌های ۱ تا ۳: اذان آفلاین و صفحهٔ قفل، قرآن و قاریان، اذکار، ۹۲ زبان، ضبط صدا، زکات، یادداشت و کارها، مناسبت‌ها، آب‌وهوا.","v1–v3: offline adhan, lock-screen adhan, Quran and reciters, adhkar, 92 languages, recorder, zakat, notes & tasks, occasions, weather.")],
+   ["۱۸ آذر · ۹ دسامبر","Dec 9",tx("نسخهٔ ۴٫۰: چت ناشناس، استودیوی عکس، آموزش، سرگرمی و داستان‌ها، تم‌ها.","v4.0: anonymous chat, photo studio, education, fun & stories, themes.")],
+   ["۱۹ آذر · ۱۰ دسامبر","Dec 10",tx("نسخه‌های ۴٫۱ و ۴٫۲: صفحهٔ اذان بومی، ماشین‌حساب سامسونگ‌گونه، قرآن دری ۳۰ جزء، آیه‌به‌آیه، ویرایشگر فیلم.","v4.1–4.2: native adhan screen, Samsung-style calculator, Dari Quran in 30 parts, verse-by-verse, video editor.")],
+   ["۲۰ آذر · ۱۱ دسامبر","Dec 11",tx("نسخه‌های ۴٫۳ و ۴٫۴: دعای بعد از اذان با صدای خودتان، پخش زنده و رادیو اسلامی، جستجوی مناسبت‌ها، تنظیمات پیشرفته، «بسم الله».","v4.3–4.4: your own post-adhan dua audio, live Islamic streams and radio, occasion search, advanced settings, Bismillah.")],
+   ["۲۰ آذر · ۱۱ دسامبر","Dec 11",tx("نسخهٔ ۴٫۵: گروه‌های اطلاعیه، Google Calendar، تطبیق تاریخ‌ها، آمار آنلاین.","v4.5: notification groups, Google Calendar, date sync, online statistics.")],
+   ["۲۱ آذر · ۱۲ دسامبر","Dec 12",tx("نسخهٔ ۴٫۶: بخش گروه‌ها و کانال‌های تلگرام و واتساپ، انجمن پرسش و پاسخ، دانلود نسخه‌ها.","v4.6: Telegram & WhatsApp groups/channels, Q&A forum, version downloads.")]];
+  return `<section class="card"><h2>📖 ${esc(tx("دربارهٔ برنامه و ساخت آن","About the app & how it was built"))}</h2>
+   <p>${esc(tx("«تقویم و اعمال روزانه اهل‌سنت» یک برنامهٔ رایگان و بدون تبلیغ برای مسلمانان اهل‌سنت است: تقویم سه‌گانه، اوقات دقیق نماز و قبله، اذان (حتی آفلاین و با صفحهٔ قفل)، قرآن با قاریان و ترجمه‌ها، اذکار و ادعیه، آموزش، یادداشت و یادآوری، ابزارهای کاربردی و پخش زنده اسلامی.","A free, ad-free app for Sunni Muslims: triple calendar, accurate prayer times and qibla, adhan (offline and on the lock screen), Quran with reciters and translations, adhkar and duas, education, notes and reminders, handy tools and live Islamic streams."))}</p>
+   <p>${esc(tx("این برنامه با ایده، پیگیری و تلاش شبانه‌روزی «هاشم محمدی» و با همکاری هوش مصنوعی Claude (ساختهٔ Anthropic) برای کدنویسی، آزمایش و بهبود ساخته شد. نظرات و گزارش خطای شما مسیر بهتر شدن آن را می‌سازد.","Built from the idea, persistence and daily effort of Hashem Mohammadi, together with the AI Claude (by Anthropic) for coding, testing and polishing. Your feedback shapes what comes next."))}</p>
+   <h3 style="margin:10px 0 4px">🕰️ ${esc(tx("تاریخچهٔ نسخه‌ها","Version history"))} — ${esc(tx("نسخهٔ فعلی","current"))} ${N(APP_VER)}</h3>
+   ${T.map(r=>`<div class="adrow"><b>${esc(S.lang==="en"?r[1]:r[0])}</b><small>${esc(r[2])}</small></div>`).join("")}
+   <p class="muted">${esc(tx("محتوای دینی (احکام، داستان‌ها، ترجمه‌ها) را پیش از انتشار عمومی یک عالم باید بازبینی کند.","Religious content (rulings, stories, translations) should be reviewed by a scholar before public release."))}</p></section>`;
+}
+const _vAb0=vAbout;
+vAbout=function(v){_vAb0(v);const w=document.createElement("div");w.innerHTML=storyHtml()+statsHtml();v.appendChild(w);statsLoad(w)};
+(function(){const o=vSettings;vSettings=function(v){o(v);const w=document.createElement("div");w.innerHTML=ngHtml()+hcalHtml();
+  const adv=v.querySelector("#advSet");const holder=adv?adv.parentNode:null;
+  v.insertBefore(w,holder&&holder.nextSibling?holder.nextSibling.nextSibling||holder.nextSibling:v.firstChild);ngBind(w);hcalBind(w)}})();
+setTimeout(()=>{try{gcLoad(true)}catch(e){}trackVisit()},1500);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){try{GC.at=0;gcLoad(true);syncNative()}catch(e){}}});
+
+/* ===== v4.6: community — Telegram / WhatsApp / forum / updates ===== */
+Object.assign(TLBL,{t_comm:tx("گروه‌ها، انجمن و دانلود","Community & downloads")});
+TOOLS.unshift(["t_comm","👥","t_comm"]);
+const COMM_REPO="https://github.com/hashem5363/Taqvim-ahle-sonaat";
+const COMM_APK=COMM_REPO+"/releases/latest/download/TaqvimAhlSunnat.apk";
+const COMM_DEF=[
+ {id:"tg1",k:"tg",t:tx("تلگرام — لینک ۱","Telegram — link 1"),u:"https://t.me/+AUJdt28UmOY2ZjVk"},
+ {id:"tg2",k:"tg",t:tx("تلگرام — لینک ۲","Telegram — link 2"),u:"https://t.me/masuomeh_mohammadi_af"},
+ {id:"tg3",k:"tg",t:tx("تلگرام — لینک ۳","Telegram — link 3"),u:"https://t.me/+1hUakVtyEolkZTc0"},
+ {id:"tg4",k:"tg",t:tx("تلگرام — لینک ۴","Telegram — link 4"),u:"https://t.me/+3MVhIXVdp1sxMDhk"},
+ {id:"wc1",k:"wc",t:tx("کانال واتساپ ۱","WhatsApp channel 1"),u:"https://whatsapp.com/channel/0029VbAp8KUBlHpfNapmMG1z"},
+ {id:"wc2",k:"wc",t:tx("کانال واتساپ ۲","WhatsApp channel 2"),u:"https://whatsapp.com/channel/0029Vb7Xmaf6WaKttlPee00k"},
+ {id:"wg1",k:"wg",t:tx("گروه واتساپ","WhatsApp group"),u:"https://chat.whatsapp.com/8RlUduLYANLHTZ8hm0QZPO?s=cl&p=a&iam=2"}];
+const COMM_KIND={tg:["✈️",tx("تلگرام (گروه و کانال)","Telegram (groups & channels)")],wc:["📢",tx("کانال‌های واتساپ","WhatsApp channels")],wg:["👥",tx("گروه‌های واتساپ","WhatsApp groups")],other:["🔗",tx("پیوندهای دیگر","Other links")]};
+let COMM_REL=null;
+function commList(){
+  let L=COMM_DEF.slice();const c=(typeof CH!=="undefined"&&CH.cfg)||{};
+  try{const hide=c.hideLinks||[];L=L.filter(x=>!hide.includes(x.id));
+    (c.links||[]).forEach(x=>{if(!x||!/^https:\/\//.test(x.u||""))return;const i=L.findIndex(y=>y.id===x.id);const n={id:x.id||("x"+L.length),k:x.k||"other",t:x.t||x.u,u:x.u};if(i>=0)L[i]=n;else L.push(n)})}catch(e){}
+  return L;
+}
+async function commReleases(){
+  try{const u="https://api.github.com/repos/hashem5363/Taqvim-ahle-sonaat/releases?per_page=8";
+    const txt=(NATIVE&&typeof httpText==="function")?await httpText(u):await (await fetch(u)).text();
+    COMM_REL=JSON.parse(txt).map(r=>({n:r.name||r.tag_name,d:(r.published_at||"").slice(0,10),a:(r.assets||[]).filter(a=>/\.apk$/i.test(a.name)).map(a=>({u:a.browser_download_url,c:a.download_count||0}))[0]||null,p:r.html_url}))}catch(e){COMM_REL=[]}
+}
+function vComm(v){
+  if(typeof CH!=="undefined"&&!CH.cfg&&typeof chatCfg==="function")chatCfg().then(()=>{if(S.tab==="t_comm")renderView()});
+  const L=commList(),groups=["tg","wc","wg","other"].map(k=>[k,L.filter(x=>x.k===k)]).filter(g=>g[1].length);
+  const inv=tx("برنامهٔ «تقویم و اعمال روزانه اهل‌سنت» — دانلود: ","Sunni Calendar & Daily Deeds app — download: ")+COMM_APK;
+  sub(v,"👥 "+esc(TLBL.t_comm),`
+   ${groups.map(([k,a])=>`<h3 style="margin:8px 0 6px">${COMM_KIND[k][0]} ${esc(COMM_KIND[k][1])}</h3>${a.map(x=>`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(x.t)}</span><span class="row" style="gap:6px"><button class="btn sm" data-cu="${esc(x.u)}">${esc(tx("ورود","Join"))}</button><button class="btn sm alt" data-cs="${esc(x.u)}">⤴</button></span></div>`).join("")}`).join("")}
+   <p class="muted">${esc(tx("پیوندها با برنامهٔ تلگرام یا واتساپ باز می‌شوند. ورود به هر گروه با اجازهٔ مدیر آن گروه است.","Links open in Telegram or WhatsApp. Joining a group is approved by its admin."))}</p>
+   <h3 style="margin:12px 0 6px">❓ ${esc(tx("انجمن پرسش و پاسخ","Q&A forum"))}</h3>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="cmQa">💬 ${esc(tx("ورود به انجمن (پرسش و پاسخ دینی)","Open forum (religious Q&A)"))}</button><button class="btn alt" id="cmChat">🌍 ${esc(tx("همهٔ اتاق‌های چت","All chat rooms"))}</button></div>
+   <h3 style="margin:12px 0 6px">⬇️ ${esc(tx("دانلود برنامه و نسخه‌ها","Downloads & versions"))}</h3>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="cmApk">⬇️ ${esc(tx("دانلود آخرین نسخه (APK)","Download latest APK"))}</button><button class="btn alt" id="cmShare">📤 ${esc(tx("دعوت دوستان","Invite friends"))}</button></div>
+   <div id="cmRel">${COMM_REL==null?`<p class="muted">…</p>`:COMM_REL.length?COMM_REL.map(r=>`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>${esc(r.n)}</b><br><small>${esc(r.d)}${r.a?" · ⬇ "+N(r.a.c):""}</small></span>${r.a?`<button class="btn sm" data-cu="${esc(r.a.u)}">APK</button>`:`<button class="btn sm alt" data-cu="${esc(r.p)}">↗</button>`}</div>`).join(""):`<p class="muted">${esc(tx("فهرست نسخه‌ها بارگذاری نشد؛ اینترنت را بررسی کنید.","Could not load versions."))}</p>`}</div>`);
+  $("tBack").onclick=()=>go("tools");
+  v.querySelectorAll("[data-cu]").forEach(b=>b.onclick=()=>openUrl(b.dataset.cu));
+  v.querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>shareText(b.dataset.cs));
+  $("cmQa").onclick=()=>{CH.room="qa";go("t_chat")};
+  $("cmChat").onclick=()=>go("t_chat");
+  $("cmApk").onclick=()=>openUrl(COMM_APK);
+  $("cmShare").onclick=()=>shareText(inv);
+  if(COMM_REL==null)commReleases().then(()=>{if(S.tab==="t_comm")renderView()});
+}
 
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
