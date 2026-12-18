@@ -1351,13 +1351,13 @@ const TABS=[["home",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],["
  ["qibla",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6z"/>'],["adhkar",'<circle cx="12" cy="5" r="1.6"/><circle cx="17.5" cy="8" r="1.6"/><circle cx="19" cy="14" r="1.6"/><circle cx="15.5" cy="19" r="1.6"/><circle cx="8.5" cy="19" r="1.6"/><circle cx="5" cy="14" r="1.6"/><circle cx="6.5" cy="8" r="1.6"/>'],
  ["tasks",'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'],["quran",'<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/>'],["fun",'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'],["tools",'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>']];
 function renderTabs(){
-  $("tabs").innerHTML=TABS.map(([k,ic])=>`<button data-tab="${k}" ${S.tab===k||(k==="tools"&&(S.tab.startsWith("t_")||S.tab==="news"))?'aria-current="page"':""}>${svg(ic)}<span>${esc(t(k))}</span></button>`).join("");
+  $("tabs").innerHTML=TABS.map(([k,ic])=>`<button data-tab="${k}" ${S.tab===k||(k==="tools"&&(S.tab.startsWith("t_")||S.tab==="news"))?'aria-current="page"':""}>${svg(ic)}<span>${esc(k==="ramadan"?tx("رمضان","Ramadan"):t(k))}</span></button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 }
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_comm:vComm,t_aifree:vAI,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -1611,7 +1611,7 @@ function vSettings(v){
     <p class="muted">${esc(t("bgNote"))}</p>
     <h3>${esc(t("nOpts"))}</h3>${[["nNext","nNext"],["nCard","nCard"],["nTimes","nTimes"],["nEv","nEv"],["nWx","nWx"],["nDay","nDay"]].map(([k,l])=>`<label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-no="${k}" ${S[k]!==false?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t(l))}</label>`).join("")}
     <h3>${esc(t("nColor"))}</h3><div class="row" style="gap:8px">${NCOLORS.map(c=>`<button class="csw" data-nc="${c}" aria-pressed="${(S.nColor||NCOLORS[0])===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
-    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><label class="row" style="gap:8px"><input type="checkbox" id="sBatSw" style="width:20px;height:20px;accent-color:var(--green)"> 🔋 ${esc(t("battery"))}</label><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button><button class="btn sm alt" id="sFs2">🔒 ${esc(tx("نمایش روی صفحهٔ قفل","Show on lock screen"))}</button></div>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><label class="row" style="gap:8px"><input type="checkbox" id="sBatSw" style="width:20px;height:20px;accent-color:var(--green)"> 🔋 ${esc(tx("بدون محدودیت باتری","Unrestricted battery"))}</label><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button><button class="btn sm alt" id="sFs2">🔒 ${esc(tx("نمایش روی صفحهٔ قفل","Show on lock screen"))}</button></div>
     <p class="muted">${esc(t("widgetNote"))}</p>`:`<p class="muted">${esc(t("nativeOnly"))}</p>`}
    </section>
    <section class="card"><h2>${esc(t("fontT"))}</h2><div class="fontpick">${FONTS.map(([f,l])=>`<button data-font="${esc(f)}" aria-pressed="${(S.font||"Vazirmatn")===f}" style="font-family:'${f}',Vazirmatn">${esc(l)} — بسم الله</button>`).join("")}</div>
@@ -1633,7 +1633,7 @@ function vSettings(v){
     try{const ok=x=>x?"✅":"❌";$("permSt").innerHTML=`${ok(AppBridge.notifOk())} اجازهٔ اعلان<br>${ok(AppBridge.canExact())} هشدار دقیق<br>${ok(AppBridge.fullScreenOk())} نمایش اذان روی صفحهٔ قفل<br>${ok(AppBridge.batteryOk())} خاموش بودن بهینه‌سازی باتری (برای اذان لازم است)`}catch(e){}
     v.querySelectorAll("[data-no]").forEach(c=>c.onchange=()=>{S[c.dataset.no]=c.checked;saveS();syncNative()});
     v.querySelectorAll("[data-nc]").forEach(b=>b.onclick=()=>{S.nColor=b.dataset.nc;saveS();syncNative();renderView()});
-    try{$("sBatSw").checked=AppBridge.batteryOk();$("sBatSw").onchange=()=>{try{AppBridge.openBatterySettings()}catch(e){}}}catch(e){}
+    try{$("sBatSw").checked=AppBridge.batteryOk();$("sBatSw").onchange=()=>{const w=$("sBatSw");w.checked=AppBridge.batteryOk();try{AppBridge.openBatterySettings()}catch(e){}}}catch(e){}
     $("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};if($("sFs2"))$("sFs2").onclick=()=>{try{AppBridge.openFullScreenSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
   $("sLang").onchange=e=>{const c=e.target.value;if(UIL.some(x=>x[0]===c)){S.lang="en";S.ui=c;loadDyn(c)}else{S.lang=c;S.ui=null}after()};
   $("sCountry").onchange=e=>{const c=COUNTRIES.find(x=>x[0]===e.target.value);S.city=c[0]+"-0";S.method=c[4];S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
@@ -1744,7 +1744,7 @@ function syncNative(){
       for(const i of [0,2,3,4,5]){const ms=at(tt[i]);if(ms<=nowMs)continue;al.push({t:ms,k:"p",pi:i,n:L().p[i],u:ADHAN_URLS[i]||"",a:!!S.adhan[i],st:t("nextPrayer")+": "+L().p[i]+" "+hm(tt[i]),sd})}
       if(d0>nowMs)al.push({t:d0+5000,k:"tick",n:"",a:false});
       for(const a of (S.alarms||[])){if(!a.on)continue;const any=a.days&&a.days.some(Boolean);if(any&&!a.days[wi])continue;
-        const m=a.fajr?tt[0]-(+a.before||0):a.h*60+a.m;const ms=at(m);if(ms<=nowMs)continue;
+        if(a.ram&&hijri(dt)[1]!==9)continue;const m=a.mag?tt[4]-(+a.before||0):a.fajr?tt[0]-(+a.before||0):a.h*60+a.m;const ms=at(m);if(ms<=nowMs)continue;
         al.push({t:ms,k:"alarm",n:"⏰ "+(a.label||t("alarmT")),u:a.snd==="adhan"?(ADHAN_URLS[0]||""):"",a:true})}
       for(const x of itemsOn(dt).map(o=>o.x)){if(!x.tm||x.d||!x.rem||!["t","rm","ap","md","bd"].includes(x.k||"t")||(S.ngK||{})[x.k||"t"]===false)continue;const [h,m]=x.tm.split(":").map(Number);const ms=at(h*60+m);if(ms>nowMs)al.push({t:ms,k:"task",n:((TKIND.find(a=>a[0]===(x.k||"t"))||[])[1]||"")+" "+x.s,a:false})}
       const cb=S.calBase,others=["solar","hijri","greg"].filter(c=>c!==cb),ev=evForNotif(dt);
@@ -1765,8 +1765,8 @@ function vAlarm(v){
    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn" id="alAdd">＋ ${esc(t("alAdd"))}</button><button class="btn alt" id="alFajr">🌅 ${esc(t("alFajr"))}</button></div>
    ${A.length?A.map((a,i)=>`<div class="alrm ${a.on?"":"off"}">
      <div class="row" style="justify-content:space-between"><label class="row" style="gap:8px"><input type="checkbox" data-aon="${i}" ${a.on?"checked":""} style="width:22px;height:22px;accent-color:var(--green)">
-      <b style="font-size:26px">${a.fajr?hm(tt[0]-(+a.before||0)):N(String(a.h).padStart(2,"0")+":"+String(a.m).padStart(2,"0"))}</b></label><button class="x" data-adel="${i}" aria-label="delete">×</button></div>
-     ${a.fajr?`<label class="f">${esc(t("alBefore"))}<select data-abf="${i}">${[0,10,15,20,30,45,60,90].map(m=>`<option value="${m}" ${+a.before===m?"selected":""}>${N(m)} ${esc(t("minW"))}</option>`).join("")}</select></label>`:`<input type="time" data-atm="${i}" value="${String(a.h).padStart(2,"0")}:${String(a.m).padStart(2,"0")}">`}
+      <b style="font-size:26px">${a.mag?hm(tt[4]-(+a.before||0)):a.fajr?hm(tt[0]-(+a.before||0)):N(String(a.h).padStart(2,"0")+":"+String(a.m).padStart(2,"0"))}</b></label><button class="x" data-adel="${i}" aria-label="delete">×</button></div>
+     ${(a.fajr||a.mag)?`<label class="f">${esc(t("alBefore"))}<select data-abf="${i}">${[0,10,15,20,30,45,60,90].map(m=>`<option value="${m}" ${+a.before===m?"selected":""}>${N(m)} ${esc(t("minW"))}</option>`).join("")}</select></label>`:`<input type="time" data-atm="${i}" value="${String(a.h).padStart(2,"0")}:${String(a.m).padStart(2,"0")}">`}
      <div class="wdsel">${L().wd.map((w,j)=>`<button data-awd="${i}-${j}" aria-pressed="${!!(a.days&&a.days[j])}" style="--c:${WDC[j]}">${esc(w.slice(0,S.lang==="en"?2:1))}</button>`).join("")}</div>
      <div class="row" style="gap:8px;flex-wrap:wrap"><input data-alb="${i}" value="${esc(a.label||"")}" placeholder="${esc(t("alLabel"))}" maxlength="40" style="flex:1">
       <select data-asn="${i}"><option value="alarm" ${a.snd!=="adhan"?"selected":""}>🔔 ${esc(t("alTone"))}</option><option value="adhan" ${a.snd==="adhan"?"selected":""}>🕌 ${esc(t("alAdhan"))}</option></select></div>
@@ -3277,7 +3277,7 @@ function bindSkin(v){v.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{S
 /* ===== v4.1 global stop button ===== */
 function showStop(on){let b=$("stopFab");if(!b){b=document.createElement("button");b.id="stopFab";b.className="btn";b.style.cssText="position:fixed;bottom:84px;inset-inline-end:14px;z-index:60;box-shadow:0 4px 14px #0006;border-radius:24px;padding:10px 16px";b.onclick=stopAll;document.body.appendChild(b)}
  b.textContent="■ "+tx("توقف پخش","Stop");b.hidden=!on}
-function stopAll(){try{duaAud&&duaAud.pause()}catch(e){}try{dariAud&&dariAud.pause();dariCur=-1}catch(e){}try{ayAudio&&ayAudio.pause()}catch(e){}try{radioAudio&&radioAudio.pause()}catch(e){}try{window.__qa&&window.__qa.pause()}catch(e){}
+function stopAll(){try{duaAud&&duaAud.pause()}catch(e){}try{dariAud&&dariAud.pause();dariCur=-1}catch(e){}try{ayAudio&&ayAudio.pause()}catch(e){}try{radioAudio&&radioAudio.pause()}catch(e){}try{window.__qa&&window.__qa.pause()}catch(e){}try{window.__rmq&&window.__rmq.pause()}catch(e){}
  try{speechSynthesis.cancel()}catch(e){}clearTimeout(asmaTm);clearTimeout(window.__spT);if(NATIVE)try{AppBridge.stopSpeak()}catch(e){}try{qStop()}catch(e){}ayKey="";showStop(false);document.querySelectorAll(".names>div.cur").forEach(d=>d.classList.remove("cur"))}
 /* ===== v4.1 Rabbana + Hadith of the day ===== */
 let dyH=null;
@@ -3572,7 +3572,7 @@ function advHtml(){
   const P=permState(),d=(k,def)=>S[k]===undefined?def:!!S[k];
   return `<section class="card" id="advSet"><h2>🛡️ ${esc(tx("مدیریت دسترسی‌ها","Permissions"))}</h2>
    ${swRow("pGps",tx("دسترسی به موقعیت (GPS)","Location (GPS)"),tx("برای تعیین دقیق اوقات نماز و قبله","For exact prayer times and qibla"),!!S.gpsAsked)}
-   ${swRow("pBat",tx("بهینه‌سازی باتری (خاموش = بهتر)","Battery optimization (off = better)"),tx("برای اذان دقیق، بهینه‌سازی باتری باید خاموش باشد","Turn off so adhan is never delayed"),P.batt)}
+   ${swRow("pBat",tx("بدون محدودیت باتری (روشن = بهتر)","Unrestricted battery (on = better)"),tx("برای اذان دقیق روشن باشد؛ با زدن کلید، صفحهٔ تنظیمات باتری باز می‌شود و پس از برگشت وضعیت واقعی نشان داده می‌شود","Keep on so adhan is never delayed; tap opens battery settings and the real state shows when you return"),P.batt)}
    ${swRow("pOver",tx("نمایش روی سایر برنامه‌ها","Appear on top"),tx("نمایش صفحهٔ اذان روی برنامه‌های دیگر","Show the adhan screen over other apps"),P.over)}
    ${swRow("pNot",tx("نمایش اعلان‌ها","Show notifications"),tx("اعلان اذان، دعا و تاریخ","Adhan, dua and date notifications"),P.notif)}
    ${swRow("pAl",tx("هشدارها و یادآورها","Alarms & reminders"),tx("زمان‌بندی دقیق اذان و آلارم","Exact adhan and alarm timing"),P.exact)}
@@ -3598,7 +3598,7 @@ function advBind(root){
   const tog=(id,key,after)=>{const e=q(id);if(e)e.onchange=()=>{S[key]=e.checked;saveS();syncNative();after&&after()}};
   tog("nSt","statusBar");tog("nNx","nNext");tog("nTm","nTimes");tog("nEv2","nEv");tog("nWx2","nWx");
   tog("aBg","bgAdhan");tog("aSil","silentOk");tog("aKeep","keepOn");tog("aClose","autoClose");tog("aFade","fade");tog("aDua","duaOn");tog("aLock","duaLock");tog("aBis","bism");
-  const op=(id,fn)=>{const e=q(id);if(e)e.onchange=()=>{try{NATIVE&&AppBridge[fn]()}catch(x){};setTimeout(()=>renderView(),600)}};
+  const op=(id,fn)=>{const e=q(id);if(e)e.onchange=()=>{const was=e.checked;e.checked=!was;try{NATIVE?AppBridge[fn]():toast(tx("فقط در برنامهٔ اندروید","Android app only"))}catch(x){}}};
   op("pBat","openBatterySettings");op("pOver","openOverlaySettings");op("pNot","openAppNotifSettings");op("pAl","openExactSettings");
   const g=q("pGps");if(g)g.onchange=()=>{try{navigator.geolocation.getCurrentPosition(()=>{S.gpsAsked=true;saveS();renderView()},()=>toast(tx("اجازهٔ موقعیت داده نشد","Location denied")))}catch(e){}};
 }
@@ -3610,7 +3610,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="4.7";
+const APP_VER="5.1";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -3762,7 +3762,8 @@ function storyHtml(){
    ["۲۰ آذر · ۱۱ دسامبر","Dec 11",tx("نسخه‌های ۴٫۳ و ۴٫۴: دعای بعد از اذان با صدای خودتان، پخش زنده و رادیو اسلامی، جستجوی مناسبت‌ها، تنظیمات پیشرفته، «بسم الله».","v4.3–4.4: your own post-adhan dua audio, live Islamic streams and radio, occasion search, advanced settings, Bismillah.")],
    ["۲۰ آذر · ۱۱ دسامبر","Dec 11",tx("نسخهٔ ۴٫۵: گروه‌های اطلاعیه، Google Calendar، تطبیق تاریخ‌ها، آمار آنلاین.","v4.5: notification groups, Google Calendar, date sync, online statistics.")],
    ["۲۱ آذر · ۱۲ دسامبر","Dec 12",tx("نسخهٔ ۴٫۶: بخش گروه‌ها و کانال‌های تلگرام و واتساپ، انجمن پرسش و پاسخ، دانلود نسخه‌ها.","v4.6: Telegram & WhatsApp groups/channels, Q&A forum, version downloads.")],
-   ["۲۶ آذر · ۱۷ دسامبر","Dec 17",tx("نسخهٔ ۴٫۷: هوش مصنوعی رایگان، فاصلهٔ دعا بعد از اذان، مجوز آلارم روی قفل‌صفحه، ۲۶ داستان تازه (از جمله از کتاب‌های اهل سنت)، حدود ۸۰ مناسبت تازه.","v4.7: free AI tools, dua delay after adhan, lock-screen alarm permission, 26 new stories (incl. from Sunni books), about 80 new occasions.")]];
+   ["۲۶ آذر · ۱۷ دسامبر","Dec 17",tx("نسخهٔ ۴٫۷: هوش مصنوعی رایگان، فاصلهٔ دعا بعد از اذان، مجوز آلارم روی قفل‌صفحه، ۲۶ داستان تازه (از جمله از کتاب‌های اهل سنت)، حدود ۸۰ مناسبت تازه.","v4.7: free AI tools, dua delay after adhan, lock-screen alarm permission, 26 new stories (incl. from Sunni books), about 80 new occasions.")],
+   ["۲۶ آذر · ۱۷ دسامبر","Dec 17",tx("نسخهٔ ۴٫۸: تب «رمضان» با جدول اوقات، سحر و هشدار، احکام، فطره، حدیث و دعای روزانه.","v4.8: Ramadan tab with timetable, sahur alerts, rulings, fitr, daily hadith and duas.")]];
   return `<section class="card"><h2>📖 ${esc(tx("دربارهٔ برنامه و ساخت آن","About the app & how it was built"))}</h2>
    <p>${esc(tx("«تقویم و اعمال روزانه اهل‌سنت» یک برنامهٔ رایگان و بدون تبلیغ برای مسلمانان اهل‌سنت است: تقویم سه‌گانه، اوقات دقیق نماز و قبله، اذان (حتی آفلاین و با صفحهٔ قفل)، قرآن با قاریان و ترجمه‌ها، اذکار و ادعیه، آموزش، یادداشت و یادآوری، ابزارهای کاربردی و پخش زنده اسلامی.","A free, ad-free app for Sunni Muslims: triple calendar, accurate prayer times and qibla, adhan (offline and on the lock screen), Quran with reciters and translations, adhkar and duas, education, notes and reminders, handy tools and live Islamic streams."))}</p>
    <p>${esc(tx("این برنامه با ایده، پیگیری و تلاش شبانه‌روزی «هاشم محمدی» و با همکاری هوش مصنوعی Claude (ساختهٔ Anthropic) برای کدنویسی، آزمایش و بهبود ساخته شد. نظرات و گزارش خطای شما مسیر بهتر شدن آن را می‌سازد.","Built from the idea, persistence and daily effort of Hashem Mohammadi, together with the AI Claude (by Anthropic) for coding, testing and polishing. Your feedback shapes what comes next."))}</p>
@@ -3916,6 +3917,853 @@ function vAI(v){
     const d=root.querySelector("#aDelay");if(d)d.onchange=()=>{S.duaDelay=+d.value;saveS();syncNative()};
     const f=root.querySelector("#pFs");if(f)f.onchange=()=>{try{NATIVE&&AppBridge.openFullScreenSettings()}catch(x){}setTimeout(()=>renderView(),600)};};
 })();
+
+/* ===== v4.8: Ramadan tab ===== */
+(function(){const st=document.createElement("style");st.textContent=`
+.rmHead{background:linear-gradient(160deg,#0b3d2e,#145a43 60%,#0b3d2e);border:2px solid #d4af37;border-radius:18px;padding:16px 12px 12px;text-align:center;color:#f5e6a8;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.25);margin-bottom:10px}
+.rmHead:before{content:"☪";position:absolute;top:-18px;inset-inline-start:-6px;font-size:90px;color:rgba(212,175,55,.13)}
+.rmHead h2{margin:0 0 6px;color:#f5d36b;font-size:20px}
+.rmV{font-family:var(--f-q,'Amiri','Traditional Arabic',serif);font-size:27px;line-height:2.2;background:linear-gradient(180deg,#fff3b0,#e6b422 55%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.rmT{color:#fdf3c8;font-size:14px;line-height:1.9;margin-top:6px}
+.rmHead select{max-width:100%;margin-top:6px}
+.rmWrap{overflow-x:auto}
+table.rmTb{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
+.rmTb th{background:#d4af37;color:#2b1d00;padding:5px 1px;font-weight:700}
+.rmTb td{padding:5px 1px;border-bottom:1px solid var(--line)}
+.rmTb tr:nth-child(even) td{background:rgba(212,175,55,.09)}
+.rmTb tr.fri td{color:#c0392b;font-weight:700}
+.rmTb tr.today td{background:rgba(212,175,55,.4);font-weight:700}
+.rmTb td.mg{color:#0f7a55;font-weight:700}
+.rmFoot{margin-top:10px;padding:8px;border:1px dashed #d4af37;border-radius:10px;text-align:center;font-size:12px;line-height:1.9}
+.rmBox{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.rmAr{font-family:var(--f-q,'Amiri',serif);font-size:22px;line-height:2.1;text-align:center}
+`;document.head.appendChild(st)})();
+TABS.splice(6,0,["ramadan",'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 5l.6 1.4L19 7l-1.4.6L17 9l-.6-1.4L15 7l1.4-.6z"/>']);
+(function(){const st=document.createElement("style");st.textContent="nav.tabs .in{grid-template-columns:repeat(9,1fr)}nav.tabs button{font-size:9.5px}nav.tabs button svg{width:22px;height:22px}";document.head.appendChild(st)})();
+const RM_H=[
+["إِذَا جَاءَ رَمَضَانُ فُتِّحَتْ أَبْوَابُ الْجَنَّةِ، وَغُلِّقَتْ أَبْوَابُ النَّارِ، وَصُفِّدَتِ الشَّيَاطِينُ","چون رمضان فرا رسد، درهای بهشت گشوده و درهای دوزخ بسته می‌شود و شیطان‌ها به زنجیر کشیده می‌شوند.","When Ramadan comes, the gates of Paradise are opened, the gates of Hell are closed, and the devils are chained.","بخاری و مسلم"],
+["مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ","هر که رمضان را با ایمان و به امید پاداش روزه بگیرد، گناهان گذشته‌اش آمرزیده می‌شود.","Whoever fasts Ramadan out of faith and seeking reward, his previous sins are forgiven.","بخاری و مسلم"],
+["مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ","هر که در رمضان با ایمان و به امید پاداش شب‌زنده‌داری و نماز (قیام) کند، گناهان گذشته‌اش آمرزیده می‌شود.","Whoever stands in prayer in Ramadan out of faith and seeking reward, his previous sins are forgiven.","بخاری و مسلم"],
+["مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ","هر که شب قدر را با ایمان و به امید پاداش به عبادت بایستد، گناهان گذشته‌اش آمرزیده می‌شود.","Whoever stands in prayer on Laylat al-Qadr out of faith and seeking reward, his previous sins are forgiven.","بخاری و مسلم"],
+["الصِّيَامُ جُنَّةٌ، فَلَا يَرْفُثْ وَلَا يَجْهَلْ، وَإِنِ امْرُؤٌ قَاتَلَهُ أَوْ شَاتَمَهُ فَلْيَقُلْ: إِنِّي صَائِمٌ","روزه سپر است؛ پس روزه‌دار سخن زشت نگوید و نادانی نکند، و اگر کسی با او جنگید یا دشنامش داد، بگوید: من روزه‌دارم.","Fasting is a shield, so let him not speak obscenely or act foolishly; and if someone fights or insults him, let him say: I am fasting.","بخاری و مسلم"],
+["كُلُّ عَمَلِ ابْنِ آدَمَ لَهُ إِلَّا الصِّيَامَ، فَإِنَّهُ لِي وَأَنَا أَجْزِي بِهِ","هر کار فرزند آدم برای خود اوست جز روزه؛ آن برای من است و من خودم پاداشش را می‌دهم. (حدیث قدسی)","Every deed of the son of Adam is for himself except fasting; it is for Me and I reward it. (Hadith Qudsi)","بخاری و مسلم"],
+["لِلصَّائِمِ فَرْحَتَانِ: فَرْحَةٌ عِنْدَ فِطْرِهِ، وَفَرْحَةٌ عِنْدَ لِقَاءِ رَبِّهِ","روزه‌دار دو شادی دارد: شادی هنگام افطار و شادی هنگام دیدار پروردگارش.","The fasting person has two joys: one when he breaks his fast and one when he meets his Lord.","بخاری و مسلم"],
+["وَلَخُلُوفُ فَمِ الصَّائِمِ أَطْيَبُ عِنْدَ اللَّهِ مِنْ رِيحِ الْمِسْكِ","بوی دهان روزه‌دار نزد الله از بوی مشک پاکیزه‌تر است.","The smell of the fasting person's mouth is better with Allah than the smell of musk.","بخاری و مسلم"],
+["إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ، لَا يَدْخُلُ مِنْهُ أَحَدٌ غَيْرُهُمْ","در بهشت دری است به نام «ریان»؛ روزه‌داران روز قیامت از آن وارد می‌شوند و کسی جز آنان از آن وارد نمی‌شود.","In Paradise there is a gate called ar-Rayyan; the fasting enter through it on the Day of Resurrection, and no one else enters through it.","بخاری و مسلم"],
+["مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ وَالْجَهْلَ، فَلَيْسَ لِلَّهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ","هر که سخن باطل و عمل به آن و نادانی را رها نکند، الله نیازی ندارد که او خوردن و نوشیدنش را رها کند.","Whoever does not give up false speech and acting upon it, and ignorance, Allah has no need of him giving up his food and drink.","بخاری"],
+["تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً","سحری بخورید، زیرا در سحری برکت است.","Eat the pre-dawn meal, for in the pre-dawn meal there is blessing.","بخاری و مسلم"],
+["لَا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ","مردم تا وقتی در افطار شتاب کنند (و آن را به تأخیر نیندازند) در خیر خواهند بود.","People will remain in good so long as they hasten to break the fast.","بخاری و مسلم"],
+["مَنْ فَطَّرَ صَائِمًا كَانَ لَهُ مِثْلُ أَجْرِهِ، غَيْرَ أَنَّهُ لَا يَنْقُصُ مِنْ أَجْرِ الصَّائِمِ شَيْئًا","هر که روزه‌داری را افطار دهد، مانند پاداش او را خواهد داشت، بی‌آنکه از پاداش روزه‌دار چیزی کم شود.","Whoever gives a fasting person something to break his fast with earns the same reward as him, without lessening the fasting person's reward at all.","ترمذی و ابن ماجه"],
+["اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","عایشه (رض) پرسید: اگر شب قدر را دریابم چه بگویم؟ فرمود: بگو: «بارالها! تو بخشنده‌ای و بخشش را دوست داری، پس مرا ببخش.»","Aisha asked: if I find Laylat al-Qadr, what should I say? He said: say, \"O Allah, You are Forgiving and love forgiveness, so forgive me.\"","ترمذی و ابن ماجه"],
+["تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الْأَوَاخِرِ مِنْ رَمَضَانَ","شب قدر را در شب‌های فرد دههٔ آخر رمضان جستجو کنید.","Seek Laylat al-Qadr in the odd nights of the last ten nights of Ramadan.","بخاری"],
+["كَانَ رَسُولُ اللَّهِ ﷺ أَجْوَدَ النَّاسِ، وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ","پیامبر ﷺ بخشنده‌ترین مردم بود و در رمضان از همیشه بخشنده‌تر.","The Messenger of Allah ﷺ was the most generous of people, and he was most generous in Ramadan.","بخاری و مسلم"],
+["كَانَ النَّبِيُّ ﷺ إِذَا دَخَلَ الْعَشْرُ شَدَّ مِئْزَرَهُ وَأَحْيَا لَيْلَهُ وَأَيْقَظَ أَهْلَهُ","چون دههٔ آخر آغاز می‌شد، پیامبر ﷺ کمر همت می‌بست، شب را زنده می‌داشت و خانواده‌اش را بیدار می‌کرد.","When the last ten nights began, the Prophet ﷺ would tighten his waist-wrap, revive his nights and wake his family.","بخاری و مسلم"],
+["مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ","هر که رمضان را روزه بگیرد و شش روز از شوال را پس از آن، مانند روزهٔ همهٔ سال است.","Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if he fasted the whole year.","مسلم"],
+["عُمْرَةٌ فِي رَمَضَانَ تَعْدِلُ حَجَّةً","عمره در رمضان با حج برابری می‌کند.","Umrah in Ramadan is equal to Hajj.","بخاری و مسلم"],
+["الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ مُكَفِّرَاتٌ لِمَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ","نمازهای پنجگانه، جمعه تا جمعه و رمضان تا رمضان، کفارهٔ گناهان میان آنهاست، به شرط آنکه از گناهان بزرگ دوری شود.","The five prayers, Friday to Friday, and Ramadan to Ramadan are expiation for what is between them, as long as major sins are avoided.","مسلم"],
+["كَانَ النَّبِيُّ ﷺ إِذَا أَفْطَرَ قَالَ: ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ","پیامبر ﷺ هنگام افطار می‌فرمود: «تشنگی رفت، رگ‌ها تر شد و پاداش، اگر الله بخواهد، ثابت شد.»","When the Prophet ﷺ broke his fast he would say: the thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.","ابوداود"],
+["مَنْ نَسِيَ وَهُوَ صَائِمٌ فَأَكَلَ أَوْ شَرِبَ فَلْيُتِمَّ صَوْمَهُ، فَإِنَّمَا أَطْعَمَهُ اللَّهُ وَسَقَاهُ","هر که در حال روزه فراموش کند و بخورد یا بنوشد، روزه‌اش را ادامه دهد؛ زیرا الله او را خوراک و آب داده است.","Whoever forgets while fasting and eats or drinks should complete his fast, for it was Allah who fed him and gave him drink.","بخاری و مسلم"],
+["فَرَضَ رَسُولُ اللَّهِ ﷺ زَكَاةَ الْفِطْرِ صَاعًا مِنْ تَمْرٍ أَوْ صَاعًا مِنْ شَعِيرٍ","پیامبر ﷺ زکات فطر را یک صاع خرما یا یک صاع جو بر هر مسلمان (برده و آزاد، مرد و زن، خرد و بزرگ) واجب کرد و دستور داد پیش از رفتن مردم به نماز عید پرداخت شود.","The Messenger of Allah ﷺ made zakat al-fitr obligatory: a sa' of dates or a sa' of barley, on every Muslim (slave or free, male or female, young or old), to be paid before people go out to the Eid prayer.","بخاری و مسلم"],
+["فَرَضَ رَسُولُ اللَّهِ ﷺ زَكَاةَ الْفِطْرِ طُهْرَةً لِلصَّائِمِ مِنَ اللَّغْوِ وَالرَّفَثِ، وَطُعْمَةً لِلْمَسَاكِينِ","پیامبر ﷺ زکات فطر را برای پاک‌شدن روزه‌دار از بیهوده‌گویی و سخن زشت، و خوراکی برای نیازمندان واجب کرد.","The Messenger of Allah ﷺ made zakat al-fitr obligatory as purification for the fasting person from idle talk and obscenity, and as food for the poor.","ابوداود و ابن ماجه"],
+["صُومُوا لِرُؤْيَتِهِ وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ","با دیدن هلال روزه بگیرید و با دیدن آن افطار کنید؛ اگر هوا ابری بود، شعبان را سی روز کامل کنید.","Fast when you see it and break the fast when you see it; if it is cloudy, complete the count of Sha'ban as thirty days.","بخاری و مسلم"],
+["لَا تَقَدَّمُوا رَمَضَانَ بِصَوْمِ يَوْمٍ وَلَا يَوْمَيْنِ، إِلَّا رَجُلٌ كَانَ يَصُومُ صَوْمًا فَلْيَصُمْهُ","یک یا دو روز پیش از رمضان روزه نگیرید، مگر کسی که عادت به روزه‌ای داشته باشد؛ او همان را بگیرد.","Do not precede Ramadan by fasting a day or two, except a man who has a habitual fast; let him fast it.","بخاری و مسلم"],
+["مَنْ قَامَ مَعَ الْإِمَامِ حَتَّى يَنْصَرِفَ كُتِبَ لَهُ قِيَامُ لَيْلَةٍ","هر که با امام بایستد تا او نماز را تمام کند، برایش شب‌زنده‌داری یک شب نوشته می‌شود.","Whoever stands in prayer with the imam until he finishes, it is recorded for him as standing the whole night.","ترمذی، ابوداود و ابن ماجه"],
+["مَنْ صَامَ يَوْمًا فِي سَبِيلِ اللَّهِ بَاعَدَ اللَّهُ وَجْهَهُ عَنِ النَّارِ سَبْعِينَ خَرِيفًا","هر که یک روز در راه الله روزه بگیرد، الله چهره‌اش را هفتاد سال از آتش دور می‌کند.","Whoever fasts a day for the sake of Allah, Allah will distance his face from the Fire by seventy years.","بخاری و مسلم"],
+["الصِّيَامُ وَالْقُرْآنُ يَشْفَعَانِ لِلْعَبْدِ يَوْمَ الْقِيَامَةِ","روزه و قرآن در روز قیامت برای بنده شفاعت می‌کنند.","Fasting and the Quran will intercede for the servant on the Day of Resurrection.","احمد"],
+["رُبَّ صَائِمٍ لَيْسَ لَهُ مِنْ صِيَامِهِ إِلَّا الْجُوعُ وَالْعَطَشُ، وَرُبَّ قَائِمٍ لَيْسَ لَهُ مِنْ قِيَامِهِ إِلَّا السَّهَرُ","چه بسا روزه‌داری که از روزه‌اش جز گرسنگی و تشنگی بهره‌ای ندارد، و چه بسا شب‌زنده‌داری که از قیامش جز بیداری بهره‌ای ندارد.","Many a fasting person gets nothing from his fast but hunger and thirst, and many a person standing in prayer gets nothing from it but sleeplessness.","ابن ماجه و احمد"]];
+const RM_S=[
+["نزول قرآن در رمضان","The revelation of the Quran in Ramadan","قرآن می‌فرماید: «ماه رمضان است که قرآن در آن نازل شد» (بقره ۱۸۵) و «ما آن را در شب قدر نازل کردیم» (قدر ۱). نخستین وحی در غار حرا بر پیامبر ﷺ آمد و جبرئیل فرمود: «بخوان». درس: رمضان ماه قرآن است؛ هر روز مقداری از آن را بخوانید و در معانی‌اش بیندیشید.","The Quran says: \"The month of Ramadan in which the Quran was revealed\" (2:185) and \"We sent it down on the Night of Decree\" (97:1). The first revelation came to the Prophet ﷺ in the cave of Hira, when Jibril said: \"Read.\" Lesson: Ramadan is the month of the Quran; read some of it every day and reflect on its meanings."],
+["جبرئیل و مرور قرآن","Jibril and the review of the Quran","ابن عباس (رض) می‌گوید: جبرئیل هر شب از رمضان با پیامبر ﷺ دیدار می‌کرد و قرآن را با او مرور می‌کرد (بخاری). درس: خواندن و مرور قرآن در رمضان، سنت پیامبر ﷺ است.","Ibn Abbas (may Allah be pleased with him) said that Jibril would meet the Prophet ﷺ every night of Ramadan and review the Quran with him (al-Bukhari). Lesson: reciting and reviewing the Quran in Ramadan is the Sunnah of the Prophet ﷺ."],
+["غزوهٔ بدر (۱۷ رمضان، ۲ هجری)","The Battle of Badr (17 Ramadan, 2 AH)","در رمضان سال دوم هجری، حدود سیصد و سیزده مسلمان در برابر سپاهی چند برابر قریش ایستادند و الله آنان را پیروز کرد؛ قرآن فرمود: «الله شما را در بدر یاری کرد، در حالی که ناتوان بودید» (آل‌عمران ۱۲۳). درس: پیروزی از الله است و با توکل و تلاش به دست می‌آید.","In Ramadan of the second year after the Hijrah, about three hundred and thirteen Muslims stood against a Qurayshi army several times their number, and Allah gave them victory; the Quran says: \"Allah had already given you victory at Badr while you were weak\" (3:123). Lesson: victory is from Allah and comes with trust and effort."],
+["فتح مکه (۲۰ رمضان، ۸ هجری)","The Conquest of Makkah (20 Ramadan, 8 AH)","در رمضان سال هشتم هجری، پیامبر ﷺ با لشکری بزرگ و بدون جنگ سنگین به مکه وارد شد، با فروتنی سر بر مرکب خم کرد و دربارهٔ مردم مکه گذشت و بخشش پیشه کرد؛ در کتاب‌های سیره آمده است که فرمود: «بروید، شما آزادید». درس: پیروزی را با بخشش و فروتنی باید همراه کرد.","In Ramadan of the eighth year after the Hijrah, the Prophet ﷺ entered Makkah with a great army and without heavy fighting, bowing humbly on his mount, and he showed forgiveness to its people; the books of seerah report that he said: \"Go, you are free.\" Lesson: victory should be met with humility and forgiveness."],
+["عمر (رض) و نماز تراویح","Umar (may Allah be pleased with him) and Taraweeh","در بخاری آمده است که عمر (رض) در یکی از شب‌های رمضان مردم را در مسجد پراکنده در حال نماز دید و آنان را پشت سر ابی بن کعب (رض) جمع کرد. شب بعد که دید به جماعت نماز می‌گزارند، فرمود: «این چه نیکوست». درس: نماز تراویح به جماعت، مایهٔ اتحاد مسلمانان است.","Al-Bukhari reports that Umar (may Allah be pleased with him) saw people praying scattered in the mosque on a night of Ramadan and gathered them behind Ubayy ibn Ka'b (may Allah be pleased with him). The next night, seeing them praying in congregation, he said: \"What an excellent thing this is.\" Lesson: Taraweeh in congregation unites the Muslims."],
+["قیس بن صرمه و آیهٔ سحری","Qays ibn Sirmah and the verse about the dawn","بخاری روایت می‌کند که قیس بن صرمه انصاری (رض) روزه‌دار بود و شب هنگام از خستگی پیش از خوردن خوابش برد و روز بعد بی‌غذا ماند و از حال رفت. جریان را به پیامبر ﷺ گفتند و آیهٔ «بخورید و بیاشامید تا رشتهٔ سفید از رشتهٔ سیاه [فجر] برای شما آشکار شود» (بقره ۱۸۷) نازل شد و مسلمانان شاد شدند. درس: دین آسان است و خوردن تا اذان صبح روا شد.","Al-Bukhari narrates that Qays ibn Sirmah al-Ansari (may Allah be pleased with him) was fasting and fell asleep from tiredness before eating at night; the next day he stayed without food and fainted. It was mentioned to the Prophet ﷺ and the verse \"Eat and drink until the white thread of dawn becomes distinct from the black thread\" (2:187) was revealed, and the Muslims were delighted. Lesson: the religion is easy, and eating until dawn became permitted."],
+["ابوهریره (رض) و نگهبانی از زکات","Abu Hurayrah (may Allah be pleased with him) guarding the zakat","در بخاری آمده است که پیامبر ﷺ ابوهریره (رض) را مأمور نگهبانی از زکات رمضان کرد. شبی دزدی آمد و او را گرفت؛ دزد خود را نیازمند نشان داد و رها شد، تا بار سوم. در بار سوم گفت: اگر آیت‌الکرسی را هنگام خواب بخوانی، همواره نگهبانی از جانب الله بر تو خواهد بود. پیامبر ﷺ فرمود: «او راست گفت، هرچند دروغگوست؛ او شیطان بود». درس: آیت‌الکرسی پیش از خواب.","Al-Bukhari reports that the Prophet ﷺ put Abu Hurayrah (may Allah be pleased with him) in charge of guarding the zakat of Ramadan. One night a thief came and he caught him; the thief claimed to be in need and was released, up to the third time, when he said: if you recite Ayat al-Kursi when you go to bed, a guardian from Allah will remain over you. The Prophet ﷺ said: \"He told you the truth though he is a liar; that was Satan.\" Lesson: recite Ayat al-Kursi before sleep."],
+["عایشه (رض) و دعای شب قدر","Aisha (may Allah be pleased with her) and the dua of Laylat al-Qadr","عایشه (رض) از پیامبر ﷺ پرسید: اگر بدانم کدام شب، شب قدر است چه بگویم؟ فرمود: «بگو: اللهم إنک عفو تحب العفو فاعف عنی» (ترمذی و ابن ماجه). درس: در شب قدر، آمرزش و عفو بهترین خواسته است.","Aisha (may Allah be pleased with her) asked the Prophet ﷺ: if I know which night is Laylat al-Qadr, what should I say? He said: \"Say: O Allah, You are Forgiving and love forgiveness, so forgive me\" (at-Tirmidhi and Ibn Majah). Lesson: in Laylat al-Qadr, pardon and forgiveness are the best request."],
+["امام شافعی و ختم قرآن","Imam ash-Shafi'i and completing the Quran","از امام شافعی (رح) نقل شده است که در رمضان قرآن را شصت بار ختم می‌کرد؛ این روایت در کتاب‌های تراجم از شاگردش ربیع آمده است. درس: سلف صالح رمضان را فرصت ویژه‌ای برای قرآن می‌دانستند، هرچند هر کس به اندازهٔ توان خود بخواند.","It is reported of Imam ash-Shafi'i (may Allah have mercy on him) that he completed the Quran sixty times in Ramadan; this appears in the biographical works from his student ar-Rabi'. Lesson: the righteous predecessors treated Ramadan as a special opportunity for the Quran, though each person reads according to his ability."],
+["نبرد عین جالوت (۲۵ رمضان، ۶۵۸ هجری)","The Battle of Ain Jalut (25 Ramadan, 658 AH)","در رمضان سال ۶۵۸ هجری، سپاه مسلمانان مصر و شام به فرماندهی قطز و بیبرس در عین جالوت در فلسطین مغولان را شکست دادند و پیشروی آنان را متوقف کردند. درس: یاری الله به صبر و اتحاد مسلمانان است.","In Ramadan 658 AH, the Muslim army of Egypt and Syria under Qutuz and Baybars defeated the Mongols at Ain Jalut in Palestine and halted their advance. Lesson: Allah's help comes with the patience and unity of the Muslims."]];
+const RM_D=[
+["نیت روزه","Intention for the fast","نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى","نیت در دل کافی است و تلفظ آن لازم نیست؛ این عبارت در کتاب‌های فقه رایج است.","The intention is in the heart and need not be spoken; this wording is common in fiqh books."],
+["دیدن هلال","Sighting the crescent","اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ","بارالها! این ماه را با امنیت، ایمان، سلامت و اسلام بر ما طلوع بفرما؛ پروردگار من و تو الله است. (ترمذی)","O Allah, bring it over us with security, faith, safety and Islam; my Lord and your Lord is Allah. (at-Tirmidhi)"],
+["هنگام افطار","At breaking the fast","ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ","تشنگی رفت، رگ‌ها تر شد و پاداش، اگر الله بخواهد، ثابت شد. (ابوداود)","The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills. (Abu Dawud)"],
+["دعای رایج افطار","Common iftar supplication","اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ","بارالها! برای تو روزه گرفتم و با روزی تو افطار کردم. (ابوداود؛ سند آن ضعیف است ولی میان مردم رایج است.)","O Allah, for You I fasted and with Your provision I broke my fast. (Abu Dawud; its chain is weak, though it is common among people.)"],
+["دعا برای میزبان","Dua for the host","أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ، وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلَائِكَةُ","نزد شما روزه‌داران افطار کردند، نیکان غذای شما را خوردند و فرشتگان بر شما درود فرستادند. (ابوداود)","The fasting have broken their fast with you, the righteous have eaten your food, and the angels have sent blessings upon you. (Abu Dawud)"],
+["شب قدر","Laylat al-Qadr","اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","بارالها! تو بخشنده‌ای و بخشش را دوست داری، پس مرا ببخش. (ترمذی)","O Allah, You are Forgiving and love forgiveness, so forgive me. (at-Tirmidhi)"],
+["هنگام دشنام یا نزاع","When insulted","إِنِّي صَائِمٌ","من روزه‌دارم. (بخاری و مسلم)","I am fasting. (al-Bukhari and Muslim)"],
+["استغفار","Istighfar","أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ","از الله بزرگ که معبودی جز او نیست، زندهٔ پایدار، آمرزش می‌خواهم و به سوی او توبه می‌کنم. (ابوداود و ترمذی)","I seek forgiveness from Allah the Mighty, there is no god but Him, the Ever-Living, the Sustainer, and I repent to Him. (Abu Dawud and at-Tirmidhi)"],
+["تسبیح","Tasbih","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ","الله پاک است و او را ستایش می‌کنم؛ الله بزرگ پاک است. (این دو کلمه بر زبان سبک و در ترازو سنگین‌اند؛ بخاری و مسلم)","Glory and praise be to Allah; glory be to Allah the Mighty. (Two words light on the tongue and heavy on the scale; al-Bukhari and Muslim)"]];
+const RM_RULES=[
+["نیت و وجوب","Intention and obligation","روزهٔ رمضان بر هر مسلمان عاقل، بالغ، مقیم و توانا واجب است. نیت در دل است؛ بیشتر علما نیت را از شب پیش لازم می‌دانند و نزد حنفیان در روزهٔ رمضان نیت تا پیش از ظهر هم کافی است.","Fasting Ramadan is obligatory on every sane, adult, resident Muslim who is able. The intention is in the heart; most scholars require it from the night before, while the Hanafis accept it up to before midday for Ramadan."],
+["آغاز و پایان ماه","Start and end of the month","آغاز و پایان رمضان به دیدن هلال بستگی دارد؛ اگر هلال دیده نشد، شعبان یا رمضان سی روز کامل می‌شود. اعلام رسمی مراجع علمای محل را دنبال کنید.","The start and end of Ramadan depend on sighting the crescent; if it is not seen, the month is completed as thirty days. Follow the announcement of your local scholarly authority."],
+["معذورین","Those excused","بیمار و مسافر روزه نمی‌گیرند و بعداً قضا می‌کنند. سالمند و بیمار دائمی که توان روزه ندارد، برای هر روز یک مسکین را اطعام می‌کند (فدیه). دربارهٔ زن باردار و شیرده، علما اختلاف دارند: قضا، یا قضا همراه فدیه.","The sick and the traveller may not fast and make up the days later. The elderly or chronically ill who cannot fast feed one poor person for each day (fidya). For pregnant and nursing women the scholars differ: make-up alone, or make-up with fidya."],
+["آنچه روزه را باطل می‌کند","What breaks the fast","خوردن و آشامیدن عمدی، آمیزش در روز، قی عمدی (نزد جمهور)، و پاکی نبودن زن از حیض و نفاس. آمیزش در روز رمضان، علاوه بر قضا، کفاره دارد: آزاد کردن برده، و اگر نشد دو ماه روزهٔ پیاپی، و اگر نشد غذا دادن به شصت مسکین.","Deliberate eating or drinking, intercourse in the day, deliberate vomiting (according to the majority), and a woman being in menses or postnatal bleeding. Intercourse in a Ramadan day requires, besides the make-up, an expiation: freeing a slave, otherwise two consecutive months of fasting, otherwise feeding sixty poor people."],
+["آنچه روزه را باطل نمی‌کند","What does not break the fast","خوردن و آشامیدن از روی فراموشی، مسواک، غسل، فرو رفتن ناخواستهٔ آب یا گرد و غبار. دربارهٔ مسائل پزشکی جدید مانند آمپول، قطره و اسپری، علما اختلاف دارند؛ از مفتی مورد اعتماد بپرسید.","Eating or drinking by forgetfulness, the siwak, bathing, and involuntary swallowing of water or dust. On new medical matters such as injections, drops and sprays the scholars differ; ask a trusted mufti."],
+["سنت‌های روزه","Sunnahs of fasting","خوردن سحری، شتاب در افطار با خرما یا آب، گفتن دعای افطار، فراوان قرآن خواندن، صدقه، پرهیز از بیهوده‌گویی و جدال، و اعتکاف در دههٔ آخر.","Eating the pre-dawn meal, hastening to break the fast with dates or water, the iftar supplication, reciting much Quran, charity, avoiding idle talk and quarrels, and I'tikaf in the last ten days."],
+["نماز تراویح","Taraweeh prayer","نماز تراویح سنت مؤکد است. حنفیان، شافعیان و حنبلیان بیست رکعت می‌گزارند و برخی مالکیان بیست یا سی‌وشش؛ گروهی نیز هشت رکعت با وتر می‌خوانند. هر دو شیوه نزد علما سابقه دارد.","Taraweeh is a confirmed Sunnah. The Hanafis, Shafi'is and Hanbalis pray twenty rak'ahs, some Malikis twenty or thirty-six, and others pray eight with witr. Each has precedent among the scholars."],
+["قضای روزه","Making up missed days","روزه‌های فوت‌شده در ماه‌های دیگر و پیش از رمضان آینده قضا می‌شود؛ پیاپی بودن شرط نیست.","Missed fasts are made up in other months and before the next Ramadan; they need not be consecutive."]];
+const RM_ACTS=[["n","🌙","نیت و سحری","Intention & pre-dawn meal"],["s","🕌","نمازهای پنجگانه","Five daily prayers"],["q","📖","خواندن قرآن (یک جزء)","Quran recitation (one juz)"],["a","📿","اذکار صبح و شام","Morning & evening adhkar"],["c","🎁","صدقه","Charity"],["i","🌇","دعای افطار","Iftar supplication"],["t","✨","نماز تراویح","Taraweeh prayer"],["g","🤲","استغفار و دعا","Istighfar & dua"]];
+const RM_SEC=[["table","📅","جدول اوقات","Timetable"],["alarm","⏰","سحر و هشدار","Sahur alarm"],["about","📖","دربارهٔ رمضان","About Ramadan"],["rules","⚖️","احکام","Rulings"],["acts","✅","اعمال روزانه","Daily deeds"],["fitr","🎁","صدقهٔ فطر","Zakat al-Fitr"],["hadith","📜","حدیث و داستان روز","Hadith & story"],["dua","🤲","دعا و اذکار","Duas"]];
+let rmI=null,rmOff=0,rmCache={};
+function rmStart(off){
+  const L0=loc(),today=dayUTC(...ymd(localNow(L0)));
+  const ck=key(today)+"|"+S.hijriOff+"|"+S.hMethod+"|"+(S.lang||"");
+  if(!rmCache[ck]){const st=[];let prev=null;
+    for(let i=-420;i<=430;i++){const dt=addDays(today,i),m=hijri(dt)[1];if(m===9&&prev!==9&&prev!==null)st.push(dt);prev=m}
+    const hm0=hijri(addDays(today,-420))[1];if(hm0===9){/* first partial one ignored */}
+    rmCache={};rmCache[ck]=st}
+  const st=rmCache[ck];let k=st.findIndex(s=>addDays(s,29).getTime()>=today.getTime());if(k<0)k=st.length-1;
+  return st[Math.max(0,Math.min(st.length-1,k+off))];
+}
+function rmDays(s){const a=[];for(let i=0;i<31;i++){const dt=addDays(s,i);if(hijri(dt)[1]!==9)break;a.push(dt)}return a}
+function rmAl(kind){return (S.alarms||[]).find(a=>a.ram===kind)}
+function rmSetAl(kind,on,before){
+  S.alarms=S.alarms||[];let a=rmAl(kind);
+  if(!a){a={id:Date.now()+Math.floor(Math.random()*1000),on:false,h:0,m:0,days:[],label:kind==="wake"?tx("⏰ بیدار شدن برای سحری","⏰ Wake up for sahur"):kind==="imsak"?tx("⏳ نزدیک پایان سحر","⏳ Sahur ending soon"):tx("🌇 نزدیک افطار","🌇 Iftar is near"),ram:kind,fajr:kind!=="iftar",mag:kind==="iftar",before:kind==="wake"?60:kind==="imsak"?15:10,snd:"alarm"};S.alarms.push(a)}
+  if(on!==null)a.on=!!on;if(before!=null)a.before=before;saveS();syncNative();
+}
+function rmCanvas(R){
+  const rows=R.rows,W=1000,rh=40,top=380,H=top+(rows.length+1)*rh+200,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#0b3d2e");gr.addColorStop(.5,"#145a43");gr.addColorStop(1,"#0b3d2e");g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.strokeStyle="#d4af37";g.lineWidth=6;g.strokeRect(12,12,W-24,H-24);g.lineWidth=2;g.strokeRect(24,24,W-48,H-48);
+  g.direction="rtl";g.textAlign="center";const F="Tahoma,Arial,sans-serif";
+  g.fillStyle="#f5d36b";g.font="bold 44px "+F;g.fillText(R.title,W/2,100);
+  g.font="26px "+F;g.fillStyle="#fdf3c8";g.fillText(R.sub,W/2,150);
+  const vg=g.createLinearGradient(0,170,0,250);vg.addColorStop(0,"#fff3b0");vg.addColorStop(.6,"#e6b422");vg.addColorStop(1,"#b8860b");g.fillStyle=vg;g.font="bold 34px 'Amiri','Traditional Arabic',serif";
+  g.fillText("شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ",W/2,225);g.fillText("هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ",W/2,275);
+  g.fillStyle="#fdf3c8";g.font="20px "+F;g.fillText(R.note,W/2,330);
+  const cols=R.cols,cw=(W-80)/cols.length;
+  const row=(y,cells,bg,fg,bold)=>{g.fillStyle=bg;g.fillRect(40,y,W-80,rh-4);g.fillStyle=fg;g.font=(bold?"bold ":"")+"20px "+F;cells.forEach((tx_,i)=>g.fillText(tx_,40+cw*(cols.length-1-i)+cw/2,y+27))};
+  row(top,cols,"#d4af37","#2b1d00",true);
+  rows.forEach((r,i)=>row(top+(i+1)*rh,r.c,r.today?"#ffe9a0":i%2?"#efe4bf":"#f7f0d8",r.fri?"#c0392b":"#1b1b1b",r.fri||r.today));
+  const fy=top+(rows.length+1)*rh+40;g.fillStyle="#f5d36b";g.font="bold 24px "+F;
+  g.fillText("تهیه و تنظیم: هاشم محمدی",W/2,fy);g.fillStyle="#fdf3c8";g.font="21px "+F;
+  g.fillText("شماره تماس: 0098-913-951-8100",W/2,fy+38);g.fillText("ایمیل: Hashem5363@gmail.com",W/2,fy+72);
+  return c;
+}
+async function rmVerse(code){
+  const box=$("rmTr");if(!box)return;
+  const FA="ماه رمضان [همان ماهی] است که قرآن در آن فرو فرستاده شد؛ راهنمای مردم و نشانه‌های روشنی از هدایت و جداکنندهٔ حق از باطل.";
+  const EN="The month of Ramadan [is that] in which was revealed the Quran, a guidance for the people and clear proofs of guidance and criterion.";
+  const PS="د روژې میاشت هغه ده چې قرآن په کې نازل شو؛ د خلکو لپاره لارښود او د هدایت روښانه دلایل او د حق او باطل جلا کوونکی.";
+  if(code==="fa"){box.textContent=FA;box.dir="rtl";return}
+  if(code==="en"){box.textContent=EN;box.dir="ltr";return}
+  if(code==="ps"){box.textContent=PS;box.dir="rtl";return}
+  box.textContent="…";
+  try{const d=await qJson(`https://api.alquran.cloud/v1/ayah/2:185/${code}`);box.textContent=d.text;box.dir=/^(en|tr|id|ms|fr|de|es|ru|bn|hi|zh|sw|so|nl|it|sq|az|bs|ro|pt|sv|uz|tg|ko|ja|th|vi|ml|ta|tt|ku)/.test(code)?"ltr":"rtl"}
+  catch(e){box.textContent=t("needNet")}
+}
+function vRamadan(v){
+  const L0=loc(),today=dayUTC(...ymd(localNow(L0)));
+  S.rmShow=S.rmShow||{};const on=k=>S.rmShow[k]!==false;
+  const start=rmStart(rmOff),days=rmDays(start);
+  if(!days.length){v.innerHTML=`<section class="card"><p class="muted">${esc(t("needNet"))}</p></section>`;return}
+  const tIdx=days.findIndex(d=>d.getTime()===today.getTime());
+  if(rmI==null||rmI>=days.length)rmI=tIdx>=0?tIdx:0;
+  const hy=hijri(days[0])[0],sy=CALF.solar(days[0])[0],gy=CALF.greg(days[0])[0];
+  const imk=S.rmImsak===undefined?10:+S.rmImsak,ift=S.rmIft===undefined?2:+S.rmIft,useG=S.rmDate==="greg";
+  const rows=days.map((dt,i)=>{const tt=timesFor(dt),wi=wdIndex(dt),dd=useG?CALF.greg(dt):CALF.solar(dt);
+    return {dt,i,wi,c:[N(i+1),L().wd[wi],N(String(dd[1]).padStart(2,"0")+"/"+String(dd[2]).padStart(2,"0")),hm(tt[0]-imk),hm(tt[0]),hm(tt[1]),hm(tt[2]),hm(tt[3]),hm(tt[4]+ift),hm(tt[5])],fri:wi===6,today:i===tIdx,tt}});
+  const cols=[tx("روز","Day"),tx("هفته","Week"),useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),tx("پایان سحر","Sahur end"),tx("اذان صبح","Fajr"),tx("طلوع","Sunrise"),tx("اذان ظهر","Dhuhr"),tx("اذان عصر","Asr"),tx("مغرب و افطار","Iftar"),tx("اذان عشاء","Isha")];
+  const title=tx("اوقات شرعی ماه مبارک رمضان "+N(hy)+" هـ.ق","Prayer times for Ramadan "+hy+" AH");
+  const sub_=L0.name+" · "+tx("روش محاسبه","Method")+": "+((METHODS[S.method]&&METHODS[S.method].name)||S.method)+" · "+N(sy)+" / "+N(gy);
+  const sel=(id,val,opts)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${a}" ${String(val)===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
+  const dtI=days[rmI],dayN=rmI+1;
+  const ak=key(dtI),done=(S.rmDone=S.rmDone||{})[ak]||{};const dn=RM_ACTS.filter(a=>done[a[0]]).length;
+  const A=k=>rmAl(k)||{on:false,before:k==="wake"?60:k==="imsak"?15:10};
+  const hd=RM_H[(dayN-1)%RM_H.length],sy_=RM_S[(dayN-1)%RM_S.length];
+  const lg=S.lang==="en"?"en":"fa";
+  v.innerHTML=`
+  <div class="rmHead"><h2>🌙 ${esc(tx("ماه مبارک رمضان","The Blessed Month of Ramadan"))}</h2>
+   <div class="rmV">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ</div>
+   <small>سورة البقرة · ۱۸۵</small><div class="rmT" id="rmTr"></div>
+   <select id="rmTrSel"><option value="fa">فارسی / دری</option><option value="en">English</option><option value="ps">پښتو</option>${TRL.filter(x=>!x[0].startsWith("qe:")).map(([c,n])=>`<option value="${c}" ${S.rmTr===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+  <section class="card"><div class="rmChips chips">${RM_SEC.map(([k,ic,fa,en])=>`<button class="chip" data-rs="${k}" aria-pressed="${on(k)}">${on(k)?"✅":"☑️"} ${esc(tx(fa,en))}</button>`).join("")}</div></section>
+  ${on("table")?`<section class="card"><h2 style="margin:0 0 6px">📅 ${esc(title)}</h2><small class="muted">${esc(sub_)}</small>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><button class="btn sm alt" id="rmPr">⏮</button><button class="btn sm alt" id="rmNx">⏭</button>
+    <label class="f" style="margin:0">${esc(tx("امساک پیش از صبح","Imsak before fajr"))} ${sel("rmImk",imk,[0,5,10,15,20,30,60].map(n=>[n,N(n)+" "+tx("دقیقه","min")]))}</label>
+    <label class="f" style="margin:0">${esc(tx("احتیاط افطار (بعد از غروب)","Iftar precaution (after sunset)"))} ${sel("rmIf",ift,[0,1,2,3,4,5,7,10].map(n=>[n,N(n)+" "+tx("دقیقه","min")]))}</label>
+    <label class="f" style="margin:0">${esc(tx("تاریخ","Date"))} ${sel("rmDt",useG?"greg":"solar",[["solar",tx("شمسی","Solar")],["greg",tx("میلادی","Gregorian")]])}</label>
+    <label class="f" style="margin:0">${esc(tx("تعدیل رؤیت هلال","Moon-sighting adjust"))} ${sel("rmAdj",S.hijriOff||0,[-2,-1,0,1,2].map(n=>[n,(n>0?"+":"")+N(n)+" "+tx("روز","d")]))}</label></div>
+   <div class="rmWrap"><table class="rmTb"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+   ${rows.map(r=>`<tr class="${r.fri?"fri ":""}${r.today?"today":""}" data-rd="${r.i}">${r.c.map((x,j)=>`<td class="${j===8?"mg":""}">${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+   <p class="muted" style="font-size:12px;margin-top:8px">${esc(tx("احتیاط شرعی: پایان سحر چند دقیقه پیش از اذان صبح و افطار چند دقیقه پس از غروب محاسبه می‌شود (قابل تغییر). این جدول برای هر شهر، شهرستان، روستا یا کشوری که در تنظیمات (یا با GPS) انتخاب کنید محاسبه می‌شود.","Shar'i precaution: sahur ends a few minutes before Fajr and iftar is a few minutes after sunset (adjustable). The table is calculated for any city, town, village or country you choose in Settings (or by GPS)."))} ${esc(tx("آغاز و پایان رمضان به رؤیت هلال بستگی دارد؛ در صورت تفاوت، «تعدیل رؤیت هلال» را تنظیم کنید. اوقات بر اساس موقعیت و روش محاسبهٔ انتخاب‌شده در تنظیمات است؛ با اوقات رسمی مسجد محل خود مقایسه کنید.","Start and end of Ramadan depend on moon sighting; use the adjustment if it differs. Times follow the location and method chosen in Settings; compare with your local mosque."))}</p>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rmImg">🖼️ ${esc(tx("ذخیرهٔ جدول به‌صورت عکس","Save table as image"))}</button><button class="btn alt" id="rmSh">📤 ${esc(tx("اشتراک متنی","Share as text"))}</button><button class="btn alt" id="rmSet">⚙️ ${esc(tx("تنظیم شهر و روش","City & method"))}</button></div>
+   <div class="rmFoot"><b>${esc(tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi"))}</b><br>${esc(tx("شماره تماس","Phone"))}: <span dir="ltr">0098-913-951-8100</span><br>${esc(tx("ایمیل","Email"))}: Hashem5363@gmail.com</div></section>`:""}
+  ${on("alarm")?`<section class="card"><h2 style="margin:0 0 6px">⏰ ${esc(tx("سحر و هشدار رمضان","Ramadan sahur & alerts"))}</h2>
+   <p class="muted">${esc(tx("این هشدارها فقط در روزهای رمضان به صدا درمی‌آیند و در صفحهٔ قفل دکمهٔ توقف دارند. اول باید در «تنظیمات» مجوزهای هشدار و اعلان داده شده باشد.","These alerts ring only during Ramadan and show a Stop button on the lock screen. Grant the alarm and notification permissions in Settings first."))}</p>
+   ${[["wake","⏰","ساعت بیداری برای سحری","Wake up for sahur",[30,45,60,75,90,120],"قبل از اذان صبح","before Fajr"],["imsak","⏳","هشدار نزدیک پایان سحر","Sahur ending warning",[5,10,15,20,30],"قبل از اذان صبح","before Fajr"],["iftar","🌇","یادآور نزدیک افطار","Iftar reminder",[5,10,15,20,30],"قبل از اذان مغرب","before Maghrib"]].map(([k,ic,fa,en,ops,wf,we])=>`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${ic} ${esc(tx(fa,en))}</b><br><small>${esc(tx(wf,we))}: ${sel("rmB_"+k,A(k).before,ops.map(n=>[n,N(n)+" "+tx("دقیقه","min")]))}</small></div><label class="sw"><input type="checkbox" id="rmA_${k}" ${A(k).on?"checked":""}><i></i></label></div>`).join("")}
+   <p class="muted" style="font-size:12px">${esc(tx("امروز","Today"))}: ${esc(tx("بیداری","wake"))} ${hm(timesFor(today)[0]-A("wake").before)} · ${esc(tx("اذان صبح","Fajr"))} ${hm(timesFor(today)[0])} · ${esc(tx("افطار","Iftar"))} ${hm(timesFor(today)[4])}</p></section>`:""}
+  ${on("about")?`<section class="card"><h2 style="margin:0 0 6px">📖 ${esc(tx("دربارهٔ ماه مبارک رمضان","About the blessed month of Ramadan"))}</h2>
+   <p style="line-height:2">${esc(tx("رمضان نهمین ماه قمری و ماه روزه است. الله می‌فرماید: «ای مؤمنان! روزه بر شما نوشته شد، همان‌گونه که بر پیشینیان نوشته شد، باشد که پرهیزگار شوید» (بقره ۱۸۳). روزه یکی از پنج رکن اسلام است و قرآن در همین ماه نازل شد. در این ماه شب قدر است که از هزار ماه بهتر است (قدر ۳).","Ramadan is the ninth lunar month and the month of fasting. Allah says: \"O you who believe, fasting is prescribed for you as it was prescribed for those before you, that you may become mindful of Allah\" (2:183). Fasting is one of the five pillars of Islam, and the Quran was revealed in this month. In it is Laylat al-Qadr, which is better than a thousand months (97:3)."))}</p>
+   <h3 style="margin:8px 0 4px">✨ ${esc(tx("فضایل رمضان","Virtues of Ramadan"))}</h3>
+   <ul style="line-height:2;padding-inline-start:20px;margin:0">${[["درهای بهشت گشوده و شیطان‌ها به زنجیر کشیده می‌شوند (بخاری و مسلم).","The gates of Paradise are opened and the devils are chained (al-Bukhari and Muslim)."],["روزه با ایمان و امید پاداش، گناهان گذشته را پاک می‌کند (بخاری و مسلم).","Fasting with faith and hope for reward erases past sins (al-Bukhari and Muslim)."],["پاداش روزه را خود الله می‌دهد و روزه‌دار را دو شادی است (بخاری و مسلم).","Allah Himself rewards fasting, and the fasting person has two joys (al-Bukhari and Muslim)."],["شب قدر از هزار ماه بهتر است و در دههٔ آخر، به‌ویژه شب‌های فرد جستجو می‌شود.","Laylat al-Qadr is better than a thousand months and is sought in the last ten nights, especially the odd ones."],["ماه قرآن، صدقه، تراویح، اعتکاف، و ماه دعا و توبه است.","The month of the Quran, charity, Taraweeh, I'tikaf, dua and repentance."],["پایان آن با عید فطر و پرداخت زکات فطر همراه است.","It ends with Eid al-Fitr and the payment of zakat al-fitr."]].map(([a,b])=>`<li>${esc(tx(a,b))}</li>`).join("")}</ul></section>`:""}
+  ${on("rules")?`<section class="card"><h2 style="margin:0 0 6px">⚖️ ${esc(tx("احکام روزه","Rulings of fasting"))}</h2>${RM_RULES.map(([fa,en,a,b])=>`<div class="rmBox"><b>${esc(tx(fa,en))}</b><div style="line-height:2">${esc(tx(a,b))}</div></div>`).join("")}<p class="muted" style="font-size:12px">${esc(tx("این خلاصه عمومی است و میان مذاهب اختلاف‌هایی دارد. برای مسائل خاص از عالم یا مفتی مورد اعتماد بپرسید.","This is a general summary and the schools differ in details. For particular cases ask a trusted scholar or mufti."))}</p></section>`:""}
+  ${on("acts")?`<section class="card"><h2 style="margin:0 0 6px">✅ ${esc(tx("اعمال روزانهٔ رمضان","Daily deeds of Ramadan"))}</h2>
+   <div class="row" style="justify-content:space-between;gap:8px"><button class="btn sm alt" id="rdP">⏮</button><b>${esc(tx("روز","Day"))} ${N(dayN)} · ${esc(dateLine("solar",dtI))}</b><button class="btn sm alt" id="rdN">⏭</button></div>
+   ${RM_ACTS.map(([k,ic,fa,en])=>`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center"><span>${ic} ${esc(tx(fa,en))}</span><label class="sw"><input type="checkbox" data-ra="${k}" ${done[k]?"checked":""}><i></i></label></div>`).join("")}
+   <div class="muted" style="margin-top:6px">${N(dn)} / ${N(RM_ACTS.length)} ${dn===RM_ACTS.length?"🎉":""}</div></section>`:""}
+  ${on("fitr")?`<section class="card"><h2 style="margin:0 0 6px">🎁 ${esc(tx("صدقهٔ فطر (زکات فطر)","Sadaqat al-Fitr (Zakat al-Fitr)"))}</h2>
+   <p style="line-height:2">${esc(tx("زکات فطر بر هر مسلمانی که از خوراک خود و خانوادهٔ خود در شب و روز عید زیاد دارد واجب است و برای خودش و کسانی که نفقه‌شان بر اوست پرداخت می‌شود. مقدار آن یک صاع از خوراک رایج (خرما، جو، کشمش، گندم و مانند آن) است؛ نزد حنفیان نیم صاع گندم یا ارزش آن نیز کافی است. وقت آن پایان رمضان است و بهتر است پیش از نماز عید پرداخت شود؛ پرداخت یکی دو روز پیش از عید نیز روا است. وزن یک صاع میان علما و بسته به نوع خوراک فرق دارد، پس عدد پایین را با عالم محل خود هماهنگ کنید.","Zakat al-fitr is obligatory on every Muslim who has more than the food needed for himself and his family on the night and day of Eid, and is paid for himself and those he supports. It is one sa' of the staple food (dates, barley, raisins, wheat and the like); the Hanafis also accept half a sa' of wheat or its value. Its time is the end of Ramadan and it is best paid before the Eid prayer; paying one or two days before Eid is also permitted. The weight of a sa' varies among scholars and by food type, so confirm the figure below with your local scholar."))}</p>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><label class="f" style="margin:0">${esc(tx("تعداد افراد","People"))}<input type="number" id="ftN" min="1" value="${S.ftN||1}" style="width:80px"></label>
+   <label class="f" style="margin:0">${esc(tx("وزن برای هر نفر (کیلوگرم)","Weight per person (kg)"))}<input type="number" id="ftW" step="0.05" min="0" value="${S.ftW||2.5}" style="width:90px"></label>
+   <label class="f" style="margin:0">${esc(tx("قیمت هر کیلو","Price per kg"))}<input type="number" id="ftP" min="0" value="${S.ftP||""}" style="width:110px"></label></div>
+   <div class="rmBox" id="ftR"></div><div class="row" style="gap:8px"><button class="btn alt" id="ftZ">🕌 ${esc(tx("ابزار حساب زکات","Zakat calculator"))}</button></div></section>`:""}
+  ${on("hadith")?`<section class="card"><h2 style="margin:0 0 6px">📜 ${esc(tx("حدیث و داستان روز","Hadith and story of the day"))}</h2>
+   <div class="row" style="justify-content:space-between;gap:8px"><button class="btn sm alt" id="rhP">⏮</button><b>${esc(tx("روز","Day"))} ${N(dayN)}</b><button class="btn sm alt" id="rhN">⏭</button></div>
+   <div class="rmBox"><div class="rmAr">${esc(hd[0])}</div><div style="line-height:2;margin-top:6px">${esc(lg==="en"?hd[2]:hd[1])}</div><small class="muted">${esc(tx("منبع","Source"))}: ${esc(hd[3])}</small>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm alt" id="rhSp">🔊</button><button class="btn sm alt" id="rhSh">📤</button><button class="btn sm alt" id="rhEn">${esc(lg==="en"?"فارسی":"English")}</button>${trWidget("rhTr")}<button class="btn sm alt" id="rhTb">🌐</button></div><div id="rhTo" class="muted" style="margin-top:6px;white-space:pre-wrap"></div></div>
+   <div class="rmBox"><b>🕋 ${esc(tx(sy_[0],sy_[1]))}</b><div style="line-height:2;margin-top:4px">${esc(tx(sy_[2],sy_[3]))}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" id="rsSh">📤</button></div></div></section>`:""}
+  ${on("dua")?`<section class="card"><h2 style="margin:0 0 6px">🤲 ${esc(tx("دعاها و اذکار رمضان","Duas and adhkar of Ramadan"))}</h2>${RM_D.map(([fa,en,ar,tf,te],i)=>`<div class="rmBox"><b>${esc(tx(fa,en))}</b><div class="rmAr">${esc(ar)}</div><div style="line-height:2">${esc(tx(tf,te))}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" data-ds="${i}">🔊</button><button class="btn sm alt" data-dh="${i}">📤</button></div></div>`).join("")}</section>`:""}
+  `;
+  /* bindings */
+  const rv=()=>renderView();
+  v.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{S.rmShow[b.dataset.rs]=!on(b.dataset.rs);saveS();rv()});
+  $("rmTrSel").onchange=e=>{S.rmTr=e.target.value;saveS();rmVerse(e.target.value)};rmVerse($("rmTrSel").value);
+  if($("rmPr")){$("rmPr").onclick=()=>{rmOff--;rmI=null;rv()};$("rmNx").onclick=()=>{rmOff++;rmI=null;rv()};
+   $("rmImk").onchange=e=>{S.rmImsak=+e.target.value;saveS();rv()};$("rmIf").onchange=e=>{S.rmIft=+e.target.value;saveS();rv()};$("rmDt").onchange=e=>{S.rmDate=e.target.value;saveS();rv()};
+   $("rmAdj").onchange=e=>{S.hijriOff=+e.target.value;saveS();rmCache={};rmI=null;try{syncNative()}catch(x){}rv()};
+   v.querySelectorAll("[data-rd]").forEach(r=>r.onclick=()=>{rmI=+r.dataset.rd;rv()});
+   $("rmSet").onclick=()=>go("settings");
+   const txt=()=>title+"\n"+sub_+"\n\n"+cols.join(" | ")+"\n"+rows.map(r=>r.c.join(" | ")).join("\n")+"\n\n"+tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi")+"\n0098-913-951-8100 · Hashem5363@gmail.com";
+   $("rmSh").onclick=()=>shareText(txt());
+   $("rmImg").onclick=()=>{try{const cv=rmCanvas({title,sub:sub_,note:tx("آغاز و پایان ماه به رؤیت هلال بستگی دارد","Start and end of the month depend on moon sighting"),cols,rows:rows.map(r=>({c:r.c,fri:r.fri,today:r.today}))});
+     cv.toBlob(b=>{if(!b){toast(tx("ساخت عکس ناموفق بود","Could not create image"));return}recExport({name:"ramadan-"+hy,ext:"png",mime:"image/png",blob:b})},"image/png")}catch(e){toast(tx("ساخت عکس ناموفق بود","Could not create image"))}};}
+  ["wake","imsak","iftar"].forEach(k=>{const c=$("rmA_"+k),s=$("rmB_"+k);if(!c)return;
+   c.onchange=()=>{rmSetAl(k,c.checked,+s.value);toast(c.checked?tx("هشدار روشن شد","Alert on"):tx("هشدار خاموش شد","Alert off"))};s.onchange=()=>{rmSetAl(k,null,+s.value);rv()}});
+  if($("rdP")){$("rdP").onclick=()=>{rmI=(rmI+days.length-1)%days.length;rv()};$("rdN").onclick=()=>{rmI=(rmI+1)%days.length;rv()};
+   v.querySelectorAll("[data-ra]").forEach(c=>c.onchange=()=>{S.rmDone=S.rmDone||{};S.rmDone[ak]=S.rmDone[ak]||{};S.rmDone[ak][c.dataset.ra]=c.checked;saveS();rv()})}
+  if($("ftN")){const f=()=>{const n=+$("ftN").value||0,w=+$("ftW").value||0,p=+$("ftP").value||0;S.ftN=n;S.ftW=w;S.ftP=p;saveS();
+    $("ftR").innerHTML=`${esc(tx("مجموع خوراک","Total food"))}: <b>${N((n*w).toFixed(2))} ${esc(tx("کیلوگرم","kg"))}</b>${p?`<br>${esc(tx("معادل پول","Cash equivalent"))}: <b>${N(Math.round(n*w*p).toLocaleString("en-US"))}</b>`:""}`};
+   ["ftN","ftW","ftP"].forEach(i=>$(i).oninput=f);f();$("ftZ").onclick=()=>go("t_zakat")}
+  if($("rhP")){$("rhP").onclick=()=>{rmI=(rmI+days.length-1)%days.length;rv()};$("rhN").onclick=()=>{rmI=(rmI+1)%days.length;rv()};
+   $("rhSp").onclick=()=>speak(hd[0],"ar");$("rhSh").onclick=()=>shareText(hd[0]+"\n"+hd[1]+"\n"+hd[2]+"\n("+hd[3]+")"+SHARE_TAG);
+   $("rhEn").onclick=()=>{S.lang==="en"?0:0;$("rhTo").textContent=lg==="en"?hd[1]:hd[2]};
+   $("rhTb").onclick=async()=>{const to=$("rhTr").value;if(!to)return;$("rhTo").textContent=t("loading");try{$("rhTo").textContent=await gtx(hd[1],to)}catch(e){$("rhTo").textContent=t("needNet")}};
+   $("rsSh").onclick=()=>shareText(tx(sy_[0],sy_[1])+"\n"+tx(sy_[2],sy_[3])+SHARE_TAG)}
+  v.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>speak(RM_D[+b.dataset.ds][2],"ar"));
+  v.querySelectorAll("[data-dh]").forEach(b=>b.onclick=()=>{const d=RM_D[+b.dataset.dh];shareText(d[2]+"\n"+d[3]+"\n"+d[4]+SHARE_TAG)});
+}
+
+/* ===== v4.9: I'tikaf, Laylat al-Qadr, rulings by madhhab, verses, hadiths, biographies, Rabbana ===== */
+RM_D.push(
+["دعای قنوت وتر","Qunut of Witr","اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ","پیامبر ﷺ این دعا را به حسن بن علی ﵄ برای قنوت وتر آموخت. (ابوداود، ترمذی و نسائی)","The Prophet ﷺ taught this to al-Hasan ibn Ali (may Allah be pleased with them) for the Qunut of Witr. (Abu Dawud, at-Tirmidhi, an-Nasa'i)"],
+["تکبیرات عید فطر","Takbir of Eid al-Fitr","اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ","از شب عید تا نماز عید خوانده می‌شود: «الله بزرگ‌تر است؛ معبودی جز الله نیست؛ ستایش از آنِ الله است.» (به آیهٔ ۱۸۵ بقره عمل می‌شود: «وَلِتُكَبِّرُوا اللَّهَ عَلَىٰ مَا هَدَاكُمْ»)","Recited from the night of Eid until the Eid prayer, in obedience to Quran 2:185 «that you may glorify Allah for having guided you»."]
+);
+RM_SEC.push(["itikaf","🕌","اعتکاف","I'tikaf"],["qadr","✨","شب قدر","Night of Qadr"],["madh","⚖️","احکام مذاهب","Rulings by school"],["vers","📖","آیات اعتکاف و قدر","Verses"],["had2","📜","احادیث اعتکاف و قدر","Hadiths"],["bio","🕋","داستان و زندگینامه","Stories & biographies"],["rab","🤲","ربّنا","Rabbana duas"]);
+
+const RM_FZ=[ /* [fa title, en title, fa text, en text] */
+["اعتکاف چیست؟","What is I'tikaf?","اعتکاف یعنی ماندن در مسجد به نیت عبادت و نزدیکی به الله، همراه با دوری از کارهای دنیا. پیامبر ﷺ تا پایان عمر در دههٔ آخر رمضان اعتکاف می‌کرد و همسرانش پس از او نیز ادامه دادند (بخاری و مسلم). در سال آخر زندگی بیست روز معتکف شد (بخاری). فایدهٔ آن آماده شدن دل برای دریافت شب قدر، تلاوت، ذکر، نماز و توبه است.","I'tikaf means staying in the mosque with the intention of worship and nearness to Allah, away from worldly affairs. The Prophet ﷺ observed I'tikaf in the last ten days of Ramadan until he died and his wives did so after him (al-Bukhari, Muslim). In his last year he stayed twenty days (al-Bukhari). Its benefit is preparing the heart for the Night of Qadr through recitation, dhikr, prayer and repentance."],
+["فضیلت اعتکاف","Virtues of I'tikaf","اعتکاف سنت پیامبر ﷺ و راه رسیدن به شب قدر است. معتکف از شلوغی و غفلت بیرون می‌آید، دلش به مسجد بسته می‌شود و وقتش صرف قرآن، ذکر، نماز شب، دعا و توبه می‌گردد. در آیهٔ ۱۸۷ بقره و ۱۲۵ بقره از اعتکاف در مسجد یاد شده است. نکته: برای اعتکاف رمضان عدد مشخصی از ثواب در حدیث صحیح معروف نیست؛ احادیثی که ثواب‌های معین (مثل «حج و عمره») برای آن می‌شمارند ضعیف‌اند و در اینجا نیاورده شده‌اند.","I'tikaf is a Sunnah of the Prophet ﷺ and the way to meet the Night of Qadr. The one in I'tikaf leaves crowds and heedlessness, his heart is tied to the mosque and his time goes to Quran, dhikr, night prayer, dua and repentance. Mosques are mentioned for I'tikaf in Quran 2:187 and 2:125. Note: no fixed reward numbers are known in sound hadith for Ramadan I'tikaf; reports that promise specific rewards (such as «a Hajj and an Umrah») are weak and are not quoted here."],
+["نیت، ورود و خروج","Intention, entering and leaving","نیت در دل است. بیشتر علما برای دههٔ آخر توصیه می‌کنند پیش از غروب آفتاب روز بیستم وارد مسجد شوید و پس از غروب آخرین روز رمضان (دیدن هلال عید) خارج شوید. برخی علما مانند روایتی از احمد و نیز عمل رایج، ورود پس از نماز صبح روز ۲۱ را هم روا می‌دانند، ولی ورود پیش از شب بیست‌ویکم بهتر است تا شب‌های دههٔ آخر از دست نرود.","The intention is in the heart. Most scholars advise entering the mosque before sunset on the 20th and leaving after sunset on the last day of Ramadan (when the Eid crescent is seen). Some, relying on a report from Ahmad and common practice, allow entering after Fajr of the 21st, but entering before the night of the 21st is better so that none of the nights is missed."],
+["آداب اعتکاف","Etiquette in I'tikaf","قرآن، ذکر، دعا، استغفار، نماز نافله و تهجد، آموختن دانش و شنیدن درس، پرهیز از غیبت و بحث و سخن بیهوده، کم‌گویی و کم‌خوردن، حفظ پاکی مسجد و آرامش دیگران، بردن وسایل ضروری، و نیت خالص برای الله. خوردن و خوابیدن در مسجد برای معتکف جایز است.","Quran, dhikr, dua, istighfar, voluntary and night prayers, learning and attending lessons, avoiding backbiting, arguments and idle talk, speaking and eating little, keeping the mosque clean and others undisturbed, bringing needed items, and sincerity for Allah. Eating and sleeping in the mosque are allowed for the one in I'tikaf."],
+["چه چیزی اعتکاف را باطل می‌کند؟","What invalidates I'tikaf?","نزدیکی با همسر در همهٔ مذاهب اعتکاف را باطل می‌کند (بقره ۱۸۷). بیرون رفتن بدون ضرورت از مسجد نیز در بیشتر مذاهب آن را می‌شکند. بیرون رفتن برای نیاز طبیعی (قضای حاجت)، غسل واجب، وضو، گرفتن غذا اگر کسی نیاورد، و از دید بسیاری فقها رفتن به نماز جمعه در مسجد دیگر روا است. زنان معتکف باید با اجازهٔ شوهر و در جای امن و پاک باشند.","Intercourse invalidates I'tikaf in all schools (Quran 2:187). Leaving the mosque without need breaks it in most schools. Leaving for natural needs (the toilet), obligatory ghusl, wudu, fetching food if no one brings it, and, per many jurists, going to Friday prayer in another mosque, is allowed. Women in I'tikaf need their husband's permission and a safe, clean place."],
+["اعتکاف زنان","I'tikaf of women","زن می‌تواند در مسجد معتکف شود به شرط اجازهٔ شوهر، امنیت و جداسازی جای او. حنفیان اعتکاف زن را در «مسجد خانه» (جای مخصوص نماز در خانه) می‌پسندند و اعتکاف او را در مسجد جماعت مکروه می‌دانند؛ شافعی، مالکی و حنبلی آن را در مسجد روا می‌دانند. در آیه آمده «وَأَنتُمْ عَاكِفُونَ فِي الْمَسَاجِدِ».","A woman may observe I'tikaf in the mosque with her husband's permission, safety and a separate area. The Hanafis prefer a woman's I'tikaf in the «masjid of the house» (a prayer place in the home) and dislike it in the congregational mosque; the Shafi'is, Malikis and Hanbalis allow it in the mosque. The verse says «while you are staying for worship in the mosques»."],
+["اعتکاف کسانی که روزه ندارند","Without fasting","روزه برای اعتکاف مستحب است و شرط نیست نزد شافعی و حنبلی؛ حنفیان آن را فقط برای اعتکاف واجب (نذر) شرط می‌دانند؛ مالکیان و شیعهٔ جعفری روزه را شرط می‌دانند. اعتکاف رمضان به‌خودیِ خود با روزهٔ رمضان همراه است.","Fasting is recommended but not a condition for I'tikaf for the Shafi'is and Hanbalis; the Hanafis require it only for vowed (wajib) I'tikaf; the Malikis and the Ja'fari school require fasting. I'tikaf in Ramadan is in any case accompanied by the Ramadan fast."]
+];
+
+const RM_QD=[
+["شب قدر چیست؟","What is Laylat al-Qadr?","شب قدر شبی است که قرآن در آن نازل شد (قدر ۱، دخان ۳). الله در سورهٔ قدر آن را بهتر از هزار ماه (بیش از ۸۳ سال) می‌نامد؛ فرشتگان و روح (جبرئیل) به اجازهٔ پروردگار برای هر کاری فرود می‌آیند و آن شب تا طلوع فجر سلام و آرامش است. «قدر» به معنای ارزش و منزلت و نیز تقدیر و اندازه‌گیری امور است.","Laylat al-Qadr is the night in which the Quran was revealed (97:1, 44:3). Surah al-Qadr says it is better than a thousand months (over 83 years); the angels and the Spirit (Jibril) descend by their Lord's permission for every matter, and it is peace until dawn. «Qadr» means worth and honour, and also decree and measuring of affairs."],
+["کدام شب است؟","Which night is it?","زمان دقیق آن در حدیث صحیح پنهان مانده است تا مسلمانان همهٔ شب‌ها را زنده بدارند. پیامبر ﷺ فرمود آن را در شب‌های فرد دههٔ آخر بجویید (بخاری). نزد اهل سنت بیشترین امید به شب بیست‌وهفتم است (ابی بن کعب سوگند یاد کرد که آن شب است؛ مسلم). شافعی روایتی دارد که شب ۲۱ یا ۲۳ را بیشتر امید می‌دانست و گفته می‌شود هر سال می‌تواند جابه‌جا شود. شیعهٔ جعفری شب‌های ۱۹، ۲۱ و ۲۳ را احیا می‌کنند و شب ۲۳ را بیشتر امید می‌دانند.","Its exact time is hidden in the sound hadith so that Muslims revive all the nights. The Prophet ﷺ said: seek it in the odd nights of the last ten (al-Bukhari). Among Sunnis the night of the 27th is most hoped for (Ubayy ibn Ka'b swore it was that night; Muslim). Al-Shafi'i has a report favouring the 21st or 23rd, and it is said it may move from year to year. The Ja'fari school revives the nights of 19, 21 and 23 and hopes most for the 23rd."],
+["نشانه‌ها","Signs","طبق حدیث مسلم از ابی بن کعب، صبح آن شب خورشید بدون پرتو (رنگ‌پریده) طلوع می‌کند. شب آرام و معتدل گزارش شده است (روایتی از ابن عباس؛ ابن خزیمه). این‌ها نشانه‌اند نه شرط؛ عمل به یقین در همهٔ شب‌های فرد.","According to a hadith in Muslim from Ubayy ibn Ka'b, the sun rises that morning without rays (pale). A calm, moderate night is also reported (Ibn Abbas; Ibn Khuzaymah). These are signs, not conditions; act with certainty in all the odd nights."],
+["اعمال شب قدر (اهل سنت)","Deeds of the Night (Sunni)","قیام شب با ایمان و امید ثواب (بخاری و مسلم)، تلاوت قرآن، نماز نافله و تهجد، ذکر و استغفار، صدقه، توبه، و این دعا: «اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي» (ترمذی و ابن ماجه). نماز یا اندازهٔ رکعات ویژه‌ای در حدیث صحیح برای شب قدر نیامده است.","Standing in night prayer with faith and hope of reward (al-Bukhari, Muslim), reciting Quran, voluntary and night prayers, dhikr, istighfar, charity, repentance and this dua: «O Allah, You are Pardoning and love pardon, so pardon me» (at-Tirmidhi, Ibn Majah). No special prayer or number of rak'ats for Qadr is established in sound hadith."],
+["اعمال شب قدر (شیعهٔ جعفری)","Deeds of the Night (Ja'fari)","احیا تا صبح، غسل، قرآن بر سر گذاشتن و دعا، خواندن دعای جوشن کبیر، زیارت، نماز صد رکعتی در شب ۲۳ و ختم قرآن، و توبه. این‌ها بر پایهٔ کتاب‌های دعا در مذهب جعفری است.","Staying awake until dawn, ghusl, holding the Quran over the head and dua, reciting Du'a Jawshan Kabir, ziyarat, a hundred rak'ats on the 23rd night, completing the Quran, and repentance. These follow the supplication books of the Ja'fari school."],
+["پایان و تکلیف","Practical advice","اگر هلال ماه شما با جای دیگر فرق دارد، شب‌های فرد را بر پایهٔ رؤیت محل خود بشمارید. با فروتنی همهٔ شب‌های دههٔ آخر، به‌ویژه شب‌های فرد را زنده بدارید؛ اگر نتوانستید، نماز عشا و صبح را به جماعت بخوانید که ثواب نیمهٔ شب و تمام شب دارد (مسلم از عثمان).","If your moon sighting differs from elsewhere, count the odd nights by your own local sighting. Revive all nights of the last ten with humility, especially the odd ones; if you cannot, pray Isha and Fajr in congregation, which earns the reward of half the night and the whole night (Muslim from Uthman)."]
+];
+
+/* madhhab table: [topic fa, en, [school name, fa text, en text]...] */
+const RM_MD=[
+["حکم اعتکاف","Ruling of I'tikaf",[
+["حنفی (امام اعظم ابوحنیفه)","Hanafi (Imam Abu Hanifa)","سه گونه: واجب (نذر)، سنت مؤکده کفایی در دههٔ آخر رمضان (اگر یکی از اهل محل بجا آورد از دیگران ساقط می‌شود) و مستحب/نفل در غیر آن.","Three kinds: wajib (vow), sunnah mu'akkadah 'ala al-kifaya in the last ten days of Ramadan (if some of the locality do it, it is dropped from the rest), and mustahabb/nafl at other times."],
+["شافعی","Shafi'i","سنت مؤکده، به‌ویژه در دههٔ آخر رمضان برای جستن شب قدر؛ واجب با نذر.","Sunnah mu'akkadah, especially in the last ten days of Ramadan to seek Qadr; wajib by vow."],
+["حنبلی","Hanbali","سنت است در همهٔ سال و در دههٔ آخر رمضان تأکید بیشتر؛ واجب با نذر.","Sunnah all year with more emphasis in the last ten days of Ramadan; wajib by vow."],
+["مالکی","Maliki","مستحب (مندوب) در هر وقت و در دههٔ آخر رمضان بیشتر؛ واجب با نذر.","Recommended (mandub) at any time and more so in the last ten of Ramadan; wajib by vow."],
+["شیعهٔ جعفری","Ja'fari (Shi'a)","مستحب و در رمضان به‌ویژه دههٔ آخر؛ با نذر یا عهد واجب می‌شود؛ اگر دو روز بجا آورده شد، روز سوم واجب می‌شود.","Recommended, especially in the last ten of Ramadan; wajib by vow or oath; if two days are observed, the third day becomes obligatory."]]],
+["حداقل مدت","Minimum duration",[
+["حنفی","Hanafi","اعتکاف واجب: دست‌کم یک روز با روزه؛ سنت در رمضان: ده روز کامل؛ نفل: به قول مفتی‌به (امام محمد) هر لحظه که در مسجد با نیت بماند.","Wajib: at least one day with fasting; sunnah in Ramadan: the full ten days; nafl: according to the relied-upon view (Imam Muhammad) any moment spent in the mosque with the intention."],
+["شافعی","Shafi'i","مدت کم کافی است به شرط ماندن و آرامش در مسجد (بیش از گذر ساده)؛ بهتر یک روز یا بیشتر.","A short time is enough if one stays and is still in the mosque (more than merely passing); a day or more is better."],
+["حنبلی","Hanbali","حد معین ندارد؛ هر مدتی که «ماندن» نامیده شود؛ بهتر یک روز و بیشتر.","No fixed limit; any time that can be called «staying»; a day or more is better."],
+["مالکی","Maliki","دست‌کم یک شبانه‌روز (یک روز و یک شب) و ده روز بهتر است.","At least one day and one night; ten days is better."],
+["جعفری","Ja'fari","دست‌کم سه روز (با دو شب میان آن‌ها) به همراه روزه.","At least three days (with the two nights between) with fasting."]]],
+["روزه و مکان","Fasting and place",[
+["حنفی","Hanafi","روزه شرط اعتکاف واجب است. مکان مرد: مسجد جماعت (دارای امام و مؤذن)؛ زن: مسجد خانه.","Fasting is a condition for wajib I'tikaf. Place for a man: a jama'ah mosque (with imam and muadhdhin); for a woman: the house masjid."],
+["شافعی","Shafi'i","روزه شرط نیست؛ هر مسجدی؛ مسجد جامع بهتر است.","Fasting is not a condition; any mosque; a jami' mosque is better."],
+["حنبلی","Hanbali","روزه شرط نیست؛ مسجدی که در آن جماعت برپا می‌شود.","Fasting not a condition; a mosque where congregational prayer is held."],
+["مالکی","Maliki","روزه شرط است؛ هر مسجدی، مسجد جامع بهتر است.","Fasting is a condition; any mosque, the jami' is better."],
+["جعفری","Ja'fari","روزه شرط است؛ مسجد جامع شهر (نزد برخی فقها چهار مسجد: الحرام، النبی، کوفه و بصره؛ و فتاوای معاصر مسجد جامع).","Fasting is a condition; the main congregational mosque (some jurists limit it to four: al-Haram, an-Nabawi, Kufa and Basra; contemporary fatwas allow the jami' mosque)."]]],
+["باطل‌کننده‌ها","Invalidators",[
+["حنفی","Hanafi","نزدیکی (ولو شبانه)، خروج بی‌ضرورت (به قول ابوحنیفه حتی کوتاه؛ به قول ابویوسف و محمد بیش از نیمروز)، و شکستن روزه در اعتکاف واجب.","Intercourse (even by night), leaving without necessity (per Abu Hanifa even briefly; per Abu Yusuf and Muhammad more than half a day), and breaking the fast in wajib I'tikaf."],
+["شافعی","Shafi'i","نزدیکی و مقدمات آن با شهوت، خروج بی‌ضرورت، مرتد شدن، مستی.","Intercourse and its preliminaries with desire, leaving without necessity, apostasy, intoxication."],
+["حنبلی","Hanbali","نزدیکی، خروج بی‌ضرورت، مباشرت با شهوت که به انزال برسد.","Intercourse, leaving without necessity, touching with desire leading to emission."],
+["مالکی","Maliki","نزدیکی (شب یا روز)، خروج بی‌ضرورت، شکستن روزه.","Intercourse (night or day), leaving without necessity, breaking the fast."],
+["جعفری","Ja'fari","نزدیکی، لمس با شهوت، بوییدن عطر، خرید و فروش، جدال و ستیز؛ نزدیکی در روز کفارهٔ شکستن روزه دارد.","Intercourse, touching with desire, smelling perfume, trading, quarrelling; intercourse by day brings the kaffara of breaking the fast."]]],
+["شب قدر در مذاهب","Night of Qadr by school",[
+["حنفی (ابوحنیفه)","Hanafi (Abu Hanifa)","از ابوحنیفه روایت شده که شب قدر در همهٔ سال می‌گردد و هر شب ممکن است؛ ابویوسف و محمد: در رمضان؛ فتوا و عمل: جستن آن در شب‌های فرد دههٔ آخر، بیشتر شب ۲۷.","A report from Abu Hanifa says it moves through the entire year; Abu Yusuf and Muhammad: in Ramadan; practice: seek it in the odd nights of the last ten, most hoped on the 27th."],
+["شافعی","Shafi'i","در دههٔ آخر؛ مذهب مشهور شب ۲۱ یا ۲۳ و نیز گفته شده ثابت و برخی گفته‌اند جابه‌جا می‌شود؛ اکثر اصحاب شب ۲۷ را بیشتر امید می‌دانند.","In the last ten; the well-known statement is the 21st or 23rd, some say fixed, some say moving; most companions hope most for the 27th."],
+["حنبلی","Hanbali","در شب‌های فرد دههٔ آخر و بیشتر امید شب ۲۷ (احمد).","In the odd nights of the last ten and most hoped on the 27th (Ahmad)."],
+["مالکی","Maliki","در شب‌های فرد دههٔ آخر جابه‌جا می‌شود و بیشتر بر ۲۷ تأکید می‌شود.","It moves among the odd nights of the last ten, with most emphasis on the 27th."],
+["جعفری","Ja'fari","شب‌های ۱۹، ۲۱ و ۲۳ و شب ۲۳ بیشتر؛ دو شب نخست تقدیر و شب ۲۳ نهایی.","Nights 19, 21 and 23, most hoped on the 23rd."]]]
+];
+
+const RM_VQ=[
+{ref:"97:1-5",ar:"إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ﴿١﴾ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ﴿٢﴾ لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ﴿٣﴾ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ ﴿٤﴾ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ ﴿٥﴾",fa:"ما قرآن را در شب قدر نازل کردیم. و تو چه دانی که شب قدر چیست؟ شب قدر از هزار ماه بهتر است. در آن شب فرشتگان و روح، به اجازهٔ پروردگارشان، برای هر کاری فرود می‌آیند. آن شب تا طلوع فجر سراسر سلام (و آرامش) است.",en:"Indeed, We sent it down during the Night of Decree. And what can make you know what is the Night of Decree? The Night of Decree is better than a thousand months. The angels and the Spirit descend therein by permission of their Lord for every matter. Peace it is until the emergence of dawn.",ays:["97:1","97:2","97:3","97:4","97:5"],name:"سورهٔ قدر · Surah al-Qadr"},
+{ref:"44:3-4",ar:"إِنَّا أَنزَلْنَاهُ فِي لَيْلَةٍ مُّبَارَكَةٍ ۚ إِنَّا كُنَّا مُنذِرِينَ ﴿٣﴾ فِيهَا يُفْرَقُ كُلُّ أَمْرٍ حَكِيمٍ ﴿٤﴾",fa:"ما آن را در شبی پربرکت نازل کردیم؛ ما همواره هشداردهنده بوده‌ایم. در آن شب هر کار استوار و حکیمانه‌ای (تقدیر امور) جدا و مشخص می‌شود.",en:"Indeed, We sent it down during a blessed night. Indeed, We were ever warning. On that night is differentiated every precise matter.",ays:["44:3","44:4"],name:"سورهٔ دخان · Ad-Dukhan"},
+{ref:"2:185",ar:"شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ",fa:"ماه رمضان [همان ماهی] است که قرآن در آن فرو فرستاده شد؛ راهنمای مردم و نشانه‌های روشن هدایت و جداکنندهٔ حق از باطل.",en:"The month of Ramadan [is that] in which was revealed the Quran, a guidance for the people and clear proofs of guidance and criterion.",ays:["2:185"],name:"سورهٔ بقره · Al-Baqarah"},
+{ref:"2:187 (بخشی/part)",ar:"وَلَا تُبَاشِرُوهُنَّ وَأَنتُمْ عَاكِفُونَ فِي الْمَسَاجِدِ ۗ تِلْكَ حُدُودُ اللَّهِ فَلَا تَقْرَبُوهَا",fa:"و در حالی که در مساجد معتکف هستید با زنان خود آمیزش نکنید. این حدود الهی است، پس به آن نزدیک نشوید.",en:"And do not have relations with them while you are staying for worship in the mosques. These are the limits [set by] Allah, so do not approach them.",ays:["2:187"],name:"سورهٔ بقره · Al-Baqarah (ترجمهٔ آنلاین کل آیه / online = whole verse)"},
+{ref:"2:125 (بخشی/part)",ar:"وَعَهِدْنَا إِلَىٰ إِبْرَاهِيمَ وَإِسْمَاعِيلَ أَن طَهِّرَا بَيْتِيَ لِلطَّائِفِينَ وَالْعَاكِفِينَ وَالرُّكَّعِ السُّجُودِ",fa:"و به ابراهیم و اسماعیل فرمان دادیم که خانهٔ مرا برای طواف‌کنندگان، اعتکاف‌کنندگان و رکوع‌کنندگان و سجده‌کنندگان پاکیزه کنید.",en:"And We charged Abraham and Ishmael, [saying], Purify My House for those who perform Tawaf and those who are staying [there] for worship and those who bow and prostrate.",ays:["2:125"],name:"سورهٔ بقره · Al-Baqarah (ترجمهٔ آنلاین کل آیه / online = whole verse)"},
+{ref:"2:183",ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",fa:"ای کسانی که ایمان آورده‌اید! روزه بر شما نوشته (واجب) شد، همان‌گونه که بر پیشینیان شما نوشته شد، باشد که پرهیزگار شوید.",en:"O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous.",ays:["2:183"],name:"سورهٔ بقره · Al-Baqarah"}
+];
+
+/* sound hadiths: [ar, fa, en, source] */
+const RM_H2=[
+["كَانَ النَّبِيُّ ﷺ يَعْتَكِفُ الْعَشْرَ الْأَوَاخِرَ مِنْ رَمَضَانَ حَتَّى تَوَفَّاهُ اللَّهُ، ثُمَّ اعْتَكَفَ أَزْوَاجُهُ مِنْ بَعْدِهِ","پیامبر ﷺ در دههٔ آخر رمضان اعتکاف می‌کرد تا الله او را به سوی خود برد؛ سپس همسرانش پس از او اعتکاف کردند. (عایشه ﵂)","The Prophet ﷺ used to observe I'tikaf in the last ten days of Ramadan until Allah took him, and then his wives observed it after him. (Aisha)","بخاری و مسلم"],
+["كَانَ يَعْتَكِفُ فِي كُلِّ رَمَضَانَ عَشْرَةَ أَيَّامٍ، فَلَمَّا كَانَ الْعَامُ الَّذِي قُبِضَ فِيهِ اعْتَكَفَ عِشْرِينَ يَوْمًا","هر رمضان ده روز اعتکاف می‌کرد و در سالی که از دنیا رفت بیست روز معتکف شد. (ابوهریره ﵁)","He used to observe I'tikaf ten days every Ramadan, and in the year he passed away he stayed twenty days. (Abu Hurayrah)","بخاری"],
+["كَانَ إِذَا اعْتَكَفَ يُدْنِي إِلَيَّ رَأْسَهُ فَأُرَجِّلُهُ، وَكَانَ لَا يَدْخُلُ الْبَيْتَ إِلَّا لِحَاجَةِ الْإِنْسَانِ","هنگام اعتکاف سرش را به من نزدیک می‌کرد تا شانه‌اش کنم و جز برای نیاز طبیعی وارد خانه نمی‌شد. (عایشه ﵂)","When in I'tikaf he would bring his head close to me and I would comb it, and he did not enter the house except for a human need. (Aisha)","بخاری و مسلم"],
+["كَانَ النَّبِيُّ ﷺ إِذَا دَخَلَ الْعَشْرُ أَحْيَا اللَّيْلَ، وَأَيْقَظَ أَهْلَهُ، وَجَدَّ وَشَدَّ الْمِئْزَرَ","وقتی دههٔ آخر می‌رسید، پیامبر ﷺ شب را زنده می‌داشت، خانواده‌اش را بیدار می‌کرد، کوشش می‌کرد و کمر همت می‌بست. (عایشه ﵂)","When the last ten began, the Prophet ﷺ would revive the night, wake his family, strive hard and tighten his waist-wrap. (Aisha)","بخاری و مسلم"],
+["مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ","هر که شب قدر را با ایمان و به امید پاداش به نماز بایستد، گناهان گذشته‌اش آمرزیده می‌شود. (ابوهریره ﵁)","Whoever stands in prayer during the Night of Qadr with faith and seeking reward, his previous sins will be forgiven. (Abu Hurayrah)","بخاری و مسلم"],
+["تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الْأَوَاخِرِ مِنْ رَمَضَانَ","شب قدر را در شب‌های فرد دههٔ آخر رمضان بجویید. (عایشه ﵂)","Seek the Night of Qadr in the odd nights of the last ten days of Ramadan. (Aisha)","بخاری"],
+["أَرَى رُؤْيَاكُمْ قَدْ تَوَاطَأَتْ فِي السَّبْعِ الْأَوَاخِرِ، فَمَنْ كَانَ مُتَحَرِّيهَا فَلْيَتَحَرَّهَا فِي السَّبْعِ الْأَوَاخِرِ","می‌بینم خواب‌های شما در هفت شب پایانی هماهنگ است؛ هر که می‌خواهد آن را بجوید، در هفت شب آخر بجوید. (ابن عمر ﵄)","I see that your dreams agree on the last seven nights; whoever seeks it, let him seek it in the last seven. (Ibn Umar)","بخاری و مسلم"],
+["قُلْتُ: يَا رَسُولَ اللَّهِ، أَرَأَيْتَ إِنْ عَلِمْتُ أَيُّ لَيْلَةٍ لَيْلَةُ الْقَدْرِ مَا أَقُولُ فِيهَا؟ قَالَ: قُولِي: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","گفتم: ای رسول الله! اگر شب قدر را دریابم چه بگویم؟ فرمود: بگو: «خدایا! تو بخشنده‌ای و بخشش را دوست داری، پس مرا ببخش.» (عایشه ﵂)","I said: O Messenger of Allah, if I know which night is the Night of Qadr, what should I say? He said: Say: O Allah, You are Pardoning and love pardon, so pardon me. (Aisha)","ترمذی، ابن ماجه، احمد (صحیح)"],
+["أَنَّ الشَّمْسَ تَطْلُعُ صَبِيحَةَ يَوْمِهَا لَا شُعَاعَ لَهَا","نشانهٔ آن این است که خورشید صبح آن روز بدون پرتو (رنگ‌پریده) طلوع می‌کند. (ابی بن کعب ﵁)","Its sign is that the sun rises on the morning of that day without rays. (Ubayy ibn Ka'b)","مسلم"],
+["مَنْ كَانَ اعْتَكَفَ مَعِي فَلْيَعْتَكِفِ الْعَشْرَ الْأَوَاخِرَ، فَقَدْ أُرِيتُ هَذِهِ اللَّيْلَةَ ثُمَّ أُنْسِيتُهَا","هر که با من اعتکاف کرده است، دههٔ آخر را معتکف شود؛ این شب به من نشان داده شد، سپس از یادم رفت. (ابوسعید خدری ﵁)","Whoever observed I'tikaf with me, let him observe it in the last ten; I was shown this night and then made to forget it. (Abu Sa'id al-Khudri)","بخاری و مسلم"],
+["إِنِّي نَذَرْتُ فِي الْجَاهِلِيَّةِ أَنْ أَعْتَكِفَ لَيْلَةً فِي الْمَسْجِدِ الْحَرَامِ. قَالَ: أَوْفِ بِنَذْرِكَ","عمر ﵁ گفت: در جاهلیت نذر کرده بودم شبی در مسجدالحرام اعتکاف کنم. فرمود: به نذرت وفا کن.","Umar said: I vowed in the Jahiliyyah to spend a night in I'tikaf in al-Masjid al-Haram. He said: Fulfil your vow.","بخاری و مسلم"],
+["مَنْ صَلَّى الْعِشَاءَ فِي جَمَاعَةٍ فَكَأَنَّمَا قَامَ نِصْفَ اللَّيْلِ، وَمَنْ صَلَّى الصُّبْحَ فِي جَمَاعَةٍ فَكَأَنَّمَا صَلَّى اللَّيْلَ كُلَّهُ","هر که نماز عشا را به جماعت بخواند گویی نیمی از شب را به عبادت ایستاده، و هر که نماز صبح را به جماعت بخواند گویی همهٔ شب را نماز گزارده است. (عثمان ﵁)","Whoever prays Isha in congregation, it is as if he stood half the night; whoever prays Fajr in congregation, it is as if he prayed the whole night. (Uthman)","مسلم"]
+];
+
+/* stories and biographies: [fa title, en title, fa text, en text] */
+const RM_B=[
+["ریشهٔ اعتکاف: غار حرا","Roots of seclusion: the cave of Hira","پیش از نبوت، محمد ﷺ مدتی تنها در غار حرا به عبادت می‌پرداخت و با توشه‌ای چند شب آنجا می‌ماند و بازمی‌گشت. در یکی از همین خلوت‌ها، در شب قدر ماه رمضان، جبرئیل با «اقرأ» بر او آمد و نخستین آیات سورهٔ علق نازل شد. او لرزان نزد خدیجه ﵂ بازگشت و خدیجه با سخنانی دلگرم‌کننده او را آرام کرد. (بخاری و مسلم از عایشه)","Before prophethood, Muhammad ﷺ would worship alone in the cave of Hira, staying several nights with provisions and returning. In one such retreat, in Ramadan, Jibril came to him with «Iqra'» and the first verses of Surah al-Alaq were revealed. He returned trembling to Khadijah (may Allah be pleased with her) who comforted him with encouraging words. (al-Bukhari, Muslim from Aisha)"],
+["اعتکاف در سایبان و گل‌وباران","I'tikaf in the tent and the mud","ابوسعید خدری ﵁ روایت می‌کند که پیامبر ﷺ ابتدا در ده روز میانی رمضان معتکف شد تا شب قدر را بجوید؛ سپس به او گفته شد که در دههٔ آخر است. پس دههٔ آخر را معتکف شد. در یکی از آن شب‌ها باران آمد و سقف مسجد (از شاخهٔ خرما) چکید؛ صبح آن شب، اثر گل بر پیشانی و بینی پیامبر ﷺ دیده شد؛ چون در آب و گل سجده کرده بود. (بخاری و مسلم)","Abu Sa'id al-Khudri reports that the Prophet ﷺ first observed I'tikaf in the middle ten days of Ramadan seeking the Night of Qadr; then he was told it is in the last ten, so he observed the last ten. On one of those nights it rained and the palm-branch roof of the mosque leaked; in the morning the traces of mud were seen on the forehead and nose of the Prophet ﷺ, for he had prostrated in water and mud. (al-Bukhari, Muslim)"],
+["صفیه ﵂ و پیامبر ﷺ در اعتکاف","Safiyyah and the Prophet in I'tikaf","صفیه دختر حیی ﵂ شبی در مسجد به دیدار پیامبر ﷺ در اعتکاف آمد. هنگام بازگشت پیامبر ﷺ تا درِ مسجد او را همراهی کرد. دو مرد انصاری گذشتند و شتاب کردند؛ پیامبر ﷺ فرمود: «آرام باشید، او صفیه دختر حیی است.» گفتند: «سبحان الله ای رسول الله!» فرمود: «شیطان در رگ‌های انسان جریان دارد و می‌ترسم در دل‌های شما گمانی بیفکند.» این حدیث، آموزش اخلاق و دوری از بدگمانی است. (بخاری و مسلم)","Safiyyah bint Huyayy visited the Prophet ﷺ in the mosque one night during his I'tikaf. When she left he walked with her to the door. Two Ansari men passed and hurried; the Prophet ﷺ said: Slow down, she is Safiyyah bint Huyayy. They said: Subhan Allah, O Messenger of Allah! He said: Satan runs in the human like blood and I feared he might cast a doubt into your hearts. A lesson in manners and avoiding suspicion. (al-Bukhari, Muslim)"],
+["دو نفر که جدال کردند","Two men who quarrelled","عباده بن صامت ﵁ می‌گوید پیامبر ﷺ بیرون آمد تا زمان شب قدر را به ما بگوید؛ دو مسلمان با هم جدال می‌کردند. فرمود: «بیرون آمدم تا شما را از شب قدر آگاه کنم، فلان و فلان جدال کردند و (علم آن) برداشته شد؛ شاید برای شما بهتر باشد؛ آن را در شب‌های نهم، هفتم و پنجم (از آخر) بجویید.» (بخاری) درس: جدال، برکت و خیر را می‌برد.","Ubadah ibn as-Samit says the Prophet ﷺ came out to tell us the time of the Night of Qadr; two Muslims were quarrelling. He said: I came out to tell you of Laylat al-Qadr, so-and-so and so-and-so quarrelled and it was lifted; perhaps that is better for you; seek it in the ninth, the seventh and the fifth. (al-Bukhari) Lesson: quarrelling removes blessing."],
+["ابی بن کعب و شب بیست‌وهفتم","Ubayy ibn Ka'b and the 27th night","ابی بن کعب ﵁ می‌گفت: «به الله سوگند! می‌دانم آن کدام شب است؛ شبی که پیامبر ﷺ به ما فرمان داد آن را زنده بداریم، شب بیست‌وهفتم است.» و نشانه‌اش را گفت: صبح آن، خورشید بدون پرتو طلوع می‌کند. (مسلم) همین سبب شد بیشتر مسلمانان اهل سنت در شب ۲۷ رمضان اجتماع و احیا کنند، هرچند حدیث صحیح قطعی نیست و باید همهٔ شب‌های فرد را جست.","Ubayy ibn Ka'b used to say: By Allah, I know which night it is, the night the Messenger ﷺ commanded us to revive; it is the night of the 27th. And he gave its sign: its morning the sun rises without rays. (Muslim) This is why most Sunni Muslims gather and revive the 27th night, though it is not decisive and all odd nights should be sought."],
+["تراویح؛ سه شب و ترس از واجب شدن","Taraweeh: three nights and fear of it becoming obligatory","عایشه ﵂ می‌گوید پیامبر ﷺ شبی در مسجد نماز خواند و مردم به او اقتدا کردند؛ شب دوم بیشتر شدند و شب سوم یا چهارم مسجد پر شد، ولی او بیرون نیامد. صبح فرمود: «جایگاه شما را دیدم؛ تنها ترسیدم بر شما فرض شود.» (بخاری و مسلم) در دورهٔ عمر ﵁ مردم را بر یک امام جمع کرد و جماعت تراویح پایدار شد (بخاری).","Aisha says the Prophet ﷺ prayed one night in the mosque and people followed him; the second night more came, and the third or fourth the mosque was full but he did not come out. In the morning he said: I saw your presence; I only feared it would be made obligatory on you. (al-Bukhari, Muslim) In the time of Umar the people were gathered behind one imam and congregational Taraweeh was established (al-Bukhari)."],
+["بلال و ابن ام مکتوم؛ اذان سحر","Bilal and Ibn Umm Maktum: the call of sahur","پیامبر ﷺ فرمود: «بلال در شب اذان می‌گوید؛ پس بخورید و بیاشامید تا اذان ابن ام مکتوم را بشنوید.» (بخاری و مسلم) اذان بلال برای بیدار کردن خوابیدگان و بازگرداندن نمازگزاران بود، و اذان ابن ام مکتوم که نابینا بود، پس از دمیدن فجر گفته می‌شد.","The Prophet ﷺ said: Bilal calls the adhan at night, so eat and drink until you hear the adhan of Ibn Umm Maktum. (al-Bukhari, Muslim) Bilal's call was to wake the sleepers and bring back the night worshippers, and that of the blind Ibn Umm Maktum was after the break of dawn."],
+["امام ابوحنیفه و قرآن در رمضان","Imam Abu Hanifa and the Quran in Ramadan","از امام اعظم ابوحنیفه نعمان بن ثابت (۸۰–۱۵۰ هـ) نقل شده که در رمضان قرآن را شصت بار ختم می‌کرد: روزی یک بار، شبی یک بار و یک بار در نماز تراویح. این روایت را مورخان آورده‌اند و شمارش دقیق آن مورد اختلاف است ولی همگی بر شدت عبادت او در رمضان اتفاق دارند.","It is reported of Imam Abu Hanifa an-Nu'man ibn Thabit (80–150 AH) that in Ramadan he would complete the Quran sixty times: once by day, once by night, and once in Taraweeh. Historians report this and the exact count is disputed, but all agree on his intense worship in Ramadan."],
+["امام شافعی و قرآن در رمضان","Imam ash-Shafi'i and the Quran in Ramadan","ربیع بن سلیمان می‌گوید امام شافعی (۱۵۰–۲۰۴ هـ) در رمضان شصت بار قرآن را ختم می‌کرد و هر ختم را در نماز می‌خواند. (روایتی که در کتاب‌های سیره و طبقات آمده است.) او می‌گفت قرآن را در شب‌های رمضان بیشتر می‌خواند و در شب‌های دههٔ آخر بیشتر می‌کوشید.","ar-Rabi' ibn Sulayman says Imam ash-Shafi'i (150–204 AH) would complete the Quran sixty times in Ramadan, each one in prayer. (A report in biography and tabaqat books.) He read more Quran in the nights of Ramadan and strove harder in the last ten."],
+["امام مالک و درس حدیث","Imam Malik and the hadith lessons","ابن وهب روایت می‌کند: وقتی رمضان می‌رسید، امام مالک بن انس (۹۳–۱۷۹ هـ) درس حدیث و نشست‌های علمی را رها می‌کرد و به خواندن قرآن از روی مصحف می‌پرداخت. نمونه‌ای از این که بیشتر سلف قرآن را در رمضان بر هر کار دیگر مقدم می‌داشتند.","Ibn Wahb reports: when Ramadan came Imam Malik ibn Anas (93–179 AH) would leave the hadith lessons and scholarly sessions and turn to reciting the Quran from the mushaf. An example of how most of the salaf put the Quran before everything else in Ramadan."],
+["امام احمد بن حنبل و صبر","Imam Ahmad ibn Hanbal and patience","احمد بن حنبل (۱۶۴–۲۴۱ هـ) در فتنهٔ «خلق قرآن» در رمضان هم روزه بود و شکنجه می‌شد و روزهٔ خود را نمی‌شکست. نقل است که در شکنجه با روزه ماند و صبر کرد. این گفته در منابع سیره و طبقات آمده است.","Ahmad ibn Hanbal (164–241 AH), during the trial of «the creation of the Quran», was reported to have remained fasting in Ramadan while being flogged and did not break his fast. This is mentioned in the biographical sources."],
+["امام جعفر صادق و شب‌های قدر","Imam Ja'far as-Sadiq and the nights of Qadr","امام جعفر صادق ع (۸۰–۱۴۸ هـ) از اهل بیت پیامبر ﷺ و استاد ابوحنیفه و مالک نیز شمرده می‌شود. نزد شیعهٔ جعفری از او روایت شده که شب‌های ۱۹، ۲۱ و ۲۳ رمضان را احیا می‌کرد. نزد اهل سنت و شیعه او به علم و عبادت ستوده شده است.","Imam Ja'far as-Sadiq (80–148 AH), of the family of the Prophet ﷺ, is also counted as a teacher of Abu Hanifa and Malik. In Ja'fari reports he revived the nights of 19, 21 and 23 Ramadan. Both Sunnis and Shi'a praise him for knowledge and worship."],
+["علی بن ابی‌طالب ﵁ در رمضان","Ali ibn Abi Talib in Ramadan","علی ﵁ چهارمین خلیفهٔ راشدین در رمضان سال ۴۰ هـ در مسجد کوفه هنگام نماز صبح با شمشیر ابن ملجم ضربت خورد (بنابر مشهور شب ۱۹ رمضان) و در ۲۱ رمضان درگذشت. مسلمانان در سنت و شیعه او را به زهد، علم و شجاعت یاد می‌کنند. در تاریخ دقیق ضربت اختلاف نقل هست.","Ali, the fourth rightly-guided caliph, was struck with the sword of Ibn Muljam in the mosque of Kufa while praying Fajr in Ramadan 40 AH (by the well-known account on the 19th night) and died on 21 Ramadan. Both Sunni and Shi'a remember his asceticism, knowledge and courage. There is disagreement over the exact date of the blow."],
+["رحلت خدیجه و عایشه ﵄ در رمضان","The passing of Khadijah and Aisha in Ramadan","طبق روایت مشهور، خدیجه دختر خویلد ﵂ نخستین همسر و پشتیبان پیامبر ﷺ در رمضان سال دهم بعثت (۳ سال پیش از هجرت) درگذشت. عایشه ﵂ نیز در رمضان سال ۵۸ هـ (طبق مشهور) در مدینه درگذشت و ابوهریره بر او نماز گزارد. تاریخ‌ها در برخی منابع اختلاف دارد.","According to the well-known report Khadijah bint Khuwaylid, the Prophet's first wife and supporter, passed away in Ramadan of the tenth year of the mission (3 years before the Hijrah). Aisha died in Ramadan 58 AH (by the well-known account) in Madinah, and Abu Hurayrah led her funeral prayer. Some sources differ on the dates."]
+];
+
+const RM_RB=[
+["2:127","رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ","پروردگارا! از ما بپذیر؛ تو شنوای دانایی.","Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing."],
+["2:128","رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا ۖ إِنَّكَ أَنتَ التَّوَّابُ الرَّحِيمُ","پروردگارا! ما را تسلیم خود قرار ده و از نسل ما امتی تسلیم خود؛ آداب عبادت ما را نشان ده و توبهٔ ما را بپذیر؛ تو توبه‌پذیر مهربانی.","Our Lord, make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. Show us our rites and accept our repentance. Indeed You are the Accepting of repentance, the Merciful."],
+["2:201","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","پروردگارا! در دنیا و آخرت به ما نیکی بده و ما را از عذاب آتش نگه دار.","Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire."],
+["2:250","رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ","پروردگارا! بر ما صبر فرو ریز، گام‌های ما را استوار ساز و ما را بر گروه کافران پیروز گردان.","Our Lord, pour upon us patience and plant firmly our feet and give us victory over the disbelieving people."],
+["2:286","رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا","پروردگارا! اگر فراموش کردیم یا خطا کردیم ما را مؤاخذه مکن.","Our Lord, do not impose blame upon us if we have forgotten or erred."],
+["3:8","رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ","پروردگارا! پس از آنکه ما را هدایت کردی دل‌هایمان را منحرف مکن و از نزد خود رحمتی به ما ببخش؛ تو بسیار بخشنده‌ای.","Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower."],
+["3:16","رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ","پروردگارا! ما ایمان آوردیم؛ گناهان ما را بیامرز و از عذاب آتش نگه دار.","Our Lord, indeed we have believed, so forgive us our sins and protect us from the punishment of the Fire."],
+["3:147","رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ","پروردگارا! گناهان و زیاده‌روی ما در کارمان را بیامرز، گام‌هایمان را استوار ساز و ما را یاری ده.","Our Lord, forgive us our sins and the excess in our affairs and plant firmly our feet and give us victory."],
+["3:193","رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ","پروردگارا! گناهان ما را بیامرز، بدی‌هایمان را بپوشان و ما را با نیکان بمیران.","Our Lord, forgive us our sins and remove from us our misdeeds and cause us to die with the righteous."],
+["7:23","رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","پروردگارا! ما بر خود ستم کردیم؛ اگر ما را نیامرزی و رحم نکنی از زیانکاران خواهیم بود.","Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers."],
+["14:40-41","رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ ﴿٤٠﴾ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ","پروردگارا! مرا و فرزندانم را برپادارندهٔ نماز قرار ده؛ پروردگارا! دعایم را بپذیر. پروردگارا! مرا و پدر و مادرم و مؤمنان را در روز حساب بیامرز.","My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, accept my supplication. Our Lord, forgive me and my parents and the believers the Day the account is established."],
+["25:74","رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","پروردگارا! از همسران و فرزندانمان مایهٔ روشنی چشم به ما ببخش و ما را پیشوای پرهیزگاران قرار ده.","Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader for the righteous."],
+["59:10","رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ","پروردگارا! ما و برادران ما را که در ایمان بر ما پیشی گرفتند بیامرز و در دل‌هایمان کینه‌ای نسبت به مؤمنان قرار مده؛ تو مهربان و بخشنده‌ای.","Our Lord, forgive us and our brothers who preceded us in faith and put not in our hearts any resentment toward those who have believed. Our Lord, indeed You are Kind and Merciful."],
+["66:8","رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ","پروردگارا! نور ما را کامل کن و ما را بیامرز؛ تو بر هر چیزی توانایی.","Our Lord, perfect for us our light and forgive us. Indeed, You are over all things competent."]
+];
+
+let rmV2={tl:"en",vc:"fa"};
+function rmCard(ar,fa,en,src,id){return `<div class="rmBox"><div class="rmAr">${esc(ar)}</div><div style="line-height:2;margin-top:6px">${esc(S.lang==="en"?en:fa)}</div><small class="muted">${esc(tx("منبع","Source"))}: ${esc(src)}</small>
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm alt" data-x2="sp|${id}">🔊</button><button class="btn sm alt" data-x2="sh|${id}">📤</button><button class="btn sm alt" data-x2="tr|${id}">🌐</button></div><div class="muted" id="x2o_${id}" style="margin-top:6px;white-space:pre-wrap"></div></div>`}
+const RM_X={};
+function rmX(id,ar,fa,en,src){RM_X[id]={ar,fa,en,src};return rmCard(ar,fa,en,src,id)}
+function rmLangSel(){return `<div class="row" style="gap:6px;align-items:center;margin:6px 0"><span class="muted">🌐 ${esc(tx("ترجمه به زبان:","Translate to:"))}</span><select id="x2lg">${TRLANGS.filter(x=>x[0]).map(([c,n])=>`<option value="${c}" ${rmV2.tl===c?"selected":""}>${n}</option>`).join("")}</select></div>`}
+function rmTextBlocks(a){return a.map(([fa,en,tf,te])=>`<div class="rmBox"><b>${esc(tx(fa,en))}</b><div style="line-height:2">${esc(tx(tf,te))}</div></div>`).join("")}
+async function rmVerses2(box,code){
+  box.querySelectorAll("[data-vo]").forEach(async el=>{
+    const q=RM_VQ[+el.dataset.vo];
+    if(code==="fa"){el.textContent=q.fa;el.dir="rtl";return}
+    if(code==="en"){el.textContent=q.en;el.dir="ltr";return}
+    el.textContent="…";
+    try{const parts=[];for(const a of q.ays){const d=await qJson(`https://api.alquran.cloud/v1/ayah/${a}/${code}`);parts.push(d.text)}
+      el.textContent=parts.join(" ");el.dir=/^(en|tr|id|ms|fr|de|es|ru|bn|hi|zh|sw|so|nl|it|sq|az|bs|ro|pt|sv|uz|tg|ko|ja|th|vi|ml|ta|tt|ku)/.test(code)?"ltr":"rtl"}
+    catch(e){el.textContent=t("needNet")}
+  });
+}
+const _vRam1=vRamadan;
+vRamadan=function(v){
+  _vRam1(v);
+  const on=k=>S.rmShow[k]!==false;
+  const sec=document.createElement("div");
+  const hd=(ic,fa,en)=>`<h2 style="margin:0 0 6px">${ic} ${esc(tx(fa,en))}</h2>`;
+  const note=tx("این خلاصه برای آگاهی عمومی است؛ در مسائل خاص از عالم یا مفتی مورد اعتماد مذهب خود بپرسید. در توضیح مذاهب اختلاف جزئی ممکن است و بازبینی عالم دینی لازم است.","This is a general summary; for particular cases ask a trusted scholar or mufti of your school. Details differ among schools and a scholar's review is still needed.");
+  sec.innerHTML=`
+  ${on("itikaf")?`<section class="card" data-k="itikaf">${hd("🕌","اعتکاف: فضایل و احکام","I'tikaf: virtues and rulings")}${rmTextBlocks(RM_FZ)}<p class="muted" style="font-size:12px">${esc(note)}</p></section>`:""}
+  ${on("qadr")?`<section class="card" data-k="qadr">${hd("✨","شب قدر: فضایل و احکام","Night of Qadr: virtues and rulings")}${rmTextBlocks(RM_QD)}<p class="muted" style="font-size:12px">${esc(note)}</p></section>`:""}
+  ${on("madh")?`<section class="card" data-k="madh">${hd("⚖️","احکام اعتکاف و شب قدر در مذاهب","Rulings of I'tikaf and Qadr by school")}
+    ${RM_MD.map(([fa,en,rows])=>`<div class="rmBox"><b>${esc(tx(fa,en))}</b>${rows.map(([sf,se,tf,te])=>`<div style="margin-top:6px;line-height:1.9"><span style="color:var(--gold,#c9a227);font-weight:700">${esc(tx(sf,se))}:</span> ${esc(tx(tf,te))}</div>`).join("")}</div>`).join("")}
+    <p class="muted" style="font-size:12px">${esc(note)}</p></section>`:""}
+  ${on("vers")?`<section class="card" data-k="vers">${hd("📖","آیات دربارهٔ اعتکاف و شب قدر","Verses on I'tikaf and Qadr")}
+    <div class="row" style="gap:6px;align-items:center;margin-bottom:6px"><span class="muted">🌐</span><select id="x2vs"><option value="fa">فارسی / دری</option><option value="en">English</option>${TRL.filter(x=>!x[0].startsWith("qe:")&&!x[0].startsWith("fa.")&&!x[0].startsWith("en.")).map(([c,n])=>`<option value="${c}" ${rmV2.vc===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+    ${RM_VQ.map((q,i)=>`<div class="rmBox"><div class="rmAr">${esc(q.ar)}</div><small class="muted">${esc(q.name)} · ${esc(q.ref)}</small><div style="line-height:2;margin-top:6px" data-vo="${i}"></div>
+     <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" data-x2="vs|${i}">🔊</button><button class="btn sm alt" data-x2="vh|${i}">📤</button></div></div>`).join("")}
+    <p class="muted" style="font-size:12px">${esc(tx("ترجمهٔ سایر زبان‌ها از اینترنت (alquran.cloud) گرفته می‌شود.","Other-language translations are loaded online (alquran.cloud)."))}</p></section>`:""}
+  ${on("had2")?`<section class="card" data-k="had2">${hd("📜","احادیث صحیح اعتکاف و شب قدر","Sound hadiths on I'tikaf and Qadr")}${rmLangSel()}${RM_H2.map((h,i)=>rmX("h"+i,h[0],h[1],h[2],h[3])).join("")}</section>`:""}
+  ${on("bio")?`<section class="card" data-k="bio">${hd("🕋","داستان و زندگینامهٔ اسلامی: رمضان، قدر و اعتکاف","Islamic stories and biographies: Ramadan, Qadr and I'tikaf")}
+    ${RM_B.map(([fa,en,tf,te],i)=>`<div class="rmBox"><b>🕋 ${esc(tx(fa,en))}</b><div style="line-height:2;margin-top:4px">${esc(tx(tf,te))}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" data-x2="bh|${i}">📤</button></div></div>`).join("")}
+    <p class="muted" style="font-size:12px">${esc(tx("برای روایت‌های تاریخی (مثل شمار ختم قرآن یا تاریخ‌ها) منبع‌ها اختلاف دارند؛ احادیث با منبع آمده‌اند.","For historical reports (such as Quran completion counts or dates) the sources differ; hadiths are given with their source."))}</p></section>`:""}
+  ${on("rab")?`<section class="card" data-k="rab">${hd("🤲","دعاهای «ربّنا» برای رمضان","Rabbana duas for Ramadan")}
+    ${RM_RB.map(([ref,ar,fa,en],i)=>`<div class="rmBox"><div class="rmAr">${esc(ar)}</div><small class="muted">${esc(ref)}</small><div style="line-height:2;margin-top:4px">${esc(tx(fa,en))}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" data-x2="rs|${i}">🔊</button><button class="btn sm alt" data-x2="rh|${i}">📤</button></div></div>`).join("")}
+    <button class="btn alt" id="x2all" style="width:100%">🤲 ${esc(tx("چهل ربّنا (کامل، آنلاین)","All 40 Rabbana duas (online)"))}</button></section>`:""}`;
+  v.appendChild(sec);
+  if($("x2vs")){$("x2vs").onchange=e=>{rmV2.vc=e.target.value;rmVerses2(sec,rmV2.vc)};rmVerses2(sec,$("x2vs").value)}
+  else if(on("vers"))rmVerses2(sec,"fa");
+  if($("x2lg"))$("x2lg").onchange=e=>{rmV2.tl=e.target.value};
+  if($("x2all"))$("x2all").onclick=()=>{eduC="rab";go("t_edu")};
+  sec.querySelectorAll("[data-x2]").forEach(b=>b.onclick=async()=>{
+    const [k,i]=b.dataset.x2.split("|"),n=+i;
+    if(k==="sp"){speak(RM_X[i].ar,"ar")}
+    else if(k==="sh"){const x=RM_X[i];shareText(x.ar+"\n"+x.fa+"\n"+x.en+"\n("+x.src+")"+SHARE_TAG)}
+    else if(k==="tr"){const o=$("x2o_"+i);o.textContent=t("loading");try{o.textContent=await gtx(RM_X[i].en,$("x2lg")?$("x2lg").value:"fa")}catch(e){o.textContent=t("needNet")}}
+    else if(k==="vs")speak(RM_VQ[n].ar,"ar");
+    else if(k==="vh"){const q=RM_VQ[n];shareText(q.ar+"\n"+q.fa+"\n"+q.en+"\n("+q.ref+")"+SHARE_TAG)}
+    else if(k==="bh"){const q=RM_B[n];shareText(tx(q[0],q[1])+"\n"+tx(q[2],q[3])+SHARE_TAG)}
+    else if(k==="rs")speak(RM_RB[n][1],"ar");
+    else if(k==="rh"){const q=RM_RB[n];shareText(q[1]+"\n"+tx(q[2],q[3])+"\n("+q[0]+")"+SHARE_TAG)}
+  });
+};
+
+/* ===== v4.9: Islamic library tool (search, read in app, download, save) ===== */
+Object.assign(TLBL,{t_lib:tx("کتابخانهٔ اسلامی","Islamic library")});
+TOOLS.unshift(["t_lib","📚","t_lib"]);
+S.lib=S.lib||[];
+const LIB_CUR=[
+["hanafi","فقه و عقیدهٔ حنفی","Hanafi fiqh & creed",[
+ ["مختصر القدوري","مختصر القدوري حنفي"],["الهداية شرح بداية المبتدي","الهداية المرغيناني"],["رد المحتار (حاشية ابن عابدين)","رد المحتار ابن عابدين"],["نور الإيضاح ومراقي الفلاح","نور الإيضاح مراقي الفلاح"],["الفقه الأكبر (أبوحنيفة)","الفقه الأكبر أبو حنيفة"],["العقيدة الطحاوية وشرحها","العقيدة الطحاوية"],["شرح معاني الآثار (طحاوي)","شرح معاني الآثار الطحاوي"],["الدر المختار","الدر المختار الحصكفي"],["فتح القدير","فتح القدير ابن الهمام"],["Bahishti Zewar (Urdu)","Bahishti Zewar"],["Hanafi fiqh in English","Hanafi fiqh"]]],
+["hadith","حدیث (کتب صحیح و معتبر)","Hadith (sound collections)",[
+ ["صحیح بخاری","صحيح البخاري"],["صحیح مسلم","صحيح مسلم"],["ریاض الصالحین","رياض الصالحين"],["اربعین نووی","الأربعين النووية"],["سنن ابوداود","سنن أبي داود"],["سنن ترمذی","سنن الترمذي"],["سنن نسائی","سنن النسائي"],["سنن ابن ماجه","سنن ابن ماجه"],["موطأ امام مالک","موطأ مالك"],["موطأ امام محمد","موطأ محمد بن الحسن"],["Sahih Bukhari English","Sahih al-Bukhari English"]]],
+["tarikh","تاریخ و سیرت","History & Seerah",[
+ ["سیرت ابن هشام","السيرة النبوية ابن هشام"],["الرحیق المختوم","الرحيق المختوم"],["البدایة و النهایة","البداية والنهاية ابن كثير"],["تاریخ طبری","تاريخ الطبري"],["الطبقات الکبری","الطبقات الكبرى ابن سعد"],["سیرهٔ خلفای راشدین","الخلفاء الراشدون"],["Seerah in English","Sealed Nectar"]]],
+["tafsir","قرآن و تفسیر","Quran & Tafsir",[
+ ["تفسیر ابن کثیر","تفسير ابن كثير"],["تفسیر قرطبی","تفسير القرطبي"],["تفسیر جلالین","تفسير الجلالين"],["تفسیر طبری","تفسير الطبري"],["Tafsir Ibn Kathir English","Tafsir Ibn Kathir English"],["تفسیر فارسی","تفسیر قرآن فارسی"]]],
+["edu","آموزشی و درسی","Educational & textbooks",[
+ ["کتاب‌های درسی دینی فارسی","آموزش دینی فارسی"],["آموزش نماز و روزه","آموزش نماز روزه"],["تجوید قرآن","تجويد القرآن"],["آموزش عربی","تعليم اللغة العربية"],["اصول فقه","أصول الفقه"],["مصطلح الحدیث","مصطلح الحديث"],["Islamic studies for kids","Islamic studies children"]]]
+];
+const LIB_SITES=[
+["المكتبة الشاملة (Shamela)","https://shamela.ws"],["مكتبة وقفية (Waqfeya)","https://waqfeya.net"],["Internet Archive — Islamic books","https://archive.org/search?query=islam&and[]=mediatype%3A%22texts%22"],["Sunnah.com (hadith with grading)","https://sunnah.com"],["الدرر السنية — موسوعة الحديث","https://dorar.net/hadith"],["إسلام ويب","https://www.islamweb.net"],["Quran.com","https://quran.com"],["IslamHouse (many languages)","https://islamhouse.com"],["Kutub Khana / PDF Drive Islamic","https://www.pdfdrive.com/islamic-books"]
+];
+let LIB={q:"",res:null,busy:false,err:"",tab:"search",meta:{},hq:"",hres:null};
+function libSaved(id){return S.lib.some(b=>b.id===id)}
+async function libSearch(q){
+  LIB.q=q;LIB.busy=true;LIB.err="";LIB.res=null;renderView();
+  try{
+    const qq=`(${q}) AND mediatype:texts`;
+    const u="https://archive.org/advancedsearch.php?q="+encodeURIComponent(qq)+"&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=language&sort%5B%5D=downloads+desc&rows=30&page=1&output=json";
+    const j=JSON.parse(await httpText(u));LIB.res=(j.response&&j.response.docs)||[];
+  }catch(e){LIB.err=t("needNet");LIB.res=[]}
+  LIB.busy=false;if(S.tab==="t_lib")renderView();
+}
+async function libMeta(id){
+  if(LIB.meta[id])return LIB.meta[id];
+  const j=JSON.parse(await httpText("https://archive.org/metadata/"+encodeURIComponent(id)));
+  const f=(j.files||[]).filter(x=>/\.(pdf|epub|txt|djvu)$/i.test(x.name)&&!/_(text|chocr|hocr)/i.test(x.name));
+  LIB.meta[id]=f.map(x=>({n:x.name,s:+x.size||0,u:"https://archive.org/download/"+encodeURIComponent(id)+"/"+x.name.split("/").map(encodeURIComponent).join("/")}));
+  return LIB.meta[id];
+}
+function libReader(url,title){
+  let d=$("libRd");if(d)d.remove();
+  d=document.createElement("div");d.id="libRd";d.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);display:flex;flex-direction:column";
+  d.innerHTML=`<div class="row" style="gap:8px;padding:8px;justify-content:space-between;background:var(--card,#eee)"><button class="btn sm alt" id="lrX">⬅ ${esc(t("back"))}</button><b style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center">${esc(title||"")}</b><button class="btn sm alt" id="lrO">🌐</button></div><iframe id="lrF" style="flex:1;border:0;width:100%" allowfullscreen></iframe>`;
+  document.body.appendChild(d);$("lrF").src=url;$("lrX").onclick=()=>d.remove();$("lrO").onclick=()=>openUrl(url);
+}
+function libBookRow(b){
+  const id=b.identifier||b.id,ti=b.title||b.t||id,au=Array.isArray(b.creator)?b.creator.join("، "):(b.creator||b.a||"");
+  return `<div class="rmBox"><b>${esc(ti)}</b><br><small class="muted">${esc(au)} ${b.year?"· "+esc(b.year):""}</small>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm" data-lr="${esc(id)}" data-lt="${esc(ti)}">📖 ${esc(tx("مطالعه در برنامه","Read in app"))}</button><button class="btn sm alt" data-ld="${esc(id)}">⬇ ${esc(tx("دانلود","Download"))}</button><button class="btn sm alt" data-ls="${esc(id)}" data-lt="${esc(ti)}" data-la="${esc(au)}">${libSaved(id)?"⭐":"☆"} ${esc(tx("ذخیره","Save"))}</button></div><div id="lf_${esc(id)}" style="margin-top:6px"></div></div>`;
+}
+async function libHadith(q){
+  LIB.hq=q;LIB.hres="…";renderView();
+  try{
+    const j=JSON.parse(await httpText("https://dorar.net/dorar_api.json?skey="+encodeURIComponent(q)));
+    const html=(j.ahadith&&j.ahadith.result)||"";
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    const items=[...doc.querySelectorAll(".hadith-info")].map(i=>i.textContent.replace(/\s+/g," ").trim());
+    const hs=[...doc.querySelectorAll(".hadith")].map((h,i)=>({h:h.textContent.replace(/\s+/g," ").trim(),i:items[i]||""}));
+    LIB.hres=hs.length?hs.slice(0,15):[];
+  }catch(e){LIB.hres=null;LIB.err=t("needNet")}
+  if(S.tab==="t_lib")renderView();
+}
+function vLib(v){
+  const tabs=[["search","🔎",tx("جستجوی کتاب","Search books")],["cur","📚",tx("فهرست پیشنهادی","Suggested")],["hadith","📜",tx("جستجوی حدیث","Hadith search")],["saved","⭐",tx("ذخیره‌شده‌ها","Saved")],["sites","🌐",tx("کتابخانه‌های آنلاین","Online libraries")]];
+  let body="";
+  if(LIB.tab==="search"){
+    body=`<div class="row" style="gap:6px"><input id="lbQ" value="${esc(LIB.q)}" placeholder="${esc(tx("نام کتاب یا نویسنده (فارسی، عربی، English)","Book or author (Persian, Arabic, English)"))}" style="flex:1"><button class="btn" id="lbGo">🔎</button></div>
+     <div class="chips" style="margin:8px 0">${["فقه حنفی","Hanafi","صحيح البخاري","السيرة النبوية","تفسير","آموزش نماز","Islamic history"].map(x=>`<button class="chip" data-lq="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+     ${LIB.busy?`<p class="muted">${esc(t("loading"))}</p>`:LIB.err?`<p class="muted">${esc(LIB.err)}</p>`:LIB.res?(LIB.res.length?LIB.res.map(libBookRow).join(""):`<p class="muted">${esc(tx("نتیجه‌ای پیدا نشد؛ عبارت دیگری امتحان کنید.","No results; try another phrase."))}</p>`):""}`;
+  }else if(LIB.tab==="cur"){
+    body=LIB_CUR.map(([k,fa,en,items])=>`<h3 style="margin:10px 0 6px">${esc(tx(fa,en))}</h3><div class="chips">${items.map(([n,q])=>`<button class="chip" data-lq="${esc(q)}">${esc(n)}</button>`).join("")}</div>`).join("")+`<p class="muted">${esc(tx("با زدن هر کتاب، در Internet Archive جستجو می‌شود. کتاب‌های اهل سنت و حنفی در اولویت‌اند. موجود بودن هر کتاب بستگی به آن کتابخانهٔ آنلاین دارد.","Tapping a title searches the Internet Archive. Sunni and Hanafi works are prioritised. Availability depends on the online library."))}</p>`;
+  }else if(LIB.tab==="hadith"){
+    body=`<div class="row" style="gap:6px"><input id="lhQ" value="${esc(LIB.hq)}" placeholder="${esc(tx("کلمهٔ حدیث به عربی؛ مثال: إنما الأعمال بالنيات","Hadith words in Arabic, e.g. إنما الأعمال بالنيات"))}" style="flex:1" dir="rtl"><button class="btn" id="lhGo">🔎</button></div>
+     ${LIB.err&&LIB.hres===null?`<p class="muted">${esc(LIB.err)}</p>`:""}
+     ${LIB.hres==="…"?`<p class="muted">${esc(t("loading"))}</p>`:Array.isArray(LIB.hres)?(LIB.hres.length?LIB.hres.map((h,i)=>`<div class="rmBox"><div class="rmAr">${esc(h.h)}</div><small class="muted">${esc(h.i)}</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" data-hs="${i}">🔊</button><button class="btn sm alt" data-hh="${i}">📤</button></div></div>`).join(""):`<p class="muted">${esc(tx("نتیجه‌ای نبود.","No results."))}</p>`):""}
+     <p class="muted">${esc(tx("نتایج از موسوعهٔ «الدرر السنية» گرفته می‌شود و درجهٔ حدیث (صحیح، حسن، ضعیف…) در زیر هر حدیث همان منبع است؛ پیش از عمل، درجه را بخوانید و در مسائل مهم از عالم بپرسید.","Results come from the Dorar encyclopedia and the grading (sahih, hasan, da'if…) under each hadith is that source's; read the grading before acting and ask a scholar on important matters."))}</p>`;
+  }else if(LIB.tab==="saved"){
+    body=S.lib.length?S.lib.map(b=>`<div class="rmBox"><b>${esc(b.t)}</b><br><small class="muted">${esc(b.a||"")}</small><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm" data-lr="${esc(b.id)}" data-lt="${esc(b.t)}">📖 ${esc(tx("مطالعه","Read"))}</button><button class="btn sm alt" data-ld="${esc(b.id)}">⬇</button><button class="btn sm alt" data-lx="${esc(b.id)}">🗑</button></div><div id="lf_${esc(b.id)}" style="margin-top:6px"></div></div>`).join("")+`<p class="muted">${esc(tx("فهرست شما روی همین گوشی ذخیره می‌شود؛ خواندن به اینترنت نیاز دارد، ولی فایل دانلودشده را می‌توانید بعداً بدون اینترنت باز کنید.","Your list is stored on this phone; reading needs internet, but a downloaded file can be opened later offline."))}</p>`:`<p class="muted">${esc(tx("هنوز کتابی ذخیره نکرده‌اید. در نتایج جستجو «ذخیره» را بزنید.","No saved books yet. Tap Save in the search results."))}</p>`;
+  }else{
+    body=LIB_SITES.map(([n,u])=>`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(n)}</span><button class="btn sm" data-lu="${esc(u)}">${esc(tx("باز کردن","Open"))}</button></div>`).join("");
+  }
+  sub(v,"📚 "+esc(TLBL.t_lib),`<div class="chips" style="margin-bottom:8px">${tabs.map(([k,ic,n])=>`<button class="chip" data-lt2="${k}" aria-pressed="${LIB.tab===k}">${ic} ${esc(n)}</button>`).join("")}</div>${body}
+   <p class="muted" style="font-size:12px">${esc(tx("کتاب‌ها از کتابخانه‌های آنلاین عمومی نمایش داده می‌شوند. فقط کتاب‌های آزاد و مجاز را دانلود کنید و حق نویسنده و ناشر را رعایت کنید.","Books are listed from public online libraries. Download only free/permitted books and respect authors' and publishers' rights."))}</p>`);
+  $("tBack").onclick=()=>go("tools");
+  v.querySelectorAll("[data-lt2]").forEach(b=>b.onclick=()=>{LIB.tab=b.dataset.lt2;renderView()});
+  v.querySelectorAll("[data-lq]").forEach(b=>b.onclick=()=>{LIB.tab="search";libSearch(b.dataset.lq)});
+  if($("lbGo")){const go_=()=>{const q=$("lbQ").value.trim();if(q)libSearch(q)};$("lbGo").onclick=go_;$("lbQ").onkeydown=e=>{if(e.key==="Enter")go_()}}
+  if($("lhGo")){const g=()=>{const q=$("lhQ").value.trim();if(q)libHadith(q)};$("lhGo").onclick=g;$("lhQ").onkeydown=e=>{if(e.key==="Enter")g()}}
+  v.querySelectorAll("[data-lr]").forEach(b=>b.onclick=()=>libReader("https://archive.org/embed/"+encodeURIComponent(b.dataset.lr),b.dataset.lt));
+  v.querySelectorAll("[data-lu]").forEach(b=>b.onclick=()=>openUrl(b.dataset.lu));
+  v.querySelectorAll("[data-ls]").forEach(b=>b.onclick=()=>{const id=b.dataset.ls;if(libSaved(id))S.lib=S.lib.filter(x=>x.id!==id);else S.lib.push({id,t:b.dataset.lt,a:b.dataset.la});saveS();b.firstChild.textContent=libSaved(id)?"⭐":"☆";toast(libSaved(id)?tx("ذخیره شد","Saved"):tx("حذف شد","Removed"))});
+  v.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>{S.lib=S.lib.filter(x=>x.id!==b.dataset.lx);saveS();renderView()});
+  v.querySelectorAll("[data-ld]").forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.ld,box=$("lf_"+id);if(!box)return;box.textContent=t("loading");
+    try{const f=await libMeta(id);box.innerHTML=f.length?f.slice(0,8).map(x=>`<div class="row" style="gap:6px;align-items:center;margin-top:4px"><button class="btn sm alt" data-lf="${esc(x.u)}">⬇ ${esc(x.n.split(".").pop().toUpperCase())}</button><small class="muted">${x.s?N(Math.round(x.s/1048576*10)/10)+" MB":""}</small></div>`).join(""):`<small class="muted">${esc(tx("فایل قابل دانلود نیست؛ مطالعه در برنامه را امتحان کنید.","No downloadable file; try reading in the app."))}</small>`;
+      box.querySelectorAll("[data-lf]").forEach(x=>x.onclick=()=>openUrl(x.dataset.lf))}catch(e){box.textContent=t("needNet")}});
+  v.querySelectorAll("[data-hs]").forEach(b=>b.onclick=()=>speak(LIB.hres[+b.dataset.hs].h,"ar"));
+  v.querySelectorAll("[data-hh]").forEach(b=>{b.onclick=()=>{const h=LIB.hres[+b.dataset.hh];shareText(h.h+"\n"+h.i+SHARE_TAG)}});
+}
+
+/* ===== v5.0: Ramadan tab reorganised in pages + Hanafi qunut + pro tools ===== */
+const RM_QN={
+ ar:"اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ، نَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+ tr:{
+ fa:"پروردگارا! از تو کمک و آمرزش می‌جوییم و به تو ایمان می‌آوریم و در همهٔ کارها بر تو توکل می‌کنیم و تو را به نیکی می‌ستاییم؛ از تو سپاسگزاریم و ناسپاسی نمی‌کنیم، و از هر که تو را نافرمانی کند جدا می‌شویم و او را وامی‌گذاریم. پروردگارا! تنها تو را می‌پرستیم و برای تو نماز می‌خوانیم و سجده می‌کنیم؛ و به سوی تو می‌شتابیم و کوشش می‌کنیم؛ به رحمت تو امیدواریم و از عذاب تو می‌ترسیم؛ همانا عذاب تو به کافران خواهد رسید.",
+ en:"O Allah, we seek Your help and Your forgiveness, we believe in You and rely on You, and we praise You with all good. We thank You and are not ungrateful to You; we cast off and forsake whoever disobeys You. O Allah, You alone we worship; to You we pray and prostrate; to You we hasten and strive; we hope for Your mercy and fear Your punishment. Indeed Your punishment will reach the disbelievers.",
+ ur:"اے اللہ! ہم تجھ سے مدد مانگتے ہیں اور تجھ سے بخشش چاہتے ہیں، تجھ پر ایمان رکھتے ہیں اور تجھ پر بھروسا کرتے ہیں اور تیری بہترین تعریف کرتے ہیں۔ ہم تیرا شکر ادا کرتے ہیں اور ناشکری نہیں کرتے، اور جو تیری نافرمانی کرے اس سے الگ ہوتے ہیں اور اسے چھوڑ دیتے ہیں۔ اے اللہ! ہم صرف تیری عبادت کرتے ہیں، تیرے لیے نماز پڑھتے اور سجدہ کرتے ہیں، تیری طرف دوڑتے اور کوشش کرتے ہیں، تیری رحمت کے امیدوار ہیں اور تیرے عذاب سے ڈرتے ہیں۔ بے شک تیرا عذاب کافروں کو پہنچنے والا ہے۔",
+ ps:"ای الله! موږ له تا مرسته او بخښنه غواړو، په تا ایمان لرو، په تا توکل کوو او ستا ښه ثنا کوو. موږ ستا شکر کوو او ناشکري نه کوو، او له هغه چا څخه جلا کیږو او هغه پریږدو چې ستا نافرماني کوي. ای الله! موږ یوازې ستا عبادت کوو، ستا لپاره لمونځ کوو او سجده کوو، تا ته منډې وهو او هڅه کوو، ستا په رحمت امید لرو او ستا له عذابه ویریږو. بې شکه ستا عذاب کافرانو ته رسیدونکی دی.",
+ tr:"Allah'ım! Senden yardım ve bağışlama dileriz, sana inanır, sana tevekkül eder ve seni en güzel şekilde överiz. Sana şükreder, nankörlük etmeyiz; sana isyan edenlerden uzaklaşır ve onları terk ederiz. Allah'ım! Yalnız sana ibadet ederiz, senin için namaz kılar ve secde ederiz, sana koşar ve çalışırız; rahmetini umar, azabından korkarız. Şüphesiz azabın kâfirlere ulaşacaktır.",
+ id:"Ya Allah, kami memohon pertolongan dan ampunan-Mu, kami beriman kepada-Mu, bertawakal kepada-Mu, dan memuji-Mu dengan sebaik-baik pujian. Kami bersyukur kepada-Mu dan tidak ingkar kepada-Mu; kami meninggalkan dan menjauhi siapa saja yang durhaka kepada-Mu. Ya Allah, hanya kepada-Mu kami beribadah, untuk-Mu kami shalat dan sujud, kepada-Mu kami bersegera dan berusaha; kami mengharap rahmat-Mu dan takut akan azab-Mu. Sesungguhnya azab-Mu akan menimpa orang-orang kafir.",
+ fr:"Ô Allah, nous implorons Ton aide et Ton pardon, nous croyons en Toi, nous nous en remettons à Toi et nous Te louons par tout le bien. Nous Te remercions et ne sommes pas ingrats envers Toi; nous nous détachons et abandonnons quiconque Te désobéit. Ô Allah, c'est Toi seul que nous adorons; pour Toi nous prions et nous nous prosternons; vers Toi nous nous empressons et nous nous efforçons; nous espérons Ta miséricorde et craignons Ton châtiment. En vérité, Ton châtiment atteindra les mécréants.",
+ es:"Oh Allah, buscamos Tu ayuda y Tu perdón, creemos en Ti, confiamos en Ti y Te alabamos con todo bien. Te agradecemos y no somos ingratos contigo; nos apartamos y abandonamos a quien Te desobedece. Oh Allah, solo a Ti adoramos; para Ti rezamos y nos postramos; hacia Ti nos apresuramos y nos esforzamos; esperamos Tu misericordia y tememos Tu castigo. En verdad, Tu castigo alcanzará a los incrédulos.",
+ de:"O Allah, wir bitten Dich um Hilfe und Vergebung, wir glauben an Dich, vertrauen auf Dich und preisen Dich mit allem Guten. Wir danken Dir und sind Dir nicht undankbar; wir lösen uns von jedem, der Dir den Gehorsam verweigert, und lassen ihn zurück. O Allah, Dir allein dienen wir, für Dich beten wir und werfen uns nieder, zu Dir eilen wir und streben wir; wir hoffen auf Deine Barmherzigkeit und fürchten Deine Strafe. Wahrlich, Deine Strafe wird die Ungläubigen treffen.",
+ ru:"О Аллах, мы просим Твоей помощи и прощения, веруем в Тебя, полагаемся на Тебя и восхваляем Тебя всяческим благом. Мы благодарим Тебя и не неблагодарны перед Тобой; мы отстраняемся и оставляем того, кто Тебе непокорен. О Аллах, только Тебе мы поклоняемся, для Тебя совершаем молитву и земные поклоны, к Тебе спешим и стремимся; мы надеемся на Твою милость и боимся Твоего наказания. Поистине, Твоё наказание настигнет неверующих.",
+ hi:"ऐ अल्लाह! हम तुझसे मदद और माफ़ी माँगते हैं, तुझ पर ईमान रखते हैं, तुझ पर भरोसा करते हैं और तेरी अच्छी तारीफ़ करते हैं। हम तेरा शुक्र अदा करते हैं और नाशुक्री नहीं करते; जो तेरी नाफ़रमानी करे, उससे अलग हो जाते हैं और उसे छोड़ देते हैं। ऐ अल्लाह! हम सिर्फ़ तेरी इबादत करते हैं, तेरे लिए नमाज़ पढ़ते और सज्दा करते हैं, तेरी ओर दौड़ते और कोशिश करते हैं; तेरी रहमत की उम्मीद रखते हैं और तेरे अज़ाब से डरते हैं। बेशक तेरा अज़ाब काफ़िरों को पहुँचने वाला है।",
+ bn:"হে আল্লাহ! আমরা আপনার কাছে সাহায্য ও ক্ষমা চাই, আপনার প্রতি ঈমান আনি, আপনার ওপর ভরসা করি এবং উত্তমভাবে আপনার প্রশংসা করি। আমরা আপনার শুকরিয়া আদায় করি, অকৃতজ্ঞ হই না; যে আপনার অবাধ্য হয় তার থেকে আমরা বিচ্ছিন্ন হই ও তাকে ত্যাগ করি। হে আল্লাহ! আমরা কেবল আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকে দ্রুত ধাবিত হই ও চেষ্টা করি; আপনার রহমতের আশা করি এবং আপনার আযাবকে ভয় করি। নিশ্চয়ই আপনার আযাব কাফিরদের ওপর পতিত হবে।",
+ "zh-CN":"真主啊！我们向你求助、求恕，信仰你，托靠你，并以一切美好赞颂你。我们感谢你，不辜负你；凡违背你者，我们与之断绝并舍弃。真主啊！我们只崇拜你，为你礼拜叩头，向你奔赴并努力；我们希望你的慈悯，畏惧你的惩罚。你的惩罚必将降临不信道者。"
+ },
+ note:{fa:"این دعا در نماز وتر (رکعت سوم، پس از قرائت سوره و تکبیر و بلند کردن دست‌ها) نزد حنفیان خوانده می‌شود. اگر کسی آن را نمی‌داند، به جای آن «رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً…» یا سه بار «اللهم اغفر لي» را می‌خواند. بعد از آن می‌توان «اللهم إنا نستعينك…» را با صلوات بر پیامبر ﷺ ادامه داد. (فقه حنفی؛ ابن عابدین)",en:"The Hanafis recite this in the Witr prayer (third rak'ah, after the surah, the takbir and raising the hands). Whoever does not know it may recite «Rabbana atina fid-dunya hasanah…» or «Allahummaghfir li» three times instead. (Hanafi fiqh; Ibn Abidin)"}
+};
+const RM_QLANGS=[["fa","فارسی / دری"],["en","English"],["ur","اردو"],["ps","پښتو"],["tr","Türkçe"],["id","Bahasa Indonesia"],["fr","Français"],["es","Español"],["de","Deutsch"],["ru","Русский"],["hi","हिन्दी"],["bn","বাংলা"],["zh-CN","中文"]];
+let rmPage=null,rmQL=null,rmSrch="",rmTick=null;
+const RM_PAGES=[
+ ["times","⏰","اوقات و آلارم","Times & alarm",["table","alarm"]],
+ ["ibada","🕌","عبادت و احکام","Worship & rulings",["about","rules","acts","fitr"]],
+ ["dua","🤲","دعا و ذکر","Duas",["qunut","dua","rab"]],
+ ["qadr","✨","اعتکاف و قدر","I'tikaf & Qadr",["itikaf","qadr","madh","vers"]],
+ ["story","📜","حدیث و داستان","Hadith & stories",["hadith","had2","bio"]],
+ ["tools","🧰","ابزارها","Tools",["khatm","fast","sadaqa"]]
+];
+RM_SEC.push(["qunut","🌙","دعای قنوت","Qunut"],["khatm","📗","برنامهٔ ختم قرآن","Quran plan"],["fast","🗓️","روزه و قضا","Fasting log"],["sadaqa","💝","صدقه و کارهای خیر","Charity log"]);
+const RM_ORIG={"📅":"table","⏰":"alarm","📖":"about","⚖️":"rules","✅":"acts","🎁":"fitr","📜":"hadith","🤲":"dua"};
+function rmNowMin(){const n=localNow(loc());return n.getUTCHours()*60+n.getUTCMinutes()}
+function rmHdrStat(){
+  const el=$("rmLive");if(!el){if(rmTick){clearInterval(rmTick);rmTick=null}return}
+  try{const L0=loc(),today=dayUTC(...ymd(localNow(L0))),hm9=hijri(today);
+    const imk=S.rmImsak===undefined?10:+S.rmImsak,ift=S.rmIft===undefined?2:+S.rmIft,tt=timesFor(today),n=localNow(L0),nowS=n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds();
+    const f=s=>{s=Math.max(0,Math.round(s));return N(String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"))};
+    if(hm9[1]===9){const sa=(tt[0]-imk)*60,ia=(tt[4]+ift)*60;let h;
+      if(nowS<sa)h=tx("تا پایان سحر","Until end of sahur")+": <b>"+f(sa-nowS)+"</b>";
+      else if(nowS<ia)h=tx("تا افطار","Until iftar")+": <b>"+f(ia-nowS)+"</b>";
+      else h=tx("افطار شد؛ تا پایان سحر فردا","Iftar done; until tomorrow's sahur")+": <b>"+f(86400-nowS+sa)+"</b>";
+      el.innerHTML="🌙 "+tx("روز","Day")+" "+N(hm9[2])+" "+tx("رمضان","Ramadan")+" · "+h}
+    else{const st=rmStart(0),d=st&&Math.round((st-today)/86400000);el.innerHTML=d>0&&d<400?"🌙 "+tx("تا آغاز رمضان","Days to Ramadan")+": <b>"+N(d)+"</b> "+tx("روز","days"):"🌙 "+tx("ماه مبارک رمضان","Blessed Ramadan")}}catch(e){el.textContent=""}
+}
+function rmQunutHtml(){
+  const L=rmQL||(S.lang==="en"?"en":"fa");
+  return `<div class="rmBox"><div class="rmAr">${esc(RM_QN.ar)}</div>
+   <div class="row" style="gap:6px;align-items:center;margin:8px 0"><span class="muted">🌐</span><select id="qnL">${RM_QLANGS.map(([c,n])=>`<option value="${c}" ${L===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+   <div style="line-height:2" id="qnT" dir="${/^(fa|ur|ps)$/.test(L)?"rtl":"ltr"}">${esc(RM_QN.tr[L]||"")}</div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm alt" id="qnSp">🔊 ${esc(tx("عربی","Arabic"))}</button><button class="btn sm alt" id="qnSh">📤</button><button class="btn sm alt" id="qnAll">📋 ${esc(tx("همهٔ زبان‌ها","All languages"))}</button><button class="btn sm alt" id="qnOn">🌍 ${esc(tx("زبان‌های بیشتر (آنلاین)","More languages (online)"))}</button></div>
+   <div id="qnO" class="muted" style="margin-top:6px;white-space:pre-wrap"></div>
+   <p class="muted" style="font-size:12px;margin-top:8px">${esc(tx(RM_QN.note.fa,RM_QN.note.en))}</p></div>`;
+}
+function rmToolsHtml(k){
+  const R=S.rmTools=S.rmTools||{};
+  if(k==="khatm"){
+    const k0=R.kh=R.kh||{n:1,done:{}},cnt=Object.keys(k0.done).length;
+    const js=Array.from({length:30},(_,i)=>i+1);
+    return `<section class="card" data-k="khatm"><h2 style="margin:0 0 6px">📗 ${esc(tx("برنامهٔ ختم قرآن در رمضان","Quran completion plan"))}</h2>
+     <p class="muted">${esc(tx("روزی یک جزء، ۳۰ روز، یک ختم. با هر جزء که خواندید علامت بزنید.","One juz a day for 30 days: one complete reading. Tick each juz you finish."))}</p>
+     <div class="row" style="gap:8px;align-items:center;margin-bottom:6px"><b>${N(cnt)} / ${N(30)}</b><div style="flex:1;height:10px;border-radius:6px;background:#0002;overflow:hidden"><div style="width:${cnt/30*100}%;height:100%;background:var(--gold,#c9a227)"></div></div></div>
+     <div class="chips">${js.map(j=>`<button class="chip" data-kj="${j}" aria-pressed="${!!k0.done[j]}">${k0.done[j]?"✅":"☑️"} ${N(j)}</button>`).join("")}</div>
+     <p class="muted">${esc(tx("در هر نماز حدود ۴ صفحه بخوانید تا بدون فشار در روز یک جزء کامل شود (۲۰ صفحه ÷ ۵ نماز).","Read about 4 pages after each prayer to finish a juz a day comfortably (20 pages ÷ 5 prayers)."))}</p>
+     <button class="btn sm alt" id="khReset">${esc(tx("شروع ختم تازه","New khatm"))}</button> ${k0.n>1?`<small class="muted">${esc(tx("ختم‌های کامل","Completed"))}: ${N(k0.n-1)}</small>`:""}</section>`;
+  }
+  if(k==="fast"){
+    const f=R.fast=R.fast||{missed:0,made:0,fidya:0};
+    return `<section class="card" data-k="fast"><h2 style="margin:0 0 6px">🗓️ ${esc(tx("روزه‌های قضا و فدیه","Make-up fasts & fidya"))}</h2>
+     <div class="row" style="gap:8px;align-items:center;justify-content:space-between"><span>${esc(tx("روزه‌های ازدست‌رفته","Missed days"))}</span><span class="row" style="gap:6px"><button class="btn sm alt" data-fa="m-">−</button><b>${N(f.missed)}</b><button class="btn sm alt" data-fa="m+">+</button></span></div>
+     <div class="row" style="gap:8px;align-items:center;justify-content:space-between;margin-top:6px"><span>${esc(tx("قضا شده","Made up"))}</span><span class="row" style="gap:6px"><button class="btn sm alt" data-fa="d-">−</button><b>${N(f.made)}</b><button class="btn sm alt" data-fa="d+">+</button></span></div>
+     <p style="margin-top:8px"><b>${esc(tx("باقی‌مانده","Remaining"))}: ${N(Math.max(0,f.missed-f.made))}</b></p>
+     <p class="muted">${esc(tx("قضا بعد از رمضان و پیش از رمضان بعدی واجب است و پشت‌سرهم بودن شرط نیست. کسی که از پیری یا بیماری دائمی نمی‌تواند روزه بگیرد، فدیه می‌دهد (برای هر روز اندازهٔ صدقهٔ فطر؛ نزد حنفیان). به عالم محل مراجعه کنید.","Make-up fasts are due before the next Ramadan and need not be consecutive. Someone permanently unable to fast (old age, chronic illness) pays fidya (the amount of one sadaqat al-fitr per day, per Hanafis). Ask your local scholar."))}</p></section>`;
+  }
+  const c=R.char=R.char||{log:{}};const days=Object.keys(c.log).sort(),tot=days.reduce((a,d)=>a+(+c.log[d]||0),0);
+  return `<section class="card" data-k="sadaqa"><h2 style="margin:0 0 6px">💝 ${esc(tx("صدقه و کارهای خیر","Charity & good deeds"))}</h2>
+   <p class="muted">${esc(tx("مبلغ صدقه یا کار خیری که امروز کردید را ثبت کنید (فقط روی همین گوشی).","Record today's charity (stored only on this phone)."))}</p>
+   <div class="row" style="gap:6px"><input id="chA" type="number" inputmode="decimal" placeholder="${esc(tx("مبلغ","Amount"))}" style="flex:1"><button class="btn" id="chAdd">+</button></div>
+   <p style="margin-top:8px"><b>${esc(tx("جمع","Total"))}: ${N(tot.toLocaleString("en-US"))}</b> · ${N(days.length)} ${esc(tx("روز","days"))}</p>
+   ${days.slice(-5).reverse().map(d=>`<div class="muted">${esc(d)} — ${N(c.log[d])}</div>`).join("")}
+   <p class="muted">${esc(tx("پیامبر ﷺ در رمضان از باد رحمت بخشنده‌تر بود. (بخاری و مسلم)","The Prophet ﷺ was more generous than the blowing wind in Ramadan. (al-Bukhari, Muslim)"))}</p></section>`;
+}
+const _vRam2=vRamadan;
+vRamadan=function(v){
+  const savedS=S.rmShow=S.rmShow||{};
+  _vRam2(v);
+  if(!rmPage)rmPage=S.rmPage||"times";
+  const chipsSec=v.querySelector(".rmChips")&&v.querySelector(".rmChips").closest("section");
+  /* tag sections */
+  const map={};
+  [...v.children].flatMap(c=>c.tagName==="DIV"?[...c.children]:[c]).forEach(el=>{if(el.tagName!=="SECTION"||el===chipsSec)return;let k=el.dataset.k;if(!k){const h=el.querySelector("h2");const e=h&&[...Object.keys(RM_ORIG)].find(x=>h.textContent.trim().startsWith(x));if(e)k=RM_ORIG[e]}
+    if(!k&&el.querySelector("[id^=rmA_]"))k="alarm";if(k){el.dataset.k=k;map[k]=el}});
+  /* tools sections */
+  const host=document.createElement("div");
+  ["khatm","fast","sadaqa"].forEach(k=>{if(savedS[k]!==false){const d=document.createElement("div");d.innerHTML=rmToolsHtml(k);const s=d.firstElementChild;map[k]=s;v.appendChild(s)}});
+  Object.keys(RM_EXTRA).forEach(k=>{if(savedS[k]!==false){const e=RM_EXTRA[k]();map[k]=e;v.appendChild(e)}});
+  if(savedS.qunut!==false){const d=document.createElement("section");d.className="card";d.dataset.k="qunut";d.innerHTML=`<h2 style="margin:0 0 6px">🌙 ${esc(tx("دعای قنوت (حنفی)","Qunut dua (Hanafi)"))}</h2>${rmQunutHtml()}`;map.qunut=d;v.appendChild(d)}
+  /* nav replaces chips */
+  const q=rmSrch.trim().toLowerCase();
+  const pg=RM_PAGES.find(p=>p[0]===rmPage)||RM_PAGES[0];
+  const order=q?RM_PAGES.flatMap(p=>p[4]):pg[4];
+  const nav=document.createElement("section");nav.className="card";
+  nav.innerHTML=`<div id="rmLive" style="text-align:center;margin-bottom:8px"></div>
+   <div class="row" style="gap:6px;margin-bottom:8px"><input id="rmQ" value="${esc(rmSrch)}" placeholder="🔎 ${esc(tx("جستجو در همهٔ بخش‌های رمضان…","Search all Ramadan sections…"))}" style="flex:1"></div>
+   <div class="chips">${RM_PAGES.map(p=>`<button class="chip" data-rp="${p[0]}" aria-pressed="${!q&&rmPage===p[0]}">${p[1]} ${esc(tx(p[2],p[3]))}</button>`).join("")}</div>
+   ${q?"":`<div class="chips" style="margin-top:6px">${pg[4].map(k=>{const s=RM_SEC.find(x=>x[0]===k);return `<button class="chip" data-rs2="${k}" aria-pressed="${savedS[k]!==false}">${savedS[k]!==false?"✅":"☑️"} ${esc(tx(s[2],s[3]))}</button>`}).join("")}</div>`}`;
+  if(chipsSec)chipsSec.replaceWith(nav);else v.insertBefore(nav,v.children[1]||null);
+  /* order & visibility */
+  order.forEach(k=>{if(map[k])v.appendChild(map[k])});
+  Object.entries(map).forEach(([k,el])=>{el.style.display=order.includes(k)?"":"none"});
+  if(q){let any=0;Object.entries(map).forEach(([k,el])=>{if(el.style.display==="none")return;let hit=0;const h2=el.querySelector("h2"),tm=h2&&h2.textContent.toLowerCase().includes(q);const bx=el.querySelectorAll(".rmBox");bx.forEach(b=>{const m=tm||b.textContent.toLowerCase().includes(q);b.style.display=m?"":"none";if(m)hit++});if(!bx.length&&(tm||el.textContent.toLowerCase().includes(q)))hit=1;if(!hit)el.style.display="none";any+=hit});
+    if(!any){const p=document.createElement("p");p.className="muted";p.textContent=tx("نتیجه‌ای پیدا نشد.","No results.");nav.appendChild(p)}}
+  /* bindings */
+  $("rmQ").oninput=e=>{rmSrch=e.target.value;const pos=e.target.selectionStart;renderView();const n=$("rmQ");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}};
+  nav.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{rmPage=b.dataset.rp;S.rmPage=rmPage;rmSrch="";saveS();renderView();window.scrollTo(0,0)});
+  nav.querySelectorAll("[data-rs2]").forEach(b=>b.onclick=()=>{const k=b.dataset.rs2;S.rmShow[k]=S.rmShow[k]===false;saveS();renderView()});
+  rmHdrStat();if(rmTick)clearInterval(rmTick);rmTick=setInterval(rmHdrStat,1000);
+  /* qunut */
+  if($("qnL")){
+    $("qnL").onchange=e=>{rmQL=e.target.value;$("qnT").textContent=RM_QN.tr[rmQL]||"";$("qnT").dir=/^(fa|ur|ps)$/.test(rmQL)?"rtl":"ltr"};
+    $("qnSp").onclick=()=>speak(RM_QN.ar,"ar");
+    const L=()=>$("qnL").value;
+    $("qnSh").onclick=()=>shareText(RM_QN.ar+"\n\n"+(RM_QN.tr[L()]||"")+SHARE_TAG);
+    $("qnAll").onclick=()=>shareText(RM_QN.ar+"\n\n"+RM_QLANGS.map(([c,n])=>n+":\n"+RM_QN.tr[c]).join("\n\n")+SHARE_TAG);
+    $("qnOn").onclick=async()=>{const sel=document.createElement("select");const box=$("qnO");box.innerHTML="";
+      box.appendChild(sel);sel.innerHTML=TRLANGS.filter(x=>x[0]).map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+      const out=document.createElement("div");out.style.marginTop="6px";box.appendChild(out);
+      sel.onchange=async()=>{out.textContent=t("loading");try{out.textContent=await gtx(RM_QN.tr.en,sel.value)}catch(e){out.textContent=t("needNet")}};sel.onchange()};
+  }
+  /* tools */
+  const R=S.rmTools=S.rmTools||{};
+  v.querySelectorAll("[data-kj]").forEach(b=>b.onclick=()=>{const k0=R.kh=R.kh||{n:1,done:{}};const j=b.dataset.kj;if(k0.done[j])delete k0.done[j];else k0.done[j]=1;
+    if(Object.keys(k0.done).length===30){k0.n++;k0.done={};toast(tx("ماشاءالله! یک ختم کامل شد 🎉","MashaAllah! A full khatm 🎉"))}saveS();renderView()});
+  if($("khReset"))$("khReset").onclick=()=>{R.kh={n:(R.kh&&R.kh.n)||1,done:{}};saveS();renderView()};
+  v.querySelectorAll("[data-fa]").forEach(b=>b.onclick=()=>{const f=R.fast=R.fast||{missed:0,made:0,fidya:0},c=b.dataset.fa;
+    if(c==="m+")f.missed++;else if(c==="m-")f.missed=Math.max(0,f.missed-1);else if(c==="d+")f.made++;else f.made=Math.max(0,f.made-1);saveS();renderView()});
+  if($("chAdd"))$("chAdd").onclick=()=>{const a=+$("chA").value;if(!(a>0))return;const c=R.char=R.char||{log:{}},d=key(dayUTC(...ymd(localNow(loc()))));c.log[d]=(+c.log[d]||0)+a;saveS();renderView()};
+};
+
+/* ===== v5.1: Ramadan Quran 30 juz player, Ramadan quiz, Islam Q&A tool ===== */
+const RM_EXTRA={};
+RM_PAGES.splice(1,0,["quran","📖","قرآن ۳۰ جزء","Quran 30 juz",["quran"]]);
+RM_PAGES.splice(6,0,["quiz","🏆","مسابقه","Quiz",["quiz"]]);
+RM_SEC.push(["quran","📖","قرآن ۳۰ جزء","Quran 30 juz"],["quiz","🏆","مسابقهٔ رمضانی","Ramadan quiz"]);
+/* ---- Quran juz player ---- */
+const RM_Q={juz:null,data:null,cur:-1,aud:null,all:false,fs:24,tr:null,err:"",busy:false};
+function rmQToday(){try{const L0=loc(),h=hijri(dayUTC(...ymd(localNow(L0))));return h[1]===9?Math.min(30,Math.max(1,h[2])):1}catch(e){return 1}}
+function rmQStop(){try{RM_Q.aud&&RM_Q.aud.pause()}catch(e){}RM_Q.all=false;RM_Q.cur=-1;rmQMark();try{showStop(false)}catch(e){}}
+function rmQMark(){document.querySelectorAll("[data-qa]").forEach(d=>{d.style.background=+d.dataset.qa===RM_Q.cur?"#c9a22733":""});const b=$("rqPlay");if(b)b.textContent=(RM_Q.aud&&!RM_Q.aud.paused)?"⏸":"▶"}
+function rmQSrc(a){const rc=recCode();return rc.startsWith("ev:")?`https://everyayah.com/data/${rc.slice(3)}/${String(a.s).padStart(3,"0")}${String(a.n).padStart(3,"0")}.mp3`:`https://cdn.islamic.network/quran/audio/128/${rc}/${a.g}.mp3`}
+function rmQPlay(i){
+  if(!RM_Q.data||i<0||i>=RM_Q.data.length){if(RM_Q.all&&RM_Q.juz<30&&i>=RM_Q.data.length){RM_Q.juz++;RM_Q.auto=true;rmQLoad();return}rmQStop();return}
+  try{stopAll()}catch(e){}
+  if(!RM_Q.aud){RM_Q.aud=new Audio();window.__rmq=RM_Q.aud}
+  const a=RM_Q.data[i];RM_Q.cur=i;RM_Q.aud.src=rmQSrc(a);
+  RM_Q.aud.onerror=()=>{if(RM_Q.aud.src.includes("/128/")){RM_Q.aud.src=RM_Q.aud.src.replace("/128/","/64/");RM_Q.aud.play().catch(()=>{})}else{toast("⚠ "+t("needNet"));rmQStop()}};
+  RM_Q.aud.onended=()=>{if(RM_Q.all)rmQPlay(i+1);else{RM_Q.cur=-1;rmQMark()}};
+  RM_Q.aud.play().then(()=>{try{showStop(true)}catch(e){}}).catch(()=>toast("⚠ "+t("needNet")));
+  rmQMark();const el=document.querySelector(`[data-qa="${i}"]`);if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+}
+async function rmQLoad(){
+  const box=$("rqBox");if(!box)return;const j=RM_Q.juz,tr=RM_Q.tr===null?(S.rmQTr!==undefined?S.rmQTr:"fa.fooladvand"):RM_Q.tr,ck="rmq_"+j+"_"+tr;
+  RM_Q.busy=true;RM_Q.err="";box.innerHTML=`<p class="muted">${esc(t("loading"))}</p>`;
+  try{let data=null;try{const c=localStorage.getItem(ck);if(c)data=JSON.parse(c)}catch(e){}
+    if(!data){const d=await qJson(`https://api.alquran.cloud/v1/juz/${j}/editions/quran-uthmani${tr?","+tr:""}`);const A=tr?d[0].ayahs:d.ayahs;
+      data=A.map((a,k)=>{let x=a.text.replace(/^﻿/,""),b=0;if(a.numberInSurah===1&&a.surah.number!==1&&a.surah.number!==9){const w=x.split(" ");if(w[0].startsWith("بِسْمِ")&&w.length>4){x=w.slice(4).join(" ")}b=1}return {g:a.number,s:a.surah.number,n:a.numberInSurah,x,b,t:tr?d[1].ayahs[k].text:""}});
+      try{localStorage.setItem(ck,JSON.stringify(data))}catch(e){}}
+    RM_Q.data=data}catch(e){RM_Q.data=null;RM_Q.err=t("needNet")}
+  RM_Q.busy=false;rmQRender();
+  if(RM_Q.auto&&RM_Q.data){RM_Q.auto=false;setTimeout(()=>rmQPlay(0),300)}
+}
+function rmQRender(){
+  const box=$("rqBox");if(!box)return;
+  if(RM_Q.err||!RM_Q.data){box.innerHTML=`<p class="muted">${esc(RM_Q.err||"")}</p>`;return}
+  const rtl=/^(fa|ur|ps|ar|ku|sd|ug)/.test(RM_Q.tr===null?(S.rmQTr!==undefined?S.rmQTr:"fa.fooladvand"):RM_Q.tr)||(RM_Q.tr===null&&S.rmQTr===undefined);
+  let last=0;
+  box.innerHTML=`<div style="max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px">${RM_Q.data.map((a,i)=>{let h="";if(a.s!==last){last=a.s;h=`<div style="text-align:center;font-weight:700;margin:10px 0;color:var(--gold,#c9a227)">﴾ ${esc(SURAHS[a.s-1])} ﴿${a.b&&a.s!==1&&a.s!==9?`<div class="ar" style="font-family:var(--f-q);font-size:22px">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>`:""}</div>`}
+    return h+`<div data-qa="${i}" style="margin:6px 0;padding:6px;border-radius:10px"><div class="ar" style="font-family:var(--f-q);font-size:${RM_Q.fs}px;line-height:2.1">${esc(a.x)} ﴿${arNum(a.n)}﴾</div>${a.t?`<div dir="${rtl?"rtl":"ltr"}" style="line-height:1.9;opacity:.9">${esc(a.t)}</div>`:""}<div class="row" style="gap:6px;margin-top:4px"><button class="btn sm alt" data-qp="${i}">▶</button><button class="btn sm alt" data-qs="${i}">📤</button></div></div>`}).join("")}</div>`;
+  box.querySelectorAll("[data-qp]").forEach(b=>b.onclick=()=>{RM_Q.all=false;rmQPlay(+b.dataset.qp)});
+  box.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const a=RM_Q.data[+b.dataset.qs];shareText("﴿"+a.x+"﴾\n["+SURAHS[a.s-1]+" : "+a.n+"]\n"+(a.t||"")+SHARE_TAG)});
+  rmQMark();
+}
+RM_EXTRA.quran=function(){
+  const sec=document.createElement("section");sec.className="card";sec.dataset.k="quran";
+  if(RM_Q.juz==null)RM_Q.juz=rmQToday();
+  const tr=RM_Q.tr===null?(S.rmQTr!==undefined?S.rmQTr:"fa.fooladvand"):RM_Q.tr;
+  const td=rmQToday();
+  sec.innerHTML=`<h2 style="margin:0 0 6px">📖 ${esc(tx("قرآن کریم — ۳۰ جزء، ویژهٔ رمضان","Holy Quran — 30 juz for Ramadan"))}</h2>
+   <p class="muted">${esc(tx("هر روز رمضان یک جزء: امروز جزء","One juz each day of Ramadan: today is juz"))} <b>${N(td)}</b>. ${esc(tx("متن عربی، ترجمه به زبان‌های مختلف و تلاوت آیه‌به‌آیه با قاری دلخواه.","Arabic text, translations in many languages and verse-by-verse recitation by your choice of reciter."))}</p>
+   <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">
+    <button class="btn sm alt" id="rqPv">⏮</button>
+    <select id="rqJ">${Array.from({length:30},(_,i)=>`<option value="${i+1}" ${RM_Q.juz===i+1?"selected":""}>${esc(tx("جزء","Juz"))} ${N(i+1)}${i+1===td?" ⭐":""}</option>`).join("")}</select>
+    <button class="btn sm alt" id="rqNx">⏭</button><button class="btn sm" id="rqTd">⭐ ${esc(tx("جزء امروز","Today's juz"))}</button></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><select id="rqR" style="max-width:48%">${RECS.map(o=>`<option value="${o[0]}" ${recCode()===o[0]?"selected":""}>${esc(o[1])}</option>`).join("")}</select>
+    <select id="rqT" style="max-width:48%"><option value="" ${tr===""?"selected":""}>${esc(tx("بدون ترجمه","No translation"))}</option>${TRL.filter(x=>!x[0].startsWith("qe:")).map(([c,n])=>`<option value="${c}" ${tr===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><button class="btn" id="rqPlay">▶</button><button class="btn sm alt" id="rqAll">▶▶ ${esc(tx("پخش پیوسته","Play on"))}</button><button class="btn sm alt" id="rqStop">■</button><button class="btn sm alt" id="rqFm">A−</button><button class="btn sm alt" id="rqFp">A+</button><button class="btn sm alt" id="rqDari">🎧 ${esc(tx("ترجمهٔ صوتی دری","Dari audio"))}</button></div>
+   <div id="rqBox"></div>
+   <p class="muted" style="font-size:12px">${esc(tx("به اینترنت نیاز است؛ جزءهایی که یک بار باز شوند متنشان برای بار بعد در گوشی می‌ماند. خواندن متن بدون اینترنت ممکن است، ولی تلاوت صوتی اینترنت می‌خواهد.","Internet is needed; a juz you opened once stays on the phone as text. Reading works offline afterwards, recitation needs internet."))}</p>`;
+  const $$=id=>sec.querySelector("#"+id);
+  const ld=()=>{rmQStop();RM_Q.data=null;rmQLoad()};
+  $$("rqJ").onchange=e=>{RM_Q.juz=+e.target.value;ld()};
+  $$("rqPv").onclick=()=>{RM_Q.juz=RM_Q.juz>1?RM_Q.juz-1:30;$$("rqJ").value=RM_Q.juz;ld()};
+  $$("rqNx").onclick=()=>{RM_Q.juz=RM_Q.juz<30?RM_Q.juz+1:1;$$("rqJ").value=RM_Q.juz;ld()};
+  $$("rqTd").onclick=()=>{RM_Q.juz=rmQToday();$$("rqJ").value=RM_Q.juz;ld()};
+  $$("rqR").onchange=e=>{S.rec=e.target.value;saveS();rmQStop()};
+  $$("rqT").onchange=e=>{S.rmQTr=e.target.value;RM_Q.tr=e.target.value;saveS();RM_Q.data=null;rmQLoad()};
+  $$("rqPlay").onclick=()=>{if(RM_Q.aud&&RM_Q.aud.src&&RM_Q.cur>=0){if(RM_Q.aud.paused)RM_Q.aud.play();else RM_Q.aud.pause();rmQMark()}else{RM_Q.all=true;rmQPlay(0)}};
+  $$("rqAll").onclick=()=>{RM_Q.all=true;rmQPlay(Math.max(0,RM_Q.cur))};
+  $$("rqStop").onclick=rmQStop;
+  $$("rqFm").onclick=()=>{RM_Q.fs=Math.max(16,RM_Q.fs-2);rmQRender()};$$("rqFp").onclick=()=>{RM_Q.fs=Math.min(44,RM_Q.fs+2);rmQRender()};
+  $$("rqDari").onclick=()=>dariPlay(RM_Q.juz-1);
+  setTimeout(()=>{if(RM_Q.data)rmQRender();else rmQLoad()},0);
+  return sec;
+};
+/* ---- Ramadan quiz ---- */
+const RM_QZ_Q=[
+["روزهٔ رمضان در کدام سال هجری واجب شد؟","In which Hijri year was fasting Ramadan made obligatory?",["۱","۲","۵","۸"],["1","2","5","8"],1],
+["رمضان کدام ماه از ماه‌های هجری قمری است؟","Which month of the Hijri calendar is Ramadan?",["هفتم","هشتم","نهم","دهم"],["7th","8th","9th","10th"],2],
+["شب قدر از چند ماه بهتر است؟","The Night of Qadr is better than how many months?",["صد","هزار","ده هزار","سی"],["100","1000","10,000","30"],1],
+["سورهٔ شب قدر چند آیه دارد؟","How many verses does Surah al-Qadr have?",["۳","۵","۷","۹"],["3","5","7","9"],1],
+["کدام فرشته وحی را نزد پیامبر ﷺ آورد؟","Which angel brought the revelation to the Prophet ﷺ?",["میکائیل","اسرافیل","جبرئیل","عزرائیل"],["Mikail","Israfil","Jibril","Azrail"],2],
+["نخستین آیات قرآن در کدام غار نازل شد؟","In which cave were the first verses revealed?",["ثور","حرا","احد","بدر"],["Thawr","Hira","Uhud","Badr"],1],
+["نخستین سوره‌ای که آیاتش نازل شد؟","The first surah whose verses were revealed?",["فاتحه","علق","مدثر","بقره"],["al-Fatihah","al-Alaq","al-Muddathir","al-Baqarah"],1],
+["آیهٔ فرضیت روزه (۱۸۳) در کدام سوره است؟","In which surah is the verse of fasting (183)?",["آل عمران","نساء","بقره","مائده"],["Al Imran","an-Nisa","al-Baqarah","al-Ma'idah"],2],
+["غزوهٔ بدر در کدام روز رمضان بود؟","On which day of Ramadan was the Battle of Badr?",["۱۰","۱۷","۲۱","۲۷"],["10th","17th","21st","27th"],1],
+["فتح مکه در رمضان کدام سال هجری رخ داد؟","In Ramadan of which Hijri year was Makkah conquered?",["۲","۵","۸","۱۰"],["2","5","8","10"],2],
+["شب قدر را در کدام شب‌ها بجویید؟","In which nights should Qadr be sought?",["شب‌های اول","شب‌های زوج","شب‌های فرد دههٔ آخر","فقط شب پانزدهم"],["First nights","Even nights","Odd nights of the last ten","Only the 15th"],2],
+["اعتکاف رمضان در کدام ده روز سنت است؟","I'tikaf in Ramadan is Sunnah in which ten days?",["اول","میانه","آخر","هیچ‌کدام"],["First","Middle","Last","None"],2],
+["دعای پیامبر به عایشه برای شب قدر چه بود؟","What dua did the Prophet teach Aisha for Qadr?",["اللهم إنك عفو تحب العفو فاعف عني","ربنا آتنا في الدنيا حسنة","سبحان الله وبحمده","لا حول ولا قوة إلا بالله"],["Allahumma innaka afuwwun…","Rabbana atina fid-dunya…","Subhanallahi wa bihamdihi","La hawla wa la quwwata…"],0],
+["پیامبر هر شب رمضان قرآن را با چه کسی مرور می‌کرد؟","With whom did the Prophet review the Quran every night of Ramadan?",["ابوبکر","جبرئیل","علی","بلال"],["Abu Bakr","Jibril","Ali","Bilal"],1],
+["وقت آغاز روزه کی است؟","When does the fast begin each day?",["نیمه‌شب","طلوع فجر صادق","طلوع خورشید","ظهر"],["Midnight","True dawn (Fajr)","Sunrise","Noon"],1],
+["وقت افطار کی است؟","When is iftar?",["اذان عصر","غروب آفتاب","اذان عشاء","نیمه‌شب"],["Asr","Sunset","Isha","Midnight"],1],
+["سنت است افطار را با چه آغاز کنیم؟","What is Sunnah to break the fast with?",["گوشت","خرمای تازه (رطب)","شیرینی","برنج"],["Meat","Fresh dates (rutab)","Sweets","Rice"],1],
+["کسی که فراموش کرد و خورد؟","Someone who forgot and ate or drank?",["روزه‌اش باطل است","کفاره دارد","روزه‌اش درست است","باید دو ماه روزه بگیرد"],["Fast is void","Owes kaffara","His fast is valid","Must fast two months"],2],
+["حدیث «الصیام جُنّة» یعنی چه؟","What does the hadith «as-siyam junnah» mean?",["روزه سپر است","روزه سخت است","روزه کوتاه است","روزه اختیاری است"],["Fasting is a shield","Fasting is hard","Fasting is short","Fasting is optional"],0],
+["نام دروازه‌ای از بهشت ویژهٔ روزه‌داران؟","Name of the gate of Paradise for the fasting?",["باب الصلاة","باب الریان","باب الجهاد","باب الصدقة"],["Bab as-Salah","Bab ar-Rayyan","Bab al-Jihad","Bab as-Sadaqah"],1],
+["نزد حنفیان نماز تراویح چند رکعت است؟","How many rak'ahs of Taraweeh according to the Hanafis?",["۸","۱۰","۲۰","۳۶"],["8","10","20","36"],2],
+["نماز وتر نزد حنفیان چه حکمی دارد؟","What is the ruling of Witr for the Hanafis?",["مباح","مستحب","واجب","حرام"],["Permissible","Recommended","Wajib","Forbidden"],2],
+["صدقهٔ فطر را چه زمانی باید داد؟","When should Sadaqat al-Fitr be given?",["پیش از نماز عید","بعد از ظهر عید","ماه شوال","ماه ذی‌الحجه"],["Before the Eid prayer","After Eid noon","In Shawwal","In Dhul Hijjah"],0],
+["عید فطر کدام روز است؟","Which day is Eid al-Fitr?",["۱ رمضان","۱ شوال","۱۰ ذی‌الحجه","۱ محرم"],["1 Ramadan","1 Shawwal","10 Dhul Hijjah","1 Muharram"],1],
+["کدام صحابی سوگند یاد کرد که شب قدر شب ۲۷ است؟","Which companion swore that Qadr is the 27th night?",["ابی بن کعب","ابوهریره","معاذ","سلمان"],["Ubayy ibn Ka'b","Abu Hurayrah","Mu'adh","Salman"],0],
+["مؤذن سحر در زمان پیامبر ﷺ که بود؟","Who gave the pre-dawn adhan in the Prophet's time?",["بلال","ابن ام مکتوم","سعد القرظ","هیچ‌کدام"],["Bilal","Ibn Umm Maktum","Sa'd al-Qaraz","None"],0],
+["مؤذن نابینای پیامبر ﷺ؟","The Prophet's blind muezzin?",["بلال","ابن ام مکتوم","ابوذر","عمار"],["Bilal","Ibn Umm Maktum","Abu Dharr","Ammar"],1],
+["مسافر در رمضان چه می‌کند؟","What may a traveller do in Ramadan?",["باید روزه بگیرد","می‌تواند افطار کند و بعداً قضا کند","روزه‌اش حرام است","فدیه می‌دهد فقط"],["Must fast","May break and make up later","Fasting forbidden","Only fidya"],1],
+["نخستین کسی که مردم را بر یک امام در تراویح جمع کرد؟","Who gathered the people behind one imam for Taraweeh?",["ابوبکر","عمر","عثمان","علی"],["Abu Bakr","Umar","Uthman","Ali"],1],
+["روزه‌های شش‌گانهٔ شوال چه فضیلتی دارد؟","Virtue of six days of Shawwal after Ramadan?",["هیچ","همچون روزهٔ یک سال","همچون یک روز","فقط مستحب نیست"],["None","Like fasting a whole year","Like one day","Not recommended"],1],
+["«شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ» در کدام سوره؟","«Shahru Ramadan alladhi unzila fihi al-Quran» is in which surah?",["بقره","نساء","انعام","توبه"],["al-Baqarah","an-Nisa","al-An'am","at-Tawbah"],0],
+["در رمضان درهای کدام بسته می‌شود؟ (حدیث)","In Ramadan which gates are closed? (hadith)",["درهای بهشت","درهای دوزخ","درهای آسمان","درهای مکه"],["Gates of Paradise","Gates of Hell","Gates of heaven","Gates of Makkah"],1],
+["جنگ عین جالوت در رمضان کدام سال رخ داد؟","Battle of Ain Jalut was in Ramadan of which year?",["۶۵۸ هـ","۵۸۳ هـ","۴۷۰ هـ","۷۰۰ هـ"],["658 AH","583 AH","470 AH","700 AH"],0],
+["فدیه برای کیست؟","Fidya is for whom?",["هر مسافر","پیر ناتوان از روزه و بیمار دائمی","کودکان","همه"],["Every traveller","The elderly unable to fast and chronically ill","Children","Everyone"],1],
+["کفارهٔ افطار عمدی رمضان نزد حنفیان؟","Kaffara for deliberately breaking a Ramadan fast (Hanafi)?",["۶۰ روز روزهٔ پیاپی یا اطعام ۶۰ مسکین","یک روز قضا","صدقهٔ ده تومان","هیچ"],["60 consecutive days or feeding 60 poor","One day make-up","A small charity","Nothing"],0],
+["احتلام (خواب جنابت) در روز روزه را…","Nocturnal emission during the fast…",["می‌شکند","نمی‌شکند","کفاره دارد","قضا دارد"],["Breaks it","Does not break it","Needs kaffara","Needs qada"],1]
+];
+RM_EXTRA.quiz=function(){
+  const sec=document.createElement("section");sec.className="card";sec.dataset.k="quiz";
+  const st={q:[],i:0,sc:0,ans:null,done:true};
+  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const best=()=>(S.rmQuizBest||0);
+  const start=()=>{st.q=sh(RM_QZ_Q).slice(0,10);st.i=0;st.sc=0;st.ans=null;st.done=false;draw()};
+  const draw=()=>{
+    const en=S.lang==="en";
+    if(st.done&&!st.q.length){sec.innerHTML=`<h2 style="margin:0 0 6px">🏆 ${esc(tx("مسابقهٔ رمضانی","Ramadan quiz"))}</h2><p class="muted">${esc(tx("۱۰ پرسش تصادفی از "+N(RM_QZ_Q.length)+" پرسش دربارهٔ رمضان، قرآن، احکام و تاریخ.","10 random questions from "+RM_QZ_Q.length+" on Ramadan, Quran, rulings and history."))}</p><p>${esc(tx("بهترین امتیاز","Best score"))}: <b>${N(best())}/۱۰</b></p><button class="btn" id="qzGo">▶ ${esc(tx("شروع","Start"))}</button>`;sec.querySelector("#qzGo").onclick=start;return}
+    if(st.done){const pc=st.sc;const msg=pc>=9?tx("ماشاءالله! عالی 🌟","MashaAllah! Excellent 🌟"):pc>=6?tx("آفرین! 👏","Well done! 👏"):tx("بیشتر بخوانید و دوباره امتحان کنید 📖","Study more and try again 📖");
+      sec.innerHTML=`<h2 style="margin:0 0 6px">🏆 ${esc(tx("نتیجه","Result"))}</h2><p style="font-size:22px"><b>${N(pc)} / ${N(10)}</b></p><p>${esc(msg)}</p><p class="muted">${esc(tx("بهترین امتیاز","Best score"))}: ${N(best())}</p><div class="row" style="gap:8px"><button class="btn" id="qzGo">🔁 ${esc(tx("دوباره","Again"))}</button><button class="btn alt" id="qzSh">📤</button></div>`;
+      sec.querySelector("#qzGo").onclick=start;sec.querySelector("#qzSh").onclick=()=>shareText(tx("در مسابقهٔ رمضانی برنامهٔ تقویم اهل‌سنت امتیاز "+N(pc)+" از ۱۰ گرفتم!","I scored "+pc+"/10 in the Ramadan quiz!")+SHARE_TAG);return}
+    const q=st.q[st.i],opts=(en?q[3]:q[2]);
+    sec.innerHTML=`<h2 style="margin:0 0 6px">🏆 ${esc(tx("مسابقهٔ رمضانی","Ramadan quiz"))} <small class="muted">${N(st.i+1)}/${N(10)} · ⭐ ${N(st.sc)}</small></h2>
+     <div class="rmBox"><b style="line-height:2">${esc(en?q[1]:q[0])}</b>${opts.map((o,k)=>{let bg="";if(st.ans!==null){if(k===q[4])bg="background:#2e7d3244";else if(k===st.ans)bg="background:#c6282844"}return `<button class="btn alt" data-o="${k}" style="display:block;width:100%;margin-top:6px;text-align:start;${bg}">${esc(o)}</button>`}).join("")}</div>
+     ${st.ans!==null?`<p>${st.ans===q[4]?"✅ "+esc(tx("درست!","Correct!")):"❌ "+esc(tx("نادرست؛ پاسخ درست: ","Wrong; the answer: ")+opts[q[4]])}</p><button class="btn" id="qzNx">${esc(st.i<9?tx("بعدی ⏭","Next ⏭"):tx("نتیجه","Result"))}</button>`:""}`;
+    sec.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(st.ans!==null)return;st.ans=+b.dataset.o;if(st.ans===q[4])st.sc++;draw()});
+    const nx=sec.querySelector("#qzNx");if(nx)nx.onclick=()=>{if(st.i<9){st.i++;st.ans=null}else{st.done=true;if(st.sc>best()){S.rmQuizBest=st.sc;saveS()}}draw()};
+  };
+  draw();return sec;
+};
+/* ---- Islam Q&A tool ---- */
+Object.assign(TLBL,{t_qa:tx("اسلام پرسش پاسخ","Islam Q&A")});
+TOOLS.unshift(["t_qa","❓","t_qa"]);
+S.qaSaved=S.qaSaved||[];
+const QA_API="https://islamqa.org/wp-json/wp/v2";
+const QA_MD=[["all","🌍",tx("همه مذاهب","All schools"),""],["hanafi","🟢",tx("حنفی","Hanafi"),"Hanafi"],["shafii","🔵",tx("شافعی","Shafi'i"),"Shafi"],["maliki","🟡",tx("مالکی","Maliki"),"Maliki"],["hanbali","🟣",tx("حنبلی","Hanbali"),"Hanbali"]];
+const QA_TOPICS=["Fasting","Ramadan","Prayer","Witr","Taraweeh","Zakat","Qada","I'tikaf","Hajj","Marriage","Business","Purification","Funeral","Quran"];
+const QA_SITES=[["IslamQA.org — "+"Hanafi/Shafi'i/Maliki/Hanbali","https://islamqa.org"],["AskImam.org (Hanafi)","https://askimam.org"],["Darul Iftaa Deoband (Hanafi)","https://darulifta-deoband.com"],["MuftiSays.com (Hanafi, UK)","https://muftisays.com"],["SeekersGuidance (Shafi'i)","https://seekersguidance.org/answers/"],["Dar al-Ifta Egypt","https://www.dar-alifta.org/en"],["Islamweb Fatwa","https://www.islamweb.net/en/fatwa"],["Mufti Taqi Usmani (Hanafi)","https://muftitaqiusmani.com"],["Daruliftaa.net (Hanafi)","https://daruliftaa.net"]];
+let QA={md:"all",q:"",res:null,page:1,busy:false,err:"",cats:{},more:false,tab:"ask"};
+const qaTxt=h=>{try{const d=new DOMParser().parseFromString((h||"").replace(/<\/(p|div|li|h\d|blockquote)>|<br\s*\/?>/gi,"$&\n\n"),"text/html");d.querySelectorAll("script,style").forEach(x=>x.remove());return (d.body.textContent||"").replace(/\s*\n\s*/g,"\n").replace(/[ \t]+/g," ").trim()}catch(e){return ""}};
+async function qaCat(md){
+  if(md==="all")return 0;if(QA.cats[md]!==undefined)return QA.cats[md];
+  const m=QA_MD.find(x=>x[0]===md);let id=0;
+  try{const j=JSON.parse(await httpText(QA_API+"/categories?per_page=30&search="+encodeURIComponent(m[3])+"&_fields=id,name,slug,count"));
+    const c=j.filter(x=>x.name.toLowerCase().includes(m[3].toLowerCase()));c.sort((a,b)=>(/fiqh/i.test(b.name)-/fiqh/i.test(a.name))||b.count-a.count);if(c[0])id=c[0].id}catch(e){}
+  QA.cats[md]=id;return id;
+}
+async function qaSearch(q,page){
+  QA.q=q;QA.page=page||1;QA.busy=true;QA.err="";if(QA.page===1)QA.res=null;renderView();
+  try{const cat=await qaCat(QA.md);
+    let u=QA_API+`/posts?per_page=15&page=${QA.page}&_fields=id,date,link,title,excerpt`+(q?"&search="+encodeURIComponent(q):"")+(cat?"&categories="+cat:"");
+    const j=JSON.parse(await httpText(u));
+    const list=j.map(p=>({id:p.id,d:(p.date||"").slice(0,10),u:p.link,t:qaTxt(p.title&&p.title.rendered),e:qaTxt(p.excerpt&&p.excerpt.rendered).slice(0,260)}));
+    QA.res=(QA.page>1&&QA.res?QA.res:[]).concat(list);QA.more=list.length===15;
+  }catch(e){QA.err=t("needNet");if(!QA.res)QA.res=[]}
+  QA.busy=false;if(S.tab==="t_qa")renderView();
+}
+async function qaOpen(id,link,title){
+  let d=$("qaRd");if(d)d.remove();d=document.createElement("div");d.id="qaRd";d.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);display:flex;flex-direction:column";
+  d.innerHTML=`<div class="row" style="gap:8px;padding:8px;justify-content:space-between;background:var(--card,#eee)"><button class="btn sm alt" id="qrX">⬅ ${esc(t("back"))}</button><span style="flex:1"></span><select id="qrL">${TRLANGS.filter(x=>x[0]).map(([c,n])=>`<option value="${c}" ${c==="fa"?"selected":""}>${n}</option>`).join("")}</select><button class="btn sm alt" id="qrTr">🌐</button><button class="btn sm alt" id="qrSv">${S.qaSaved.some(x=>x.id===id)?"⭐":"☆"}</button><button class="btn sm alt" id="qrSh">📤</button><button class="btn sm alt" id="qrO">🔗</button></div>
+   <div style="flex:1;overflow:auto;padding:12px;line-height:2"><h3 style="margin:0 0 8px" dir="ltr">${esc(title)}</h3><div id="qrB" dir="ltr" style="white-space:pre-wrap">${esc(t("loading"))}</div><div id="qrT" style="white-space:pre-wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:8px" dir="auto"></div>
+   <p class="muted" style="font-size:12px">${esc(tx("این پاسخ از وب‌سایت اصلی گردآوری شده و منبع اصلی در پایان آمده است. این پاسخ فتوای شخصی برای شما نیست؛ در مسائل مهم از عالم محل بپرسید.","This answer is collected from the source site; the original source is named at its end. It is not a personal fatwa for you; ask a local scholar on important matters."))}</p></div>`;
+  document.body.appendChild(d);let body="";
+  d.querySelector("#qrX").onclick=()=>d.remove();d.querySelector("#qrO").onclick=()=>openUrl(link);
+  d.querySelector("#qrSh").onclick=()=>shareText(title+"\n"+link+SHARE_TAG);
+  d.querySelector("#qrSv").onclick=()=>{if(S.qaSaved.some(x=>x.id===id))S.qaSaved=S.qaSaved.filter(x=>x.id!==id);else S.qaSaved.push({id,u:link,t:title});saveS();d.querySelector("#qrSv").textContent=S.qaSaved.some(x=>x.id===id)?"⭐":"☆"};
+  d.querySelector("#qrTr").onclick=async()=>{const o=d.querySelector("#qrT");o.textContent=t("loading");try{const src=body.slice(0,1800);o.textContent=await gtx(src,d.querySelector("#qrL").value)+(body.length>1800?"\n…":"")}catch(e){o.textContent=t("needNet")}};
+  try{const j=JSON.parse(await httpText(QA_API+"/posts/"+id+"?_fields=content"));body=qaTxt(j.content&&j.content.rendered);d.querySelector("#qrB").textContent=body||"—"}catch(e){d.querySelector("#qrB").textContent=t("needNet")}
+}
+function vQA(v){
+  const tabs=[["ask","🔎",tx("پرسش و پاسخ","Questions")],["saved","⭐",tx("ذخیره‌شده‌ها","Saved")],["sites","🌐",tx("سایت‌های فتوا","Fatwa sites")]];
+  let body="";
+  if(QA.tab==="ask"){
+    body=`<div class="chips" style="margin-bottom:8px">${QA_MD.map(m=>`<button class="chip" data-qm="${m[0]}" aria-pressed="${QA.md===m[0]}">${m[1]} ${esc(m[2])}</button>`).join("")}</div>
+     <div class="row" style="gap:6px"><input id="qaQ" value="${esc(QA.q)}" placeholder="${esc(tx("پرسش خود را بنویسید (English: fasting, zakat, witr…)","Search (e.g. fasting, zakat, witr…)"))}" style="flex:1"><button class="btn" id="qaGo">🔎</button></div>
+     <div class="chips" style="margin:8px 0">${QA_TOPICS.map(x=>`<button class="chip" data-qt="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+     ${QA.busy&&!QA.res?`<p class="muted">${esc(t("loading"))}</p>`:""}${QA.err?`<p class="muted">${esc(QA.err)}</p><button class="btn sm alt" id="qaWeb">🌐 ${esc(tx("جستجو در خود سایت","Search on the site"))}</button>`:""}
+     ${QA.res?(QA.res.length?QA.res.map(r=>`<div class="rmBox"><b dir="ltr" style="display:block">${esc(r.t)}</b><small class="muted">${esc(r.d)}</small><div dir="ltr" style="line-height:1.8;margin-top:4px">${esc(r.e)}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-qo="${r.id}">📖 ${esc(tx("پاسخ کامل","Full answer"))}</button><button class="btn sm alt" data-qu="${esc(r.u)}">🔗</button></div></div>`).join("")+(QA.more?`<button class="btn alt" id="qaMore" style="width:100%">${esc(tx("بیشتر","More"))}</button>`:""):(!QA.err?`<p class="muted">${esc(tx("نتیجه‌ای پیدا نشد؛ عبارت انگلیسی دیگری امتحان کنید.","No results; try another English phrase."))}</p>`:"")):""}`;
+  }else if(QA.tab==="saved"){
+    body=S.qaSaved.length?S.qaSaved.map(x=>`<div class="rmBox"><b dir="ltr" style="display:block">${esc(x.t)}</b><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-qo="${x.id}" data-qtt="${esc(x.t)}" data-qlk="${esc(x.u)}">📖</button><button class="btn sm alt" data-qx="${x.id}">🗑</button></div></div>`).join(""):`<p class="muted">${esc(tx("هنوز چیزی ذخیره نکرده‌اید.","Nothing saved yet."))}</p>`;
+  }else{
+    body=QA_SITES.map(([n,u])=>`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(n)}</span><button class="btn sm" data-qu="${esc(u)}">${esc(tx("باز کردن","Open"))}</button></div>`).join("")+`<p class="muted">${esc(tx("سایتی که نوشتید (Islampp.com) را نتوانستم باز کنم یا بشناسم؛ به جای آن IslamQA.org را به کار بردم که پرسش و پاسخ مذاهب حنفی، شافعی، مالکی و حنبلی را از سایت‌های علمی معتبر گرد آورده است. نشانی درست را بفرستید تا اضافه کنم.","I could not open or identify the site you named (Islampp.com); I used IslamQA.org instead, which collects Hanafi, Shafi'i, Maliki and Hanbali Q&A from reputable scholarly sites. Send the correct address and I will add it."))}</p>`;
+  }
+  sub(v,"❓ "+esc(TLBL.t_qa),`<div class="chips" style="margin-bottom:8px">${tabs.map(([k,ic,n])=>`<button class="chip" data-qtab="${k}" aria-pressed="${QA.tab===k}">${ic} ${esc(n)}</button>`).join("")}</div>${body}
+   <p class="muted" style="font-size:12px">${esc(tx("پاسخ‌ها انگلیسی‌اند (با دکمهٔ 🌐 به فارسی و زبان‌های دیگر ترجمه می‌شوند). برای فتوای شخصی با عالم یا مفتی مورد اعتماد خود مشورت کنید.","Answers are in English (the 🌐 button translates to Persian and other languages). For a personal ruling consult your trusted scholar or mufti."))}</p>`);
+  $("tBack").onclick=()=>go("tools");
+  v.querySelectorAll("[data-qtab]").forEach(b=>b.onclick=()=>{QA.tab=b.dataset.qtab;renderView()});
+  v.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QA.md=b.dataset.qm;qaSearch(QA.q,1)});
+  v.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>qaSearch(b.dataset.qt,1));
+  if($("qaGo")){const g=()=>qaSearch($("qaQ").value.trim(),1);$("qaGo").onclick=g;$("qaQ").onkeydown=e=>{if(e.key==="Enter")g()}}
+  if($("qaMore"))$("qaMore").onclick=()=>qaSearch(QA.q,QA.page+1);
+  if($("qaWeb"))$("qaWeb").onclick=()=>openUrl("https://islamqa.org/?s="+encodeURIComponent(QA.q));
+  v.querySelectorAll("[data-qo]").forEach(b=>b.onclick=()=>{const id=+b.dataset.qo,r=(QA.res||[]).find(x=>x.id===id);qaOpen(id,b.dataset.qlk||(r&&r.u)||"https://islamqa.org/?p="+id,b.dataset.qtt||(r&&r.t)||"")});
+  v.querySelectorAll("[data-qu]").forEach(b=>b.onclick=()=>openUrl(b.dataset.qu));
+  v.querySelectorAll("[data-qx]").forEach(b=>b.onclick=()=>{S.qaSaved=S.qaSaved.filter(x=>x.id!==+b.dataset.qx);saveS();renderView()});
+  if(QA.tab==="ask"&&QA.res===null&&!QA.busy)qaSearch("",1);
+}
 
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
