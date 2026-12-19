@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>تقویم و اعمال روزانه اهل‌سنت</title>
+<title>تقویم و اعمال روزانه اهل‌سنت</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -270,7 +270,7 @@ nav.tabs button[aria-current="page"] svg{filter:drop-shadow(0 2px 4px rgba(15,12
 @media (prefers-reduced-motion:no-preference){.bead:active{transform:scale(.96)}.bead{transition:transform .08s}}
 </style>
 
-</head><body><div id="app">
+<div id="app">
   <header class="hdr"><div class="wrap">
     <div class="hdr-top">
       <div class="brand" id="brand"></div>
@@ -1129,7 +1129,7 @@ function qPlay(i,all){
   if(!qData||i<0||i>=qData.length){qCur=-1;hlAy();return}
   try{radioAudio&&radioAudio.pause();ayAudio&&ayAudio.pause()}catch(e){}
   if(!qAud)qAud=new Audio();qCur=i;hlAy();
-  const rc_=recCode(),ay_=qData[i];if(rc_.startsWith("ev:"))qAud.src=`https://everyayah.com/data/${rc_.slice(3)}/${String(ay_.s).padStart(3,"0")}${String(ay_.n).padStart(3,"0")}.mp3`;else qAud.src=`https://cdn.islamic.network/quran/audio/128/${rc_}/${ay_.g}.mp3`;qAud.onerror=()=>{if(qAud.src.includes("/128/")){qAud.src=qAud.src.replace("/128/","/64/");qAud.play().catch(()=>{})}else toast(t("needNet"))};
+  const rc_=recCode(),ay_=qData[i];if(rc_.startsWith("ev:"))qAud.src=`https://everyayah.com/data/${rc_.slice(3)}/${String(ay_.s).padStart(3,"0")}${String(ay_.n).padStart(3,"0")}.mp3`;else qAud.src=`https://cdn.islamic.network/quran/audio/128/${rc_}/${ay_.g}.mp3`;qAud.onerror=()=>{if(qAud.src.includes("/128/")){qAud.src=qAud.src.replace("/128/","/64/");qAud.play().catch(()=>{})}else if(!qAud.src.includes("Alafasy_128kbps")&&navigator.onLine!==false){toast("⚠ "+tx("فایل این قاری در دسترس نیست؛ العفاسی پخش شد","Reciter file unavailable; playing Alafasy"));qAud.src=`https://everyayah.com/data/Alafasy_128kbps/${String(ay_.s).padStart(3,"0")}${String(ay_.n).padStart(3,"0")}.mp3`;qAud.play().catch(()=>{})}else toast(t("needNet"))};
   qAud.onended=()=>{if(all)qPlay(i+1,true);else{qCur=-1;hlAy()}};
   qAud.play().catch(()=>toast(t("needNet")));
 }
@@ -1357,7 +1357,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_qaida:vQaida,t_assist:vAssist,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -3726,7 +3726,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="5.2";
+const APP_VER="5.8";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -4697,7 +4697,7 @@ function rmQPlay(i){
   try{stopAll()}catch(e){}
   if(!RM_Q.aud){RM_Q.aud=new Audio();window.__rmq=RM_Q.aud}
   const a=RM_Q.data[i];RM_Q.cur=i;RM_Q.aud.src=rmQSrc(a);
-  RM_Q.aud.onerror=()=>{const alt=rmQAlt(a);if(RM_Q.aud.src.includes("islamic.network")&&!RM_Q.aud.src.includes("/64/")){RM_Q.aud.src=RM_Q.aud.src.replace("/128/","/64/");RM_Q.aud.play().catch(()=>{})}else if(!RM_Q.aud.src.includes("everyayah")){RM_Q.aud.src=alt;RM_Q.aud.play().catch(()=>{})}else{toast("⚠ "+t("needNet"));rmQStop()}};
+  RM_Q.aud.onerror=()=>{const alt=rmQAlt(a);const u=RM_Q.aud.src;if(u.includes("islamic.network")&&!u.includes("/64/")){RM_Q.aud.src=u.replace("/128/","/64/");RM_Q.aud.play().catch(()=>{})}else if(!u.includes("everyayah")){RM_Q.aud.src=alt;RM_Q.aud.play().catch(()=>{})}else if(!u.includes("Alafasy_128kbps")){toast("⚠ "+tx("فایل این قاری در دسترس نیست؛ العفاسی پخش شد","Reciter file unavailable; playing Alafasy"));RM_Q.aud.src=`https://everyayah.com/data/Alafasy_128kbps/${String(a.s).padStart(3,"0")}${String(a.n).padStart(3,"0")}.mp3`;RM_Q.aud.play().catch(()=>{})}else{toast("⚠ "+t("needNet"));rmQStop()}};
   RM_Q.aud.onended=()=>{if(RM_Q.all)rmQPlay(i+1);else{RM_Q.cur=-1;rmQMark()}};
   RM_Q.aud.play().then(()=>{try{showStop(true)}catch(e){}}).catch(()=>toast("⚠ "+t("needNet")));
   rmQMark();const el=document.querySelector(`[data-qa="${i}"]`);if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
@@ -5134,6 +5134,754 @@ setTimeout(async function(){try{
   const ok=await quranOfflinePack(function(){});
   if(ok>=114){S.qPackDone=SUNNI_FA;saveS();toast(tx("✓ کل قرآن با ترجمهٔ فارسی اهل‌سنت برای آفلاین ذخیره شد","✓ Whole Quran saved for offline use"))}
 }catch(e){}window.__qPackRun=0},9000);
+/* ===== v5.6: آموزش قرآن و قاعدهٔ بغدادی / نورانی (tool t_qaida) ===== */
+(function(){
+const ZWJ="\u200d";
+/* [char, nameAr, nameFa, latin, abjad, joinsLeft(true=connects to next letter), makhraj-zone, makhrajFa, exampleAr, exampleFa, faPronounceNote] */
+const LET=[
+["ا","أَلِف","الف","a",1,false,"jawf","هوای درون دهان و گلو (جوف) — حرف مد؛ خودِ الف همیشه ساکن است و همزه (ء) از ته حلق ادا می‌شود","أَسَد","شیر",""],
+["ب","بَاء","با","b",2,true,"lips","دو لب (بسته شدن کامل دو لب)","بَيْت","خانه",""],
+["ت","تَاء","تا","t",400,true,"tongue","نوک زبان و ریشهٔ دندان‌های پیشین بالا","تُفَّاح","سیب",""],
+["ث","ثَاء","ثا","th",500,true,"tongue","نوک زبان و لبهٔ دندان‌های پیشین بالا","ثَعْلَب","روباه","مانند «س» نرم با نوک زبان میان دندان‌ها"],
+["ج","جِيم","جیم","j",3,true,"tongue","وسط زبان و وسط کام","جَمَل","شتر",""],
+["ح","حَاء","حا","ḥ",8,true,"throat","وسط حلق","حَلِيب","شیر","«ه» نرم و دمیده از میان گلو، نه «ه» عادی"],
+["خ","خَاء","خا","kh",600,true,"throat","ابتدای حلق (نزدیک دهان)","خُبْز","نان","مانند «خ» فارسی"],
+["د","دَال","دال","d",4,false,"tongue","نوک زبان و ریشهٔ دندان‌های پیشین بالا","دَجَاجَة","مرغ",""],
+["ذ","ذَال","ذال","dh",700,false,"tongue","نوک زبان و لبهٔ دندان‌های پیشین بالا","ذَهَب","طلا","مانند «ز» نرم با نوک زبان میان دندان‌ها"],
+["ر","رَاء","را","r",200,false,"tongue","نوک زبان (کمی عقب‌تر از نون) با لثه بالا، همراه لرزش","رُمَّان","انار",""],
+["ز","زَاي","زا","z",7,false,"tongue","نوک زبان و دندان‌های پیشین پایین (صفیر)","زَهْرَة","گل",""],
+["س","سِين","سین","s",60,true,"tongue","نوک زبان و دندان‌های پیشین پایین (صفیر)","سَمَك","ماهی",""],
+["ش","شِين","شین","sh",300,true,"tongue","وسط زبان و وسط کام","شَمْس","خورشید",""],
+["ص","صَاد","صاد","ṣ",90,true,"tongue","نوک زبان و دندان‌های پیشین پایین (صفیر)","صَقْر","باز شکاری","«س» پُر و ستبر (تفخیم)"],
+["ض","ضَاد","ضاد","ḍ",800,true,"tongue","کنارهٔ زبان و دندان‌های آسیای بالا","ضِفْدَع","قورباغه","«د» پُر و ستبر از کنارهٔ زبان"],
+["ط","طَاء","طا","ṭ",9,true,"tongue","نوک زبان و ریشهٔ دندان‌های پیشین بالا","طَائِر","پرنده","«ت» پُر و ستبر (تفخیم)"],
+["ظ","ظَاء","ظا","ẓ",900,true,"tongue","نوک زبان و لبهٔ دندان‌های پیشین بالا","ظَرْف","ظرف","«ز» پُر و ستبر با نوک زبان میان دندان‌ها"],
+["ع","عَيْن","عین","ʿ",70,true,"throat","وسط حلق","عَيْن","چشم","صدای فشردهٔ حلقی؛ مانند «ع» فارسی"],
+["غ","غَيْن","غین","gh",1000,true,"throat","ابتدای حلق (نزدیک دهان)","غُرَاب","کلاغ","مانند «غ» فارسی"],
+["ف","فَاء","فا","f",80,true,"lips","لب پایین و لبهٔ دندان‌های پیشین بالا","فِيل","فیل",""],
+["ق","قَاف","قاف","q",100,true,"tongue","ته زبان و کام نرم (عقب دهان)","قَمَر","ماه","«ک» پُر و عمیق از ته دهان"],
+["ك","كَاف","کاف","k",20,true,"tongue","ته زبان کمی جلوتر از قاف","كِتَاب","کتاب",""],
+["ل","لَام","لام","l",30,true,"tongue","کنارهٔ زبان تا نوک آن با لثهٔ بالا","لَيْمُون","لیمو",""],
+["م","مِيم","میم","m",40,true,"lips","دو لب (بسته شدن) + غنّه","مَاء","آب",""],
+["ن","نُون","نون","n",50,true,"tongue","نوک زبان با لثهٔ بالا + غنّه","نَجْم","ستاره",""],
+["ه","هَاء","ها","h",5,true,"throat","ته حلق","هِلَال","هلال","«ه» دمیده؛ مانند «ه» فارسی"],
+["و","وَاو","واو","w",6,false,"lips","گرد کردن دو لب (و در حالت مد از جوف)","وَرْدَة","گل سرخ",""],
+["ي","يَاء","یا","y",10,true,"tongue","وسط زبان و وسط کام (در حالت مد از جوف)","يَد","دست",""]
+];
+const ABJ_ORDER=["ا","ب","ج","د","ه","و","ز","ح","ط","ي","ك","ل","م","ن","س","ع","ف","ص","ق","ر","ش","ت","ث","خ","ذ","ض","ظ","غ"];
+const ABJ_WORDS=[["أَبْجَدْ","ا ب ج د","۱ ۲ ۳ ۴"],["هَوَّزْ","ه و ز","۵ ۶ ۷"],["حُطِّي","ح ط ي","۸ ۹ ۱۰"],["كَلَمُنْ","ك ل م ن","۲۰ ۳۰ ۴۰ ۵۰"],["سَعْفَصْ","س ع ف ص","۶۰ ۷۰ ۸۰ ۹۰"],["قَرَشَتْ","ق ر ش ت","۱۰۰ ۲۰۰ ۳۰۰ ۴۰۰"],["ثَخَذْ","ث خ ذ","۵۰۰ ۶۰۰ ۷۰۰"],["ضَظَغْ","ض ظ غ","۸۰۰ ۹۰۰ ۱۰۰۰"]];
+const HEAVY="خصضغطقظ",QALQ="قطبجد",HALQ="ءهعحغخ",SHAMS="تثدذرزسشصضطظلن";
+const BY={};LET.forEach(l=>BY[l[0]]=l);
+const MARKS=[["fa","فتحه","\u064E","a","اَ — بالای حرف؛ صدای «اَ» کوتاه"],["ki","کسره","\u0650","i","اِ — زیر حرف؛ صدای «اِ» کوتاه"],["da","ضمه","\u064F","u","اُ — بالای حرف؛ صدای «اُ» کوتاه"],
+["fn","فتحتین","\u064B","an","دو فتحه؛ صدای «ـَن»"],["kn","کسرتین","\u064D","in","دو کسره؛ صدای «ـِن»"],["dn","ضمتین","\u064C","un","دو ضمه؛ صدای «ـُن»"],
+["sk","سکون","\u0652","","حرف بدون حرکت؛ به حرف قبل می‌چسبد"],["sh","تشدید","\u0651","","حرف دو بار خوانده می‌شود (ساکن + متحرک)"]];
+const LESSONS=[
+["۱. حروف مفرده (الفبا)","۲۸ حرف عربی از راست به چپ نوشته می‌شوند. هر حرف نامی دارد و جایگاه خروج (مخرج) مشخص. همزه (ء) حرف جداست ولی در شمارش با الف یکی است.",["ا ب ت ث ج ح خ","د ذ ر ز س ش ص","ض ط ظ ع غ ف ق","ك ل م ن ه و ي"]],
+["۲. حروف مرکبه (چسبیده)","هر حرف چهار شکل دارد: تنها، اول، وسط، آخر. شش حرف (ا د ذ ر ز و) به حرف بعد از خود نمی‌چسبند. «لا» از لام و الف ساخته می‌شود.",["بـ ـبـ ـب","تـ ـتـ ـت","عـ ـعـ ـع","هـ ـهـ ـه","لا","بسم","كتب"]],
+["۳. حرکات (فتحه، کسره، ضمه)","فتحه «اَ»، کسره «اِ»، ضمه «اُ». حرف همراه حرکت «متحرک» است و هر کدام یک «حرکت» (به اندازهٔ یک ضربه) کشش دارد.",["بَ بِ بُ","تَ تِ تُ","جَ جِ جُ","كَتَبَ","كُتِبَ","حَسَنٌ"]],
+["۴. تنوین","تنوین دو حرکت است که در آخر اسم می‌آید و صدای «ن» ساکن می‌دهد: «ـً اَن»، «ـٍ اِن»، «ـٌ اُن». تنوین فتحه معمولاً با الفی همراه است (باً).",["بًا","بٍ","بٌ","كِتَابٌ","كِتَابًا","كِتَابٍ"]],
+["۵. حروف مدّه (ا و ي)","الف ساکن بعد از فتحه، واو ساکن بعد از ضمه، یا ساکن بعد از کسره: حرف مدّ هستند و صدا را به اندازهٔ ۲ حرکت می‌کشند.",["بَا","بُو","بِي","قَالَ","يَقُولُ","قِيلَ"]],
+["۶. خط کهنه (الف خنجری و حرکات ایستاده)","فتحهٔ ایستاده (الف کوچک) ـٰ = مد «آ»؛ کسرهٔ ایستاده ـٖ = مد «ای»؛ ضمهٔ برگشته ـٗ = مد «او». در قرآن مصحف‌های عثمانی زیاد دیده می‌شود.",["هَٰذَا","ذَٰلِكَ","ٱلرَّحْمَٰنِ","لَكِنَّ"]],
+["۷. سکون","حرکتی بالای حرف نیست؛ حرف به حرف قبل می‌چسبد و بدون حرکت خوانده می‌شود. اول کلمه حرف ساکن نمی‌آید.",["اَبْ","اِبْ","اُبْ","مَنْ","قَدْ","هَلْ"]],
+["۸. تشدید","علامت ـّ یعنی دو حرف همنوع: اولی ساکن و دومی متحرک. حرف مشدد با فشار و کمی درنگ خوانده می‌شود. فتحه/کسره/ضمه روی یا زیر همین علامت می‌آید.",["رَبَّ","اِنَّ","اُمَّ","الْحَقُّ","اللَّهُ","شَدَّ"]],
+["۹. لام تعریف (ال): شمسی و قمری","«ال» وقتی قبل از ۱۴ حرف شمسی بیاید لام خوانده نمی‌شود و حرف بعد مشدد می‌شود. قبل از ۱۴ حرف قمری لام خوانده می‌شود. شمسی: ت ث د ذ ر ز س ش ص ض ط ظ ل ن. قمری: ا ب ج ح خ ع غ ف ق ك م ه و ي.",["الشَّمْسُ","النُّورُ","الرَّحْمَنُ","الْقَمَرُ","الْكِتَابُ","الْحَمْدُ"]],
+["۱۰. قلقله","پنج حرف «ق ط ب ج د» وقتی ساکن باشند (یا با وقف ساکن شوند) با جهش و لرزش خفیف صدا خوانده می‌شوند.",["اِقْرَأْ","قَدْ","يَطْبَعُ","أَحَدْ","الْفَلَقْ","مُحِيطْ"]],
+["۱۱. قواعد نون ساکن و تنوین","۱) اظهار: قبل از حروف حلقی (ء ه ع ح غ خ) واضح. ۲) ادغام با غنه: قبل از «ي ن م و» (یَنْمُو). ۳) ادغام بی‌غنه: قبل از «ل ر». ۴) اقلاب: قبل از «ب» نون به میم تبدیل می‌شود با غنه. ۵) اخفاء: قبل از ۱۵ حرف دیگر (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك) پنهان با غنه.",["مَنْ آمَنَ","مِنْ وَالٍ","مِنْ لَدُنْهُ","مِنْ بَعْدِ","أَنْتُمْ","مِنْ قَبْلِ"]],
+["۱۲. قواعد میم ساکن","۱) اخفاء شفوی: قبل از «ب» (پنهان با غنه). ۲) ادغام شفوی: قبل از «م» (ادغام با غنه). ۳) اظهار شفوی: قبل از بقیهٔ حروف، واضح.",["تَرْمِيهِمْ بِحِجَارَةٍ","لَهُمْ مَا","هُمْ فِيهَا"]],
+["۱۳. مدها","مد طبیعی ۲ حرکت. مد متصل: همزه بعد از حرف مد در همان کلمه، ۴ تا ۵ حرکت (واجب). مد منفصل: همزه در کلمهٔ بعد، ۴ تا ۵ حرکت (جایز). مد لازم: بعد از حرف مد سکون اصلی یا تشدید، ۶ حرکت. مد عارض للسکون: هنگام وقف روی حرف ساکن‌شونده، ۲ یا ۴ یا ۶ حرکت.",["جَاءَ","السَّمَاءِ","إِنَّا أَعْطَيْنَاكَ","الضَّالِّينَ","الْحَاقَّةُ","نَسْتَعِينُ"]],
+["۱۴. تفخیم و ترقیق","حروف مستعلیه (خ ص ض غ ط ق ظ) همیشه پُر خوانده می‌شوند. «ر» بعد از فتحه یا ضمه پُر و بعد از کسره نازک است. «ل» در لفظ جلالهٔ «الله» بعد از فتحه یا ضمه پُر (رَسُولُ اللَّهِ) و بعد از کسره نازک (بِسْمِ اللَّهِ) است.",["قَالَ","صَبْر","رَبِّ","رِزْق","بِسْمِ اللَّهِ","رَسُولُ اللَّهِ"]],
+["۱۵. همزهٔ وصل و قطع","همزهٔ قطع همیشه خوانده می‌شود (أَ إِ). همزهٔ وصل (ٱ) فقط اول جمله خوانده می‌شود و در وسط کلام می‌افتد.",["أَنْتَ","إِنَّ","ٱلْحَمْدُ","وَٱللَّهُ","بِٱسْمِ"]],
+["۱۶. وقف و ابتدا (علائم)","هنگام وقف، حرکت آخر کلمه حذف و ساکن می‌شود (تنوین فتحه به الف مد). علائم: «م» وقف لازم، «ط» وقف مطلق، «ج» جایز، «ز» مجوّز، «ص» مرخّص ضرورة، «قلى» وقف بهتر، «صلى» وصل بهتر، «لا» نباید وقف شود.",["الْعَالَمِينَ ۝","الرَّحِيمِ ۝","الدِّينِ ۝","نَسْتَعِينُ ۝"]],
+["۱۷. حروف مقطعات اول سوره‌ها","ا ل م — ي س — ح م ... حروف جدا از هم با نام حرف خوانده می‌شوند، مثلاً «الم» = «أَلِفْ لَامْ مِيمْ».",["الم","يس","حم","كهيعص","طه","ق","ن"]]
+];
+
+const LES_EN=[
+["1. Single letters (alphabet)","There are 28 Arabic letters written right to left. Each has a name and a point of articulation (makhraj). Hamza (ء) is a separate letter but is counted together with Alif."],
+["2. Joined letters","Each letter has four forms: alone, initial, medial, final. Six letters (ا د ذ ر ز و) never join to the letter after them. Lam-Alif (لا) is a ligature."],
+["3. Short vowels","Fatha = short 'a', Kasra = short 'i', Damma = short 'u'. A letter carrying a vowel is called mutaharrik (moving)."],
+["4. Tanween","Two vowel marks at the end of a noun that give an 'n' sound: an / in / un. Tanween fatha is usually written with an alif."],
+["5. Madd letters (ا و ي)","Silent alif after fatha, waw after damma, ya after kasra lengthen the sound for 2 counts."],
+["6. Small (dagger) vowels","Dagger alif ـٰ = long 'aa'; small kasra and inverted damma = long 'ee' and 'oo'. Common in Uthmani mushafs."],
+["7. Sukoon","A small circle: the letter has no vowel and joins the previous letter. A word never starts with a sukoon letter."],
+["8. Shaddah","The sign ـّ doubles a letter: the first is silent, the second is voiced. Say it with emphasis and a slight pause."],
+["9. Definite article: sun and moon letters","Before 14 sun letters the lam of 'al' is silent and the next letter is doubled. Before the 14 moon letters the lam is pronounced."],
+["10. Qalqalah","The five letters ق ط ب ج د, when silent (or made silent in stopping), are pronounced with a slight echo/bounce."],
+["11. Rules of noon sakinah and tanween","1) Izhar: clear before throat letters (ء ه ع ح غ خ). 2) Idgham with ghunnah: before ي ن م و. 3) Idgham without ghunnah: before ل ر. 4) Iqlab: before ب the noon becomes meem with ghunnah. 5) Ikhfa: hidden with ghunnah before the other 15 letters."],
+["12. Rules of meem sakinah","1) Ikhfa shafawi before ب. 2) Idgham shafawi before م. 3) Izhar shafawi before all other letters."],
+["13. Madd (elongation)","Natural madd = 2 counts. Muttasil: hamza after the madd letter in the same word, 4–5 counts (obligatory). Munfasil: hamza in the next word, 4–5 counts (permissible). Lazim: a permanent sukoon or shaddah after the madd letter, 6 counts. 'Arid li-s-sukun: when stopping, 2, 4 or 6 counts."],
+["14. Heavy and light letters","The isti'la letters (خ ص ض غ ط ق ظ) are always heavy. Ra is heavy after fatha or damma, light after kasra. Lam in the name 'Allah' is heavy after fatha/damma and light after kasra."],
+["15. Hamzat al-wasl and al-qat'","Hamzat al-qat' is always pronounced. Hamzat al-wasl (ٱ) is pronounced only at the start and dropped in the middle of speech."],
+["16. Stopping and pause signs","When stopping, the last vowel is dropped (tanween fatha becomes a long alif). Signs: م must stop, ط clear stop, ج either, ز permitted, ص concession, قلى stopping preferred, صلى continuing preferred, لا do not stop."],
+["17. Disjointed letters (muqatta'at)","Letters opening some surahs are read by their names, e.g. الم = 'alif laam meem'."]
+];
+const LES_PS=[
+["۱. مفرد توري (الفبا)","۲۸ عربي توري له ښي څخه چپ ته لیکل کېږي. هر توری نوم او مخرج لري. همزه (ء) جلا توری دی خو له الف سره یو شمېرل کېږي."],
+["۲. ګډ شوي توري","هر توری څلور بڼې لري: یوازې، پیل، منځ، پای. شپږ توري (ا د ذ ر ز و) له خپل وروسته توري سره نه نښلي. «لا» د لام او الف ګډون دی."],
+["۳. حرکات (زبر، زیر، پېښ)","زبر «اَ»، زیر «اِ»، پېښ «اُ». حرکت لرونکی توری «متحرک» بلل کېږي."],
+["۴. تنوین","په اسم کې دوه حرکات چې د «ن» غږ ورکوي: ــً (ان)، ــٍ (ان)، ــٌ (ان)."],
+["۵. مد توري (ا و ي)","ساکن الف وروسته له زبر، ساکن واو وروسته له پېښ، ساکن یاء وروسته له زیر: غږ په ۲ حرکتونو اوږدوي."],
+["۶. کوچني (خنجري) حرکات","خنجري الف ـٰ = اوږد «آ»؛ ولاړ زیر = اوږد «ای»؛ ولاړ پېښ = اوږد «او». په عثماني مصحفونو کې ډېر لیدل کېږي."],
+["۷. سکون","په توري هېڅ حرکت نه وي؛ له مخکني توري سره نښلي. د کلمې په پیل کې ساکن توری نه راځي."],
+["۸. تشدید","نښه ـّ یعنې دوه ورته توري: لومړی ساکن او دویم متحرک. په ټینګار او لږ درېدو ویل کېږي."],
+["۹. د تعریف «ال»: شمسي او قمري","له ۱۴ شمسي تورو مخکې لام نه لوستل کېږي او وروستی توری مشدد کېږي؛ له ۱۴ قمري تورو مخکې لام لوستل کېږي."],
+["۱۰. قلقله","پنځه توري «ق ط ب ج د» کله چې ساکن وي (یا په وقف کې ساکن شي) په لږ ټوپ او ټکان سره ویل کېږي."],
+["۱۱. د نون ساکن او تنوین قواعد","۱) اظهار: له حلقي تورو (ء ه ع ح غ خ) مخکې څرګند. ۲) ادغام له غنې سره: له «ي ن م و» مخکې. ۳) ادغام بې غنې: له «ل ر» مخکې. ۴) اقلاب: له «ب» مخکې نون په میم اوړي. ۵) اخفاء: له ۱۵ نورو تورو مخکې پټ له غنې سره."],
+["۱۲. د میم ساکن قواعد","۱) اخفاء شفوي: له «ب» مخکې. ۲) ادغام شفوي: له «م» مخکې. ۳) اظهار شفوي: له نورو تورو مخکې."],
+["۱۳. مدونه","طبیعي مد ۲ حرکته. متصل: همزه په ورته کلمه کې، ۴–۵ حرکته (واجب). منفصل: همزه په بلې کلمې کې، ۴–۵ حرکته (جایز). لازم: وروسته له مد تورو اصلي سکون یا تشدید، ۶ حرکته. عارض للسکون: په وقف کې ۲، ۴ یا ۶ حرکته."],
+["۱۴. تفخیم او ترقیق","مستعلیه توري (خ ص ض غ ط ق ظ) تل ډېر ټینګ لوستل کېږي. «ر» له زبر یا پېښ وروسته ټینګ او له زیر وروسته نرم؛ د «الله» لام هم همداسې."],
+["۱۵. همزهٔ وصل او قطع","همزهٔ قطع تل لوستل کېږي. همزهٔ وصل (ٱ) یوازې په پیل کې لوستل کېږي او په منځ کې غورځي."],
+["۱۶. وقف او د وقف نښې","په وقف کې وروستی حرکت غورځي. نښې: م لازم، ط مطلق، ج جایز، ز مجوّز، ص مرخّص، قلى وقف غوره، صلى وصل غوره، لا بند."],
+["۱۷. مقطعات","د ځينو سورتونو په پیل کې توري د خپلو نومونو په اړه لوستل کېږي، لکه الم = «الف لام میم»."]
+];
+const SURAS=[["الفاتحه",1,7],["الإخلاص",112,4],["الفلق",113,5],["الناس",114,6],["الكوثر",108,3],["العصر",103,3],["الفيل",105,5],["قريش",106,4],["الماعون",107,7],["النصر",110,3],["المسد",111,5]];
+const WAQF=[["م","وقف لازم","باید وقف کرد"],["ط","وقف مطلق","وقف خوب است"],["ج","وقف جایز","وقف و وصل هر دو جایز"],["ز","وقف مجوّز","وصل بهتر است"],["ص","مرخّص ضرورة","فقط در ضرورت وقف شود"],["قلى","الوقف أولى","وقف بهتر است"],["صلى","الوصل أولى","وصل بهتر است"],["لا","وقف ممنوع","نباید وقف کرد"],["∴","معانقه","فقط در یکی از دو جا وقف شود"]];
+const ZONES={jawf:["جوف (هوای دهان)",170,105],throat:["حلق",168,138],tongue:["زبان و کام",125,112],lips:["دو لب",84,126],nose:["خیشوم (غنه)",136,80]};
+const QD={tab:"letters",sel:0,ord:"h",mk:"fa",open:0,qz:null,sc:[0,0],qm:"name",lg:(S.lang==="en"?"en":S.lang==="ps"?"ps":"fa"),cat:"all",gm:null};
+S.qdDone=S.qdDone||{};S.qdOpt=Object.assign({speak:true,lat:true,col:true,fs:1,rep:false,timer:false},S.qdOpt||{});S.qdBest=S.qdBest||0;
+const L3=(fa,en,ps)=>QD.lg==="en"?(en||fa):QD.lg==="ps"?(ps||fa):fa;
+const OPT=()=>S.qdOpt;
+function forms(ch){const l=BY[ch];const nj=!l[5];return {iso:ch,ini:nj?ch:ch+ZWJ,med:nj?ZWJ+ch:ZWJ+ch+ZWJ,fin:ZWJ+ch}}
+function say(txt){try{speak(txt,"ar")}catch(e){toast(t("noTts"))}}
+function qdZoneSvg(z){
+  const pts=Object.keys(ZONES).map(k=>{const p=ZONES[k];const on=k===z;return `<circle cx="${p[1]}" cy="${p[2]}" r="${on?9:5}" fill="${on?"#e0455a":"#9aa7b0"}" opacity="${on?1:.55}"/>${on?`<text x="${p[1]}" y="${p[2]-14}" font-size="11" text-anchor="middle" fill="currentColor">${esc(p[0])}</text>`:""}`}).join("");
+  return `<svg viewBox="0 0 220 180" width="100%" style="max-width:260px" aria-label="makhraj"><path d="M40 150 C20 120 30 70 70 45 C110 20 175 30 190 75 C198 100 192 130 176 150 L150 150 C150 135 130 130 108 134 C95 136 90 150 40 150 Z" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M60 118 C90 108 140 108 170 126" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M70 110 C95 98 135 100 162 118" fill="none" stroke="#c9a227" stroke-width="3" opacity=".7"/>${pts}</svg>`;
+}
+function qdLetters(){
+  const order=QD.ord==="a"?ABJ_ORDER.map(c=>LET.findIndex(l=>l[0]===c)):LET.map((_,i)=>i);
+  const l=LET[QD.sel],f=forms(l[0]);
+  const attrs=[];if(HEAVY.includes(l[0]))attrs.push("پُر (مستعلی)");else attrs.push("نازک (مستفل)");if(QALQ.includes(l[0]))attrs.push("قلقله");if(HALQ.includes(l[0]))attrs.push("حلقی (اظهار)");attrs.push(SHAMS.includes(l[0])?"شمسی":"قمری");
+  const box=(lab,g,cl)=>`<div style="flex:1 1 0;min-width:0;text-align:center;border:1px solid var(--line);border-radius:12px;padding:4px;background:${cl}"><div class="ar" style="font-family:var(--f-q);font-size:34px;line-height:1.5">${g}</div><small class="muted">${lab}</small></div>`;
+  return `<div class="chips" style="margin-bottom:8px"><button class="chip" data-qo="h" aria-pressed="${QD.ord==="h"}">${esc(tx("ترتیب الفبایی (ا ب ت)","Alphabetical"))}</button><button class="chip" data-qo="a" aria-pressed="${QD.ord==="a"}">${esc(tx("ترتیب ابجد (أبجد هوّز)","Abjad order"))}</button></div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:rtl">${order.map(i=>`<button class="btn ${i===QD.sel?"":"alt"}" data-ql="${i}" style="font-family:var(--f-q);font-size:26px;padding:6px 0;line-height:1.4">${LET[i][0]}</button>`).join("")}</div>
+  <div class="rmBox" style="margin-top:10px"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><div class="ar" style="font-family:var(--f-q);font-size:84px;line-height:1.3;color:var(--gold,#c9a227)">${l[0]}</div></div>
+   <div style="flex:1"><b style="font-size:20px">${esc(l[2])}</b> <span class="ar" style="font-family:var(--f-q);font-size:20px">(${l[1]})</span><div class="muted"><span class="qdLat">${esc(tx("تلفظ لاتین","Latin"))}: <b dir="ltr">${l[3]}</b> · </span> · ${esc(tx("ارزش ابجد","Abjad"))}: <b>${N(l[4])}</b> · ${esc(tx("شمارهٔ حرف","No."))} ${N(QD.sel+1)}</div>
+   <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" id="qdSay">🔊 ${esc(tx("نام حرف","Letter name"))}</button><button class="btn sm alt" id="qdSayW">🔊 ${esc(tx("مثال","Example"))}</button><button class="btn sm alt" id="qdShL">📤 ${esc(L3("شیر","Share","شریک کړئ"))}</button></div></div></div>
+   <div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap">${box("اول","<span style='color:#1b8a5a'>"+f.ini+"</span>","#1b8a5a14")}${box("وسط","<span style='color:#b9770e'>"+f.med+"</span>","#b9770e14")}${box("آخر","<span style='color:#2e6bd6'>"+f.fin+"</span>","#2e6bd614")}${box("تنها",f.iso,"transparent")}</div>
+   <div style="margin-top:8px;line-height:1.9"><b>${esc(tx("مخرج","Articulation"))}:</b> ${esc(l[7])}${l[10]?`<br><b>${esc(tx("تلفظ","How to say"))}:</b> ${esc(l[10])}`:""}<br><b>${esc(tx("صفات","Traits"))}:</b> ${esc(attrs.join("، "))}<br><b>${esc(tx("مثال","Example"))}:</b> <span class="ar" style="font-family:var(--f-q);font-size:24px">${l[8]}</span> — ${esc(l[9])}</div>
+   <div style="text-align:center;margin-top:6px">${qdZoneSvg(l[6])}</div></div>
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn" id="qdAll">▶ ${esc(tx("خواندن همهٔ حروف","Read all letters"))}</button><button class="btn sm alt" id="qdStop">■</button></div>
+  <p class="muted" style="font-size:12px">${esc(tx("صدا با موتور گفتار عربی گوشی پخش می‌شود. اگر صدا نیامد در تنظیمات گوشی «تبدیل متن به گفتار» ← زبان عربی را نصب کنید. برای تلفظ دقیق مخارج، با استاد قاری یا تلاوت‌های بخش «تلاوت» تکرار کنید.","Audio uses your phone's Arabic text-to-speech. If silent, install the Arabic voice in phone settings. For accurate makharij repeat after a teacher or the recitations tab."))}</p>`;
+}
+function qdAbjad(){
+  const rows=[["آحاد (۱–۹)",ABJ_ORDER.slice(0,0)]];
+  const grp=[["یکان",["ا","ب","ج","د","ه","و","ز","ح","ط"]],["دهگان",["ي","ك","ل","م","ن","س","ع","ف","ص"]],["صدگان",["ق","ر","ش","ت","ث","خ","ذ","ض","ظ"]],["هزارگان",["غ"]]];
+  return `<div class="rmBox"><b>${esc(tx("حساب ابجد (حساب جُمَّل)","Abjad numerals"))}</b><p style="line-height:1.9">${esc(tx("در حساب ابجد به هر حرف عدد ثابتی داده شده است. ۲۸ حرف در ۸ کلمهٔ یادسپار چیده شده‌اند: «أبجد هوّز حُطّي كلمن سعفص قرشت ثخذ ضظغ». از آن برای تاریخ‌گذاری (ماده تاریخ) و شمارهٔ فصل‌ها و حرف‌ها در متون قدیمی استفاده می‌شود.","Each letter has a fixed number; the 28 letters are arranged in 8 memory words."))}</p>
+  <table style="width:100%;border-collapse:collapse;text-align:center"><tr style="background:var(--surface2)"><th>${esc(tx("کلمه","Word"))}</th><th>${esc(tx("حروف","Letters"))}</th><th>${esc(tx("اعداد","Values"))}</th><th>🔊</th></tr>${ABJ_WORDS.map((w,i)=>`<tr style="border-top:1px solid var(--line)"><td class="ar" style="font-family:var(--f-q);font-size:22px;padding:6px">${w[0]}</td><td class="ar" style="font-family:var(--f-q);font-size:20px">${w[1]}</td><td>${w[2]}</td><td><button class="btn sm alt" data-qw="${i}">▶</button></td></tr>`).join("")}</table></div>
+  <div class="rmBox"><b>${esc(tx("جدول کامل ارزش حروف","Full table"))}</b>${grp.map(g=>`<div style="margin-top:8px"><small class="muted">${g[0]}</small><div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin-top:4px">${g[1].map(c=>`<div data-ql2="${c}" style="text-align:center;min-width:46px;border:1px solid var(--line);border-radius:10px;padding:4px 6px"><div class="ar" style="font-family:var(--f-q);font-size:26px;line-height:1.4">${c}</div><b>${N(BY[c][4])}</b></div>`).join("")}</div></div>`).join("")}</div>
+  <div class="rmBox"><b>🧮 ${esc(tx("ماشین‌حساب ابجد","Abjad calculator"))}</b><p class="muted">${esc(tx("نام یا عبارت را به حروف عربی/فارسی بنویسید.","Type Arabic/Persian text."))}</p><div class="row" style="gap:6px"><input id="qdAbIn" placeholder="مثلاً: محمد" style="flex:1"><button class="btn" id="qdAbGo">=</button></div><div id="qdAbOut" style="margin-top:8px;line-height:2"></div></div>`;
+}
+function abjadOf(str){
+  const m={"ٱ":"ا","أ":"ا","إ":"ا","آ":"ا","ء":"ا","ى":"ي","ی":"ي","ئ":"ي","ک":"ك","ة":"ه","ؤ":"و","گ":"ك","پ":"ب","چ":"ج","ژ":"ز"};
+  let sum=0;const parts=[];for(const ch0 of String(str)){const ch=m[ch0]||ch0;if(BY[ch]){sum+=BY[ch][4];parts.push(ch+"="+BY[ch][4])}}
+  return {sum,parts}
+}
+function qdForms(){
+  const sp=[["ة","تاء مربوطه","فقط آخر کلمه؛ در وقف «ه» و در وصل «ت» خوانده می‌شود (رَحْمَةٌ)"],["ى","الف مقصوره","شبیه «ی» بی‌نقطه؛ صدای الف می‌دهد (مُوسَى)"],["أ","الف با همزه بالا","همزه روی الف با فتحه یا ضمه (أَحْمَد، أُمَّ)"],["إ","الف با همزه پایین","همزه زیر الف با کسره (إِبْرَاهِيم)"],["ؤ","همزه روی واو","بعد از ضمه (مُؤْمِن)"],["ئ","همزه روی یا","بعد از کسره (سَيِّئَات)"],["لا","لام‌الف","ترکیب لام و الف؛ جدا نوشته نمی‌شود (لَا)"]];
+  return `<div class="rmBox"><b>${esc(tx("شکل حروف در ابتدا، وسط و آخر کلمه","Letter forms"))}</b><p class="muted">${esc(tx("حروف ا د ذ ر ز و (ستاره‌دار) به حرف بعد نمی‌چسبند؛ شکل اول آن‌ها همان شکل تنهاست و شکل وسط همان شکل آخر.","Letters ا د ذ ر ز و do not join to the next letter."))}</p>
+  <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:center;min-width:360px"><tr style="background:var(--surface2)"><th>${esc(tx("حرف","Letter"))}</th><th style="color:#1b8a5a">${esc(tx("اول","Initial"))}</th><th style="color:#b9770e">${esc(tx("وسط","Medial"))}</th><th style="color:#2e6bd6">${esc(tx("آخر","Final"))}</th><th>${esc(tx("تنها","Alone"))}</th><th>🔊</th></tr>
+  ${LET.map((l,i)=>{const f=forms(l[0]);const g=x=>`<td class="ar" style="font-family:var(--f-q);font-size:30px;line-height:1.5">${x}</td>`;return `<tr style="border-top:1px solid var(--line)"><td><small>${esc(l[2])}${l[5]?"":" ★"}</small></td>${g("<span style='color:#1b8a5a'>"+f.ini+"</span>")}${g("<span style='color:#b9770e'>"+f.med+"</span>")}${g("<span style='color:#2e6bd6'>"+f.fin+"</span>")}${g(f.iso)}<td><button class="btn sm alt" data-qs="${i}">▶</button></td></tr>`}).join("")}</table></div></div>
+  <div class="rmBox"><b>${esc(tx("حروف و علامت‌های ویژه","Special letters"))}</b>${sp.map(x=>`<div style="display:flex;gap:10px;align-items:center;margin-top:6px"><span class="ar" style="font-family:var(--f-q);font-size:32px;min-width:44px;text-align:center">${x[0]}</span><div><b>${x[1]}</b><br><small class="muted">${x[2]}</small></div></div>`).join("")}</div>`;
+}
+function syl(c,mk){ // returns [arabic, latin]
+  const l=BY[c];const lat=l[3];
+  if(mk[0]==="fa")return [c+"\u064E",lat+"a"];if(mk[0]==="ki")return [c+"\u0650",lat+"i"];if(mk[0]==="da")return [c+"\u064F",lat+"u"];
+  if(mk[0]==="fn")return [c+"\u064B"+(c==="ا"?"":"ا"),lat+"an"];if(mk[0]==="kn")return [c+"\u064D",lat+"in"];if(mk[0]==="dn")return [c+"\u064C",lat+"un"];
+  if(mk[0]==="sk")return ["اَ"+c+"\u0652","a"+lat];if(mk[0]==="sh")return ["اَ"+c+"\u0651\u064E","a"+lat+lat+"a"];return [c,lat]
+}
+function qdHarakat(){
+  const cur=MARKS.find(m=>m[0]===QD.mk)||MARKS[0];
+  return `<div class="chips" style="margin-bottom:8px">${MARKS.map(m=>`<button class="chip" data-qm="${m[0]}" aria-pressed="${QD.mk===m[0]}">${m[1]}</button>`).join("")}</div>
+  <div class="rmBox"><b>${cur[1]}</b> <span class="ar" style="font-family:var(--f-q);font-size:30px">ب${cur[2]}</span><p style="line-height:1.9;margin:4px 0">${cur[4]}</p></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;margin-top:8px">${LET.filter(l=>!(l[0]==="ا"&&(QD.mk==="sk"||QD.mk==="sh"))).map(l=>{const s=syl(l[0],[QD.mk]);return `<button class="btn alt" data-qx="${esc(s[0])}" style="padding:6px 2px;line-height:1.3"><span class="ar" style="font-family:var(--f-q);font-size:28px;display:block">${s[0]}</span><small dir="ltr" class="muted qdLat">${s[1]}</small></button>`}).join("")}</div>
+  <p class="muted" style="font-size:12px">${esc(tx("روی هر خانه بزنید تا خوانده شود. تلفظ هجاهای کوتاه با موتور گفتار گوشی تقریبی است؛ برای تلفظ دقیق با استاد تمرین کنید.","Tap to hear. Short syllables by phone TTS are approximate."))}</p>`;
+}
+function qdLessons(){
+  return LESSONS.map((x,i)=>{const open=QD.open===i+1;const done=S.qdDone[i];
+    const tt=QD.lg==="en"?LES_EN[i]:QD.lg==="ps"?LES_PS[i]:x;return `<div class="rmBox"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><b data-qlo="${i+1}" style="cursor:pointer;flex:1">${done?"✅ ":""}${esc(tt[0])}</b><button class="btn sm alt" data-qlo="${i+1}">${open?"▲":"▼"}</button></div>
+    ${open?`<p style="line-height:2" dir="${QD.lg==="en"?"ltr":"rtl"}">${esc(tt[1])}</p><div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl">${x[2].map(e=>`<button class="btn alt" data-qx="${esc(e)}" style="font-family:var(--f-q);font-size:24px;padding:6px 12px">${e}</button>`).join("")}</div>
+    <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm alt" data-qsh="${i}">📤 ${esc(L3("شیر","Share","شریک کړئ"))}</button><button class="btn sm" data-qdn="${i}">${done?"☑️ "+esc(tx("علامت برداشتن","Unmark")):"✅ "+esc(tx("این درس را یاد گرفتم","Mark learned"))}</button>${i<LESSONS.length-1?`<button class="btn sm alt" data-qlo="${i+2}">⏭ ${esc(tx("درس بعد","Next"))}</button>`:""}</div>`:""}</div>`}).join("")
+   +`<div class="rmBox"><b>${esc(tx("علائم وقف","Pause signs"))}</b><table style="width:100%;border-collapse:collapse;text-align:center;margin-top:6px">${WAQF.map(w=>`<tr style="border-top:1px solid var(--line)"><td class="ar" style="font-family:var(--f-q);font-size:22px;padding:4px">${w[0]}</td><td>${w[1]}</td><td><small class="muted">${w[2]}</small></td></tr>`).join("")}</table></div>
+   <div class="rmBox"><b>${esc(tx("جدول گروه‌بندی حروف","Letter groups"))}</b><div style="line-height:2.2;margin-top:6px"><div>🔴 <b>${esc(tx("حلقی","Throat"))}</b>: <span class="ar" style="font-family:var(--f-q);font-size:22px">ء ه ع ح غ خ</span></div><div>🟠 <b>${esc(tx("پُر (مستعلیه)","Heavy"))}</b>: <span class="ar" style="font-family:var(--f-q);font-size:22px">خ ص ض غ ط ق ظ</span></div><div>🟡 <b>${esc(tx("قلقله","Qalqala"))}</b>: <span class="ar" style="font-family:var(--f-q);font-size:22px">ق ط ب ج د</span></div><div>🟢 <b>${esc(tx("شمسی","Sun letters"))}</b>: <span class="ar" style="font-family:var(--f-q);font-size:22px">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span></div><div>🔵 <b>${esc(tx("قمری","Moon letters"))}</b>: <span class="ar" style="font-family:var(--f-q);font-size:22px">ا ب ج ح خ ع غ ف ق ك م ه و ي</span></div></div></div>`;
+}
+function qdQuizNew(){
+  const m=QD.qm;const L=LET[Math.floor(Math.random()*LET.length)];let q,ans,opts;
+  const pick=(f)=>{const s=new Set([f(L)]);while(s.size<4){s.add(f(LET[Math.floor(Math.random()*LET.length)]))}return [...s].sort(()=>Math.random()-.5)};
+  if(m==="name"){q={t:"این حرف چه نام دارد؟",big:L[0]};ans=L[2];opts=pick(l=>l[2])}
+  else if(m==="abjad"){q={t:"ارزش ابجد این حرف چند است؟",big:L[0]};ans=String(L[4]);opts=pick(l=>String(l[4]))}
+  else if(m==="letter"){q={t:"کدام حرف «"+L[2]+"» است؟",big:""};ans=L[0];opts=pick(l=>l[0])}
+  else if(m==="join"){q={t:"آیا این حرف به حرف بعد از خود می‌چسبد؟",big:L[0]};ans=L[5]?"بله":"نه";opts=["بله","نه"]}
+  else {const w=ABJ_WORDS[Math.floor(Math.random()*ABJ_WORDS.length)];const cs=w[1].split(" ");const c=cs[Math.floor(Math.random()*cs.length)];q={t:"ارزش ابجد حرف «"+BY[c][2]+"» چند است؟",big:c};ans=String(BY[c][4]);opts=pick(l=>String(l[4]));if(!opts.includes(ans))opts[0]=ans}
+  QD.qz={q,ans,opts,done:false,pick:null}
+}
+function qdQuiz(){
+  if(!QD.qz)qdQuizNew();const z=QD.qz;const modes=[["name","نام حرف"],["abjad","ابجد"],["letter","یافتن حرف"],["join","اتصال"],["abjad2","ابجد ۲"]];
+  return `<div class="chips" style="margin-bottom:8px">${modes.map(m=>`<button class="chip" data-qqm="${m[0]}" aria-pressed="${QD.qm===m[0]}">${m[1]}</button>`).join("")}</div>
+  <div class="rmBox" style="text-align:center"><div class="muted">${esc(tx("امتیاز","Score"))}: <b>${N(QD.sc[0])}</b> / ${N(QD.sc[1])}</div><p style="font-size:17px"><b>${esc(z.q.t)}</b></p>${z.q.big?`<div class="ar" style="font-family:var(--f-q);font-size:84px;line-height:1.3;color:var(--gold,#c9a227)">${z.q.big}</div>`:""}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${z.opts.map(o=>{let st="";if(z.done){if(o===z.ans)st="background:#1b8a5a;color:#fff";else if(o===z.pick)st="background:#c0392b;color:#fff"}return `<button class="btn alt" data-qa2="${esc(o)}" style="font-size:${QD.qm==="letter"?30:18}px;${QD.qm==="letter"?"font-family:var(--f-q);":""}${st}">${esc(o)}</button>`}).join("")}</div>
+  ${z.done?`<p style="margin-top:8px">${z.pick===z.ans?"✅ "+esc(tx("آفرین!","Correct!")):"❌ "+esc(tx("پاسخ درست:","Answer:"))+" <b>"+esc(z.ans)+"</b>"}</p><button class="btn" id="qdNext">⏭ ${esc(tx("سؤال بعد","Next"))}</button>`:""}</div>
+  <div class="row" style="gap:6px"><button class="btn sm alt" id="qdReset">↺ ${esc(tx("صفر کردن امتیاز","Reset score"))}</button></div>`;
+}
+
+const QS=[
+["abjad","تعداد حروف الفبای عربی چندتاست؟","How many letters are in the Arabic alphabet?",["۲۴","۲۶","۲۸","۳۰"],2,"الفبای عربی ۲۸ حرف دارد.","The Arabic alphabet has 28 letters."],
+["abjad","ارزش ابجد حرف «ج» چند است؟","What is the abjad value of ج?",["۲","۳","۴","۵"],1,"أبجد: ا=۱، ب=۲، ج=۳، د=۴.","Abjad: ا=1, ب=2, ج=3, د=4."],
+["abjad","ارزش ابجد حرف «ق» چند است؟","What is the abjad value of ق?",["۱۰","۲۰","۱۰۰","۲۰۰"],2,"ق=۱۰۰ (قرشت: ق ۱۰۰، ر ۲۰۰، ش ۳۰۰، ت ۴۰۰).","ق=100."],
+["abjad","ارزش ابجد حرف «غ» که بزرگ‌ترین عدد است؟","Which letter has the largest abjad value (1000)?",["ظ","ض","غ","ذ"],2,"غ=۱۰۰۰؛ آخرین حرف ضظغ.","غ=1000."],
+["abjad","مجموع ابجد «الله» (ا ل ل ه) چند است؟","What is the abjad total of الله?",["۶۶","۶۰","۷۰","۹۹"],0,"۱ + ۳۰ + ۳۰ + ۵ = ۶۶.","1+30+30+5 = 66."],
+["abjad","ارزش ابجد حرف «ك» چند است؟","What is the abjad value of ك?",["۱۰","۲۰","۳۰","۴۰"],1,"ك=۲۰ (كلمن: ك ۲۰، ل ۳۰، م ۴۰، ن ۵۰).","ك=20."],
+["abjad","کلمهٔ سوم از «أبجد هوز حطي ...» کدام است؟","What is the third word of the abjad sequence?",["أبجد","هوّز","حُطّي","كلمن"],2,"أبجد، هوّز، حُطّي، كلمن، سعفص، قرشت، ثخذ، ضظغ.","Abjad, hawwaz, hutti, kalaman, sa'fas, qarashat, thakhadh, dazagh."],
+["abjad","کدام حرف ارزش ابجد ۵ دارد؟","Which letter has abjad value 5?",["و","ه","ز","ح"],1,"ه=۵، و=۶، ز=۷، ح=۸.","ه=5."],
+["abjad","کدام گروه حروف به حرف بعد از خود نمی‌چسبند؟","Which letters do NOT join to the next letter?",["ا د ذ ر ز و","ب ت ث","س ش ص","ع غ ف"],0,"شش حرف ا د ذ ر ز و.","ا د ذ ر ز و."],
+["abjad","شکل «ـعـ» شکل کدام حالت حرف ع است؟","The form ـعـ is the ___ form of ع",["اول|initial","وسط|medial","آخر|final","تنها|isolated"],1,"شکل میانی بین دو حرف.","The medial form."],
+["tajweed","حروف قلقله کدام‌اند؟","Which are the qalqalah letters?",["ق ط ب ج د","ا و ي","ء ه ع ح غ خ","م ن"],0,"قطب جد.","Qutb jad."],
+["tajweed","شمار حروف حلقی چندتاست؟","How many throat (halqi) letters are there?",["۴","۵","۶","۷"],2,"ء ه ع ح غ خ.","Six: ء ه ع ح غ خ."],
+["tajweed","نون ساکن قبل از حروف حلقی چه حکمی دارد؟","Noon sakinah before throat letters is:",["اظهار|Izhar","اخفاء|Ikhfa","اقلاب|Iqlab","ادغام|Idgham"],0,"قبل از ء ه ع ح غ خ واضح خوانده می‌شود.","Izhar (clear)."],
+["tajweed","نون ساکن قبل از «ب» چه حکمی دارد؟","Noon sakinah before ب is:",["اظهار|Izhar","اقلاب|Iqlab","ادغام|Idgham","اخفاء|Ikhfa"],1,"نون به میم تبدیل می‌شود با غنه.","Iqlab."],
+["tajweed","حروف ادغام با غنه کدام‌اند؟","Letters of idgham with ghunnah:",["ي ن م و","ل ر","ب","ت ث ج"],0,"یَنْمُو.","ي ن م و (yanmu)."],
+["tajweed","مد طبیعی چند حرکت کشیده می‌شود؟","Natural madd is held for how many counts?",["۱","۲","۴","۶"],1,"دو حرکت.","2 counts."],
+["tajweed","مد لازم چند حرکت دارد؟","Madd lazim is held for:",["۲","۴","۵","۶"],3,"شش حرکت.","6 counts."],
+["tajweed","مد متصل چه زمانی رخ می‌دهد؟","Madd muttasil occurs when:",["همزه بعد حرف مد در همان کلمه|Hamza after a madd letter in the same word","همزه در کلمهٔ بعد|Hamza in the next word","سکون بعد حرف مد|Sukoon after madd","تشدید قبل حرف مد|Shaddah before madd"],0,"مثل جَاءَ.","Like جَاءَ."],
+["tajweed","لام «ال» قبل از کدام حرف خوانده نمی‌شود؟","The lam of 'al' is silent before:",["ب","ش","ج","ك"],1,"ش حرف شمسی است: الشَّمْس.","ش is a sun letter."],
+["tajweed","لام «ال» قبل از کدام حرف خوانده می‌شود (قمری)؟","The lam of 'al' is pronounced before:",["ت","ن","ق","س"],2,"ق قمری است: الْقَمَر.","ق is a moon letter."],
+["tajweed","کدام حرف پُر (مستعلی) است؟","Which letter is heavy (isti'la)?",["ط","ب","ت","س"],0,"خ ص ض غ ط ق ظ.","ط is heavy."],
+["tajweed","علامت ـّ چه نام دارد؟","The sign ـّ is called:",["سکون|Sukoon","تشدید|Shaddah","فتحه|Fatha","مد|Madd"],1,"تشدید = دو حرف همنوع.","Shaddah."],
+["tajweed","علامت ـْ چه نام دارد؟","The sign ـْ is called:",["سکون|Sukoon","تشدید|Shaddah","کسره|Kasra","ضمه|Damma"],0,"سکون = بدون حرکت.","Sukoon."],
+["tajweed","تنوین چند نوع است؟","How many kinds of tanween are there?",["۱","۲","۳","۴"],2,"فتحتین، کسرتین، ضمتین.","Three."],
+["tajweed","غنه چند حرکت کشیده می‌شود؟","Ghunnah is held for:",["۱","۲","۴","۶"],1,"دو حرکت.","2 counts."],
+["tajweed","نشانهٔ «لا» در علائم وقف یعنی:","The waqf sign «لا» means:",["باید وقف کرد|Must stop","وقف نکنید|Do not stop","وقف بهتر است|Stopping preferred","هر دو جایز|Either"],1,"وقف ممنوع.","Do not stop."],
+["tajweed","همزهٔ وصل کجا خوانده می‌شود؟","Hamzat al-wasl is pronounced:",["همیشه|Always","فقط اول کلام|Only when starting","هرگز|Never","فقط آخر|Only at the end"],1,"وسط کلام می‌افتد.","Dropped in the middle of speech."],
+["quran","قرآن چند سوره دارد؟","How many surahs are in the Quran?",["۱۱۴","۱۱۰","۱۲۰","۱۰۰"],0,"۱۱۴ سوره.","114 surahs."],
+["quran","قرآن چند جزء دارد؟","How many juz does the Quran have?",["۲۰","۳۰","۴۰","۶۰"],1,"۳۰ جزء.","30 juz."],
+["quran","اولین سورهٔ قرآن کدام است؟","What is the first surah?",["بقره|Al-Baqarah","فاتحه|Al-Fatiha","ناس|An-Nas","یس|Ya-Sin"],1,"سورهٔ فاتحه ۷ آیه دارد.","Al-Fatiha (7 verses)."],
+["quran","طولانی‌ترین سورهٔ قرآن؟","Longest surah?",["بقره|Al-Baqarah","آل عمران|Aal Imran","نساء|An-Nisa","فاتحه|Al-Fatiha"],0,"۲۸۶ آیه.","286 verses."],
+["quran","کوتاه‌ترین سورهٔ قرآن؟","Shortest surah?",["اخلاص|Al-Ikhlas","کوثر|Al-Kawthar","عصر|Al-Asr","ناس|An-Nas"],1,"کوثر ۳ آیه دارد (مانند عصر و نصر از نظر شمار آیه).","Al-Kawthar (3 verses)."],
+["quran","سوره‌ای که «بسم الله» ندارد؟","Which surah does not begin with Bismillah?",["توبه|At-Tawbah","نحل|An-Nahl","نور|An-Nur","کهف|Al-Kahf"],0,"سورهٔ توبه (برائت).","At-Tawbah."],
+["quran","اولین آیات نازل‌شده از کدام سوره‌اند؟","The first revealed verses are from:",["علق|Al-Alaq","مدثر|Al-Muddaththir","فاتحه|Al-Fatiha","بقره|Al-Baqarah"],0,"«اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ».","Surah Al-Alaq."],
+["quran","فرشتهٔ آورندهٔ وحی؟","The angel who brought revelation:",["جبرئیل|Jibril","میکائیل|Mika'il","اسرافیل|Israfil","عزرائیل|Azrael"],0,"جبرئیل علیه‌السلام.","Jibril (Gabriel)."],
+["quran","آیةالکرسی در کدام سوره است؟","Ayat al-Kursi is in:",["بقره|Al-Baqarah","نساء|An-Nisa","یس|Ya-Sin","کهف|Al-Kahf"],0,"سورهٔ بقره، آیهٔ ۲۵۵.","Al-Baqarah 2:255."],
+["quran","سورهٔ اخلاص برابر چه بخشی از قرآن است (حدیث صحیح)؟","Surah Al-Ikhlas equals what part of the Quran (sahih hadith)?",["یک‌چهارم|a quarter","یک‌سوم|a third","نصف|a half","یک‌دهم|a tenth"],1,"در صحیح بخاری «ثلث القرآن» آمده است.","A third (Bukhari)."],
+["quran","سورهٔ فاتحه چند آیه دارد؟","How many verses does Al-Fatiha have?",["۵","۶","۷","۸"],2,"هفت آیه (سبع مثانی).","7 verses."],
+["islam","ارکان اسلام چندتاست؟","How many pillars of Islam?",["۳","۴","۵","۶"],2,"شهادتین، نماز، زکات، روزه، حج.","Five."],
+["islam","نمازهای واجب روزانه چندتاست؟","Daily obligatory prayers:",["۳","۴","۵","۶"],2,"فجر، ظهر، عصر، مغرب، عشاء.","Five."],
+["islam","قرآن در کدام ماه نازل شد؟","The Quran was revealed in the month of:",["رجب|Rajab","رمضان|Ramadan","محرم|Muharram","شوال|Shawwal"],1,"«شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ».","Ramadan."],
+["islam","واژهٔ «قرآن» یعنی:","The word 'Quran' means:",["خواندنی|Recitation","نوشتنی|Writing","شنیدنی|Hearing","گفتنی|Speech"],0,"از ریشهٔ قَرَأَ = خواند.","From قرأ = to recite."]
+];
+const QCAT=[["all","همه","All","ټول"],["abjad","حروف و ابجد","Letters & Abjad","توري او ابجد"],["tajweed","تجوید","Tajweed","تجوید"],["quran","قرآن","Quran","قرآن"],["islam","اسلام","Islam","اسلام"]];
+function qOpt(o){const a=String(o).split("|");return QD.lg==="en"?(a[1]||a[0]):a[0]}
+function qdGameStart(){
+  const pool=QS.filter(q=>QD.cat==="all"||q[0]===QD.cat).sort(()=>Math.random()-.5).slice(0,10);
+  QD.gm={list:pool,i:0,score:0,wrong:[],done:false,pick:null,hid:[],fifty:true,skip:true,left:S.qdOpt.timer?20:0,streak:0,best:0};qdTimerStart();
+}
+function qdTimerStop(){clearInterval(QD.gtm);QD.gtm=null}
+function qdTimerStart(){qdTimerStop();const g=QD.gm;if(!g||!S.qdOpt.timer||g.done||g.i>=g.list.length)return;g.left=20;QD.gtm=setInterval(()=>{const g2=QD.gm;if(!g2||g2.pick!==null){qdTimerStop();return}g2.left--;const e=$("qgT");if(e)e.textContent="⏱ "+N(Math.max(0,g2.left));if(g2.left<=0){qdTimerStop();qdAnswer(-1)}},1000)}
+function qdAnswer(k){const g=QD.gm;if(!g||g.pick!==null)return;qdTimerStop();g.pick=k;const q=g.list[g.i];if(k===q[4]){g.score++;g.streak++;g.best=Math.max(g.best,g.streak)}else{g.streak=0;g.wrong.push(g.i)}renderView()}
+function qdGame(){
+  const cats=`<div class="chips" style="margin-bottom:8px">${QCAT.map(c=>`<button class="chip" data-qgc="${c[0]}" aria-pressed="${QD.cat===c[0]}">${esc(L3(c[1],c[2],c[3]))}</button>`).join("")}</div>`;
+  const g=QD.gm;
+  if(!g)return cats+`<div class="rmBox" style="text-align:center"><div style="font-size:48px">🏆</div><b>${esc(L3("مسابقهٔ اسلامی و قرآنی","Islamic & Quran competition","اسلامي او قرآني سیالي"))}</b><p class="muted" style="line-height:1.9">${esc(L3("۱۰ سؤال تصادفی از حروف، ابجد، تجوید، قرآن و اسلام. کمک‌ها: «۵۰/۵۰» و «پرش». با کلید ⏱ می‌توانید زمان‌سنج ۲۰ ثانیه‌ای روشن کنید.","10 random questions. Lifelines: 50/50 and Skip. Turn on the ⏱ switch for a 20-second timer.","۱۰ تصادفي پوښتنې. مرستې: ۵۰/۵۰ او پریښودل. د ⏱ کیلي سره ۲۰ ثانیې ټایمر."))}</p><p>${esc(L3("بهترین امتیاز شما","Your best","ستاسو غوره"))}: <b>${N(S.qdBest)}</b> / ${N(10)}</p><button class="btn" id="qgStart">▶ ${esc(L3("شروع مسابقه","Start","پیل"))}</button></div>`;
+  if(g.i>=g.list.length||g.done){
+    const sc=g.score;const grade=sc>=9?"🥇":sc>=7?"🥈":sc>=5?"🥉":"📘";
+    return `<div class="rmBox" style="text-align:center"><div style="font-size:56px">${grade}</div><b style="font-size:20px">${esc(L3("امتیاز شما","Your score","ستاسو نمره"))}: ${N(sc)} / ${N(g.list.length)}</b><p class="muted">${esc(L3("بیشترین پاسخ درست پیاپی","Best streak","اوږده دوام"))}: ${N(g.best)}</p>
+     <div class="row" style="gap:6px;justify-content:center;flex-wrap:wrap"><button class="btn" id="qgStart">🔁 ${esc(L3("دوباره","Again","بیا"))}</button><button class="btn sm alt" id="qgShare">📤 ${esc(L3("شیر نتیجه","Share","شریک کړئ"))}</button></div></div>
+     ${g.wrong.length?`<div class="rmBox"><b>${esc(L3("مرور اشتباهات","Review","بیاکتنه"))}</b>${g.wrong.map(i=>{const q=g.list[i];return `<div style="margin-top:8px;line-height:1.9;border-top:1px solid var(--line);padding-top:6px"><div>❓ ${esc(QD.lg==="en"?q[2]:q[1])}</div><div>✅ <b>${esc(qOpt(q[3][q[4]]))}</b></div><small class="muted">${esc(QD.lg==="en"?q[6]:q[5])}</small></div>`}).join("")}</div>`:""}`;
+  }
+  const q=g.list[g.i];const idx=[0,1,2,3].filter(k=>!g.hid.includes(k));
+  return cats+`<div class="rmBox"><div class="row" style="justify-content:space-between"><span>${esc(L3("سؤال","Q","پوښتنه"))} ${N(g.i+1)}/${N(g.list.length)}</span><span>⭐ ${N(g.score)}</span><span id="qgT">${S.qdOpt.timer&&g.pick===null?"⏱ "+N(g.left):""}</span></div>
+   <div style="height:6px;background:var(--surface2);border-radius:6px;margin:6px 0"><div style="height:6px;width:${(g.i/g.list.length)*100}%;background:var(--gold,#c9a227);border-radius:6px"></div></div>
+   <p style="font-size:17px;line-height:1.9" dir="${QD.lg==="en"?"ltr":"rtl"}"><b>${esc(QD.lg==="en"?q[2]:q[1])}</b></p>
+   <div style="display:grid;grid-template-columns:1fr;gap:8px">${idx.map(k=>{let st="";if(g.pick!==null){if(k===q[4])st="background:#1b8a5a;color:#fff";else if(k===g.pick)st="background:#c0392b;color:#fff"}return `<button class="btn alt" data-qga="${k}" style="text-align:start;${st}">${esc(qOpt(q[3][k]))}</button>`}).join("")}</div>
+   ${g.pick!==null?`<p style="line-height:1.9;margin-top:8px">${g.pick===q[4]?"✅ "+esc(L3("آفرین!","Correct!","ښه!")):(g.pick===-1?"⏱ ":"❌ ")+esc(L3("پاسخ درست","Answer","سم ځواب"))+": <b>"+esc(qOpt(q[3][q[4]]))+"</b>"}<br><small class="muted">${esc(QD.lg==="en"?q[6]:q[5])}</small></p><button class="btn" id="qgNext">${g.i+1>=g.list.length?"🏁 "+esc(L3("نتیجه","Result","پایله")):"⏭ "+esc(L3("بعدی","Next","راتلونکی"))}</button>`:`<div class="row" style="gap:6px;margin-top:8px"><button class="btn sm alt" id="qgFifty" ${g.fifty?"":"disabled"}>½ ${esc("۵۰/۵۰")}</button><button class="btn sm alt" id="qgSkip" ${g.skip?"":"disabled"}>⏭ ${esc(L3("پرش","Skip","پریښودل"))}</button><button class="btn sm alt" id="qgEnd">🏁</button></div>`}</div>`;
+}
+const A=(a,n)=>[a,n||""];
+const TJ=[
+{t:["۱. مقدمه: تعریف، حکم و فضیلت تجوید","1. Introduction: definition, ruling, virtue","۱. سریزه: تعریف، حکم او فضیلت"],
+ b:["تجوید در لغت یعنی «نیکو و درست کردن» و در اصطلاح: ادای هر حرف قرآن از مخرج خودش با تمام صفات اصلی و عارضی آن.","حکم: یاد گرفتن مقدار لازم برای خواندن بدون لحن جلی بر هر مسلمان لازم است (فرض عین عملی)؛ دانستن تفصیل علمی قواعد فرض کفایه است. دلیل: «وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا» (مزمل ۴).","فضیلت: «الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ» (بخاری و مسلم).","روایت رایج در اغلب سرزمین‌های اسلامی، روایت حفص از عاصم است و این بخش بر پایهٔ همان نوشته شده است."],
+ e:"Tajweed means to pronounce each letter from its makhraj with its characteristics. Learning enough to avoid clear mistakes is obligatory; detailed science is a communal obligation. Based on Hafs 'an 'Asim.",
+ ex:[A("وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا","مزمل ۴")]},
+{t:["۲. استعاذه و بسمله","2. Isti'adhah and Basmalah","۲. استعاذه او بسمله"],
+ b:["استعاذه: «أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ» پیش از تلاوت؛ سنت است و آهسته یا بلند خوانده می‌شود.","هنگام شروع از اول سوره: استعاذه + بسمله. در شروع سورهٔ توبه بسمله نمی‌آید.","هنگام وصل آخر یک سوره به سورهٔ بعد (غیر از توبه) سه روش هست: قطع (وقف بر آخر سوره، بسمله، وقف)، قطع اول و وصل بسمله با اول سورهٔ بعد، یا وصل همه؛ و سکت بین انفال و توبه جایز است."],
+ e:"Seek refuge before recitation. Start each surah (except At-Tawbah) with Basmalah.",
+ ex:[A("أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"),A("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ")]},
+{t:["۳. مخارج حروف (۱۷ مخرج)","3. Makharij (17 points)","۳. د توریو مخارج (۱۷)"],
+ b:["مخرج یعنی جایی که حرف از آن بیرون می‌آید. پنج جایگاه کلی: جوف، حلق، زبان، دو لب، خیشوم.","برای یافتن مخرج حرف را ساکن کرده و قبل از آن همزهٔ مفتوح بیاورید (اَبْ، اَتْ) و ببینید صدا کجا قطع می‌شود."],
+ tb:{h:["مخرج","حروف","توضیح"],r:[["۱ جوف","ا و ي (مدی)","هوای دهان و گلو"],["۲ اقصی حلق","ء ه","ته حلق"],["۳ وسط حلق","ع ح","میان حلق"],["۴ ادنی حلق","غ خ","نزدیک دهان"],["۵ ته زبان + کام نرم","ق","عمیق‌ترین حرف زبانی"],["۶ ته زبان (جلوتر)","ك","کمی جلوتر از قاف"],["۷ وسط زبان","ج ش ي","با وسط کام"],["۸ کنارهٔ زبان","ض","با دندان‌های آسیای بالا"],["۹ کنارهٔ زبان تا نوک","ل","با لثهٔ بالا"],["۱۰ نوک زبان","ن","با لثهٔ ثنایا"],["۱۱ نوک زبان (عقب‌تر)","ر","کمی پشت‌تر از نون"],["۱۲ نوک زبان + ریشهٔ ثنایای بالا","ط د ت","حروف «نطعیه»"],["۱۳ نوک زبان + ثنایای پایین","ص ز س","حروف «اسلیه» (صفیر)"],["۱۴ نوک زبان + لبهٔ ثنایای بالا","ظ ذ ث","حروف «لثویه»"],["۱۵ لب پایین + لبهٔ ثنایای بالا","ف",""],["۱۶ دو لب","ب م و","و گرد، ب و م بسته"],["۱۷ خیشوم (بینی)","غنه","نون و میم"]]},
+ e:"17 makhraj in 5 regions: jawf, throat, tongue, lips, khayshum."},
+{t:["۴. صفات حروف","4. Attributes of letters","۴. د توریو صفات"],
+ b:["صفات دو دسته‌اند: دارای ضد (۵ جفت) و بدون ضد (۷ صفت). صفتی که حرف را از حرف هم‌مخرج جدا می‌کند اهمیت بیشتری دارد."],
+ tb:{h:["صفت","حروف","ضد"],r:[["همس (نفس جاری)","ف ح ث ه ش خ ص س ك ت (فَحَثَّهُ شَخْصٌ سَكَتَ)","جهر (بقیه)"],["شدت (قطع صدا)","ا ج د ق ط ب ك ت (أَجِدُ قَطٍ بَكَتْ)","رخاوت (بقیه)"],["بین شدت و رخاوت","ل ن ع م ر (لِنْ عُمَرْ)","—"],["استعلاء (بالا رفتن زبان)","خ ص ض غ ط ق ظ (خُصَّ ضَغْطٍ قِظْ)","استفال (بقیه)"],["اطباق (چسبیدن زبان)","ص ض ط ظ","انفتاح (بقیه)"],["اذلاق","ف ر م ن ل ب (فَرَّ مِنْ لُبٍّ)","اصمات (بقیه)"],["صفیر","ص ز س","—"],["قلقله","ق ط ب ج د","—"],["لین","و ي ساکن بعد از فتحه","—"],["انحراف","ل ر","—"],["تکریر","ر (باید لرزش بیش از حد نشود)","—"],["تفشّی","ش","—"],["استطاله","ض","—"],["غنه","ن م","—"]]},
+ e:"Attributes: opposing pairs (hams/jahr, shiddah/rakhawah, isti'la/istifal, itbaq/infitah, idhlaq/ismat) and non-opposing ones."},
+{t:["۵. احکام نون ساکن و تنوین","5. Rules of noon sakinah and tanween","۵. د نون ساکن او تنوین احکام"],
+ b:["اظهار: قبل از ء ه ع ح غ خ؛ بدون غنه و واضح.","ادغام بغنه: قبل از ي ن م و؛ در دو کلمه‌ای که در یک کلمه باشند ادغام نمی‌شود (اظهار مطلق): دُنْيَا، صِنْوَانٌ، قِنْوَانٌ، بُنْيَانٌ.","ادغام بلاغنه: قبل از ل ر.","اقلاب: قبل از ب؛ نون/تنوین به میم مخفی می‌شود با غنه.","اخفاء: قبل از ۱۵ حرف: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك؛ با غنه و حالت میان اظهار و ادغام."],
+ ex:[A("مِنْ هَادٍ","اظهار"),A("مَنْ يَقُولُ","ادغام بغنه"),A("مِنْ رَبِّهِمْ","ادغام بلاغنه"),A("سَمِيعٌ بَصِيرٌ","اقلاب"),A("أَنْتُمْ","اخفاء"),A("الدُّنْيَا","اظهار مطلق")]},
+{t:["۶. احکام میم ساکن","6. Rules of meem sakinah","۶. د میم ساکن احکام"],
+ b:["اخفاء شفوی: قبل از ب؛ با غنه.","ادغام شفوی (مثلین صغیر): قبل از م؛ با غنه.","اظهار شفوی: قبل از ۲۶ حرف دیگر؛ مخصوصاً قبل از و و ف با دقت بیشتر که پنهان نشود."],
+ ex:[A("تَرْمِيهِمْ بِحِجَارَةٍ","اخفاء شفوی"),A("لَهُمْ مَا","ادغام شفوی"),A("هُمْ فِيهَا","اظهار شفوی")]},
+{t:["۷. نون و میم مشدد؛ غنه","7. Mushaddad noon and meem; ghunnah","۷. مشدد نون او میم؛ غنه"],
+ b:["هر نون یا میم مشدد با غنهٔ کامل به اندازهٔ ۲ حرکت خوانده می‌شود؛ به آن «حرف غنه» می‌گویند.","مراتب غنه از قوی به ضعیف: نون و میم مشدد، سپس ادغام و اقلاب، سپس اخفاء، سپس اظهار."],
+ ex:[A("إِنَّ"),A("ثُمَّ"),A("الْجَنَّةِ"),A("لَمَّا")]},
+{t:["۸. احکام لام","8. Rules of lam","۸. د لام احکام"],
+ b:["لام تعریف: شمسی (۱۴ حرف: ت ث د ذ ر ز س ش ص ض ط ظ ل ن) ادغام و قمری (۱۴ حرف: ا ب ج ح خ ع غ ف ق ك م ه و ي) اظهار.","لام فعل (قُلْ، وَقُلْنَا): اظهار؛ مگر قبل از ل و ر ادغام شود: «قُلْ رَبِّ».","لفظ جلالهٔ الله: بعد از فتحه یا ضمه تفخیم (رَسُولُ اللَّهِ)، بعد از کسره ترقیق (بِسْمِ اللَّهِ).","لام امر و لام حرف جر: ساکن‌اند و واضح خوانده می‌شوند."],
+ ex:[A("الشَّمْسُ"),A("الْقَمَرُ"),A("قُلْ رَبِّ"),A("رَسُولُ اللَّهِ"),A("بِسْمِ اللَّهِ")]},
+{t:["۹. احکام راء (تفخیم و ترقیق)","9. Rules of ra","۹. د راء احکام"],
+ b:["تفخیم: راء مفتوحه یا مضمومه؛ راء ساکن بعد از فتحه یا ضمه؛ راء ساکن بعد از کسرهٔ عارض یا همزهٔ وصل.","ترقیق: راء مکسوره؛ راء ساکن بعد از کسره اصلی که بعدش حرف استعلاء نباشد؛ در وقف راء بعد از یاء ساکن (خَبِيرٌ).","راء ساکن بعد از کسره که حرف استعلاء پس از آن در همان کلمه بیاید معمولاً تفخیم می‌شود؛ برای جزئیات روایت حفص به استاد مراجعه کنید."],
+ ex:[A("رَبِّ","تفخیم"),A("رُسُلٌ","تفخیم"),A("مَرْيَمَ","تفخیم"),A("قُرْآنًا","تفخیم"),A("رِجَالٌ","ترقیق"),A("فِرْعَوْنَ","ترقیق"),A("خَبِيرٌ","ترقیق در وقف")]},
+{t:["۱۰. قلقله","10. Qalqalah","۱۰. قلقله"],
+ b:["حروف: ق ط ب ج د (قُطْبُ جَدٍّ). حرکت اضطرابی صدای حرف هنگام سکون.","مراتب: کبری (در وقف روی حرف مشدد یا ساکن آخر)، وسطی (ساکن آخر کلمه در وصل)، صغری (ساکن وسط کلمه).","نه با حرکت اضافه (فتحه) و نه تکرار بلکه جهش کوتاه."],
+ ex:[A("يَقْطَعُونَ","صغری"),A("أَحَدْ","کبری در وقف"),A("الْفَلَقْ","کبری در وقف"),A("مُحِيطْ","کبری در وقف")]},
+{t:["۱۱. ادغام (متماثلین، متجانسین، متقاربین)","11. Idgham (mutamathilayn, mutajanisayn, mutaqaribayn)","۱۱. ادغام"],
+ b:["مثلین: دو حرف همسان (ب‌ب، ت‌ت…) که اولی ساکن و دومی متحرک باشد؛ ادغام می‌شود. استثنا: اگر حرف اول حرف مد باشد یا هاء سکت، ادغام نمی‌شود (فِي يَوْمٍ، مَالِيَهْ هَلَكَ).","متجانسین: هم‌مخرج و مختلف صفت (ت‌ط، د‌ت، ذ‌ظ، ث‌ذ، ب‌م).","متقاربین: نزدیک در مخرج یا صفت (ل‌ر، ق‌ك).","اگر ادغام کامل باشد صفات حرف اول از بین می‌رود؛ اگر ناقص باشد برخی صفات (مثل غنه یا اطباق) می‌ماند: «أَحَطتُ»، «بَسَطتَ»."],
+ ex:[A("اضْرِب بِّعَصَاكَ","مثلین"),A("وَدَّتْ طَائِفَةٌ","متجانسین"),A("قَدْ تَبَيَّنَ","متجانسین"),A("ارْكَبْ مَعَنَا","متجانسین"),A("قُلْ رَبِّ","متقاربین"),A("أَلَمْ نَخْلُقْكُمْ","متقاربین")]},
+{t:["۱۲. مدود (کشش‌ها)","12. Madd (elongation)","۱۲. مدونه"],
+ b:["مد اصلی (طبیعی): ۲ حرکت؛ بعد از آن سبب مد نیست. فرعی: وقتی سبب (همزه یا سکون) بعد از حرف مد بیاید.","انواع: متصل (۴–۵ حرکت)، منفصل (۴–۵ حرکت)، لازم (۶)، عارض للسکون (۲/۴/۶)، لین (۲/۴/۶ در وقف)، عوض (۲)، بدل (۲)، تمکین (۲)، صلهٔ صغری (۲) و صلهٔ کبری (۴–۵)."],
+ tb:{h:["نوع","سبب","حرکت","مثال"],r:[["طبیعی","—","۲","قَالَ، يَقُولُ، قِيلَ"],["متصل","همزه در همان کلمه","۴–۵","جَاءَ، السَّمَاءِ"],["منفصل","همزه در کلمهٔ بعد","۴–۵","إِنَّا أَعْطَيْنَاكَ"],["لازم کلمی مثقل","تشدید","۶","الضَّالِّينَ، الْحَاقَّةُ"],["لازم کلمی مخفف","سکون اصلی","۶","آلْآنَ"],["لازم حرفی","حروف مقطعه","۶","الم، ص، ن"],["عارض للسکون","سکون وقف","۲/۴/۶","نَسْتَعِينُ، الْعَالَمِينَ"],["لین","واو/یاء ساکن بعد از فتحه","۲/۴/۶","خَوْفٌ، بَيْتٌ"],["عوض","وقف بر تنوین فتحه","۲","عَلِيمًا، حَكِيمًا"],["بدل","همزه قبل از حرف مد","۲","آمَنُوا، إِيمَانًا"],["تمکین","یاء مشدد بعد از یاء مد","۲","حُيِّيتُمْ"],["صلهٔ صغری","هاء ضمیر بین دو متحرک","۲","بِهِ، لَهُۥ"],["صلهٔ کبری","هاء ضمیر قبل از همزه","۴–۵","لَهُۥ مَا"]]},
+ ex:[A("جَاءَ"),A("إِنَّا أَعْطَيْنَاكَ"),A("الضَّالِّينَ"),A("نَسْتَعِينُ"),A("عَلِيمًا"),A("آمَنُوا")]},
+{t:["۱۳. همزهٔ وصل و ابتدا به آن","13. Hamzat al-wasl","۱۳. همزهٔ وصل"],
+ b:["همزهٔ وصل فقط در آغاز خوانده می‌شود و در میان کلام می‌افتد.","در ابتدا: در فعل اگر حرف سوم مضموم باشد همزه ضمه می‌گیرد (اُكْتُبْ)، وگرنه کسره (اِضْرِبْ، اِهْدِنَا).","در اسم‌ها کسره: اِسْم، اِبْن، اِمْرَأَة، اِثْنَان؛ و در «ال» فتحه (اَلْحَمْدُ).","همزهٔ قطع همیشه خوانده می‌شود: أَنْتَ، إِنَّ."],
+ ex:[A("اُكْتُبْ"),A("اِهْدِنَا"),A("اَلْحَمْدُ"),A("اِسْم")]},
+{t:["۱۴. وقف و ابتدا","14. Waqf and ibtida","۱۴. وقف او ابتدا"],
+ b:["وقف: قطع صدا بر آخر کلمه به اندازهٔ نفس تازه کردن با قصد ادامه. قطع: پایان قراءت. سکت: توقف کوتاه بی‌نفس.","اقسام وقف: تام (کلام کامل، در لفظ و معنا)، کافی (کلام کامل ولی معنا مرتبط)، حسن (کلام مفید ولی معنا به بعد وابسته)، قبیح (وقف جایی که معنا ناقص یا بد شود؛ حرام نیست ولی ممنوع است مگر اضطرار).","هنگام وقف: حرکت آخر ساقط (سکون)، تنوین فتحه به الف، تای مربوطه (ة) به هاء، و رَوم/اشمام جایز است.","سکتات حفص چهار مورد است: کهف ۱ «عِوَجًا ۜ قَيِّمًا»، یس ۵۲ «مَرْقَدِنَا ۜ هَٰذَا»، قیامت ۲۷ «مَنْ ۜ رَاقٍ»، مطففین ۱۴ «بَلْ ۜ رَانَ».","اگر نفس تمام شد، از کلمه‌ای شروع کنید که معنا درست باشد (از چند کلمه قبل بازگردید)."],
+ tb:{h:["علامت","نام","معنا"],r:WAQF_ROWS()},
+ e:"Waqf types: tam, kafi, hasan, qabih; 4 saktat in Hafs; sign table."},
+{t:["۱۵. روم و اشمام و تسهیل و امالهٔ خاص حفص","15. Rawm, ishmam, tas-hil, imalah","۱۵. روم او اشمام"],
+ b:["اشمام: در «تَأْمَنَّا» (یوسف ۱۱) لب‌ها گرد می‌شود هنگام ادغام تا اشارهٔ ضمه شود.","تسهیل: «ءَاعْجَمِيٌّ» (فصلت ۴۴) همزهٔ دوم بین همزه و الف.","امالهٔ حفص: فقط در «مَجْرَاهَا» (هود ۴۱).","اظهار نون «يس» و «ن» قبل از واو: «يسۤ ۚ وَالْقُرْآنِ» و «نۤ ۚ وَالْقَلَمِ» اظهار می‌شود."],
+ ex:[A("تَأْمَنَّا"),A("ءَاعْجَمِيٌّ"),A("مَجْرَاهَا")]},
+{t:["۱۶. سجده‌های تلاوت (۱۴ مورد، نزد حنفیان)","16. Prostrations of recitation","۱۶. د تلاوت سجدې"],
+ b:["نزد احناف سجدهٔ تلاوت بر خواننده و شنونده واجب است. چهارده موضع: اعراف ۲۰۶، رعد ۱۵، نحل ۵۰، اسراء ۱۰۹، مریم ۵۸، حج ۱۸، فرقان ۶۰، نمل ۲۶، سجده ۱۵، ص ۲۴، فصلت ۳۸، نجم ۶۲، انشقاق ۲۱، علق ۱۹.","نزد شافعی و حنبلی و مالکی بخشی از مواضع متفاوت است (مثلاً حج دو سجده نزد شافعی و حنبلی) و حکم آن سنت مؤکده است. برای مذهب خود به مفتی مراجعه کنید."],
+ e:"14 positions (Hanafi); wajib for Hanafis, sunnah for the other schools."},
+{t:["۱۷. خطاهای رایج (لحن جلی و خفی)","17. Common mistakes","۱۷. عام تېروتنې"],
+ b:["لحن جلی: خطای آشکار که معنا یا اعراب را عوض می‌کند: تغییر حرکت، تبدیل حرف به حرف دیگر (ظ به ز، ض به د، ح به ه، ق به ك، ع به همزه)، حذف یا افزودن حرف.","لحن خفی: ترک غنه، ترک قلقله، کم یا زیاد کردن مد، تفخیم راء مکسور، ترقیق لام جلاله بعد از فتحه، نرم کردن حروف استعلاء.","درمان: تکرار با استاد، گوش دادن به قاریان مجوّد، ضبط خود و مقایسه، آهسته خواندن (حدر نه)."],
+ e:"Clear and hidden mistakes and how to correct them."},
+{t:["۱۸. مراتب قراءت و آداب تلاوت","18. Speeds of recitation and etiquette","۱۸. د تلاوت مراتب او آداب"],
+ b:["مراتب: تحقیق (آهسته و با دقت برای تعلیم)، ترتیل (میانه و بهترین)، تدویر (بین ترتیل و حدر)، حدر (سریع با رعایت قواعد).","آداب: وضو، رو به قبله، مسواک، لباس پاک، آغاز با استعاذه و بسمله، حضور قلب، صدای زیبا بدون خارج کردن از قاعده، سکوت هنگام تلاوت دیگران، پایان دادن با «صَدَقَ اللَّهُ الْعَظِيمُ» و دعا.","«زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ» (ابوداود، نسائی)."],
+ ex:[A("صَدَقَ اللَّهُ الْعَظِيمُ")]},
+{t:["۱۹. واژه‌نامهٔ اصطلاحات","19. Glossary","۱۹. اصطلاح نامه"],
+ b:["مخرج: محل خروج حرف. صفت: کیفیت ادا. حرکت: فتحه/کسره/ضمه. ساکن: بدون حرکت. متحرک: دارای حرکت. غنه: صدای خیشوم. اظهار: روشن. ادغام: ادغام. اخفاء: پنهان. اقلاب: تبدیل. مد: کشش. وقف: توقف. ابتدا: شروع. قلقله: ضربهٔ صدا. تفخیم: پر کردن. ترقیق: نازک کردن. لحن: خطا. ترتیل: آهسته با تجوید. مصحف: کتاب قرآن. روایت: شیوهٔ نقل قرائت (حفص، ورش…)."]}
+];
+function WAQF_ROWS(){return [["م","وقف لازم","باید وقف کرد"],["ط","وقف مطلق","وقف نیکوست"],["ج","وقف جایز","هر دو جایز"],["ز","وقف مجوّز","وصل بهتر است"],["ص","مرخّص ضرورة","فقط به ضرورت"],["قلى","الوقف أولى","وقف بهتر"],["صلى","الوصل أولى","وصل بهتر"],["لا","وقف ممنوع","وقف نکنید"],["∴","معانقه","یکی از دو جا"]]}
+
+S.tjDone=S.tjDone||{};
+QD.tjq="";QD.tjo=0;
+const TJR=[
+ ["izhar","اظهار","Izhar","#2e86de"],["idg_g","ادغام بغنه","Idgham + ghunnah","#27ae60"],["idg_b","ادغام بلاغنه","Idgham no ghunnah","#16a085"],["iqlab","اقلاب","Iqlab","#e67e22"],["ikhfa","اخفاء","Ikhfa","#8e44ad"],
+ ["ghunna","غنه (مشدد)","Ghunnah","#1e8449"],["qalq","قلقله","Qalqalah","#c0392b"],["madd","مد طبیعی","Natural madd","#d63384"],["maddf","مد فرعی","Extended madd","#a4005f"],
+ ["shaf","احکام میم ساکن","Meem sakinah","#b9770e"],["silent","حرف نخوانده (ساکت)","Silent","#95a5a6"]];
+const TJTXT=[
+["فاتحه","بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ۝ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ مَٰلِكِ يَوْمِ ٱلدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ۝ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"],
+["اخلاص","قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝ ٱللَّهُ ٱلصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ"],
+["کوثر","إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَٱنْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"],
+["عصر","وَٱلْعَصْرِ ۝ إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ ۝ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ"],
+["فلق","قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"],
+["ناس","قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝ مَلِكِ ٱلنَّاسِ ۝ إِلَٰهِ ٱلنَّاسِ ۝ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ۝ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ۝ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"]];
+const RULEQ=[["مِنْ هَادٍ","izhar"],["مَنْ آمَنَ","izhar"],["مَنْ يَقُولُ","idg_g"],["مِنْ وَالٍ","idg_g"],["مِنْ رَبِّهِمْ","idg_b"],["مِنْ لَدُنْكَ","idg_b"],["سَمِيعٌ بَصِيرٌ","iqlab"],["مِنْ بَعْدِ","iqlab"],["أَنْتُمْ","ikhfa"],["مِنْ قَبْلُ","ikhfa"],["تَرْمِيهِمْ بِحِجَارَةٍ","ikhfa_sh"],["لَهُمْ مَا","idg_sh"],["هُمْ فِيهَا","izhar_sh"],["إِنَّ","ghunna"],["ثُمَّ","ghunna"],["أَحَدْ","qalq"],["يَقْطَعُونَ","qalq"],["جَاءَ","madd_m"],["قَالَ","madd_t"],["إِنَّا أَعْطَيْنَاكَ","madd_mf"],["الضَّالِّينَ","madd_l"]];
+const RQN={izhar:["اظهار","Izhar"],idg_g:["ادغام بغنه","Idgham with ghunnah"],idg_b:["ادغام بلاغنه","Idgham without ghunnah"],iqlab:["اقلاب","Iqlab"],ikhfa:["اخفاء","Ikhfa"],ikhfa_sh:["اخفاء شفوی","Ikhfa shafawi"],idg_sh:["ادغام شفوی","Idgham shafawi"],izhar_sh:["اظهار شفوی","Izhar shafawi"],ghunna:["غنهٔ مشدد","Ghunnah (mushaddad)"],qalq:["قلقله","Qalqalah"],madd_t:["مد طبیعی","Natural madd"],madd_m:["مد متصل","Madd muttasil"],madd_mf:["مد منفصل","Madd munfasil"],madd_l:["مد لازم","Madd lazim"]};
+const MUSHAF=[["۟","صفر مستدیر","حرف نخوانده (در وصل و وقف)"],["۠","صفر مستطیل","در وصل نخوانده، در وقف خوانده می‌شود"],["ۢ","میم کوچک پایین/بالا","اقلاب؛ نون به میم تبدیل می‌شود"],["ۜ","سین کوچک","سکتهٔ کوتاه بدون نفس"],["ۖ","صلى","وصل بهتر است"],["ۗ","قلى","وقف بهتر است"],["ۘ","م","وقف لازم"],["ۚ","ج","وقف جایز"],["ۙ","لا","وقف نکنید"],["ۛ","معانقه (∴)","فقط در یکی از دو جا وقف شود"],["ٰ","الف خنجری","مد «آ»"],["ۥ","واو کوچک","صلهٔ هاء ضمیر (ـهُو)"],["ۦ","یاء کوچک","صلهٔ هاء ضمیر (ـهِي)"],["ٓ","مدّه","مد فرعی (۴–۶ حرکت)"],["ٱ","همزهٔ وصل","فقط اول کلام خوانده می‌شود"],["۩","سجده","جای سجدهٔ تلاوت"]];
+function tjAnalyze(txt){
+  const U=[];for(const ch of txt){if(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0653]/.test(ch)&&U.length){U[U.length-1].m+=ch}else U.push({c:ch,m:"",r:null,i:0})}
+  const isL=u=>u&&/[\u0621-\u064A\u0671\u0649]/.test(u.c);
+  const HALQ="ءأإؤئهعحغخ",IKH="تثجدذزسشصضطظفقك";
+  const nextL=(i,skipAlif)=>{let j0=i+1;if(skipAlif&&U[j0]&&(U[j0].c==="ا"||U[j0].c==="ى")&&!U[j0].m)j0++;for(let j=j0;j<U.length;j++){if(isL(U[j]))return U[j]}return null};
+  const hasSuk=u=>u.m.includes("\u0652"),hasSh=u=>u.m.includes("\u0651"),vow=u=>(u.m.match(/[\u064E\u064F\u0650]/)||[""])[0];
+  const set=(u,r,i)=>{if(u&&!u.r){u.r=r;u.i=i||0}};
+  U.forEach((u,i)=>{
+    if(!isL(u)){return}
+    // silent letters
+    if(u.m.includes("\u06DF")){set(u,"silent");return}
+    if(u.c==="ٱ"){set(u,"silent");return}
+    // lam shamsi
+    if(u.c==="ل"&&!u.m&&U[i-1]&&U[i-1].c==="ٱ"&&U[i+1]&&hasSh(U[i+1])){set(u,"silent");return}
+    // iqlab sign
+    if(u.m.includes("\u06E2")||u.m.includes("\u06ED")){set(u,"iqlab");return}
+    // tanween or noon sakinah
+    const tan=/[\u064B\u064C\u064D]/.test(u.m);
+    if(tan||(u.c==="ن"&&(hasSuk(u)||!u.m))){
+      const n=nextL(i,tan);if(n){const c=n.c;let r=null;
+        if(HALQ.includes(c))r="izhar";else if("ينمو".includes(c))r="idg_g";else if("لر".includes(c))r="idg_b";else if(c==="ب")r="iqlab";else if(IKH.includes(c))r="ikhfa";
+        // same-word exception (idgham needs two words)
+        if((r==="idg_g"||r==="idg_b")&&!tan&&U[i+1]&&U[i+1].c!==" ")r="izhar";
+        if(r)set(u,r);}
+    }
+    else if(u.c==="م"&&(hasSuk(u)||(!u.m&&false))){const n=nextL(i);if(n&&(n.c==="ب"||n.c==="م"))set(u,"shaf")}
+    // ghunna
+    if(!u.r&&(u.c==="ن"||u.c==="م")&&hasSh(u)){set(u,"ghunna");return}
+    // qalqala
+    if(!u.r&&"قطبجد".includes(u.c)&&hasSuk(u)){set(u,"qalq");return}
+    // madd
+    if(!u.r){
+      const p=U[i-1]&&isL(U[i-1])?U[i-1]:null;let md=false;
+      if(u.c==="ا"&&!u.m&&p&&vow(p)==="\u064E")md=true;
+      if((u.c==="ى"||u.c==="ي")&&(!u.m||hasSuk(u))&&p&&vow(p)==="\u0650")md=true;
+      if(u.c==="و"&&(!u.m||hasSuk(u))&&p&&vow(p)==="\u064F")md=true;
+      if(u.m.includes("\u0670")||u.m.includes("\u06E5")||u.m.includes("\u06E6"))md=true;
+      if(md){const n=U[i+1];const nx=nextL(i);let far=u.m.includes("\u0653");
+        if(n&&n.c!==" "&&isL(n)&&("ءأإؤئ".includes(n.c)||hasSh(n)||hasSuk(n)))far=true;
+        if(n&&n.c===" "&&nx&&"ءأإؤئ".includes(nx.c))far=true;
+        if(U[i-1]&&U[i-1].m.includes("\u0653"))far=true;
+        set(u,far?"maddf":"madd")}
+    }
+    if(!u.r&&u.m.includes("\u0653"))set(u,"maddf");
+  });
+  return U;
+}
+function tjRender(txt,on,fs){
+  const U=tjAnalyze(String(txt).replace(/\u06DD/g," ﴾•﴿ "));const col={};TJR.forEach(r=>col[r[0]]=r[3]);
+  const map={izhar:"izhar",idg_g:"idg_g",idg_b:"idg_b",iqlab:"iqlab",ikhfa:"ikhfa",ghunna:"ghunna",qalq:"qalq",madd:"madd",maddf:"maddf",shaf:"shaf",silent:"silent"};
+  return U.map(u=>{const e=esc(u.c+u.m);if(!u.r||!on[u.r])return e;return `<span data-tjr="${u.r}" style="color:${col[u.r]};font-weight:700;cursor:pointer">${e}</span>`}).join("");
+}
+
+S.tjR=S.tjR||{};S.tjSamp=S.tjSamp||0;
+function tjOn(){const o={};TJR.forEach(r=>o[r[0]]=S.tjR[r[0]]!==false);return o}
+QD.tjs="ch";QD.rq=null;QD.rqs=[0,0];QD.tjx="";
+function qdRqNew(){const it=RULEQ[Math.floor(Math.random()*RULEQ.length)];const keys=Object.keys(RQN);const wrong=keys.filter(k=>k!==it[1]).sort(()=>Math.random()-.5).slice(0,3);QD.rq={w:it[0],a:it[1],o:[it[1],...wrong].sort(()=>Math.random()-.5),pick:null}}
+function qdTjColor(){
+  const on=tjOn();const txt=QD.tjx?QD.tjx:TJTXT[S.tjSamp][1];
+  const fs=Math.round(30*(S.qdOpt.fs||1));
+  return `<div class="chips" style="margin-bottom:6px">${TJTXT.map((x,i)=>`<button class="chip" data-tjsm="${i}" aria-pressed="${!QD.tjx&&S.tjSamp===i}">${x[0]}</button>`).join("")}</div>
+  <div class="rmBox"><b>🌈 ${esc(L3("تجوید رنگی","Colour-coded tajweed","رنګین تجوید"))}</b><p class="muted" style="line-height:1.8">${esc(L3("هر حکم یک رنگ دارد؛ با کلیدهای زیر هر حکم را روشن یا خاموش کنید. روی حرف رنگی بزنید تا نام حکم نمایش داده شود. تحلیل خودکار و تقریبی است (آموزشی).","Each rule has a colour; switch rules on/off. Tap a coloured letter to see its rule. Automatic analysis is approximate (educational).","هر حکم رنګ لري؛ په کیلیو یې روښانه یا بند کړئ. تحلیل تقریبي دی."))}</p>
+  <div id="tjTxt" class="ar" dir="rtl" style="font-family:var(--f-q);font-size:${fs}px;line-height:2.4;text-align:center">${tjRender(txt,on)}</div>
+  <div id="tjInfo" class="muted" style="text-align:center;min-height:22px"></div></div>
+  <div class="rmBox"><b>${esc(L3("کلیدهای احکام","Rule switches","د احکامو کیلي"))}</b>${TJR.map(r=>`<div class="row" style="justify-content:space-between;align-items:center;padding:3px 0"><span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${r[3]};vertical-align:middle"></span> ${esc(QD.lg==="en"?r[2]:r[1])}</span><label class="sw"><input type="checkbox" data-tjr2="${r[0]}" ${on[r[0]]?"checked":""}><i></i></label></div>`).join("")}
+   <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" id="tjAll">${esc(L3("همه روشن","All on","ټول روښانه"))}</button><button class="btn sm alt" id="tjNone">${esc(L3("همه خاموش","All off","ټول بند"))}</button></div></div>
+  <div class="rmBox"><b>✏️ ${esc(L3("متن دلخواه","Your own text","خپل متن"))}</b><textarea id="tjIn" rows="3" dir="rtl" style="width:100%;font-family:var(--f-q);font-size:22px" placeholder="${esc(L3("آیه را با اعراب بنویسید یا بچسبانید","Paste a verse with diacritics","آیت د حرکاتو سره ولیکئ"))}">${esc(QD.tjx)}</textarea><div class="row" style="gap:6px;margin-top:6px"><button class="btn" id="tjGo">${esc(L3("رنگی کن","Colour it","رنګ یې کړه"))}</button><button class="btn sm alt" id="tjSpk">🔊</button><button class="btn sm alt" id="tjSh">📤 ${esc(L3("شیر","Share","شریک کړئ"))}</button></div></div>`;
+}
+function qdRq(){
+  if(!QD.rq)qdRqNew();const z=QD.rq;
+  return `<div class="rmBox" style="text-align:center"><div class="muted">${esc(L3("امتیاز","Score","نمره"))}: <b>${N(QD.rqs[0])}</b> / ${N(QD.rqs[1])}</div><p><b>${esc(L3("حکم تجویدی این عبارت چیست؟ (قسمت زیر خط‌دار)","Which tajweed rule applies here?","د دې عبارت تجویدي حکم څه دی؟"))}</b></p>
+  <div class="ar" style="font-family:var(--f-q);font-size:${Math.round(40*S.qdOpt.fs)}px;line-height:1.8;color:var(--gold,#c9a227)">${z.w}</div><button class="btn sm alt" data-qx="${esc(z.w)}">🔊</button>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">${z.o.map(k=>{let st="";if(z.pick){if(k===z.a)st="background:#1b8a5a;color:#fff";else if(k===z.pick)st="background:#c0392b;color:#fff"}return `<button class="btn alt" data-rqa="${k}" style="${st}">${esc(QD.lg==="en"?RQN[k][1]:RQN[k][0])}</button>`}).join("")}</div>
+  ${z.pick?`<p>${z.pick===z.a?"✅ "+esc(L3("آفرین!","Correct!","ښه!")):"❌ "+esc(L3("پاسخ درست","Answer","سم ځواب"))+": <b>"+esc(QD.lg==="en"?RQN[z.a][1]:RQN[z.a][0])+"</b>"}</p><button class="btn" id="rqNx">⏭ ${esc(L3("بعدی","Next","راتلونکی"))}</button>`:""}</div>
+  <button class="btn sm alt" id="rqRs">↺ ${esc(L3("صفر کردن","Reset","بیا پیل"))}</button>`;
+}
+function qdMushaf(){
+  return `<div class="rmBox"><b>📖 ${esc(L3("علائم و رموز مصحف عثمانی","Symbols of the Uthmani mushaf","د عثماني مصحف نښې"))}</b><table style="width:100%;border-collapse:collapse;margin-top:6px">${MUSHAF.map(m=>`<tr style="border-top:1px solid var(--line)"><td class="ar" style="font-family:var(--f-q);font-size:32px;text-align:center;padding:4px;width:56px">${m[0]==="ٰ"||m[0]==="ٓ"||m[0]==="ۢ"||m[0]==="ۜ"||m[0]==="ۥ"||m[0]==="ۦ"?"ب"+m[0]:m[0]}</td><td style="padding:4px"><b>${m[1]}</b><br><small class="muted">${m[2]}</small></td></tr>`).join("")}</table></div>`;
+}
+
+function qdTajweed(){
+  const subs=[["ch","📚",L3("فصل‌ها","Chapters","فصلونه")],["color","🌈",L3("تجوید رنگی","Colour tajweed","رنګین تجوید")],["rq","🎯",L3("آزمون احکام","Rules quiz","د احکامو ازموینه")],["mush","📖",L3("علائم مصحف","Mushaf marks","د مصحف نښې")]];
+  const nav=`<div class="chips" style="margin-bottom:8px">${subs.map(s=>`<button class="chip" data-tjsub="${s[0]}" aria-pressed="${QD.tjs===s[0]}">${s[1]} ${esc(s[2])}</button>`).join("")}</div>`;
+  if(QD.tjs==="color")return nav+qdTjColor();
+  if(QD.tjs==="rq")return nav+qdRq();
+  if(QD.tjs==="mush")return nav+qdMushaf();
+  return nav+qdTajChapters();
+}
+function qdTajChapters(){
+  const q=QD.tjq.trim();
+  const list=TJ.map((c,i)=>[c,i]).filter(([c])=>!q||(c.t.join(" ")+" "+c.b.join(" ")).includes(q));
+  const head=`<div class="rmBox"><b>🎓 ${esc(L3("تجوید جامع (روایت حفص از عاصم)","Complete Tajweed (Hafs 'an 'Asim)","بشپړ تجوید (د حفص روایت)"))}</b><p class="muted" style="line-height:1.9">${esc(L3("۱۹ فصل: از تعریف و مخارج تا مدود، وقف و ابتدا، سجده‌ها و خطاهای رایج. روی مثال‌ها بزنید تا خوانده شوند.","19 chapters from definitions and makharij to madd, waqf, prostrations and common mistakes. Tap examples to hear them.","۱۹ فصلونه: له تعریف او مخارجو تر مدونو، وقف، سجدو او عامو تېروتنو پورې."))}</p><input id="tjQ" value="${esc(QD.tjq)}" placeholder="${esc(L3("جستجو در تجوید (مثلاً قلقله، مد، وقف)","Search tajweed","په تجوید کې لټون"))}" style="width:100%"></div>`;
+  return head+(list.length?list.map(([c,i])=>{
+    const open=QD.tjo===i+1||q;const done=S.tjDone[i];
+    const title=QD.lg==="en"?c.t[1]:QD.lg==="ps"?c.t[2]:c.t[0];
+    let inner="";
+    if(open){
+      if(QD.lg==="en"&&c.e)inner+=`<p dir="ltr" style="line-height:1.9"><b>${esc(c.e)}</b></p>`;
+      inner+=c.b.map(p=>`<p style="line-height:2">${esc(p)}</p>`).join("");
+      if(c.tb)inner+=`<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;min-width:300px;text-align:center"><tr style="background:var(--surface2)">${c.tb.h.map(h=>`<th style="padding:4px">${esc(h)}</th>`).join("")}</tr>${c.tb.r.map(r=>`<tr style="border-top:1px solid var(--line)">${r.map((x,j)=>`<td style="padding:4px"><span ${/[\u0600-\u06FF]/.test(x)&&false?"":""}>${esc(x)}</span></td>`).join("")}</tr>`).join("")}</table></div>`;
+      if(c.ex)inner+=`<div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin-top:8px">${c.ex.map(e=>`<button class="btn alt" data-qx="${esc(e[0])}" style="font-family:var(--f-q);font-size:22px;padding:6px 10px;line-height:1.6">${e[0]}${e[1]?`<small class="muted" style="display:block;font-family:inherit;font-size:11px">${esc(e[1])}</small>`:""}</button>`).join("")}</div>`;
+      inner+=`<div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" data-tjd="${i}">${done?"☑️ "+esc(L3("علامت برداشتن","Unmark","لرې کړئ")):"✅ "+esc(L3("یاد گرفتم","Learned","زده مې کړل"))}</button><button class="btn sm alt" data-tjs="${i}">📤 ${esc(L3("شیر","Share","شریک کړئ"))}</button>${i<TJ.length-1?`<button class="btn sm alt" data-tjo="${i+2}">⏭ ${esc(L3("فصل بعد","Next","راتلونکی"))}</button>`:""}</div>`;
+    }
+    return `<div class="rmBox"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><b data-tjo="${i+1}" style="cursor:pointer;flex:1">${done?"✅ ":""}${esc(title)}</b><button class="btn sm alt" data-tjo="${i+1}">${open?"▲":"▼"}</button></div>${inner}</div>`}).join(""):`<p class="muted">${esc(L3("چیزی پیدا نشد.","Nothing found.","څه ونه موندل شول."))}</p>`)
+   +`<p class="muted" style="font-size:12px">${esc(L3("این مطالب بر پایهٔ منابع معروف تجوید (روایت حفص) تنظیم شده؛ برای فراگیری دقیق، با استاد قاری مجاز تمرین کنید. در جزئیات اختلاف قرائت‌ها یا مذاهب، به عالم و قاری مورد اعتماد مراجعه شود.","Compiled from standard tajweed references (Hafs). Learn precisely with a qualified qari.","دا مطالب د مشهورو تجویدي سرچینو پر بنسټ دي؛ دقیق زده کړې لپاره له واکمن قاري سره تمرین وکړئ."))}</p>`;
+}
+
+QD.ra={i:0,a:1};
+function qdRecCard(){
+  const s=SURAS[QD.ra.i];const cnt=s[2];if(QD.ra.a>cnt)QD.ra.a=1;
+  const ok=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  const ratio=(QD.recDur&&QD.refDur)?Math.round(Math.min(QD.recDur,QD.refDur)/Math.max(QD.recDur,QD.refDur)*100):null;
+  return `<div class="rmBox"><b>🎙️ ${esc(L3("تلاوت‌خوان: بشنو، بخوان، مقایسه کن","Recitation coach: listen, recite, compare","تلاوت خوان: واورئ، ولولئ، پرتله کړئ"))}</b>
+   <p class="muted" style="line-height:1.8">${esc(L3("آیه‌ای را انتخاب کنید، تلاوت قاری را بشنوید، سپس صدای خودتان را ضبط و با قاری مقایسه کنید. شکل موج صدای شما هنگام ضبط نمایش داده می‌شود. این ابزار «تصحیح خودکار تلفظ» نیست؛ برای تصحیح واقعی به استاد قاری مراجعه کنید.","Pick a verse, listen to the reciter, record yourself and compare. This is a practice aid, not automatic pronunciation grading.","یوه آیت وټاکئ، قاري ته غوږ شئ، خپل غږ ثبت کړئ او پرتله یې کړئ."))}</p>
+   <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><select id="raS">${SURAS.map((x,i)=>`<option value="${i}" ${QD.ra.i===i?"selected":""}>${x[1]}. ${x[0]}</option>`).join("")}</select><select id="raA">${Array.from({length:cnt},(_,k)=>`<option value="${k+1}" ${QD.ra.a===k+1?"selected":""}>${esc(L3("آیه","Ayah","آیت"))} ${N(k+1)}</option>`).join("")}</select></div>
+   <canvas id="qdWave" width="300" height="70" style="width:100%;height:70px;background:var(--surface2);border-radius:10px;margin-top:8px"></canvas>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="raRef">▶ ${esc(L3("تلاوت قاری","Reciter","قاري"))}</button>${ok?`<button class="btn sm" id="raRec" style="background:#c0392b;color:#fff">⏺ ${esc(L3("ضبط","Record","ثبت"))}</button><button class="btn sm alt" id="raStop">⏹</button><button class="btn sm alt" id="raMine" ${QD.recUrl?"":"disabled"}>▶ ${esc(L3("صدای من","Mine","زما غږ"))}</button>`:`<span class="muted">${esc(L3("ضبط صدا در این دستگاه پشتیبانی نمی‌شود.","Recording not supported here.","دلته ثبت نه ملاتړ کېږي."))}</span>`}</div>
+   <p id="raInfo" class="muted" style="line-height:1.9">${QD.recDur?`⏱ ${esc(L3("مدت صدای شما","Your duration","ستاسو موده"))}: ${QD.recDur.toFixed(1)} s${QD.refDur?` · ${esc(L3("مدت قاری","Reciter","قاري"))}: ${QD.refDur.toFixed(1)} s`:""}${ratio!==null?`<br>${esc(L3("هماهنگی زمانی با قاری","Timing similarity","د وخت ورته والی"))}: <b>${N(ratio)}٪</b> — ${ratio>=80?"👍":"🔁"} ${esc(L3("سرعت خوانش شما با قاری سنجیده می‌شود، نه تلفظ.","This compares pace only, not pronunciation.","یوازې چټکتیا پرتله کېږي."))}`:""}`:""}</p></div>`;
+}
+function qdRefUrl(){const s=SURAS[QD.ra.i];return `https://everyayah.com/data/Alafasy_128kbps/${String(s[1]).padStart(3,"0")}${String(QD.ra.a).padStart(3,"0")}.mp3`}
+function qdWaveDraw(an,cv){
+  const ctx=cv.getContext("2d"),buf=new Uint8Array(an.fftSize);const W=cv.width,H=cv.height;const pts=[];
+  const loop=()=>{if(!QD.recOn)return;an.getByteTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++)m=Math.max(m,Math.abs(buf[i]-128));pts.push(m/128);if(pts.length>W/3)pts.shift();
+    ctx.clearRect(0,0,W,H);ctx.fillStyle="#c9a227";pts.forEach((v,i)=>{const h=Math.max(2,v*H);ctx.fillRect(i*3,(H-h)/2,2,h)});QD.raf=requestAnimationFrame(loop)};loop();
+}
+async function qdRecStart(){
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});QD.rs=st;QD.chunks=[];
+    const mr=new MediaRecorder(st);QD.mr=mr;
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)QD.chunks.push(e.data)};
+    mr.onstop=()=>{QD.recOn=false;cancelAnimationFrame(QD.raf);try{st.getTracks().forEach(t=>t.stop())}catch(e){}try{QD.ac&&QD.ac.close()}catch(e){}
+      const b=new Blob(QD.chunks,{type:mr.mimeType||"audio/webm"});if(QD.recUrl)try{URL.revokeObjectURL(QD.recUrl)}catch(e){}QD.recUrl=URL.createObjectURL(b);QD.recDur=(Date.now()-QD.t0)/1000;renderView()};
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){QD.ac=new AC();const src=QD.ac.createMediaStreamSource(st);const an=QD.ac.createAnalyser();an.fftSize=256;src.connect(an);QD.recOn=true;const cv=$("qdWave");if(cv)qdWaveDraw(an,cv)}
+    QD.recOn=true;QD.t0=Date.now();mr.start();const i=$("raInfo");if(i)i.textContent="🔴 "+L3("در حال ضبط… بخوانید","Recording…","ثبتېږي…");
+    setTimeout(()=>{try{if(QD.mr&&QD.mr.state==="recording")QD.mr.stop()}catch(e){}},60000);
+  }catch(e){toast("⚠ "+tx("اجازهٔ میکروفون داده نشد یا میکروفون در دسترس نیست","Microphone not allowed or unavailable"))}
+}
+function qdRecStop(){try{if(QD.mr&&QD.mr.state==="recording")QD.mr.stop()}catch(e){}}
+function qdRecite(){
+  return `<div class="rmBox"><b>${esc(tx("تلاوت سوره‌های کوتاه (برای تمرین بعد از یادگیری)","Recitation practice"))}</b><p class="muted">${esc(tx("آیه‌به‌آیه با صدای مشاری العفاسی پخش می‌شود؛ بعد از هر آیه تکرار کنید. اینترنت لازم است.","Verse by verse (Alafasy). Internet needed."))}</p>
+  ${SURAS.map((s,i)=>`<div class="row" style="justify-content:space-between;align-items:center;gap:6px;margin-top:6px;border-top:1px solid var(--line);padding-top:6px"><span>${N(s[1])}. <span class="ar" style="font-family:var(--f-q);font-size:20px">${s[0]}</span> <small class="muted">(${N(s[2])} ${esc(tx("آیه","ayahs"))})</small></span><span><button class="btn sm" data-qrp="${i}">▶</button></span></div>`).join("")}
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm alt" id="qdRStop">■ ${esc(tx("توقف","Stop"))}</button></div><p id="qdRNow" class="muted"></p></div>`+qdRecCard();
+}
+function qdStopAll(){try{if(QD.mr&&QD.mr.state==="recording")QD.mr.stop()}catch(e){}clearTimeout(QD.tm);QD.seq=null;try{if(QD.aud){QD.aud.onended=null;QD.aud.pause()}}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{showStop(false)}catch(e){}}
+function qdPlaySura(i,a){
+  const s=SURAS[i];if(!s)return;if(a>s[2]){qdStopAll();return}
+  if(!QD.aud)QD.aud=new Audio();try{stopAll()}catch(e){}
+  QD.aud.src=`https://everyayah.com/data/Alafasy_128kbps/${String(s[1]).padStart(3,"0")}${String(a).padStart(3,"0")}.mp3`;
+  QD.aud.onended=()=>qdPlaySura(i,a+1);QD.aud.onerror=()=>{toast("⚠ "+t("needNet"));qdStopAll()};
+  QD.aud.play().then(()=>{try{showStop(true)}catch(e){}}).catch(()=>toast("⚠ "+t("needNet")));
+  const n=$("qdRNow");if(n)n.textContent="▶ "+s[0]+" — "+N(a)+" / "+N(s[2]);
+}
+function qdPanel(){
+  const o=S.qdOpt;const sw=(id,on,lab)=>`<div class="row" style="justify-content:space-between;align-items:center;padding:4px 0"><span>${lab}</span><label class="sw"><input type="checkbox" id="${id}" ${on?"checked":""}><i></i></label></div>`;
+  return `<details class="rmBox" ${QD.pn?"open":""} id="qdPn"><summary style="cursor:pointer"><b>⚙️ ${esc(L3("کلیدها و تنظیمات","Switches & settings","کیلي او تنظیمات"))}</b></summary>
+   ${sw("qsSpeak",o.speak,"🔊 "+esc(L3("خواندن خودکار با لمس","Speak on tap","په لمس سره لوست")))}
+   ${sw("qsLat",o.lat,"🔤 "+esc(L3("نمایش تلفظ لاتین","Show Latin transliteration","لاتیني تلفظ")))}
+   ${sw("qsCol",o.col,"🌈 "+esc(L3("رنگی کردن شکل حروف","Colour letter forms","رنګین بڼې")))}
+   ${sw("qsRep",o.rep,"🔁 "+esc(L3("تکرار هر حرف دو بار در خواندن همه","Repeat each letter twice","هر توری دوه ځله")))}
+   ${sw("qsTim",o.timer,"⏱ "+esc(L3("زمان‌سنج مسابقه (۲۰ ثانیه)","Quiz timer (20 s)","د سیالۍ ټایمر")))}
+   <div class="row" style="gap:6px;align-items:center;margin-top:6px"><span>A ${esc(L3("اندازهٔ متن","Text size","د متن اندازه"))}</span><button class="btn sm alt" id="qsMin">−</button><b>${Math.round(o.fs*100)}%</b><button class="btn sm alt" id="qsPlus">+</button></div></details>`;
+}
+function vQaida(v){
+  const tabs=[["letters","🔤",L3("حروف","Letters","توري")],["abjad","🔢",L3("ابجد","Abjad","ابجد")],["forms","✍️",L3("شکل‌ها","Forms","بڼې")],["harakat","🔊",L3("حرکات","Vowels","حرکات")],["lessons","📚",L3("درس‌ها","Lessons","درسونه")],["quiz","🎯",L3("تمرین","Practice","تمرین")],["tj","🎓",L3("تجوید جامع","Full Tajweed","بشپړ تجوید")],["game","🏆",L3("مسابقه","Contest","سیالي")],["recite","📖",L3("تلاوت","Recite","تلاوت")]];
+  const body={letters:qdLetters,abjad:qdAbjad,forms:qdForms,harakat:qdHarakat,lessons:qdLessons,quiz:qdQuiz,game:qdGame,tj:qdTajweed,recite:qdRecite}[QD.tab]();
+  const done=Object.keys(S.qdDone).filter(k=>S.qdDone[k]).length;
+  const lgs=[["fa","فارسی / دری"],["en","English"],["ps","پښتو"]];
+  sub(v,"📘 "+esc(TLBL.t_qaida),`<p class="muted" style="margin:0 0 8px">${esc(L3("قاعدهٔ بغدادی و نورانی: از الفبا تا قواعد تجوید پایه","Baghdadi / Noorani Qaida: from the alphabet to basic tajweed","بغدادي او نوراني قاعده: له الفبا تر لومړنیو تجویدي قواعدو"))} — ${esc(L3("پیشرفت","Progress","پرمختګ"))}: <b>${N(done)}</b>/${N(LESSONS.length)}</p>
+   <div class="chips" style="margin-bottom:6px">${lgs.map(l=>`<button class="chip" data-qlg="${l[0]}" aria-pressed="${QD.lg===l[0]}">🌐 ${l[1]}</button>`).join("")}</div>
+   ${qdPanel()}
+   <div class="chips" style="margin:8px 0">${tabs.map(([k,ic,n])=>`<button class="chip" data-qt="${k}" aria-pressed="${QD.tab===k}">${ic} ${esc(n)}</button>`).join("")}</div><div style="zoom:${S.qdOpt.fs}" class="${S.qdOpt.lat?"":"qdNoLat"}${S.qdOpt.col?"":" qdNoCol"}">${body}</div>`);
+  $("tBack").onclick=()=>{qdStopAll();qdTimerStop();go("tools")};
+  const pn=$("qdPn");if(pn)pn.addEventListener("toggle",()=>{QD.pn=pn.open});
+  const sv=(id,k)=>{const e=$(id);if(e)e.onchange=()=>{S.qdOpt[k]=e.checked;saveS();QD.pn=true;renderView()}};
+  sv("qsSpeak","speak");sv("qsLat","lat");sv("qsCol","col");sv("qsRep","rep");sv("qsTim","timer");
+  if($("qsMin"))$("qsMin").onclick=()=>{S.qdOpt.fs=Math.max(.8,+(S.qdOpt.fs-.1).toFixed(2));saveS();QD.pn=true;renderView()};
+  if($("qsPlus"))$("qsPlus").onclick=()=>{S.qdOpt.fs=Math.min(1.6,+(S.qdOpt.fs+.1).toFixed(2));saveS();QD.pn=true;renderView()};
+  v.querySelectorAll("[data-qlg]").forEach(b=>b.onclick=()=>{QD.lg=b.dataset.qlg;renderView()});
+  v.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{qdStopAll();qdTimerStop();QD.tab=b.dataset.qt;renderView();if(QD.tab==="game"&&QD.gm&&QD.gm.pick===null)qdTimerStart()});
+  v.querySelectorAll("[data-qo]").forEach(b=>b.onclick=()=>{QD.ord=b.dataset.qo;renderView()});
+  const sp=t0=>{if(S.qdOpt.speak)say(t0)};
+  v.querySelectorAll("[data-ql]").forEach(b=>b.onclick=()=>{QD.sel=+b.dataset.ql;renderView();sp(LET[QD.sel][1])});
+  if($("qdSay"))$("qdSay").onclick=()=>say(LET[QD.sel][1]);
+  if($("qdSayW"))$("qdSayW").onclick=()=>say(LET[QD.sel][8]);
+  if($("qdShL"))$("qdShL").onclick=()=>{const l=LET[QD.sel];shareText(l[0]+" — "+l[1]+" ("+l[2]+")\n"+L3("ارزش ابجد","Abjad","ابجد")+": "+l[4]+"\n"+l[8]+" — "+l[9]+SHARE_TAG)};
+  if($("qdAll"))$("qdAll").onclick=()=>{qdStopAll();const arr=(QD.ord==="a"?ABJ_ORDER.map(c=>LET.findIndex(l=>l[0]===c)):LET.map((_,i)=>i));let k=0,rp=0;QD.seq=1;const step=()=>{if(!QD.seq||k>=arr.length){qdStopAll();return}QD.sel=arr[k];say(LET[QD.sel][1]);if(S.qdOpt.rep&&rp===0){rp=1}else{rp=0;k++}try{v.querySelectorAll("[data-ql]").forEach(x=>x.className="btn alt");const g=v.querySelector(`[data-ql="${QD.sel}"]`);if(g)g.className="btn"}catch(e){}QD.tm=setTimeout(step,1700)};step()};
+  if($("qdStop"))$("qdStop").onclick=qdStopAll;
+  v.querySelectorAll("[data-qw]").forEach(b=>b.onclick=()=>say(ABJ_WORDS[+b.dataset.qw][0]));
+  v.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>say(LET[+b.dataset.qs][1]));
+  v.querySelectorAll("[data-ql2]").forEach(b=>b.onclick=()=>sp(BY[b.dataset.ql2][1]));
+  if($("qdAbGo"))$("qdAbGo").onclick=()=>{const r=abjadOf($("qdAbIn").value);$("qdAbOut").innerHTML=r.parts.length?`<div dir="ltr" style="word-break:break-word">${esc(r.parts.join(" + "))}</div><div style="font-size:22px"><b>${esc(tx("جمع","Total"))}: ${N(r.sum)}</b></div>`:esc(tx("حرف عربی یا فارسی وارد کنید.","Enter Arabic/Persian letters."))};
+  v.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{QD.mk=b.dataset.qm;renderView()});
+  v.querySelectorAll("[data-qx]").forEach(b=>b.onclick=()=>sp(b.dataset.qx));
+  v.querySelectorAll("[data-qlo]").forEach(b=>b.onclick=()=>{const n=+b.dataset.qlo;QD.open=QD.open===n?0:n;renderView()});
+  v.querySelectorAll("[data-qdn]").forEach(b=>b.onclick=()=>{const i=b.dataset.qdn;S.qdDone[i]=!S.qdDone[i];saveS();renderView()});
+  v.querySelectorAll("[data-qsh]").forEach(b=>b.onclick=()=>{const i=+b.dataset.qsh;const tt=QD.lg==="en"?LES_EN[i]:QD.lg==="ps"?LES_PS[i]:LESSONS[i];shareText("📘 "+tt[0]+"\n"+tt[1]+"\n"+LESSONS[i][2].join(" ، ")+SHARE_TAG)});
+  v.querySelectorAll("[data-qqm]").forEach(b=>b.onclick=()=>{QD.qm=b.dataset.qqm;QD.qz=null;renderView()});
+  v.querySelectorAll("[data-qa2]").forEach(b=>b.onclick=()=>{const z=QD.qz;if(z.done)return;z.done=true;z.pick=b.dataset.qa2;QD.sc[1]++;if(z.pick===z.ans)QD.sc[0]++;renderView()});
+  if($("qdNext"))$("qdNext").onclick=()=>{QD.qz=null;renderView()};
+  if($("qdReset"))$("qdReset").onclick=()=>{QD.sc=[0,0];QD.qz=null;renderView()};
+  v.querySelectorAll("[data-qrp]").forEach(b=>b.onclick=()=>{qdStopAll();qdPlaySura(+b.dataset.qrp,1)});
+  if($("qdRStop"))$("qdRStop").onclick=()=>{qdStopAll();const n=$("qdRNow");if(n)n.textContent=""};
+  if($("tjQ")){const i=$("tjQ");i.oninput=()=>{QD.tjq=i.value;clearTimeout(QD.tjt);QD.tjt=setTimeout(()=>{renderView();const j=$("tjQ");if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length)}},350)}}
+  v.querySelectorAll("[data-tjo]").forEach(b=>b.onclick=()=>{const n=+b.dataset.tjo;QD.tjo=QD.tjo===n?0:n;renderView()});
+  v.querySelectorAll("[data-tjd]").forEach(b=>b.onclick=()=>{const i=b.dataset.tjd;S.tjDone[i]=!S.tjDone[i];saveS();renderView()});
+  v.querySelectorAll("[data-tjs]").forEach(b=>b.onclick=()=>{const c=TJ[+b.dataset.tjs];shareText("🎓 "+c.t[0]+"\n"+c.b.join("\n")+SHARE_TAG)});
+  v.querySelectorAll("[data-tjsub]").forEach(b=>b.onclick=()=>{QD.tjs=b.dataset.tjsub;renderView()});
+  v.querySelectorAll("[data-tjsm]").forEach(b=>b.onclick=()=>{S.tjSamp=+b.dataset.tjsm;QD.tjx="";saveS();renderView()});
+  v.querySelectorAll("[data-tjr2]").forEach(b=>b.onchange=()=>{S.tjR[b.dataset.tjr2]=b.checked;saveS();const el=$("tjTxt");if(el)el.innerHTML=tjRender(QD.tjx?QD.tjx:TJTXT[S.tjSamp][1],tjOn())});
+  if($("tjAll"))$("tjAll").onclick=()=>{TJR.forEach(r=>S.tjR[r[0]]=true);saveS();renderView()};
+  if($("tjNone"))$("tjNone").onclick=()=>{TJR.forEach(r=>S.tjR[r[0]]=false);saveS();renderView()};
+  if($("tjTxt"))$("tjTxt").onclick=e=>{const s=e.target.closest("[data-tjr]");const inf=$("tjInfo");if(!inf)return;if(s){const r=TJR.find(x=>x[0]===s.dataset.tjr);inf.innerHTML=`<b style="color:${r[3]}">● ${esc(QD.lg==="en"?r[2]:r[1])}</b>`;if(S.qdOpt.speak)say(s.textContent)}else inf.textContent=""};
+  if($("tjGo"))$("tjGo").onclick=()=>{QD.tjx=$("tjIn").value.trim();renderView()};
+  if($("tjSpk"))$("tjSpk").onclick=()=>say((QD.tjx?QD.tjx:TJTXT[S.tjSamp][1]).replace(/۝/g," "));
+  if($("tjSh"))$("tjSh").onclick=()=>shareText((QD.tjx?QD.tjx:TJTXT[S.tjSamp][1])+SHARE_TAG);
+  v.querySelectorAll("[data-rqa]").forEach(b=>b.onclick=()=>{const z=QD.rq;if(z.pick)return;z.pick=b.dataset.rqa;QD.rqs[1]++;if(z.pick===z.a)QD.rqs[0]++;renderView()});
+  if($("rqNx"))$("rqNx").onclick=()=>{QD.rq=null;renderView()};
+  if($("rqRs"))$("rqRs").onclick=()=>{QD.rqs=[0,0];QD.rq=null;renderView()};
+  if($("raS")){$("raS").onchange=e=>{QD.ra.i=+e.target.value;QD.ra.a=1;QD.recUrl=null;QD.recDur=0;QD.refDur=0;renderView()};$("raA").onchange=e=>{QD.ra.a=+e.target.value;QD.recUrl=null;QD.recDur=0;QD.refDur=0;renderView()}}
+  if($("raRef"))$("raRef").onclick=()=>{qdStopAll();try{stopAll()}catch(e){}if(!QD.aud)QD.aud=new Audio();QD.aud.onended=null;QD.aud.src=qdRefUrl();QD.aud.onloadedmetadata=()=>{QD.refDur=QD.aud.duration};QD.aud.onerror=()=>toast("⚠ "+t("needNet"));QD.aud.play().catch(()=>toast("⚠ "+t("needNet")))};
+  if($("raRec"))$("raRec").onclick=()=>{qdStopAll();qdRecStart()};
+  if($("raStop"))$("raStop").onclick=qdRecStop;
+  if($("raMine"))$("raMine").onclick=()=>{try{qdStopAll();const a=new Audio(QD.recUrl);a.play().catch(()=>toast("⚠"))}catch(e){}};
+  /* contest */
+  v.querySelectorAll("[data-qgc]").forEach(b=>b.onclick=()=>{QD.cat=b.dataset.qgc;QD.gm=null;qdTimerStop();renderView()});
+  if($("qgStart"))$("qgStart").onclick=()=>{qdGameStart();renderView()};
+  v.querySelectorAll("[data-qga]").forEach(b=>b.onclick=()=>qdAnswer(+b.dataset.qga));
+  if($("qgNext"))$("qgNext").onclick=()=>{const g=QD.gm;g.i++;g.pick=null;g.hid=[];if(g.i>=g.list.length){g.done=true;if(g.score>S.qdBest){S.qdBest=g.score;saveS()}}else qdTimerStart();renderView()};
+  if($("qgFifty"))$("qgFifty").onclick=()=>{const g=QD.gm,q=g.list[g.i];const w=[0,1,2,3].filter(k=>k!==q[4]).sort(()=>Math.random()-.5).slice(0,2);g.hid=w;g.fifty=false;renderView()};
+  if($("qgSkip"))$("qgSkip").onclick=()=>{const g=QD.gm;g.skip=false;g.i++;g.hid=[];qdTimerStop();if(g.i>=g.list.length){g.done=true}else qdTimerStart();renderView()};
+  if($("qgEnd"))$("qgEnd").onclick=()=>{const g=QD.gm;qdTimerStop();g.done=true;if(g.score>S.qdBest){S.qdBest=g.score;saveS()}renderView()};
+  if($("qgShare"))$("qgShare").onclick=()=>{const g=QD.gm;shareText("🏆 "+L3("مسابقهٔ اسلامی و قرآنی","Islamic & Quran contest","اسلامي سیالي")+": "+g.score+"/"+g.list.length+SHARE_TAG)};
+}
+(function(){const st=document.createElement("style");st.textContent=".qdNoLat .qdLat{display:none!important}.qdNoCol span[style*='color']{color:inherit!important}";document.head.appendChild(st)})();
+window.__qdIdx=function(){const o=[];LESSONS.forEach((x,i)=>o.push({k:"📚 "+x[0],x:x[1],f:()=>{QD.tab="lessons";QD.open=i+1}}));[["letters","🔤 حروف الفبا","حروف مخرج الف ب پ تا ثا"],["abjad","🔢 ابجد","ابجد حساب جمل ارزش حروف أبجد هوز"],["forms","✍️ شکل حروف","شکل اول وسط آخر حرف"],["harakat","🔊 حرکات","فتحه کسره ضمه تنوین سکون تشدید"],["game","🏆 مسابقهٔ اسلامی","مسابقه سوال جواب آزمون"],["recite","🎙️ تلاوت‌خوان","تلاوت ضبط صدا قاری"]].forEach(([tb,k,x])=>o.push({k,x,f:()=>{QD.tab=tb}}));TJ.forEach((c,i)=>o.push({k:"🎓 "+c.t[0],x:c.b.join(" "),f:()=>{QD.tab="tj";QD.tjs="ch";QD.tjq="";QD.tjo=i+1}}));return o};
+window.vQaida=vQaida;
+Object.assign(TLBL,{t_qaida:tx("آموزش قرآن و قاعدهٔ بغدادی","Quran & Qaida learning")});
+TOOLS.unshift(["t_qaida","📘","t_qaida"]);
+})();
+/* ===== v5.7: دستیار هوشمند و جستجوی همه‌جا (t_assist) ===== */
+(function(){
+const AS={q:"",res:null,listen:false};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function norm(s){return String(s||"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").toLowerCase()}
+function todayUtc(off){const d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()+(off||0)))}
+function evOn(dt){const out=[];try{const [,a,b]=hijri(dt);const e=EVENTS[a+"-"+b];if(e)out.push(evName(e))}catch(x){}try{catEvents(dt).forEach(e=>out.push(e.txt))}catch(x){}return out}
+function dateTxt(dt){try{return dt.toLocaleDateString(S.lang==="en"?"en-GB":"fa-IR-u-ca-persian",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"})}catch(e){return dt.toISOString().slice(0,10)}}
+function upcoming(n){const out=[];for(let i=0;i<n;i++){const dt=todayUtc(i);const e=evOn(dt);if(e.length)out.push([dt,e])}return out}
+function search(q){
+  const nq=norm(q.trim());const res=[];if(!nq)return res;
+  TOOLS.forEach(([k,ic,l])=>{const nm=(typeof TLBL!=="undefined"&&TLBL[k])||k;if(norm(nm).includes(nq))res.push({k:ic+" "+nm,x:tx("ابزار","Tool"),f:()=>go(k),t:"tool"})});
+  try{window.__qdIdx().forEach(r=>{if(norm(r.k+" "+r.x).includes(nq))res.push({k:r.k,x:r.x.slice(0,110)+"…",f:()=>{r.f();go("t_qaida")},t:"edu"})})}catch(e){}
+  try{["h","s","g"].forEach(c=>{for(const key in CATEV[c]){CATEV[c][key].forEach(e=>{const nm=cevName(e);if(norm(nm).includes(nq))res.push({k:"📅 "+nm,x:(c==="h"?tx("قمری","Hijri"):c==="s"?tx("شمسی","Solar"):tx("میلادی","Gregorian"))+" "+key.replace("-","/"),t:"ev"})})}});for(const key in EVENTS){const nm=evName(EVENTS[key]);if(norm(nm).includes(nq))res.push({k:"🌙 "+nm,x:tx("قمری","Hijri")+" "+key.replace("-","/"),t:"ev"})}}catch(e){}
+  return res.slice(0,60);
+}
+function quick(kind){
+  if(kind==="today"){const e=evOn(todayUtc(0));return e.length?e.map(x=>"• "+x).join("\n"):tx("امروز مناسبت ثبت‌شده‌ای نیست.","No occasions today.")}
+  if(kind==="30"){const u=upcoming(30);return u.length?u.map(([d,e])=>dateTxt(d)+": "+e.join("، ")).join("\n"):tx("مناسبتی پیدا نشد.","None found.")}
+  if(kind==="7"){const u=upcoming(7);return u.length?u.map(([d,e])=>dateTxt(d)+": "+e.join("، ")).join("\n"):tx("در ۷ روز آینده مناسبتی نیست.","None in the next 7 days.")}
+  return ""
+}
+function run(q){AS.q=q;AS.ans="";const n=norm(q);
+  if(/امروز|today/.test(n))AS.ans=quick("today");else if(/هفته|week/.test(n))AS.ans=quick("7");else if(/(ماه|30|سی)/.test(n)&&/(آینده|بعد|مناسبت)/.test(n))AS.ans=quick("30");
+  AS.res=search(q);renderView()}
+function vAssist(v){
+  const voice=!!SR;
+  sub(v,"🧠 "+esc(TLBL.t_assist),`<p class="muted" style="margin:0 0 8px;line-height:1.8">${esc(tx("در همه‌جا بگردید: مناسبت‌ها، درس‌های قرآن، تجوید و ابزارها. سؤال‌های ساده مثل «مناسبت امروز» یا «مناسبت‌های این هفته» هم جواب داده می‌شود.","Search everywhere: occasions, Quran lessons, tajweed, tools. Simple questions like 'occasions today' work too."))}</p>
+   <div class="row" style="gap:6px"><input id="asQ" value="${esc(AS.q)}" placeholder="${esc(tx("مثلاً: قلقله، عاشورا، مناسبت امروز","e.g. qalqala, Ashura, today"))}" style="flex:1" enterkeyhint="search">${voice?`<button class="btn alt" id="asMic" aria-label="mic">${AS.listen?"🔴":"🎤"}</button>`:""}<button class="btn" id="asGo">🔎</button></div>
+   <div class="chips" style="margin:8px 0"><button class="chip" data-as="امروز">${esc(tx("مناسبت امروز","Today"))}</button><button class="chip" data-as="این هفته">${esc(tx("این هفته","This week"))}</button><button class="chip" data-as="مناسبت‌های ماه آینده">${esc(tx("۳۰ روز آینده","Next 30 days"))}</button><button class="chip" data-as="تجوید">${esc(tx("تجوید","Tajweed"))}</button><button class="chip" data-as="ابجد">${esc(tx("ابجد","Abjad"))}</button></div>
+   ${voice?"":`<p class="muted" style="font-size:12px">${esc(tx("جستجوی صوتی در این گوشی/مرورگر پشتیبانی نمی‌شود؛ می‌توانید از میکروفون صفحه‌کلید خود گوشی برای گفتن متن استفاده کنید.","Voice search is not supported here; use your keyboard's microphone to dictate."))}</p>`}
+   ${AS.ans?`<div class="rmBox" style="white-space:pre-line;line-height:2">${esc(AS.ans)}<div class="row" style="gap:6px;margin-top:8px"><button class="btn sm alt" id="asSpk">🔊</button><button class="btn sm alt" id="asSh">📤 ${esc(tx("شیر","Share"))}</button></div></div>`:""}
+   ${AS.res?(AS.res.length?AS.res.map((r,i)=>`<div class="rmBox"><b>${esc(r.k)}</b><div class="muted" style="font-size:13px">${esc(r.x||"")}</div>${r.f?`<button class="btn sm" data-ao="${i}" style="margin-top:6px">${esc(tx("باز کردن","Open"))}</button>`:""}</div>`).join(""):`<p class="muted">${esc(tx("چیزی پیدا نشد.","Nothing found."))}</p>`):""}`);
+  $("tBack").onclick=()=>go("tools");
+  const go2=()=>run($("asQ").value);$("asGo").onclick=go2;$("asQ").onkeydown=e=>{if(e.key==="Enter")go2()};
+  v.querySelectorAll("[data-as]").forEach(b=>b.onclick=()=>run(b.dataset.as));
+  v.querySelectorAll("[data-ao]").forEach(b=>b.onclick=()=>{const r=AS.res[+b.dataset.ao];if(r&&r.f)r.f()});
+  if($("asSpk"))$("asSpk").onclick=()=>{try{speak(AS.ans.replace(/\n/g,". "),S.lang==="en"?"en":"fa")}catch(e){}};
+  if($("asSh"))$("asSh").onclick=()=>shareText(AS.ans+SHARE_TAG);
+  if($("asMic"))$("asMic").onclick=()=>{try{const r=new SR();r.lang=S.lang==="en"?"en-US":"fa-IR";AS.listen=true;renderView();r.onresult=e=>{const t0=e.results[0][0].transcript;AS.listen=false;run(t0)};r.onerror=()=>{AS.listen=false;renderView();toast("⚠ "+tx("تشخیص صدا انجام نشد","Voice recognition failed"))};r.onend=()=>{if(AS.listen){AS.listen=false;renderView()}};r.start()}catch(e){toast("⚠")}};
+}
+window.vAssist=vAssist;
+Object.assign(TLBL,{t_assist:tx("جستجو و دستیار هوشمند","Smart search & assistant")});
+TOOLS.unshift(["t_assist","🧠","t_assist"]);
+})();
+
+/* ===== v5.7: ابزارها — دسته‌بندی، آیکون‌های رنگی، جستجو، علاقه‌مندی ===== */
+(function(){
+const CATS=[
+ ["worship","🕌","عبادت و قرآن","Worship & Quran","#1b8a5a",["t_qaida","t_qa","t_lib","t_hadith","t_guide","t_places","t_nasheed","t_zakat","t_alarm"]],
+ ["learn","🎓","یادگیری و هوش","Learning & AI","#2e6bd6",["t_assist","t_edu","t_lang","t_aifree","t_ai","t_evsearch"]],
+ ["media","📡","ارتباط و رسانه","Media & community","#b9770e",["t_comm","t_chat","t_live","news","t_fb","t_studio","t_rec"]],
+ ["daily","🧰","ابزار روزمره","Daily tools","#8e44ad",["t_calc","t_conv","t_weather","t_notes","t_trans","t_search"]],
+ ["app","⚙️","برنامه","App","#566573",["settings","about"]]];
+S.favTools=S.favTools||[];
+const TQ={q:"",c:"all"};
+const lab=(k,l)=>(typeof TLBL!=="undefined"&&TLBL[l])||(typeof TLBL!=="undefined"&&TLBL[k])||t(l);
+function tile(k,ic,l,col){const fav=S.favTools.includes(k);return `<div style="position:relative"><button data-tl="${k}" style="width:100%;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;line-height:1.4;min-height:92px;box-shadow:0 2px 8px #0001"><span style="width:44px;height:44px;border-radius:14px;background:${col}22;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid ${col}55">${ic}</span><span style="font-size:12.5px">${esc(lab(k,l))}</span></button><button data-fv="${k}" aria-label="fav" style="position:absolute;top:2px;inset-inline-end:4px;background:none;border:0;font-size:15px;opacity:${fav?1:.35}">${fav?"⭐":"☆"}</button></div>`}
+vTools=function(v){
+  const known=new Set();const info={};TOOLS.forEach(([k,ic,l])=>{info[k]=[ic,l]});
+  const nq=TQ.q.trim().toLowerCase();
+  const match=(k)=>!nq||lab(k,info[k][1]).toLowerCase().includes(nq);
+  let html=`<div class="banner sky" style="background-image:url(${BG[2]})"><b>${esc(t("toolsT"))}</b></div><section class="card">
+   <input id="tlQ" value="${esc(TQ.q)}" placeholder="🔎 ${esc(tx("جستجو در ابزارها","Search tools"))}" style="width:100%;margin-bottom:8px">
+   <div class="chips" style="margin-bottom:8px"><button class="chip" data-tc="all" aria-pressed="${TQ.c==="all"}">${esc(tx("همه","All"))}</button>${S.favTools.length?`<button class="chip" data-tc="fav" aria-pressed="${TQ.c==="fav"}">⭐ ${esc(tx("علاقه‌مندی‌ها","Favourites"))}</button>`:""}${CATS.map(c=>`<button class="chip" data-tc="${c[0]}" aria-pressed="${TQ.c===c[0]}">${c[1]} ${esc(tx(c[2],c[3]))}</button>`).join("")}</div>`;
+  let shown=0;
+  if(TQ.c==="all"&&!nq&&S.favTools.length){const f=S.favTools.filter(k=>info[k]);if(f.length){html+=`<h3 style="margin:8px 0">⭐ ${esc(tx("علاقه‌مندی‌ها","Favourites"))}</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${f.map(k=>tile(k,info[k][0],info[k][1],"#c9a227")).join("")}</div>`}}
+  const list=TQ.c==="fav"?[["fav","⭐",tx("علاقه‌مندی‌ها","Favourites"),"","#c9a227",S.favTools]]:CATS.filter(c=>TQ.c==="all"||TQ.c===c[0]);
+  list.forEach(c=>{CATS.forEach(()=>{});const ks=c[5].filter(k=>info[k]&&match(k));ks.forEach(k=>known.add(k));if(!ks.length)return;shown+=ks.length;html+=`<h3 style="margin:14px 0 8px;color:${c[4]}">${c[1]} ${esc(typeof c[2]==="string"&&c[3]?tx(c[2],c[3]):c[2])}</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${ks.map(k=>tile(k,info[k][0],info[k][1],c[4])).join("")}</div>`});
+  if(TQ.c==="all"){const rest=TOOLS.map(x=>x[0]).filter(k=>!CATS.some(c=>c[5].includes(k))&&match(k));if(rest.length){shown+=rest.length;html+=`<h3 style="margin:14px 0 8px">🧩 ${esc(tx("سایر","Other"))}</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${rest.map(k=>tile(k,info[k][0],info[k][1],"#7f8c8d")).join("")}</div>`}}
+  if(!shown)html+=`<p class="muted">${esc(tx("ابزاری پیدا نشد.","No tools found."))}</p>`;
+  html+=`<p class="muted" style="font-size:12px;margin-top:10px">${esc(tx("با ☆ ابزارهای دلخواه را به بالای صفحه ببرید.","Tap ☆ to pin favourite tools."))}</p></section>`;
+  v.innerHTML=html;
+  v.querySelectorAll("[data-tl]").forEach(b=>b.onclick=()=>go(b.dataset.tl));
+  v.querySelectorAll("[data-fv]").forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.fv;const i=S.favTools.indexOf(k);if(i>=0)S.favTools.splice(i,1);else S.favTools.push(k);saveS();renderView()});
+  v.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{TQ.c=b.dataset.tc;renderView()});
+  const q=$("tlQ");if(q)q.oninput=()=>{TQ.q=q.value;clearTimeout(TQ.t);TQ.t=setTimeout(()=>{renderView();const j=$("tlQ");if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length)}},250)};
+};
+})();
+
+/* safe clipboard: never throw, fall back to execCommand */
+(function(){try{const orig=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText.bind(navigator.clipboard):null;
+ const fb=function(t){return new Promise(function(res,rej){try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.focus();a.select();const ok=document.execCommand("copy");a.remove();ok?res():rej(new Error("copy"))}catch(e){rej(e)}})};
+ const safe=function(t){return (orig?orig(t):Promise.reject(0)).catch(function(){return fb(t)}).catch(function(){})};
+ if(navigator.clipboard){try{Object.defineProperty(navigator.clipboard,"writeText",{value:safe,configurable:true})}catch(e){navigator.clipboard.writeText=safe}}}catch(e){}})();
+
+/* ===== v5.8: قاریان جهان اسلام (تب قرآن) ===== */
+(function(){
+const REC_STY=[["all","همه","All"],["murattal","ترتیل","Murattal"],["mujawwad","مجوّد (آهنگین)","Mujawwad"],["haram","امامان حرمین","Haramayn imams"],["muallim","آموزشی","Teaching"],["warsh","روایت ورش","Warsh riwaya"]];
+const STY_NOTE={murattal:["ترتیل: آرام و روشن با رعایت کامل تجوید","Murattal: calm, clear, full tajweed"],mujawwad:["مجوّد: با لحن و آهنگ هنری و کشش‌های بیشتر","Mujawwad: melodic, with extended madd"],haram:["امامان مسجد الحرام و مسجد النبی","Imams of the two Holy Mosques"],muallim:["معلّم: بسیار آهسته برای آموزش و تکرار","Teaching: slow, for repetition"],warsh:["ورش از نافع: روایتی دیگر که در شمال و غرب آفریقا رایج است؛ با روایت حفص تفاوت‌هایی دارد","Warsh 'an Nafi': common in North/West Africa; differs from Hafs"]};
+/* [code, name, flag, country, style] */
+const RC=[
+["ar.alafasy","مشاری راشد العفاسی","🇰🇼","کویت","murattal"],
+["ar.abdulbasitmurattal","عبدالباسط عبدالصمد (مرتل)","🇪🇬","مصر","murattal"],
+["ev:Abdul_Basit_Mujawwad_128kbps","عبدالباسط عبدالصمد (مجوّد)","🇪🇬","مصر","mujawwad"],
+["ar.husary","محمود خلیل الحصری","🇪🇬","مصر","murattal"],
+["ar.husarymujawwad","الحصری (مجوّد)","🇪🇬","مصر","mujawwad"],
+["ev:Husary_Muallim_128kbps","الحصری (معلّم)","🇪🇬","مصر","muallim"],
+["ar.minshawi","محمد صدیق المنشاوی","🇪🇬","مصر","murattal"],
+["ar.minshawimujawwad","المنشاوی (مجوّد)","🇪🇬","مصر","mujawwad"],
+["ev:Mustafa_Ismail_48kbps","مصطفی اسماعیل","🇪🇬","مصر","mujawwad"],
+["ev:Mohammad_al_Tablaway_128kbps","محمد الطبلاوی","🇪🇬","مصر","mujawwad"],
+["ev:Ahmed_Neana_128kbps","احمد نعینع","🇪🇬","مصر","murattal"],
+["ar.muhammadjibreel","محمد جبریل","🇪🇬","مصر","murattal"],
+["ar.abdurrahmaansudais","عبدالرحمن السدیس","🇸🇦","عربستان","haram"],
+["ar.saoodshuraym","سعود الشریم","🇸🇦","عربستان","haram"],
+["ar.mahermuaiqly","ماهر المعیقلی","🇸🇦","عربستان","haram"],
+["ev:Yasser_Ad-Dussary_128kbps","یاسر الدوسری","🇸🇦","عربستان","haram"],
+["ev:Abdullaah_3awwaad_Al-Juhaynee_128kbps","عبدالله الجهنی","🇸🇦","عربستان","haram"],
+["ar.hudhaify","علی الحذیفی","🇸🇦","عربستان","haram"],
+["ar.muhammadayyoub","محمد ایوب","🇸🇦","عربستان","haram"],
+["ev:Salah_Al_Budair_128kbps","صلاح البدیر","🇸🇦","عربستان","haram"],
+["ev:Muhsin_Al_Qasim_192kbps","محسن القاسم","🇸🇦","عربستان","haram"],
+["ev:Ghamadi_40kbps","سعد الغامدی","🇸🇦","عربستان","murattal"],
+["ev:Nasser_Alqatami_128kbps","ناصر القطامی","🇸🇦","عربستان","murattal"],
+["ev:Ali_Jaber_64kbps","علی جابر","🇸🇦","عربستان","murattal"],
+["ev:Khaalid_Abdullaah_al-Qahtaanee_192kbps","خالد القحطانی","🇸🇦","عربستان","murattal"],
+["ar.shaatree","ابوبکر الشاطری","🇸🇦","عربستان","murattal"],
+["ar.hanirifai","هانی الرفاعی","🇸🇦","عربستان","murattal"],
+["ar.abdullahbasfar","عبدالله بصفر","🇸🇦","عربستان","murattal"],
+["ar.ahmedajamy","احمد العجمی","🇸🇦","عربستان","murattal"],
+["ar.aymanswoaid","ایمن سوید","🇸🇦","عربستان","muallim"],
+["ar.ibrahimakhbar","ابراهیم الأخضر","🇸🇦","عربستان","murattal"],
+["ev:Fares_Abbad_64kbps","فارس عباد","🇱🇾","لیبی","murattal"],
+["ev:Salaah_AbdulRahman_Bukhatir_128kbps","صلاح بوخاطر","🇦🇪","امارات","murattal"],
+["ev:Khalefa_Al_Tunaiji_64kbps","خلیفة الطنیجی","🇦🇪","امارات","murattal"],
+["ev:Karim_Mansoori_40kbps","کریم منصوری","🇮🇷","ایران","murattal"],
+["ev:warsh/warsh_ibrahim_aldosary_128kbps","ابراهیم الدوسری (ورش)","🇰🇼","کویت","warsh"],
+["ev:warsh/warsh_Yassin_Al_Jazaery_64kbps","یاسین الجزائری (ورش)","🇩🇿","الجزایر","warsh"],
+["ev:warsh/warsh_Abdul_Basit_128kbps","عبدالباسط (ورش)","🇪🇬","مصر","warsh"]];
+const RS={sty:"all",q:""};
+// make every reciter selectable in all existing selects
+RC.forEach(r=>{if(!RECS.some(x=>x[0]===r[0]))RECS.push([r[0],r[1]+" "+r[2]])});
+function prevUrl(code,ay){const n=String(ay).padStart(3,"0");return code.startsWith("ev:")?`https://everyayah.com/data/${code.slice(3)}/001${n}.mp3`:`https://cdn.islamic.network/quran/audio/128/${code}/${ay}.mp3`}
+function stopPrev(){try{if(RS.aud){RS.aud.onended=null;RS.aud.pause()}}catch(e){}try{showStop(false)}catch(e){}RS.cur=null}
+function playPrev(code,ay){
+  try{stopAll()}catch(e){}
+  if(!RS.aud)RS.aud=new Audio();const a=RS.aud;a.onended=null;RS.cur=code;
+  a.src=prevUrl(code,ay);a.onended=()=>{if(RS.cur===code&&ay<3)playPrev(code,ay+1);else{RS.cur=null;mark()}};
+  a.onerror=()=>{if(!a.src.includes("Alafasy_128kbps")&&code.startsWith("ev:")){toast("⚠ "+tx("فایل این قاری در دسترس نیست","This reciter's file is unavailable"));RS.cur=null;mark()}else{toast("⚠ "+t("needNet"));RS.cur=null;mark()}};
+  a.play().then(()=>{try{showStop(true)}catch(e){}}).catch(()=>toast("⚠ "+t("needNet")));mark();
+}
+function mark(){document.querySelectorAll("[data-rpv]").forEach(b=>b.textContent=(RS.cur===b.dataset.rpv&&RS.aud&&!RS.aud.paused)?"⏸":"▶")}
+function recPage(){
+  const q=RS.q.trim();
+  const list=RC.filter(r=>(RS.sty==="all"||r[4]===RS.sty)&&(!q||(r[1]+" "+r[3]).includes(q)));
+  const cur=recCode();
+  return `<div class="rmBox"><b>🎤 ${esc(tx("قاریان جهان اسلام","Reciters of the Islamic world"))}</b><p class="muted" style="line-height:1.9">${esc(tx("قاریان با سبک‌های مختلف: ترتیل، مجوّد، آموزشی، امامان حرمین و روایت ورش. «پیش‌نمایش» سه آیهٔ اول فاتحه را می‌خواند. با «انتخاب» همین قاری برای پخش در همهٔ بخش‌های قرآن و رمضان فعال می‌شود.","Reciters in different styles. Preview plays the first 3 verses of Al-Fatiha; Select makes the reciter your default everywhere."))}</p>
+   <input id="rcQ" value="${esc(RS.q)}" placeholder="🔎 ${esc(tx("جستجوی قاری یا کشور","Search reciter or country"))}" style="width:100%;margin-bottom:6px">
+   <div class="chips">${REC_STY.map(s=>`<button class="chip" data-rst="${s[0]}" aria-pressed="${RS.sty===s[0]}">${esc(tx(s[1],s[2]))}</button>`).join("")}</div>
+   ${RS.sty!=="all"&&STY_NOTE[RS.sty]?`<p class="muted" style="font-size:13px">ℹ️ ${esc(tx(STY_NOTE[RS.sty][0],STY_NOTE[RS.sty][1]))}</p>`:""}</div>
+  ${list.length?list.map(r=>`<div class="rmBox" style="${cur===r[0]?"border-color:var(--gold,#c9a227)":""}"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div style="flex:1"><b>${esc(r[1])}</b>${cur===r[0]?" ✅":""}<br><small class="muted">${r[2]} ${esc(r[3])} · ${esc(tx((REC_STY.find(s=>s[0]===r[4])||[])[1]||"",(REC_STY.find(s=>s[0]===r[4])||[])[2]||""))}</small></div><div class="row" style="gap:6px"><button class="btn sm alt" data-rpv="${esc(r[0])}">▶</button><button class="btn sm" data-rsel="${esc(r[0])}">${cur===r[0]?esc(tx("فعال","Active")):esc(tx("انتخاب","Select"))}</button></div></div></div>`).join(""):`<p class="muted">${esc(tx("قاری پیدا نشد.","No reciter found."))}</p>`}
+  <p class="muted" style="font-size:12px">${esc(tx("اینترنت لازم است. اگر فایل یک قاری در دسترس نبود، برنامه به‌طور خودکار العفاسی را پخش می‌کند. روایت ورش با تقسیم‌بندی آیه‌های سرویس‌دهنده پخش می‌شود و ممکن است در چند جا با مصحف حفص تفاوت داشته باشد.","Internet needed. If a file is unavailable Alafasy is used. Warsh follows the provider's verse grid and may differ from the Hafs text in places."))}</p>`;
+}
+const _vQ=vQuran;
+vQuran=function(v){
+  if(qTab!=="recs"){_vQ(v);const ch=v.querySelector(".chips");if(ch&&!ch.querySelector("[data-qt=recs]")){const b=document.createElement("button");b.className="chip";b.dataset.qt="recs";b.setAttribute("aria-pressed","false");b.textContent="🎤 "+tx("قاریان","Reciters");b.onclick=()=>{qTab="recs";renderView()};ch.appendChild(b)}return}
+  stopPrev();
+  v.innerHTML=`<section class="card"><div class="chips" style="margin-bottom:12px">${[["read",t("reader")],["radio",t("radio")],["dari","🎧 "+tx("ترجمهٔ صوتی دری","Dari audio")],["recs","🎤 "+tx("قاریان","Reciters")]].map(([k,l])=>`<button class="chip" data-qt="${k}" aria-pressed="${qTab===k}">${esc(l)}</button>`).join("")}</div>${recPage()}</section>`;
+  v.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{qTab=b.dataset.qt;stopPrev();renderView()});
+  v.querySelectorAll("[data-rst]").forEach(b=>b.onclick=()=>{RS.sty=b.dataset.rst;renderView()});
+  v.querySelectorAll("[data-rpv]").forEach(b=>b.onclick=()=>{const c=b.dataset.rpv;if(RS.cur===c&&RS.aud&&!RS.aud.paused){stopPrev();mark()}else playPrev(c,1)});
+  v.querySelectorAll("[data-rsel]").forEach(b=>b.onclick=()=>{S.rec=b.dataset.rsel;saveS();toast("✓ "+tx("قاری انتخاب شد","Reciter selected"));renderView()});
+  const q=$("rcQ");if(q)q.oninput=()=>{RS.q=q.value;clearTimeout(RS.t);RS.t=setTimeout(()=>{renderView();const j=$("rcQ");if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length)}},250)};
+};
+})();
+
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
