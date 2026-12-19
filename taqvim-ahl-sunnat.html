@@ -4689,13 +4689,15 @@ const RM_Q={juz:null,data:null,cur:-1,aud:null,all:false,fs:24,tr:null,err:"",bu
 function rmQToday(){try{const L0=loc(),h=hijri(dayUTC(...ymd(localNow(L0))));return h[1]===9?Math.min(30,Math.max(1,h[2])):1}catch(e){return 1}}
 function rmQStop(){try{RM_Q.aud&&RM_Q.aud.pause()}catch(e){}RM_Q.all=false;RM_Q.cur=-1;rmQMark();try{showStop(false)}catch(e){}}
 function rmQMark(){document.querySelectorAll("[data-qa]").forEach(d=>{d.style.background=+d.dataset.qa===RM_Q.cur?"#c9a22733":""});const b=$("rqPlay");if(b)b.textContent=(RM_Q.aud&&!RM_Q.aud.paused)?"⏸":"▶"}
+const EV_MAP={"ar.alafasy":"Alafasy_128kbps","ar.abdulbasitmurattal":"Abdul_Basit_Murattal_192kbps","ar.abdulsamad":"AbdulSamad_64kbps_QuranExplorer.Com","ar.abdurrahmaansudais":"Abdurrahmaan_As-Sudais_192kbps","ar.saoodshuraym":"Saood_ash-Shuraym_128kbps","ar.mahermuaiqly":"Maher_AlMuaiqly_128kbps","ar.husary":"Husary_128kbps","ar.minshawi":"Minshawy_Murattal_128kbps","ar.shaatree":"Abu_Bakr_Ash-Shaatree_128kbps","ar.hudhaify":"Hudhaify_128kbps","ar.muhammadayyoub":"Muhammad_Ayyoub_128kbps","ar.muhammadjibreel":"Muhammad_Jibreel_128kbps","ar.hanirifai":"Hani_Rifai_192kbps","ar.aymanswoaid":"Ayman_Sowaid_64kbps","ar.abdullahbasfar":"Abdullah_Basfar_192kbps"};
+function rmQAlt(a){const rc=recCode();const f=rc.startsWith("ev:")?rc.slice(3):(EV_MAP[rc]||"Alafasy_128kbps");return `https://everyayah.com/data/${f}/${String(a.s).padStart(3,"0")}${String(a.n).padStart(3,"0")}.mp3`}
 function rmQSrc(a){const rc=recCode();return rc.startsWith("ev:")?`https://everyayah.com/data/${rc.slice(3)}/${String(a.s).padStart(3,"0")}${String(a.n).padStart(3,"0")}.mp3`:`https://cdn.islamic.network/quran/audio/128/${rc}/${a.g}.mp3`}
 function rmQPlay(i){
   if(!RM_Q.data||i<0||i>=RM_Q.data.length){if(RM_Q.all&&RM_Q.juz<30&&i>=RM_Q.data.length){RM_Q.juz++;RM_Q.auto=true;rmQLoad();return}rmQStop();return}
   try{stopAll()}catch(e){}
   if(!RM_Q.aud){RM_Q.aud=new Audio();window.__rmq=RM_Q.aud}
   const a=RM_Q.data[i];RM_Q.cur=i;RM_Q.aud.src=rmQSrc(a);
-  RM_Q.aud.onerror=()=>{if(RM_Q.aud.src.includes("/128/")){RM_Q.aud.src=RM_Q.aud.src.replace("/128/","/64/");RM_Q.aud.play().catch(()=>{})}else{toast("⚠ "+t("needNet"));rmQStop()}};
+  RM_Q.aud.onerror=()=>{const alt=rmQAlt(a);if(RM_Q.aud.src.includes("islamic.network")&&!RM_Q.aud.src.includes("/64/")){RM_Q.aud.src=RM_Q.aud.src.replace("/128/","/64/");RM_Q.aud.play().catch(()=>{})}else if(!RM_Q.aud.src.includes("everyayah")){RM_Q.aud.src=alt;RM_Q.aud.play().catch(()=>{})}else{toast("⚠ "+t("needNet"));rmQStop()}};
   RM_Q.aud.onended=()=>{if(RM_Q.all)rmQPlay(i+1);else{RM_Q.cur=-1;rmQMark()}};
   RM_Q.aud.play().then(()=>{try{showStop(true)}catch(e){}}).catch(()=>toast("⚠ "+t("needNet")));
   rmQMark();const el=document.querySelector(`[data-qa="${i}"]`);if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
@@ -4891,7 +4893,7 @@ const KV={db:null,mem:{},open(){if(this.p)return this.p;this.p=new Promise(res=>
  async set(k,v){this.mem[k]=v;const db=await this.open();if(!db)return;try{db.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}}};
 /* every successful GET is cached; when the network fails the last copy is used (offline reading) */
 const _httpText0=httpText;
-const HC_OK=/^https:\/\/(api\.alquran\.cloud|quranenc\.com|archive\.org\/(metadata|advancedsearch)|islamqa\.org\/wp-json|dorar\.net|nominatim\.openstreetmap\.org|photon\.komoot\.io|api\.aladhan|cdn\.jsdelivr)/;
+const HC_OK=/^https:\/\/(api\.alquran\.cloud|api\.quran\.com|quranenc\.com|archive\.org\/(metadata|advancedsearch)|islamqa\.org\/wp-json|dorar\.net|nominatim\.openstreetmap\.org|photon\.komoot\.io|api\.aladhan|cdn\.jsdelivr)/;
 httpText=async function(u){
   const cache=HC_OK.test(u);
   try{const r=await _httpText0(u);if(cache&&r&&r.length<900000&&r.length>2&&r[0]!=="<")KV.set("hc:"+u,r);return r}
@@ -4908,7 +4910,13 @@ const qeClean=s=>String(s||"").replace(/\[\d+\]|\(\d+\)/g,"").replace(/\s+/g," "
 async function qeSura(key,sn){const j=JSON.parse(await httpText(`https://quranenc.com/api/v1/translation/sura/${key}/${sn}`));const m={};(j.result||[]).forEach(r=>{m[+r.aya]=qeClean(r.translation)});return m}
 async function acSura(sn,code){const d=await qJson(`https://api.alquran.cloud/v1/surah/${sn}/${code}`);const m={};d.ayahs.forEach(a=>{m[a.numberInSurah]=a.text});return m}
 async function trSura(sn,code){if(!code)return {};return code.startsWith("qe:")?qeSura(code.slice(3),sn):acSura(sn,code)}
-async function arSura(sn){const d=await qJson(`https://api.alquran.cloud/v1/surah/${sn}/quran-uthmani`);return d.ayahs.map(a=>({g:a.number,s:sn,n:a.numberInSurah,x:a.text.replace(/^﻿/,"")}))}
+async function arSura(sn){
+  try{const d=await qJson(`https://api.alquran.cloud/v1/surah/${sn}/quran-uthmani`);return d.ayahs.map(a=>({g:a.number,s:sn,n:a.numberInSurah,x:a.text.replace(/^\ufeff/,"")}))}
+  catch(e1){ // backup source when the first site is blocked
+    const j=JSON.parse(await httpText(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${sn}`));
+    if(!j.verses||!j.verses.length)throw e1;
+    return j.verses.map(v=>({g:v.id,s:sn,n:+String(v.verse_key).split(":")[1],x:v.text_uthmani}))}
+}
 function juzRange(j){const a=JUZ_START[j-1],b=JUZ_START[j]||[115,1];return {a,b}}
 async function juzAr(j){
   const {a,b}=juzRange(j),out=[];
@@ -5120,6 +5128,12 @@ bindSkin=function(v){_bindSkinP(v);
   const l=$("cuLight");if(l)l.onclick=()=>{S.cust={bg:"#f5f7fa",sf:"#ffffff",fg:"#1c2733",ac:"#0f7a55",hd:"#0f7a55",r:20};S.skin="custom";saveS();applySkin();renderView()};
 };
 
+/* ---- automatic offline Quran: download Arabic + Sunni Persian once in the background, then it stays on the phone ---- */
+setTimeout(async function(){try{
+  if(S.qPackDone===SUNNI_FA||!navigator.onLine||window.__qPackRun)return;window.__qPackRun=1;
+  const ok=await quranOfflinePack(function(){});
+  if(ok>=114){S.qPackDone=SUNNI_FA;saveS();toast(tx("✓ کل قرآن با ترجمهٔ فارسی اهل‌سنت برای آفلاین ذخیره شد","✓ Whole Quran saved for offline use"))}
+}catch(e){}window.__qPackRun=0},9000);
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
