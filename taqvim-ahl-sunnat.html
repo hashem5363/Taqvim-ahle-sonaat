@@ -1137,7 +1137,7 @@ function qStop(){try{qAud&&qAud.pause()}catch(e){}qCur=-1;hlAy()}
 function hlAy(){document.querySelectorAll(".ay").forEach(el=>el.classList.toggle("cur",+el.dataset.i===qCur));const c=document.querySelector(".ay.cur");if(c)try{c.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
 function vReader(){
   const trOpts=TRL;
-  const recSel=`<select id="qRec" style="max-width:150px">${RECS.map(o=>`<option value="${o[0]}" ${recCode()===o[0]?"selected":""}>${o[1]}</option>`).join("")}<option value="__bs">🔗 ${esc(tx("برکت‌الله سلیم (۳۰ جزء، آنلاین)","Barakatullah Salim (30 juz, online)"))}</option></select>`;const trSel=recSel+`<select id="qTr" style="max-width:160px">${(trCode().startsWith("qe:")?`<option value="${trCode()}" selected>${esc(S.qeName||"online")}</option>`:"")}${trOpts.map(o=>`<option value="${o[0]}" ${trCode()===o[0]?"selected":""}>${o[0]?o[1]:esc(t("none"))}</option>`).join("")}<option value="__more">🌐 ${esc(tx("ترجمه‌های بیشتر (آنلاین)…","More translations (online)…"))}</option></select>`;
+  const recSel=`<select id="qRec" style="max-width:150px">${RECS.map(o=>`<option value="${o[0]}" ${recCode()===o[0]?"selected":""}>${o[1]}</option>`).join("")}<option value="__bs">🔗 ${esc(tx("برکت‌الله سلیم (۳۰ جزء، آنلاین)","Barakatullah Salim (30 juz, online)"))}</option></select>`;const trSel=recSel+`<select id="qTr" style="max-width:160px">${(trCode().startsWith("qe:")&&!TRL.some(o=>o[0]===trCode())?`<option value="${trCode()}" selected>${esc(S.qeName||"online")}</option>`:"")}${trOpts.map(o=>`<option value="${o[0]}" ${trCode()===o[0]?"selected":""}>${o[0]?o[1]:esc(t("none"))}</option>`).join("")}<option value="__more">🌐 ${esc(tx("ترجمه‌های بیشتر (آنلاین)…","More translations (online)…"))}</option></select>`;
   if(!qSel){
     const list=qList==="s"?SURAHS.map((n,i)=>`<button data-qs="${i+1}"><i>${N(i+1)}</i>${n}<b data-qp style="margin-inline-start:auto;padding:0 8px">▶</b></button>`).join(""):Array.from({length:30},(_,i)=>`<button data-qj="${i+1}"><i>${N(i+1)}</i>${esc(t("juz"))} ${N(i+1)}<b data-qp style="margin-inline-start:auto;padding:0 8px">▶</b></button>`).join("");
     return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="chips">${[["s","surahs"],["j","juzs"]].map(([k,l])=>`<button class="chip" data-ql="${k}" aria-pressed="${qList===k}">${esc(t(l))}</button>`).join("")}</div><label class="row" style="gap:6px">${esc(t("transl"))} ${trSel}</label></div>
@@ -1633,7 +1633,7 @@ function vSettings(v){
     try{const ok=x=>x?"✅":"❌";$("permSt").innerHTML=`${ok(AppBridge.notifOk())} اجازهٔ اعلان<br>${ok(AppBridge.canExact())} هشدار دقیق<br>${ok(AppBridge.fullScreenOk())} نمایش اذان روی صفحهٔ قفل<br>${ok(AppBridge.batteryOk())} خاموش بودن بهینه‌سازی باتری (برای اذان لازم است)`}catch(e){}
     v.querySelectorAll("[data-no]").forEach(c=>c.onchange=()=>{S[c.dataset.no]=c.checked;saveS();syncNative()});
     v.querySelectorAll("[data-nc]").forEach(b=>b.onclick=()=>{S.nColor=b.dataset.nc;saveS();syncNative();renderView()});
-    try{$("sBatSw").checked=AppBridge.batteryOk();$("sBatSw").onchange=()=>{const w=$("sBatSw");w.checked=AppBridge.batteryOk();try{AppBridge.openBatterySettings()}catch(e){}}}catch(e){}
+    try{$("sBatSw").checked=AppBridge.batteryOk();$("sBatSw").onchange=()=>{const w=$("sBatSw");w.checked=AppBridge.batteryOk();toast(tx("در صفحهٔ باز شده «بدون محدودیت» را انتخاب/لغو کنید","Choose / revert “Unrestricted” on the page that opens"));try{AppBridge.openBatterySettings()}catch(e){}}}catch(e){}
     $("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};if($("sFs2"))$("sFs2").onclick=()=>{try{AppBridge.openFullScreenSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
   $("sLang").onchange=e=>{const c=e.target.value;if(UIL.some(x=>x[0]===c)){S.lang="en";S.ui=c;loadDyn(c)}else{S.lang=c;S.ui=null}after()};
   $("sCountry").onchange=e=>{const c=COUNTRIES.find(x=>x[0]===e.target.value);S.city=c[0]+"-0";S.method=c[4];S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
@@ -2709,7 +2709,123 @@ const CATEV_RAW=[
 ["g","11-16","ejtemai","روز جهانی مدارا","د زغم نړیواله ورځ","International Day for Tolerance"],
 ["g","12-5","ejtemai","روز جهانی داوطلبان","د رضاکارانو نړیواله ورځ","International Volunteer Day"],
 ["g","12-20","ejtemai","روز جهانی همبستگی انسانی","د انساني همبستګۍ نړیواله ورځ","International Human Solidarity Day"],
-["s","6-1","farhangi","روز بزرگداشت ابوعلی سینا و روز پزشک (ایران)","د ابو علي سینا درناوی ورځ (ایران)","Avicenna (Ibn Sina) Commemoration Day (Iran)"]
+["s","6-1","farhangi","روز بزرگداشت ابوعلی سینا و روز پزشک (ایران)","د ابو علي سینا درناوی ورځ (ایران)","Avicenna (Ibn Sina) Commemoration Day (Iran)"],
+["h","9-21","dini","شهادت علی مرتضی رضی‌الله‌عنه، خلیفهٔ چهارم (۴۰ هـ؛ به نقل مشهور)","شهادت علی مرتضی رضی‌الله‌عنه، خلیفهٔ چهارم (۴۰ هـ؛ به نقل مشهور)","Martyrdom of Ali ibn Abi Talib, 4th Caliph (40 AH)"],
+["h","1-10","dini","شهادت حسین بن علی رضی‌الله‌عنهما در کربلا (۶۱ هـ)","شهادت حسین بن علی رضی‌الله‌عنهما در کربلا (۶۱ هـ)","Martyrdom of Husayn ibn Ali at Karbala (61 AH)"],
+["h","10-15","dini","شهادت سیدالشهدا حمزه و مصعب بن عمیر رضی‌الله‌عنهما در احد (۳ هـ)","شهادت سیدالشهدا حمزه و مصعب بن عمیر رضی‌الله‌عنهما در احد (۳ هـ)","Martyrdom of Hamza and Mus'ab ibn Umayr at Uhud (3 AH)"],
+["h","9-17","dini","وفات ام‌المؤمنین عایشه صدیقه رضی‌الله‌عنها (۵۸ هـ)","وفات ام‌المؤمنین عایشه صدیقه رضی‌الله‌عنها (۵۸ هـ)","Death of Mother of the Believers Aisha (58 AH)"],
+["h","9-3","dini","وفات حضرت فاطمه زهرا رضی‌الله‌عنها (۱۱ هـ؛ به نقل اهل‌سنت)","وفات حضرت فاطمه زهرا رضی‌الله‌عنها (۱۱ هـ؛ به نقل اهل‌سنت)","Death of Fatima al-Zahra (11 AH, Sunni narration)"],
+["h","7-5","siasi","نبرد یرموک و پیروزی مسلمانان (۱۵ هـ؛ به نقل مشهور)","نبرد یرموک و پیروزی مسلمانان (۱۵ هـ؛ به نقل مشهور)","Battle of Yarmouk (15 AH)"],
+["h","3-14","dini","وفات امام مالک بن انس رحمه‌الله (۱۷۹ هـ)","وفات امام مالک بن انس رحمه الله (۱۷۹ هـ)","Death of Imam Malik ibn Anas (179 AH)"],
+["h","7-29","dini","وفات امام شافعی رحمه‌الله (۲۰۴ هـ)","وفات امام شافعی رحمه الله (۲۰۴ هـ)","Death of Imam al-Shafi'i (204 AH)"],
+["h","8-2","dini","وفات امام اعظم ابوحنیفه نعمان بن ثابت رحمه‌الله (۱۵۰ هـ؛ روز به نقل مشهور)","وفات امام اعظم ابوحنیفه نعمان بن ثابت رحمه الله (۱۵۰ هـ؛ روز به نقل مشهور)","Death of Imam Abu Hanifa (150 AH, day per common account)"],
+["h","7-13","dini","وفات امام ترمذی رحمه‌الله (۲۷۹ هـ)","وفات امام ترمذی رحمه الله (۲۷۹ هـ)","Death of Imam al-Tirmidhi (279 AH)"],
+["h","10-16","dini","وفات امام ابوداود سجستانی رحمه‌الله (۲۷۵ هـ)","وفات امام ابوداود سجستانی رحمه الله (۲۷۵ هـ)","Death of Imam Abu Dawud (275 AH)"],
+["h","9-22","dini","وفات امام ابن ماجه رحمه‌الله (۲۷۳ هـ)","وفات امام ابن ماجه رحمه الله (۲۷۳ هـ)","Death of Imam Ibn Majah (273 AH)"],
+["h","2-13","dini","وفات امام نسایی رحمه‌الله (۳۰۳ هـ)","وفات امام نسایی رحمه الله (۳۰۳ هـ)","Death of Imam al-Nasa'i (303 AH)"],
+["h","7-25","dini","وفات امام مسلم بن حجاج نیشابوری رحمه‌الله (۲۶۱ هـ)","وفات امام مسلم بن حجاج نیشابوری رحمه الله (۲۶۱ هـ)","Death of Imam Muslim (261 AH)"],
+["h","10-13","dini","ولادت امام بخاری رحمه‌الله (۱۹۴ هـ)","ولادت امام بخاری رحمه الله (۱۹۴ هـ)","Birth of Imam al-Bukhari (194 AH)"],
+["h","12-28","dini","وفات حافظ ابن حجر عسقلانی رحمه‌الله (۸۵۲ هـ)","وفات حافظ ابن حجر عسقلانی رحمه الله (۸۵۲ هـ)","Death of Hafiz Ibn Hajar al-Asqalani (852 AH)"],
+["h","5-19","dini","وفات امام جلال‌الدین سیوطی رحمه‌الله (۹۱۱ هـ)","وفات امام جلال‌الدین سیوطی رحمه الله (۹۱۱ هـ)","Death of Imam al-Suyuti (911 AH)"],
+["h","8-26","dini","وفات حافظ ابن کثیر دمشقی رحمه‌الله (۷۷۴ هـ)","وفات حافظ ابن کثیر دمشقی رحمه الله (۷۷۴ هـ)","Death of Hafiz Ibn Kathir (774 AH)"],
+["h","11-3","dini","وفات امام ذهبی رحمه‌الله (۷۴۸ هـ)","وفات امام ذهبی رحمه الله (۷۴۸ هـ)","Death of Imam al-Dhahabi (748 AH)"],
+["h","7-13","dini","وفات امام ابن قیم جوزیه رحمه‌الله (۷۵۱ هـ)","وفات امام ابن قیم جوزیه رحمه الله (۷۵۱ هـ)","Death of Imam Ibn al-Qayyim (751 AH)"],
+["h","10-1","dini","وفات امام ابن قدامه مقدسی رحمه‌الله (۶۲۰ هـ، روز عید فطر)","وفات امام ابن قدامه مقدسی رحمه الله (۶۲۰ هـ، روز عید فطر)","Death of Imam Ibn Qudama (620 AH)"],
+["h","4-11","dini","وفات شیخ عبدالقادر گیلانی رحمه‌الله (۵۶۱ هـ)","وفات شیخ عبدالقادر گیلانی رحمه الله (۵۶۱ هـ)","Death of Sheikh Abd al-Qadir al-Jilani (561 AH)"],
+["h","7-6","dini","وفات خواجه معین‌الدین چشتی اجمیری رحمه‌الله (۶۳۳ هـ)","وفات خواجه معین‌الدین چشتی اجمیری رحمه الله (۶۳۳ هـ)","Death of Khwaja Mu'in al-Din Chishti (633 AH)"],
+["h","4-18","dini","وفات خواجه نظام‌الدین اولیا رحمه‌الله (۷۲۵ هـ)","وفات خواجه نظام‌الدین اولیا رحمه الله (۷۲۵ هـ)","Death of Nizam al-Din Awliya (725 AH)"],
+["h","3-3","dini","وفات خواجه بهاءالدین نقشبند رحمه‌الله (۷۹۱ هـ)","وفات خواجه بهاءالدین نقشبند رحمه الله (۷۹۱ هـ)","Death of Baha al-Din Naqshband (791 AH)"],
+["h","6-5","dini","وفات مولانا جلال‌الدین بلخی رومی رحمه‌الله (۶۷۲ هـ، شب عروس)","وفات مولانا جلال‌الدین بلخی رومی رحمه الله (۶۷۲ هـ، شب عروس)","Death of Mawlana Jalal al-Din Rumi (672 AH)"],
+["h","1-18","dini","وفات مولانا عبدالرحمن جامی رحمه‌الله (۸۹۸ هـ)","وفات مولانا عبدالرحمن جامی رحمه الله (۸۹۸ هـ)","Death of Mawlana Abd al-Rahman Jami (898 AH)"],
+["h","12-22","dini","وفات خواجه عبدالله انصاری هروی (پیر هرات) رحمه‌الله (۴۸۱ هـ)","وفات خواجه عبدالله انصاری هروی (پیر هرات) رحمه الله (۴۸۱ هـ)","Death of Khwaja Abdullah Ansari of Herat (481 AH)"],
+["h","2-28","dini","وفات شیخ احمد سرهندی مجدد الف ثانی رحمه‌الله (۱۰۳۴ هـ)","وفات شیخ احمد سرهندی مجدد الف ثانی رحمه الله (۱۰۳۴ هـ)","Death of Shaykh Ahmad Sirhindi, Mujaddid Alf Thani (1034 AH)"],
+["h","1-29","dini","وفات شاه ولی‌الله دهلوی رحمه‌الله (۱۱۷۶ هـ)","وفات شاه ولی‌الله دهلوی رحمه الله (۱۱۷۶ هـ)","Death of Shah Waliullah Dehlawi (1176 AH)"],
+["h","4-21","dini","وفات علامه ابن عابدین شامی رحمه‌الله (۱۲۵۲ هـ)","وفات علامه ابن عابدین شامی رحمه الله (۱۲۵۲ هـ)","Death of Allama Ibn Abidin al-Shami (1252 AH)"],
+["h","7-16","dini","وفات مولانا اشرف علی تهانوی رحمه‌الله (۱۳۶۲ هـ)","وفات مولانا اشرف علی تهانوی رحمه الله (۱۳۶۲ هـ)","Death of Mawlana Ashraf Ali Thanwi (1362 AH)"],
+["h","5-15","dini","وفات مولانا محمد قاسم نانوتوی، بنیان‌گذار دارالعلوم دیوبند (۱۲۹۷ هـ)","وفات مولانا محمد قاسم نانوتوی، بنیان‌گذار دارالعلوم دیوبند (۱۲۹۷ هـ)","Death of Mawlana Muhammad Qasim Nanotvi (1297 AH)"],
+["h","6-8","dini","وفات مولانا رشید احمد گنگوهی رحمه‌الله (۱۳۲۳ هـ)","وفات مولانا رشید احمد گنگوهی رحمه الله (۱۳۲۳ هـ)","Death of Mawlana Rashid Ahmad Gangohi (1323 AH)"],
+["h","2-3","dini","وفات علامه انورشاه کشمیری رحمه‌الله (۱۳۵۲ هـ)","وفات علامه انورشاه کشمیری رحمه الله (۱۳۵۲ هـ)","Death of Allama Anwar Shah Kashmiri (1352 AH)"],
+["h","3-18","dini","وفات شیخ‌الهند مولانا محمود حسن دیوبندی (مترجم قرآن) رحمه‌الله (۱۳۳۹ هـ)","وفات شیخ‌الهند مولانا محمود حسن دیوبندی (مترجم قرآن) رحمه الله (۱۳۳۹ هـ)","Death of Shaykh al-Hind Mahmud Hasan Deobandi (1339 AH)"],
+["h","2-21","dini","وفات علامه شبیر احمد عثمانی (مفسر قرآن) رحمه‌الله (۱۳۶۹ هـ)","وفات علامه شبیر احمد عثمانی (مفسر قرآن) رحمه الله (۱۳۶۹ هـ)","Death of Allama Shabbir Ahmad Usmani (1369 AH)"],
+["h","5-13","dini","وفات شیخ‌الاسلام مولانا حسین احمد مدنی رحمه‌الله (۱۳۷۷ هـ)","وفات شیخ‌الاسلام مولانا حسین احمد مدنی رحمه الله (۱۳۷۷ هـ)","Death of Shaykh al-Islam Husayn Ahmad Madani (1377 AH)"],
+["h","1-27","dini","وفات شیخ عبدالعزیز بن باز رحمه‌الله (۱۴۲۰ هـ)","وفات شیخ عبدالعزیز بن باز رحمه الله (۱۴۲۰ هـ)","Death of Sheikh Abd al-Aziz ibn Baz (1420 AH)"],
+["h","10-15","dini","وفات شیخ محمد بن صالح عثیمین رحمه‌الله (۱۴۲۱ هـ)","وفات شیخ محمد بن صالح عثیمین رحمه الله (۱۴۲۱ هـ)","Death of Sheikh Muhammad ibn Salih al-Uthaymeen (1421 AH)"],
+["h","9-26","dini","وفات علامه ابن خلدون رحمه‌الله (۸۰۸ هـ)","وفات علامه ابن خلدون رحمه الله (۸۰۸ هـ)","Death of Ibn Khaldun (808 AH)"],
+["h","7-25","siasi","وفات خلیفهٔ عادل عمر بن عبدالعزیز رحمه‌الله (۱۰۱ هـ)","وفات خلیفهٔ عادل عمر بن عبدالعزیز رحمه الله (۱۰۱ هـ)","Death of the just Caliph Umar ibn Abd al-Aziz (101 AH)"],
+["h","10-11","siasi","وفات سلطان نورالدین زنگی رحمه‌الله (۵۶۹ هـ)","وفات سلطان نورالدین زنگی رحمه الله (۵۶۹ هـ)","Death of Sultan Nur al-Din Zangi (569 AH)"],
+["h","2-27","siasi","وفات سلطان صلاح‌الدین ایوبی رحمه‌الله (۵۸۹ هـ)","وفات سلطان صلاح‌الدین ایوبی رحمه الله (۵۸۹ هـ)","Death of Sultan Salah al-Din al-Ayyubi (589 AH)"],
+["h","1-27","siasi","وفات سلطان بیبرس رحمه‌الله (۶۷۶ هـ)","وفات سلطان بیبرس رحمه الله (۶۷۶ هـ)","Death of Sultan Baybars (676 AH)"],
+["g","4-30","siasi","وفات سلطان محمود غزنوی (۱۰۳۰ م)","وفات سلطان محمود غزنوی (۱۰۳۰ م)","Death of Sultan Mahmud of Ghazni (1030)"],
+["g","8-26","siasi","نبرد ملازگرد و پیروزی آلپ ارسلان سلجوقی (۱۰۷۱ م)","نبرد ملازگرد و پیروزی آلپ ارسلان سلجوقی (۱۰۷۱ م)","Battle of Manzikert (1071)"],
+["g","2-10","siasi","سقوط بغداد به دست مغولان (۱۲۵۸ م)","سقوط بغداد به دست مغولان (۱۲۵۸ م)","Fall of Baghdad (1258)"],
+["g","1-2","siasi","سقوط غرناطه و پایان حکومت مسلمانان در اندلس (۱۴۹۲ م)","سقوط غرناطه و پایان حکومت مسلمانان در اندلس (۱۴۹۲ م)","Fall of Granada (1492)"],
+["g","9-6","siasi","وفات سلطان سلیمان قانونی (۱۵۶۶ م)","وفات سلطان سلیمان قانونی (۱۵۶۶ م)","Death of Sultan Suleiman the Magnificent (1566)"],
+["g","3-3","siasi","لغو خلافت عثمانی (۱۹۲۴ م)","لغو خلافت عثمانی (۱۹۲۴ م)","Abolition of the Ottoman Caliphate (1924)"],
+["g","2-10","siasi","وفات سلطان عبدالحمید دوم (۱۹۱۸ م)","وفات سلطان عبدالحمید دوم (۱۹۱۸ م)","Death of Sultan Abdulhamid II (1918)"],
+["g","5-15","siasi","سالروز نکبت و اشغال فلسطین (۱۹۴۸ م)","سالروز نکبت و اشغال فلسطین (۱۹۴۸ م)","Nakba Day (1948)"],
+["g","8-21","siasi","آتش‌زدن مسجد الاقصی (۱۹۶۹ م)","آتش‌زدن مسجد الاقصی (۱۹۶۹ م)","Arson of Al-Aqsa Mosque (1969)"],
+["g","12-6","siasi","تخریب مسجد بابری در هند (۱۹۹۲ م)","تخریب مسجد بابری در هند (۱۹۹۲ م)","Demolition of the Babri Mosque (1992)"],
+["g","10-16","siasi","وفات احمدشاه ابدالی (بابای ملت افغان) (۱۷۷۲ م)","وفات احمدشاه ابدالی (بابای ملت افغان) (۱۷۷۲ م)","Death of Ahmad Shah Durrani (1772)"],
+["g","11-27","siasi","وفات میرویس خان هوتک (۱۷۱۵ م)","وفات میرویس خان هوتک (۱۷۱۵ م)","Death of Mirwais Khan Hotak (1715)"],
+["g","7-27","siasi","نبرد میوند و پیروزی افغان‌ها بر انگلیس (۱۸۸۰ م)","نبرد میوند و پیروزی افغان‌ها بر انگلیس (۱۸۸۰ م)","Battle of Maiwand (1880)"],
+["g","9-9","siasi","شهادت احمدشاه مسعود (۲۰۰۱ م)","شهادت احمدشاه مسعود (۲۰۰۱ م)","Martyrdom of Ahmad Shah Massoud (2001)"],
+["g","12-27","siasi","آغاز هجوم شوروی به افغانستان (۱۹۷۹ م)","آغاز هجوم شوروی به افغانستان (۱۹۷۹ م)","Soviet invasion of Afghanistan begins (1979)"],
+["g","2-15","siasi","خروج نیروهای شوروی از افغانستان (۱۹۸۹ م)","خروج نیروهای شوروی از افغانستان (۱۹۸۹ م)","Soviet withdrawal from Afghanistan (1989)"],
+["g","4-21","dini","وفات علامه محمد اقبال لاهوری (۱۹۳۸ م)","وفات علامه محمد اقبال لاهوری (۱۹۳۸ م)","Death of Allama Muhammad Iqbal (1938)"],
+["g","9-11","siasi","وفات محمدعلی جناح، بنیان‌گذار پاکستان (۱۹۴۸ م)","وفات محمدعلی جناح، بنیان‌گذار پاکستان (۱۹۴۸ م)","Death of Muhammad Ali Jinnah (1948)"],
+["g","12-25","siasi","ولادت محمدعلی جناح (۱۸۷۶ م)","ولادت محمدعلی جناح (۱۸۷۶ م)","Birth of Muhammad Ali Jinnah (1876)"],
+["g","8-30","siasi","روز پیروزی ترکیه","روز پیروزی ترکیه","Victory Day (Turkey)"],
+["g","12-16","siasi","روز پیروزی بنگلادش (۱۹۷۱ م)","روز پیروزی بنگلادش (۱۹۷۱ م)","Victory Day (Bangladesh)"],
+["h","10-6","siasi","غزوهٔ حنین و پیروزی مسلمانان (۸ هـ)","غزوهٔ حنین و پیروزی مسلمانان (۸ هـ)","Battle of Hunayn (8 AH)"],
+["h","7-22","siasi","وفات امیر معاویه بن ابی‌سفیان رضی‌الله‌عنه (۶۰ هـ)","وفات امیر معاویه بن ابی‌سفیان رضی‌الله‌عنه (۶۰ هـ)","Death of Mu'awiya ibn Abi Sufyan (60 AH)"],
+["h","9-17","dini","وفات امام ابن شهاب زهری رحمه‌الله (۱۲۴ هـ)","وفات امام ابن شهاب زهری رحمه الله (۱۲۴ هـ)","Death of Imam Ibn Shihab al-Zuhri (124 AH)"],
+["h","10-9","dini","وفات امام محمد بن سیرین رحمه‌الله (۱۱۰ هـ)","وفات امام محمد بن سیرین رحمه الله (۱۱۰ هـ)","Death of Imam Muhammad ibn Sirin (110 AH)"],
+["h","3-20","dini","ولادت امام احمد بن حنبل رحمه‌الله (۱۶۴ هـ)","ولادت امام احمد بن حنبل رحمه الله (۱۶۴ هـ)","Birth of Imam Ahmad ibn Hanbal (164 AH)"],
+["h","9-1","dini","ولادت شیخ عبدالقادر گیلانی رحمه‌الله (۴۷۰ هـ)","ولادت شیخ عبدالقادر گیلانی رحمه الله (۴۷۰ هـ)","Birth of Sheikh Abd al-Qadir al-Jilani (470 AH)"],
+["h","2-3","dini","وفات امام حاکم نیشابوری رحمه‌الله (۴۰۵ هـ)","وفات امام حاکم نیشابوری رحمه الله (۴۰۵ هـ)","Death of Imam al-Hakim al-Naysaburi (405 AH)"],
+["h","8-28","dini","وفات امام ابن حزم اندلسی رحمه‌الله (۴۵۶ هـ)","وفات امام ابن حزم اندلسی رحمه الله (۴۵۶ هـ)","Death of Imam Ibn Hazm (456 AH)"],
+["h","5-10","dini","وفات امام بیهقی رحمه‌الله (۴۵۸ هـ)","وفات امام بیهقی رحمه الله (۴۵۸ هـ)","Death of Imam al-Bayhaqi (458 AH)"],
+["h","12-7","dini","وفات خطیب بغدادی رحمه‌الله (۴۶۳ هـ)","وفات خطیب بغدادی رحمه الله (۴۶۳ هـ)","Death of al-Khatib al-Baghdadi (463 AH)"],
+["h","9-12","dini","وفات امام ابن جوزی رحمه‌الله (۵۹۷ هـ)","وفات امام ابن جوزی رحمه الله (۵۹۷ هـ)","Death of Imam Ibn al-Jawzi (597 AH)"],
+["h","4-25","dini","وفات امام ابن صلاح رحمه‌الله (۶۴۳ هـ)","وفات امام ابن صلاح رحمه الله (۶۴۳ هـ)","Death of Imam Ibn al-Salah (643 AH)"],
+["h","5-10","dini","وفات سلطان‌العلما عز بن عبدالسلام رحمه‌الله (۶۶۰ هـ)","وفات سلطان‌العلما عز بن عبدالسلام رحمه الله (۶۶۰ هـ)","Death of Sultan al-Ulama al-Izz ibn Abd al-Salam (660 AH)"],
+["h","2-11","dini","وفات امام ابن دقیق العید رحمه‌الله (۷۰۲ هـ)","وفات امام ابن دقیق العید رحمه الله (۷۰۲ هـ)","Death of Imam Ibn Daqiq al-Id (702 AH)"],
+["h","10-26","dini","وفات امام ابن جریر طبری رحمه‌الله (۳۱۰ هـ)","وفات امام ابن جریر طبری رحمه الله (۳۱۰ هـ)","Death of Imam Ibn Jarir al-Tabari (310 AH)"],
+["h","12-14","dini","وفات امام برهان‌الدین مرغینانی، صاحب هدایه رحمه‌الله (۵۹۳ هـ)","وفات امام برهان‌الدین مرغینانی، صاحب هدایه رحمه الله (۵۹۳ هـ)","Death of Imam al-Marghinani, author of al-Hidaya (593 AH)"],
+["h","7-10","dini","وفات امام کاسانی، صاحب بدائع الصنائع رحمه‌الله (۵۸۷ هـ)","وفات امام کاسانی، صاحب بدائع الصنائع رحمه الله (۵۸۷ هـ)","Death of Imam al-Kasani (587 AH)"],
+["g","2-25","siasi","وفات خوشحال خان ختک، شاعر و مبارز پشتون (۱۶۸۹ م)","وفات خوشحال خان ختک، شاعر و مبارز پشتون (۱۶۸۹ م)","Death of Khushal Khan Khattak (1689)"],
+["g","4-25","siasi","وفات شاه امان‌الله خان (۱۹۶۰ م)","وفات شاه امان‌الله خان (۱۹۶۰ م)","Death of King Amanullah Khan (1960)"],
+["g","11-8","siasi","ترور نادرشاه (۱۹۳۳ م)","ترور نادرشاه (۱۹۳۳ م)","Assassination of Nadir Shah (1933)"],
+["g","4-30","siasi","نبرد جمرود و شهادت وزیر اکبرخان و پیروزی افغان‌ها (۱۸۳۷ م)","نبرد جمرود و شهادت وزیر اکبرخان و پیروزی افغان‌ها (۱۸۳۷ م)","Battle of Jamrud (1837)"],
+["g","6-9","siasi","وفات امیر دوست محمدخان (۱۸۶۳ م)","وفات امیر دوست محمدخان (۱۸۶۳ م)","Death of Amir Dost Mohammad Khan (1863)"],
+["g","10-1","siasi","وفات امیر عبدالرحمن خان (۱۹۰۱ م)","وفات امیر عبدالرحمن خان (۱۹۰۱ م)","Death of Amir Abdur Rahman Khan (1901)"],
+["g","2-21","siasi","وفات امیر شیرعلی خان (۱۸۷۹ م)","وفات امیر شیرعلی خان (۱۸۷۹ م)","Death of Amir Sher Ali Khan (1879)"],
+["g","8-23","farhangi","ولادت محمود طرزی، پدر مطبوعات افغانستان (۱۸۶۵ م)","ولادت محمود طرزی، پدر مطبوعات افغانستان (۱۸۶۵ م)","Birth of Mahmud Tarzi (1865)"],
+["g","3-9","dini","وفات سید جمال‌الدین افغانی (۱۸۹۷ م)","وفات سید جمال‌الدین افغانی (۱۸۹۷ م)","Death of Sayyid Jamal al-Din Afghani (1897)"],
+["g","4-28","siasi","پیروزی جهاد افغانستان و ورود مجاهدین به کابل (۱۹۹۲ م)","پیروزی جهاد افغانستان و ورود مجاهدین به کابل (۱۹۹۲ م)","Mujahideen enter Kabul (1992)"],
+["g","4-27","siasi","کودتای ثور (۱۹۷۸ م)","کودتای ثور (۱۹۷۸ م)","Saur coup in Afghanistan (1978)"],
+["g","7-17","siasi","کودتای سردار داوود خان (۱۹۷۳ م)","کودتای سردار داوود خان (۱۹۷۳ م)","Daoud Khan's coup (1973)"],
+["g","3-15","siasi","وفات سلطان شهاب‌الدین غوری (۱۲۰۶ م)","وفات سلطان شهاب‌الدین غوری (۱۲۰۶ م)","Death of Sultan Shihab al-Din Ghori (1206)"],
+["g","12-26","siasi","وفات ظهیرالدین بابر (۱۵۳۰ م)","وفات ظهیرالدین بابر (۱۵۳۰ م)","Death of Babur (1530)"],
+["g","4-21","siasi","نبرد پانی‌پت و تأسیس سلطنت مغول هند (۱۵۲۶ م)","نبرد پانی‌پت و تأسیس سلطنت مغول هند (۱۵۲۶ م)","First Battle of Panipat (1526)"],
+["g","2-18","siasi","وفات امیر تیمور گورکانی (۱۴۰۵ م)","وفات امیر تیمور گورکانی (۱۴۰۵ م)","Death of Timur (1405)"],
+["g","5-3","siasi","وفات سلطان محمد فاتح (۱۴۸۱ م)","وفات سلطان محمد فاتح (۱۴۸۱ م)","Death of Sultan Mehmed the Conqueror (1481)"],
+["g","5-4","siasi","شهادت سلطان تیپو (۱۷۹۹ م)","شهادت سلطان تیپو (۱۷۹۹ م)","Martyrdom of Tipu Sultan (1799)"],
+["g","9-16","siasi","شهادت عمر مختار، شیر صحرا (۱۹۳۱ م)","شهادت عمر مختار، شیر صحرا (۱۹۳۱ م)","Martyrdom of Omar Mukhtar (1931)"],
+["g","5-26","siasi","وفات امیر عبدالقادر جزایری (۱۸۸۳ م)","وفات امیر عبدالقادر جزایری (۱۸۸۳ م)","Death of Emir Abd al-Qadir al-Jaza'iri (1883)"],
+["g","2-4","siasi","وفات امام شامل، قهرمان قفقاز (۱۸۷۱ م)","وفات امام شامل، قهرمان قفقاز (۱۸۷۱ م)","Death of Imam Shamil (1871)"],
+["g","2-12","dini","شهادت حسن البنا (۱۹۴۹ م)","شهادت حسن البنا (۱۹۴۹ م)","Martyrdom of Hasan al-Banna (1949)"],
+["g","8-29","dini","شهادت سید قطب (۱۹۶۶ م)","شهادت سید قطب (۱۹۶۶ م)","Martyrdom of Sayyid Qutb (1966)"],
+["g","3-22","siasi","شهادت شیخ احمد یاسین (۲۰۰۴ م)","شهادت شیخ احمد یاسین (۲۰۰۴ م)","Martyrdom of Sheikh Ahmed Yassin (2004)"],
+["g","7-11","siasi","یادبود قتل‌عام سربرنیتسا (۱۹۹۵ م)","یادبود قتل‌عام سربرنیتسا (۱۹۹۵ م)","Srebrenica genocide remembrance (1995)"],
+["g","2-26","siasi","یادبود قتل‌عام خوجالی (۱۹۹۲ م)","یادبود قتل‌عام خوجالی (۱۹۹۲ م)","Khojaly massacre remembrance (1992)"],
+["g","7-13","siasi","روز شهدای کشمیر (۱۹۳۱ م)","روز شهدای کشمیر (۱۹۳۱ م)","Kashmir Martyrs' Day (1931)"],
+["g","8-25","siasi","یادبود آوارگی و کشتار مسلمانان روهینگیا (۲۰۱۷ م)","یادبود آوارگی و کشتار مسلمانان روهینگیا (۲۰۱۷ م)","Rohingya crisis remembrance (2017)"],
+["g","3-30","siasi","روز زمین فلسطین","روز زمین فلسطین","Palestinian Land Day"],
+["g","3-18","siasi","روز پیروزی چاناق‌قلعه (۱۹۱۵ م)","روز پیروزی چاناق‌قلعه (۱۹۱۵ م)","Gallipoli (Canakkale) Victory Day (1915)"],
+["g","2-5","siasi","روز همبستگی با کشمیر","روز همبستگی با کشمیر","Kashmir Solidarity Day"],
+["g","5-28","siasi","روز تکبیر پاکستان (۱۹۹۸ م)","روز تکبیر پاکستان (۱۹۹۸ م)","Youm-e-Takbeer, Pakistan (1998)"],
+["g","12-27","farhangi","وفات محمد عاکف ارصوی، شاعر ترکیه (۱۹۳۶ م)","وفات محمد عاکف ارصوی، شاعر ترکیه (۱۹۳۶ م)","Death of Mehmet Akif Ersoy (1936)"]
 ];
 const CATEV={h:{},s:{},g:{}};
 CATEV_RAW.forEach(r=>{(CATEV[r[0]][r[1]]=CATEV[r[0]][r[1]]||[]).push({c:r[2],fa:r[3],ps:r[4],en:r[5]})});
@@ -3610,7 +3726,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="5.1";
+const APP_VER="5.2";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -4076,7 +4192,7 @@ function vRamadan(v){
   <div class="rmHead"><h2>🌙 ${esc(tx("ماه مبارک رمضان","The Blessed Month of Ramadan"))}</h2>
    <div class="rmV">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ</div>
    <small>سورة البقرة · ۱۸۵</small><div class="rmT" id="rmTr"></div>
-   <select id="rmTrSel"><option value="fa">فارسی / دری</option><option value="en">English</option><option value="ps">پښتو</option>${TRL.filter(x=>!x[0].startsWith("qe:")).map(([c,n])=>`<option value="${c}" ${S.rmTr===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+   <select id="rmTrSel"><option value="fa">فارسی / دری</option><option value="en">English</option><option value="ps">پښتو</option>${TRL.map(([c,n])=>`<option value="${c}" ${(S.rmTr==null?SUNNI_FA:S.rmTr)===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
   <section class="card"><div class="rmChips chips">${RM_SEC.map(([k,ic,fa,en])=>`<button class="chip" data-rs="${k}" aria-pressed="${on(k)}">${on(k)?"✅":"☑️"} ${esc(tx(fa,en))}</button>`).join("")}</div></section>
   ${on("table")?`<section class="card"><h2 style="margin:0 0 6px">📅 ${esc(title)}</h2><small class="muted">${esc(sub_)}</small>
    <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><button class="btn sm alt" id="rmPr">⏮</button><button class="btn sm alt" id="rmNx">⏭</button>
@@ -4085,7 +4201,8 @@ function vRamadan(v){
     <label class="f" style="margin:0">${esc(tx("تاریخ","Date"))} ${sel("rmDt",useG?"greg":"solar",[["solar",tx("شمسی","Solar")],["greg",tx("میلادی","Gregorian")]])}</label>
     <label class="f" style="margin:0">${esc(tx("تعدیل رؤیت هلال","Moon-sighting adjust"))} ${sel("rmAdj",S.hijriOff||0,[-2,-1,0,1,2].map(n=>[n,(n>0?"+":"")+N(n)+" "+tx("روز","d")]))}</label></div>
    <div class="rmWrap"><table class="rmTb"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
-   ${rows.map(r=>`<tr class="${r.fri?"fri ":""}${r.today?"today":""}" data-rd="${r.i}">${r.c.map((x,j)=>`<td class="${j===8?"mg":""}">${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+   ${rows.map(r=>{const nn=r.i+2,qd=[21,23,25,27,29].includes(nn);return `<tr class="${r.fri?"fri ":""}${r.today?"today ":""}${qd?"qd ":""}${nn===27?"q27":""}" data-rd="${r.i}">${r.c.map((x,j)=>`<td class="${j===8?"mg":""}">${esc(x)}${j===0&&qd?`<span class="qb">✨ ${esc(tx("شب "+N(nn)+(nn===27?" (قدر؛ پرامید)":" قدر"),"Night "+nn+(nn===27?" (Qadr, most hoped)":" (Qadr)")))}</span>`:""}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
+   <div class="qLeg"><span><i style="background:linear-gradient(90deg,#ffd700,#ff8c00)"></i>${esc(tx("ردیف طلایی = شبِ قدر پس از افطار همان روز آغاز می‌شود (شب‌های ۲۱، ۲۳، ۲۵، ۲۷، ۲۹)","Gold row = the Qadr night begins after iftar that day (nights 21, 23, 25, 27, 29)"))}</span><span><i style="background:#d4af37"></i>${esc(tx("امروز","Today"))}</span><span><i style="background:#c0392b"></i>${esc(tx("جمعه","Friday"))}</span></div>
    <p class="muted" style="font-size:12px;margin-top:8px">${esc(tx("احتیاط شرعی: پایان سحر چند دقیقه پیش از اذان صبح و افطار چند دقیقه پس از غروب محاسبه می‌شود (قابل تغییر). این جدول برای هر شهر، شهرستان، روستا یا کشوری که در تنظیمات (یا با GPS) انتخاب کنید محاسبه می‌شود.","Shar'i precaution: sahur ends a few minutes before Fajr and iftar is a few minutes after sunset (adjustable). The table is calculated for any city, town, village or country you choose in Settings (or by GPS)."))} ${esc(tx("آغاز و پایان رمضان به رؤیت هلال بستگی دارد؛ در صورت تفاوت، «تعدیل رؤیت هلال» را تنظیم کنید. اوقات بر اساس موقعیت و روش محاسبهٔ انتخاب‌شده در تنظیمات است؛ با اوقات رسمی مسجد محل خود مقایسه کنید.","Start and end of Ramadan depend on moon sighting; use the adjustment if it differs. Times follow the location and method chosen in Settings; compare with your local mosque."))}</p>
    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rmImg">🖼️ ${esc(tx("ذخیرهٔ جدول به‌صورت عکس","Save table as image"))}</button><button class="btn alt" id="rmSh">📤 ${esc(tx("اشتراک متنی","Share as text"))}</button><button class="btn alt" id="rmSet">⚙️ ${esc(tx("تنظیم شهر و روش","City & method"))}</button></div>
    <div class="rmFoot"><b>${esc(tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi"))}</b><br>${esc(tx("شماره تماس","Phone"))}: <span dir="ltr">0098-913-951-8100</span><br>${esc(tx("ایمیل","Email"))}: Hashem5363@gmail.com</div></section>`:""}
@@ -4296,7 +4413,7 @@ vRamadan=function(v){
     ${RM_MD.map(([fa,en,rows])=>`<div class="rmBox"><b>${esc(tx(fa,en))}</b>${rows.map(([sf,se,tf,te])=>`<div style="margin-top:6px;line-height:1.9"><span style="color:var(--gold,#c9a227);font-weight:700">${esc(tx(sf,se))}:</span> ${esc(tx(tf,te))}</div>`).join("")}</div>`).join("")}
     <p class="muted" style="font-size:12px">${esc(note)}</p></section>`:""}
   ${on("vers")?`<section class="card" data-k="vers">${hd("📖","آیات دربارهٔ اعتکاف و شب قدر","Verses on I'tikaf and Qadr")}
-    <div class="row" style="gap:6px;align-items:center;margin-bottom:6px"><span class="muted">🌐</span><select id="x2vs"><option value="fa">فارسی / دری</option><option value="en">English</option>${TRL.filter(x=>!x[0].startsWith("qe:")&&!x[0].startsWith("fa.")&&!x[0].startsWith("en.")).map(([c,n])=>`<option value="${c}" ${rmV2.vc===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+    <div class="row" style="gap:6px;align-items:center;margin-bottom:6px"><span class="muted">🌐</span><select id="x2vs"><option value="fa">فارسی / دری</option><option value="en">English</option>${TRL.filter(x=>!x[0].startsWith("fa.")&&!x[0].startsWith("en.")).map(([c,n])=>`<option value="${c}" ${rmV2.vc===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
     ${RM_VQ.map((q,i)=>`<div class="rmBox"><div class="rmAr">${esc(q.ar)}</div><small class="muted">${esc(q.name)} · ${esc(q.ref)}</small><div style="line-height:2;margin-top:6px" data-vo="${i}"></div>
      <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" data-x2="vs|${i}">🔊</button><button class="btn sm alt" data-x2="vh|${i}">📤</button></div></div>`).join("")}
     <p class="muted" style="font-size:12px">${esc(tx("ترجمهٔ سایر زبان‌ها از اینترنت (alquran.cloud) گرفته می‌شود.","Other-language translations are loaded online (alquran.cloud)."))}</p></section>`:""}
@@ -4584,7 +4701,7 @@ function rmQPlay(i){
   rmQMark();const el=document.querySelector(`[data-qa="${i}"]`);if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
 }
 async function rmQLoad(){
-  const box=$("rqBox");if(!box)return;const j=RM_Q.juz,tr=RM_Q.tr===null?(S.rmQTr!==undefined?S.rmQTr:"fa.fooladvand"):RM_Q.tr,ck="rmq_"+j+"_"+tr;
+  const box=$("rqBox");if(!box)return;const j=RM_Q.juz,tr=RM_Q.tr===null?(S.rmQTr==null?SUNNI_FA:S.rmQTr):RM_Q.tr,ck="rmq_"+j+"_"+tr;
   RM_Q.busy=true;RM_Q.err="";box.innerHTML=`<p class="muted">${esc(t("loading"))}</p>`;
   try{let data=null;try{const c=localStorage.getItem(ck);if(c)data=JSON.parse(c)}catch(e){}
     if(!data){const d=await qJson(`https://api.alquran.cloud/v1/juz/${j}/editions/quran-uthmani${tr?","+tr:""}`);const A=tr?d[0].ayahs:d.ayahs;
@@ -4597,7 +4714,7 @@ async function rmQLoad(){
 function rmQRender(){
   const box=$("rqBox");if(!box)return;
   if(RM_Q.err||!RM_Q.data){box.innerHTML=`<p class="muted">${esc(RM_Q.err||"")}</p>`;return}
-  const rtl=/^(fa|ur|ps|ar|ku|sd|ug)/.test(RM_Q.tr===null?(S.rmQTr!==undefined?S.rmQTr:"fa.fooladvand"):RM_Q.tr)||(RM_Q.tr===null&&S.rmQTr===undefined);
+  const rtl=/^(fa|ur|ps|ar|ku|sd|ug)/.test(RM_Q.tr===null?(S.rmQTr==null?SUNNI_FA:S.rmQTr):RM_Q.tr)||(RM_Q.tr===null&&S.rmQTr===undefined);
   let last=0;
   box.innerHTML=`<div style="max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px">${RM_Q.data.map((a,i)=>{let h="";if(a.s!==last){last=a.s;h=`<div style="text-align:center;font-weight:700;margin:10px 0;color:var(--gold,#c9a227)">﴾ ${esc(SURAHS[a.s-1])} ﴿${a.b&&a.s!==1&&a.s!==9?`<div class="ar" style="font-family:var(--f-q);font-size:22px">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>`:""}</div>`}
     return h+`<div data-qa="${i}" style="margin:6px 0;padding:6px;border-radius:10px"><div class="ar" style="font-family:var(--f-q);font-size:${RM_Q.fs}px;line-height:2.1">${esc(a.x)} ﴿${arNum(a.n)}﴾</div>${a.t?`<div dir="${rtl?"rtl":"ltr"}" style="line-height:1.9;opacity:.9">${esc(a.t)}</div>`:""}<div class="row" style="gap:6px;margin-top:4px"><button class="btn sm alt" data-qp="${i}">▶</button><button class="btn sm alt" data-qs="${i}">📤</button></div></div>`}).join("")}</div>`;
@@ -4608,7 +4725,7 @@ function rmQRender(){
 RM_EXTRA.quran=function(){
   const sec=document.createElement("section");sec.className="card";sec.dataset.k="quran";
   if(RM_Q.juz==null)RM_Q.juz=rmQToday();
-  const tr=RM_Q.tr===null?(S.rmQTr!==undefined?S.rmQTr:"fa.fooladvand"):RM_Q.tr;
+  const tr=RM_Q.tr===null?(S.rmQTr==null?SUNNI_FA:S.rmQTr):RM_Q.tr;
   const td=rmQToday();
   sec.innerHTML=`<h2 style="margin:0 0 6px">📖 ${esc(tx("قرآن کریم — ۳۰ جزء، ویژهٔ رمضان","Holy Quran — 30 juz for Ramadan"))}</h2>
    <p class="muted">${esc(tx("هر روز رمضان یک جزء: امروز جزء","One juz each day of Ramadan: today is juz"))} <b>${N(td)}</b>. ${esc(tx("متن عربی، ترجمه به زبان‌های مختلف و تلاوت آیه‌به‌آیه با قاری دلخواه.","Arabic text, translations in many languages and verse-by-verse recitation by your choice of reciter."))}</p>
@@ -4617,7 +4734,7 @@ RM_EXTRA.quran=function(){
     <select id="rqJ">${Array.from({length:30},(_,i)=>`<option value="${i+1}" ${RM_Q.juz===i+1?"selected":""}>${esc(tx("جزء","Juz"))} ${N(i+1)}${i+1===td?" ⭐":""}</option>`).join("")}</select>
     <button class="btn sm alt" id="rqNx">⏭</button><button class="btn sm" id="rqTd">⭐ ${esc(tx("جزء امروز","Today's juz"))}</button></div>
    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><select id="rqR" style="max-width:48%">${RECS.map(o=>`<option value="${o[0]}" ${recCode()===o[0]?"selected":""}>${esc(o[1])}</option>`).join("")}</select>
-    <select id="rqT" style="max-width:48%"><option value="" ${tr===""?"selected":""}>${esc(tx("بدون ترجمه","No translation"))}</option>${TRL.filter(x=>!x[0].startsWith("qe:")).map(([c,n])=>`<option value="${c}" ${tr===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+    <select id="rqT" style="max-width:48%"><option value="" ${tr===""?"selected":""}>${esc(tx("بدون ترجمه","No translation"))}</option>${TRL.map(([c,n])=>`<option value="${c}" ${tr===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
    <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><button class="btn" id="rqPlay">▶</button><button class="btn sm alt" id="rqAll">▶▶ ${esc(tx("پخش پیوسته","Play on"))}</button><button class="btn sm alt" id="rqStop">■</button><button class="btn sm alt" id="rqFm">A−</button><button class="btn sm alt" id="rqFp">A+</button><button class="btn sm alt" id="rqDari">🎧 ${esc(tx("ترجمهٔ صوتی دری","Dari audio"))}</button></div>
    <div id="rqBox"></div>
    <p class="muted" style="font-size:12px">${esc(tx("به اینترنت نیاز است؛ جزءهایی که یک بار باز شوند متنشان برای بار بعد در گوشی می‌ماند. خواندن متن بدون اینترنت ممکن است، ولی تلاوت صوتی اینترنت می‌خواهد.","Internet is needed; a juz you opened once stays on the phone as text. Reading works offline afterwards, recitation needs internet."))}</p>`;
@@ -4764,6 +4881,244 @@ function vQA(v){
   v.querySelectorAll("[data-qx]").forEach(b=>b.onclick=()=>{S.qaSaved=S.qaSaved.filter(x=>x.id!==+b.dataset.qx);saveS();renderView()});
   if(QA.tab==="ask"&&QA.res===null&&!QA.busy)qaSearch("",1);
 }
+
+/* ===== v5.2: robust network cache (offline), Sunni Persian default translation, Quran offline pack, place search, themes ===== */
+if(!Array.prototype.flatMap)Array.prototype.flatMap=function(f,t){return this.map(f,t).reduce((a,b)=>a.concat(b),[])};
+if(!Element.prototype.replaceWith)Element.prototype.replaceWith=function(n){this.parentNode&&this.parentNode.replaceChild(n,this)};
+/* ---- IndexedDB key-value cache ---- */
+const KV={db:null,mem:{},open(){if(this.p)return this.p;this.p=new Promise(res=>{try{const r=indexedDB.open("taqvim_kv",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>{KV.db=r.result;res(KV.db)};r.onerror=()=>res(null)}catch(e){res(null)}});return this.p},
+ async get(k){if(k in this.mem)return this.mem[k];const db=await this.open();if(!db)return null;return new Promise(res=>{try{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result===undefined?null:q.result);q.onerror=()=>res(null)}catch(e){res(null)}})},
+ async set(k,v){this.mem[k]=v;const db=await this.open();if(!db)return;try{db.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}}};
+/* every successful GET is cached; when the network fails the last copy is used (offline reading) */
+const _httpText0=httpText;
+const HC_OK=/^https:\/\/(api\.alquran\.cloud|quranenc\.com|archive\.org\/(metadata|advancedsearch)|islamqa\.org\/wp-json|dorar\.net|nominatim\.openstreetmap\.org|photon\.komoot\.io|api\.aladhan|cdn\.jsdelivr)/;
+httpText=async function(u){
+  const cache=HC_OK.test(u);
+  try{const r=await _httpText0(u);if(cache&&r&&r.length<900000&&r.length>2&&r[0]!=="<")KV.set("hc:"+u,r);return r}
+  catch(e){if(cache){const c=await KV.get("hc:"+u);if(c)return c}throw e}
+};
+/* ---- Sunni Persian translation as the default ---- */
+const SUNNI_FA="qe:persian_ih";
+TRL.unshift([SUNNI_FA,"فارسی — اهل سنت (رواد / اسلام‌هاوس)"]);
+{const fix=(c,n)=>{const e=TRL.find(x=>x[0]===c);if(e)e[1]=n};fix("fa.fooladvand","فارسی (فولادوند — ایران)");fix("fa.ayati","فارسی (آیتی — ایران)");fix("ps.abdulwali","پښتو — عبدالولي (اهل سنت)");fix("ur.jalandhry","اردو — جالندھری (اهل سنت)");fix("en.sahih","English — Saheeh International (Sunni)");
+ [["en.pickthall","English — Pickthall"],["en.hilali","English — Hilali & Khan (Sunni)"],["ur.kanzuliman","اردو — کنزالایمان (احمد رضا)"],["ur.maududi","اردو — مودودی"],["tr.yazir","Türkçe — Elmalılı Hamdi Yazır"],["ar.muyassar","العربية — التفسير الميسر"],["ar.jalalayn","العربية — تفسير الجلالين"]].forEach(x=>{if(!TRL.some(y=>y[0]===x[0]))TRL.splice(TRL.length-1,0,x)})}
+QTR.fa=SUNNI_FA;QTR.prs=SUNNI_FA;
+if(S.qTrMig!==1){["qTr","dvTr","rmQTr","rmTr"].forEach(k=>{if(S[k]==="fa.fooladvand"||S[k]==="fa.ayati"||S[k]==="fa")S[k]=null});S.qTrMig=1;try{saveS()}catch(e){}}
+const qeClean=s=>String(s||"").replace(/\[\d+\]|\(\d+\)/g,"").replace(/\s+/g," ").trim();
+async function qeSura(key,sn){const j=JSON.parse(await httpText(`https://quranenc.com/api/v1/translation/sura/${key}/${sn}`));const m={};(j.result||[]).forEach(r=>{m[+r.aya]=qeClean(r.translation)});return m}
+async function acSura(sn,code){const d=await qJson(`https://api.alquran.cloud/v1/surah/${sn}/${code}`);const m={};d.ayahs.forEach(a=>{m[a.numberInSurah]=a.text});return m}
+async function trSura(sn,code){if(!code)return {};return code.startsWith("qe:")?qeSura(code.slice(3),sn):acSura(sn,code)}
+async function arSura(sn){const d=await qJson(`https://api.alquran.cloud/v1/surah/${sn}/quran-uthmani`);return d.ayahs.map(a=>({g:a.number,s:sn,n:a.numberInSurah,x:a.text.replace(/^﻿/,"")}))}
+function juzRange(j){const a=JUZ_START[j-1],b=JUZ_START[j]||[115,1];return {a,b}}
+async function juzAr(j){
+  const {a,b}=juzRange(j),out=[];
+  for(let s=a[0];s<b[0]||(s===b[0]&&b[1]>1);s++){if(s>114)break;const L=await arSura(s);L.forEach(x=>{if((s>a[0]||x.n>=a[1])&&(s<b[0]||x.n<b[1]))out.push(x)})}
+  return out;
+}
+async function ayahTr(ref,code){ // "2:185"
+  const [s,a]=ref.split(":").map(Number);const m=await trSura(s,code);return m[a]||"";
+}
+/* ---- Quran player in Ramadan: per-surah requests (cacheable, offline) ---- */
+rmQLoad=async function(){
+  const box=$("rqBox");if(!box)return;const j=RM_Q.juz;
+  const tr=RM_Q.tr===null?(S.rmQTr==null?SUNNI_FA:S.rmQTr):RM_Q.tr;
+  RM_Q.busy=true;RM_Q.err="";box.innerHTML=`<p class="muted">⏳ ${esc(t("loading"))}</p>`;
+  let data=null;
+  try{data=await juzAr(j);
+    data=data.map(a=>{let x=a.x,b=0;if(a.n===1&&a.s!==1&&a.s!==9){const w=x.split(" ");if(w[0].startsWith("بِسْمِ")&&w.length>4)x=w.slice(4).join(" ");b=1}return {g:a.g,s:a.s,n:a.n,x,b,t:""}});
+    if(tr){try{const ss=[...new Set(data.map(a=>a.s))],maps={};for(const s of ss)maps[s]=await trSura(s,tr);data.forEach(a=>{a.t=(maps[a.s]||{})[a.n]||""})}catch(e){RM_Q.trErr=true}}
+    RM_Q.data=data;RM_Q.err=""}
+  catch(e){RM_Q.data=null;RM_Q.err=t("needNet")+" ("+String(e&&e.message||e).slice(0,60)+")"}
+  RM_Q.busy=false;RM_Q.curTr=tr;rmQRender();
+  if(RM_Q.err){const b=$("rqBox");if(b){b.insertAdjacentHTML("beforeend",`<button class="btn" id="rqRetry">🔄 ${esc(tx("تلاش دوباره","Retry"))}</button>`);$("rqRetry").onclick=()=>rmQLoad()}}
+  if(RM_Q.data&&RM_Q.trErr){RM_Q.trErr=false;toast(tx("ترجمه بارگیری نشد؛ متن عربی نمایش داده شد","Translation failed; Arabic shown"))}
+  if(RM_Q.auto&&RM_Q.data){RM_Q.auto=false;setTimeout(()=>rmQPlay(0),300)}
+};
+/* the original selector default (Sunni) */
+(function(){const o=rmQRender;rmQRender=function(){o()}})();
+/* ---- Offline pack: whole Quran (Arabic + chosen translation) ---- */
+async function quranOfflinePack(prog){
+  const tr=(RM_Q.tr===null?(S.rmQTr==null?SUNNI_FA:S.rmQTr):RM_Q.tr);let ok=0;
+  for(let s=1;s<=114;s++){try{await arSura(s);if(tr)await trSura(s,tr);ok++}catch(e){}prog(s,ok)}
+  return ok;
+}
+/* ---- Ramadan: Quran section additions, verse defaults ---- */
+const _rmQElP=RM_EXTRA.quran;
+RM_EXTRA.quran=function(){
+  const sec=_rmQElP();
+  const row=document.createElement("div");row.className="row";row.style.cssText="gap:6px;flex-wrap:wrap;margin-top:8px";
+  row.innerHTML=`<button class="btn sm alt" id="rqOff">💾 ${esc(tx("ذخیرهٔ کل قرآن برای آفلاین","Save whole Quran offline"))}</button><small class="muted" id="rqOffS"></small>`;
+  sec.appendChild(row);
+  sec.querySelector("#rqOff").onclick=async()=>{const st=sec.querySelector("#rqOffS");st.textContent="0/114";const n=await quranOfflinePack((s,ok)=>{st.textContent=s+"/114"});st.textContent=n===114?"✅ "+tx("کامل ذخیره شد","Saved"):"⚠ "+n+"/114";if(n===114){S.qOffline=1;saveS()}};
+  const info=document.createElement("p");info.className="muted";info.style.fontSize="12px";
+  info.textContent=tx("ترجمهٔ پیش‌فرض: فارسی اهل سنت (مرکز رواد / اسلام‌هاوس). «تفسیر کابلی» (ترجمهٔ شیخ‌الهند و شبیر احمد عثمانی) برای خواندن در «کتابخانهٔ اسلامی» جستجو شود.","Default translation: Sunni Persian (Rowwad / IslamHouse). Tafsir Kabuli (Shaykh al-Hind & Shabbir Ahmad Usmani) can be searched in the Islamic library.");
+  sec.appendChild(info);
+  const sel=sec.querySelector("#rqT");if(sel&&!Array.from(sel.options).some(o=>o.value===SUNNI_FA)){/* TRL now holds it */}
+  return sec;
+};
+rmVerse=async function(code){
+  const box=$("rmTr");if(!box)return;
+  const FA="ماه رمضان [همان ماهی] است که قرآن در آن فرو فرستاده شد؛ راهنمای مردم و نشانه‌های روشنی از هدایت و جداکنندهٔ حق از باطل.";
+  const EN="The month of Ramadan [is that] in which was revealed the Quran, a guidance for the people and clear proofs of guidance and criterion.";
+  const PS="د روژې میاشت هغه ده چې قرآن په کې نازل شو؛ د خلکو لپاره لارښود او د هدایت روښانه دلایل او د حق او باطل جلا کوونکی.";
+  if(code==="fa"){box.textContent=FA;box.dir="rtl";return}
+  if(code==="en"){box.textContent=EN;box.dir="ltr";return}
+  if(code==="ps"){box.textContent=PS;box.dir="rtl";return}
+  box.textContent=FA;box.dir="rtl";
+  try{const x=await ayahTr("2:185",code);if(x){box.textContent=x;box.dir=/^(en|tr|id|ms|fr|de|es|ru|bn|hi|zh|sw|so|nl|it|sq|az|bs|ro|pt|sv|uz|tg|ko|ja|th|vi|ml|ta|tt|ku)/.test(code)?"ltr":"rtl"}}catch(e){}
+};
+rmVerses2=async function(box,code){
+  box.querySelectorAll("[data-vo]").forEach(async el=>{
+    const q=RM_VQ[+el.dataset.vo];
+    if(code==="fa"){el.textContent=q.fa;el.dir="rtl";return}
+    if(code==="en"){el.textContent=q.en;el.dir="ltr";return}
+    el.textContent=q.fa;el.dir="rtl";
+    try{const parts=[];for(const a of q.ays)parts.push(await ayahTr(a,code));if(parts.every(Boolean)){el.textContent=parts.join(" ");el.dir=/^(en|tr|id|ms|fr|de|es|ru|bn|hi|zh|sw|so|nl|it|sq|az|bs|ro|pt|sv|uz|tg|ko|ja|th|vi|ml|ta|tt|ku)/.test(code)?"ltr":"rtl"}}catch(e){}
+  });
+};
+rmV2.vc=SUNNI_FA;
+/* dari 30-juz verses: Sunni default and qe support */
+dariVerses=async function(i){const box=$("dv"+i);if(!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;
+  const tc=S.dvTr||SUNNI_FA,key=i+tc;
+  const sel=`<select id="dvT${i}" style="max-width:100%;margin:6px 0">${TRL.map(o=>`<option value="${o[0]}" ${tc===o[0]?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+  box.innerHTML=sel+`<p class="muted">${esc(t("loading"))}</p>`;
+  const rebind=()=>{$("dvT"+i).onchange=e=>{S.dvTr=e.target.value;saveS();box.hidden=true;dariVerses(i)}};rebind();
+  try{if(!DV[key]){const ar=await juzAr(i+1),ss=[...new Set(ar.map(a=>a.s))],maps={};for(const s of ss)maps[s]=await trSura(s,tc);DV[key]=ar.map(a=>({s:a.s,n:a.n,a:a.x,t:(maps[a.s]||{})[a.n]||""}))}}
+  catch(e){box.innerHTML=sel+`<p class="muted">${esc(t("needNet"))}</p>`;rebind();return}
+  let last=0;const A=DV[key];
+  box.innerHTML=sel+`<div style="max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px">${A.map((a,k)=>`<div class="zk" style="margin:6px 0"><div class="ar" style="font-family:var(--f-q);font-size:22px;line-height:2">${esc(a.a)} ﴿${N(a.n)}﴾</div><div class="tr" style="line-height:1.9">${esc(a.t)}</div><small class="muted">${esc(SURAHS[a.s-1])} : ${N(a.n)}</small><div class="row" style="gap:6px"><button class="btn sm alt" data-vp="${k}">▶</button><button class="btn sm alt" data-vs="${k}">📤</button></div></div>`).join("")}</div>`;rebind();
+  box.querySelectorAll("[data-vp]").forEach(b=>b.onclick=()=>{const a=A[+b.dataset.vp];try{dariAud&&dariAud.pause()}catch(e){}playAyah([0,0,0,0,a.s,a.n,a.n]);box.querySelectorAll("[data-vp]").forEach(x=>x.textContent=x===b&&ayAudio&&!ayAudio.paused?"■":"▶")});
+  box.querySelectorAll("[data-vs]").forEach(b=>b.onclick=()=>{const a=A[+b.dataset.vs];shareText("﴿"+a.a+"﴾\n["+SURAHS[a.s-1]+" : "+a.n+"]\n"+a.t+SHARE_TAG)})};
+/* ---- Ramadan pages: tools on the main page ---- */
+{const t0=RM_PAGES.find(p=>p[0]==="times");t0[2]="اوقات، آلارم و ابزارها";t0[3]="Times, alarm & tools";t0[4]=["table","alarm","khatm","fast","sadaqa"];const ti=RM_PAGES.findIndex(p=>p[0]==="tools");if(ti>=0)RM_PAGES.splice(ti,1)}
+(function(){const st=document.createElement("style");st.textContent=`
+.rmTb{min-width:680px;font-size:15px}
+.rmTb th{font-size:13px;padding:9px 4px;position:sticky;top:0;white-space:nowrap}
+.rmTb td{padding:10px 5px;font-size:15px;white-space:nowrap}
+.rmTb td:first-child{position:sticky;inset-inline-start:0;background:var(--surface);font-weight:700;z-index:1}
+.rmTb tr.today td{box-shadow:inset 0 2px 0 #d4af37,inset 0 -2px 0 #d4af37;font-size:16px}
+.rmTb tr.qd td{background:linear-gradient(90deg,rgba(255,215,0,.30),rgba(255,140,0,.22))!important;border-bottom:2px solid #d4af37}
+.rmTb tr.qd td:first-child{background:#d4af37!important;color:#2b1d00}
+.rmTb tr.q27 td{background:linear-gradient(90deg,rgba(255,200,0,.55),rgba(255,120,0,.4))!important;font-weight:800}
+.rmTb .qb{display:block;font-size:11px;color:#8a5a00;font-weight:700;margin-top:2px}
+.rmTb tr.qd td:first-child .qb{color:#2b1d00}
+.qLeg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px}
+.qLeg i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:4px}
+`;document.head.appendChild(st)})();
+/* ---- Places: hierarchical search (country.province.city.village), maps link, saved places ---- */
+S.places=S.places||[];
+function plParts(s){return s.split(/[.\u060c,\/\\|>؛;]+|\s+-\s+/).map(x=>x.trim()).filter(Boolean)}
+async function plGeocode(q){
+  const out=[];
+  try{const j=JSON.parse(await httpText("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=1&accept-language="+(S.lang==="en"?"en":"fa")+"&q="+encodeURIComponent(q)));j.forEach(r=>out.push({lat:+r.lat,lng:+r.lon,n:r.display_name,t:r.type||r.category||""}))}catch(e){}
+  if(!out.length){try{const j=JSON.parse(await httpText("https://photon.komoot.io/api/?limit=6&q="+encodeURIComponent(q)));(j.features||[]).forEach(f=>{const p=f.properties||{};out.push({lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],n:[p.name,p.district,p.city,p.state,p.country].filter(Boolean).join("، "),t:p.osm_value||""})})}catch(e){}}
+  return out;
+}
+async function plSearch(text){
+  const parts=plParts(text);if(!parts.length)return {res:[],level:0,parts};
+  const tries=[];
+  for(let k=parts.length;k>=1;k--)tries.push([parts.slice(0,k).slice().reverse().join(", "),k]);
+  if(parts.length>2)tries.splice(1,0,[parts[parts.length-1]+", "+parts[1]+", "+parts[0],parts.length]);
+  for(const [q,k] of tries){const r=await plGeocode(q);if(r.length)return {res:r,level:k,parts}}
+  return {res:[],level:0,parts};
+}
+function plSet(lat,lng,name){
+  const [nk,nd]=nearestCity(lat,lng);
+  Object.assign(S,{useCustom:true,cLat:+(+lat).toFixed(5),cLng:+(+lng).toFixed(5),cNear:null,cNearD:null,cName:name});
+  const c=nk&&CITY[nk];
+  if(c&&nd<1500){S.cTzName=typeof c.tz==="string"?c.tz:null;try{S.cTz=S.cTzName?tzOffset(S.cTzName,Date.now()):(+c.tz||S.cTz)}catch(e){}
+    if(S.madhhab!=="j")S.madhhab=c.madhhab;if(S.madhhab==="j"){if(!["tehran","jafari"].includes(S.method))S.method="tehran"}else S.method=c.method}
+  else{try{S.cTzName=Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch(e){S.cTzName=null}S.cTz=-new Date().getTimezoneOffset()/60}
+  saveS();lastDayKey="";renderHeader();renderView();syncNative();toast(name)
+}
+function plFromLink(s){
+  s=decodeURIComponent(String(s));let m=s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|query|center)=(-?\d+\.\d+)[, ](-?\d+\.\d+)/)||s.match(/^\s*(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)\s*$/)||s.match(/geo:(-?\d+\.\d+),(-?\d+\.\d+)/);
+  return m?[+m[1],+m[2]]:null;
+}
+const _vSetP=vSettings;
+vSettings=function(v){
+  _vSetP(v);
+  const anchor=$("cSearch")&&$("cSearch").closest("section");if(!anchor)return;
+  const sec=document.createElement("section");sec.className="card";
+  sec.innerHTML=`<h2>📍 ${esc(tx("جستجوی دقیق شهر و روستا","Exact city / village search"))}</h2>
+   <p class="muted" style="font-size:13px">${esc(tx("با نقطه جدا کنید، از بزرگ به کوچک. مثال: یزد.تفت.مهمانشهر انصار.مجبوراباد  یا  افغانستان.فراه.فراه رود.پشت رود.روکن.رج.قلعه کاه.نوبر.اناردره","Separate with dots, from large to small. e.g. Yazd.Taft.Mehdiabad"))}</p>
+   <div class="addrow"><input id="plQ" placeholder="${esc(tx("کشور.استان.شهر.بخش.روستا","Country.Province.City.Village"))}" autocomplete="off" dir="auto"><button class="btn" id="plGo">🔎 ${esc(tx("جستجو","Search"))}</button></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0"><button class="btn sm alt" id="plGps">📍 GPS</button><button class="btn sm alt" id="plMap">🗺️ ${esc(tx("باز کردن گوگل مپ","Open Google Maps"))}</button></div>
+   <div class="addrow"><input id="plLink" placeholder="${esc(tx("لینک گوگل مپ یا مختصات (مثال 31.74,54.11)","Google Maps link or coordinates (e.g. 31.74,54.11)"))}" autocomplete="off" dir="ltr"><button class="btn alt" id="plLk">✔</button></div>
+   <div class="sres" id="plRes"></div>
+   ${S.places.length?`<h3 style="margin:10px 0 4px">⭐ ${esc(tx("مکان‌های ذخیره‌شده","Saved places"))}</h3>${S.places.map((p,i)=>`<div class="row" style="gap:6px;margin:4px 0"><button class="btn sm" data-pu="${i}" style="flex:1;text-align:start">${esc(p.n)}</button><button class="btn sm alt" data-pd="${i}">🗑</button></div>`).join("")}`:""}`;
+  anchor.parentNode.insertBefore(sec,anchor);
+  const box=sec.querySelector("#plRes");
+  const show=(list,note)=>{box.innerHTML=(note?`<p class="muted">${esc(note)}</p>`:"")+list.map((r,i)=>`<div class="rmBox"><div style="line-height:1.8">${esc(r.n)}</div><small class="muted" dir="ltr">${r.lat.toFixed(4)}, ${r.lng.toFixed(4)}</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-pp="${i}">✅ ${esc(tx("تنظیم این مکان","Use this place"))}</button><button class="btn sm alt" data-ps="${i}">⭐</button><button class="btn sm alt" data-pm="${i}">🗺️</button></div></div>`).join("");
+    box.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{const r=list[+b.dataset.pp];plSet(r.lat,r.lng,r.label||r.n.split("،")[0].split(",")[0])});
+    box.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>{const r=list[+b.dataset.ps];S.places.push({n:r.label||r.n.split("،")[0].split(",")[0],lat:r.lat,lng:r.lng});saveS();toast(tx("ذخیره شد","Saved"))});
+    box.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{const r=list[+b.dataset.pm];openUrl(`https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`)})};
+  sec.querySelector("#plGo").onclick=async()=>{const q=sec.querySelector("#plQ").value.trim();if(!q)return;box.innerHTML=`<p class="muted">⏳ ${esc(t("loading"))}</p>`;
+    try{const {res,level,parts}=await plSearch(q);if(!res.length){box.innerHTML=`<p class="muted">${esc(tx("چیزی پیدا نشد؛ اینترنت را بررسی کنید یا نام را دقیق‌تر/انگلیسی بنویسید یا مختصات/لینک گوگل مپ بدهید.","Nothing found; check the internet, spell it more precisely/in English, or give coordinates / a Google Maps link."))}</p>`;return}
+      res.forEach(r=>r.label=parts[parts.length-1]+(level<parts.length?" ~":""));
+      show(res,level<parts.length?tx("«"+parts[parts.length-1]+"» دقیق پیدا نشد؛ نزدیک‌ترین سطح بالاتر نشان داده می‌شود: «"+parts[level-1]+"». می‌توانید با گوگل مپ مختصات دقیق روستا را بدهید.","«"+parts[parts.length-1]+"» not found exactly; showing the nearest higher level: «"+parts[level-1]+"». You can paste exact coordinates from Google Maps."):"")}
+    catch(e){box.innerHTML=`<p class="muted">${esc(t("needNet"))}</p>`}};
+  sec.querySelector("#plQ").onkeydown=e=>{if(e.key==="Enter")sec.querySelector("#plGo").click()};
+  sec.querySelector("#plGps").onclick=()=>getMyLoc();
+  sec.querySelector("#plMap").onclick=()=>{const q=sec.querySelector("#plQ").value.trim();openUrl(q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(plParts(q).reverse().join(" ")):"https://www.google.com/maps/@"+(S.cLat||31.8)+","+(S.cLng||54.1)+",12z")};
+  sec.querySelector("#plLk").onclick=async()=>{let s=sec.querySelector("#plLink").value.trim();if(!s)return;let c=plFromLink(s);
+    if(!c&&/^https?:/.test(s)){try{const b=await _httpText0(s);c=plFromLink(b)||(b.match(/(-?\d{1,2}\.\d{3,}),(-?\d{1,3}\.\d{3,})/)?[+RegExp.$1,+RegExp.$2]:null)}catch(e){}}
+    if(!c){toast(tx("مختصات پیدا نشد","No coordinates found"));return}
+    const nm=sec.querySelector("#plQ").value.trim()?plParts(sec.querySelector("#plQ").value).slice(-1)[0]:tx("مکان انتخابی","Chosen place");plSet(c[0],c[1],nm)};
+  sec.querySelectorAll("[data-pu]").forEach(b=>b.onclick=()=>{const p=S.places[+b.dataset.pu];plSet(p.lat,p.lng,p.n)});
+  sec.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{S.places.splice(+b.dataset.pd,1);saveS();renderView()});
+};
+/* ---- Themes: many more + custom builder ---- */
+function skinCss(id,p){const dark=p.dark;return `html[data-skin="${id}"]{--bg:${p.bg};--surface:${p.sf};--surface2:${p.s2};--fg:${p.fg};--muted:${p.mu};--line:${p.ln};--green:${p.ac};--green-d:${p.ad};--turq:${p.ac};--turq-l:${p.tl};--gold:${p.go||p.ac};--rose:#e0607e;--hdr1:${p.h1};--hdr2:${p.h2||p.h1};--onhdr:${p.oh};--onacc:${p.oa};--r:${p.r||20}px;color-scheme:${dark?"dark":"light"}}
+html[data-skin="${id}"] .hdr{background-image:linear-gradient(180deg,${p.h1},${p.h2||p.h1})!important}
+html[data-skin="${id}"] nav.tabs{background:${p.nv||p.sf};border-top:1px solid ${p.ln}}
+html[data-skin="${id}"] .card{box-shadow:0 4px 18px ${dark?"#0006":"#0a2a2012"}}`}
+const NEWSK=[
+ ["glass","مدرن شیشه‌ای (جدید)","Modern glass (new)",{dark:1,r:28,bg:"#0d1424",sf:"#17213a",s2:"#202c4a",fg:"#eef3ff",mu:"#9fb0d4",ln:"#7aa2ff33",ac:"#6ea8ff",ad:"#4a86e8",tl:"#233a6b",h1:"#1b2a52",h2:"#3a2f7a",oh:"#ffffff",oa:"#0d1424",nv:"#111a30"}],
+ ["modern","مدرن روشن (جدید)","Modern light (new)",{r:28,bg:"#f4f6fb",sf:"#ffffff",s2:"#e8ecf6",fg:"#16203a",mu:"#6b7794",ln:"#e1e6f2",ac:"#4f46e5",ad:"#3d35c4",tl:"#e0defc",h1:"#4f46e5",h2:"#7c5cf0",oh:"#ffffff",oa:"#ffffff"}],
+ ["emerald","زمرد روشن","Light emerald",{bg:"#eaf6ef",sf:"#ffffff",s2:"#dcefe4",fg:"#0f3a2b",mu:"#5a7a6c",ln:"#cfe3d8",ac:"#0b7a55",ad:"#075c40",tl:"#c8e8d8",h1:"#0b7a55",h2:"#0f9068",oh:"#ffffff",oa:"#ffffff"}],
+ ["royal","آبی سلطنتی و طلایی","Royal blue & gold",{dark:1,bg:"#0b1633",sf:"#121f45",s2:"#1a2a5a",fg:"#f1ecd6",mu:"#aab4d4",ln:"#e6b94b44",ac:"#e6b94b",ad:"#c9992e",tl:"#1f3370",h1:"#0b1633",h2:"#14265a",oh:"#e6b94b",oa:"#0b1633"}],
+ ["rose","گل‌رز ملایم","Soft rose",{bg:"#fbeff2",sf:"#ffffff",s2:"#f6dfe5",fg:"#4a1c2a",mu:"#8d6572",ln:"#efcfd8",ac:"#b03a5b",ad:"#8c2c47",tl:"#f4cfd9",h1:"#b03a5b",h2:"#c9506f",oh:"#ffffff",oa:"#ffffff"}],
+ ["sand","شنی و صحرا","Desert sand",{bg:"#f6ecd9",sf:"#fffaf0",s2:"#eadbbd",fg:"#43301a",mu:"#8a7452",ln:"#e1d0ac",ac:"#9a6b2f",ad:"#7a5222",tl:"#ecd9b2",h1:"#9a6b2f",h2:"#b5823c",oh:"#fff7e6",oa:"#ffffff"}],
+ ["ocean","اقیانوس روشن","Light ocean",{bg:"#e8f3fb",sf:"#ffffff",s2:"#d6e9f6",fg:"#0d2f47",mu:"#5b7b92",ln:"#c9dfee",ac:"#0a6aa1",ad:"#07507c",tl:"#c9e1f1",h1:"#0a6aa1",h2:"#1384c4",oh:"#ffffff",oa:"#ffffff"}],
+ ["amoled","سیاه کامل (AMOLED)","Pure black (AMOLED)",{dark:1,bg:"#000000",sf:"#0b0b0b",s2:"#151515",fg:"#eeeeee",mu:"#9a9a9a",ln:"#262626",ac:"#3ddc97",ad:"#2bb67a",tl:"#143d2c",h1:"#000000",oh:"#3ddc97",oa:"#04210f",nv:"#000000"}],
+ ["purple","بنفش شب","Purple night",{dark:1,bg:"#1a1030",sf:"#241846",s2:"#2e2058",fg:"#efe8ff",mu:"#b3a4d6",ln:"#4a3a82",ac:"#b48cff",ad:"#8f63e6",tl:"#3a2a70",h1:"#1a1030",h2:"#2d1c5e",oh:"#d9c4ff",oa:"#1a1030"}],
+ ["forest","جنگل","Forest",{dark:1,bg:"#12231a",sf:"#1a3326",s2:"#22432f",fg:"#e8f3df",mu:"#a9c4a0",ln:"#2f5a40",ac:"#8bc34a",ad:"#6fa336",tl:"#2b4f38",h1:"#12231a",h2:"#1d3a2a",oh:"#c5e89a",oa:"#102016"}],
+ ["slate","خاکستری مدرن","Modern slate",{bg:"#eceff1",sf:"#ffffff",s2:"#dde3e6",fg:"#1f2d33",mu:"#66777f",ln:"#d0d8dc",ac:"#37474f",ad:"#263238",tl:"#cfd8dc",h1:"#37474f",h2:"#455a64",oh:"#ffffff",oa:"#ffffff"}],
+ ["sunset","غروب گرم","Warm sunset",{dark:1,bg:"#2a1410",sf:"#3a1d17",s2:"#4a251d",fg:"#ffeadb",mu:"#d1a893",ln:"#6b3a2c",ac:"#ff8a3d",ad:"#e06a1c",tl:"#5a2f22",h1:"#2a1410",h2:"#4a2216",oh:"#ffb37a",oa:"#2a1410"}],
+ ["turq","فیروزه روشن","Light turquoise",{bg:"#e6fbf8",sf:"#ffffff",s2:"#cdf3ee",fg:"#0b3b37",mu:"#4f827c",ln:"#bfe8e2",ac:"#00897b",ad:"#00695c",tl:"#bdeee8",h1:"#00897b",h2:"#16a596",oh:"#ffffff",oa:"#ffffff"}],
+ ["mono","سیاه و سفید (خوانایی بالا)","High contrast",{bg:"#ffffff",sf:"#ffffff",s2:"#eeeeee",fg:"#000000",mu:"#444444",ln:"#000000",ac:"#000000",ad:"#222222",tl:"#dddddd",h1:"#000000",oh:"#ffffff",oa:"#ffffff",nv:"#ffffff"}]
+];
+(function(){const st=document.createElement("style");st.id="skincss2";st.textContent=NEWSK.map(k=>skinCss(k[0],k[3])).join("\n");document.head.appendChild(st);
+  NEWSK.forEach(k=>SKINS.push([k[0],k[1],k[2],[k[3].bg,k[3].h1,k[3].ac]]));SKINS.push(["custom","🎛️ سفارشی (رنگ دلخواه)","🎛️ Custom (your colors)",["#ffffff","#888888","#0f7a55"]])})();
+const lum=h=>{h=h.replace("#","");const n=parseInt(h.length===3?h.split("").map(c=>c+c).join(""):h,16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)/255};
+const mix=(a,b,t)=>{const p=h=>{h=h.replace("#","");const n=parseInt(h.length===3?h.split("").map(c=>c+c).join(""):h,16);return [n>>16&255,n>>8&255,n&255]},x=p(a),y=p(b);return "#"+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,"0")).join("")};
+const CUST_VARS=["--bg","--surface","--surface2","--fg","--muted","--line","--green","--green-d","--turq","--turq-l","--gold","--hdr1","--hdr2","--onhdr","--onacc","--r"];
+function customApply(){const h=document.documentElement;CUST_VARS.forEach(k=>h.style.removeProperty(k));
+  if(S.skin!=="custom")return;const c=S.cust=S.cust||{bg:"#f4efe2",sf:"#fffaf0",fg:"#1b2b24",ac:"#0f7a55",hd:"#0c4a37",r:20};
+  const set=(k,v)=>h.style.setProperty(k,v);
+  set("--bg",c.bg);set("--surface",c.sf);set("--surface2",mix(c.sf,c.fg,.08));set("--fg",c.fg);set("--muted",mix(c.fg,c.bg,.45));set("--line",mix(c.bg,c.fg,.16));
+  set("--green",c.ac);set("--green-d",mix(c.ac,"#000000",.2));set("--turq",c.ac);set("--turq-l",mix(c.ac,c.bg,.8));set("--gold",c.ac);set("--hdr1",c.hd);set("--hdr2",c.hd);
+  set("--onhdr",lum(c.hd)>.55?"#10241c":"#ffffff");set("--onacc",lum(c.ac)>.55?"#10241c":"#ffffff");set("--r",(c.r||20)+"px");
+  h.style.colorScheme=lum(c.bg)<.5?"dark":"light"}
+const _applySkinP=applySkin;
+applySkin=function(){_applySkinP();customApply()};
+const _skinHtmlP=skinHtml;
+skinHtml=function(){
+  const c=S.cust=S.cust||{bg:"#f4efe2",sf:"#fffaf0",fg:"#1b2b24",ac:"#0f7a55",hd:"#0c4a37",r:20};
+  const inp=(k,l)=>`<label class="f" style="margin:0">${esc(l)}<input type="color" data-cu="${k}" value="${c[k]}" style="width:100%;height:40px;padding:2px"></label>`;
+  return _skinHtmlP()+`<section class="card"><h2>🎛️ ${esc(tx("تم دلخواه شما","Your own theme"))}</h2>
+   <p class="muted" style="font-size:13px">${esc(tx("رنگ‌ها را خودتان انتخاب کنید؛ بلافاصله اعمال می‌شود.","Pick your own colors; applied instantly."))}</p>
+   <div class="fgrid">${inp("bg",tx("پس‌زمینه","Background"))}${inp("sf",tx("کارت‌ها","Cards"))}${inp("fg",tx("متن","Text"))}${inp("ac",tx("رنگ اصلی","Accent"))}${inp("hd",tx("نوار بالا","Header"))}
+   <label class="f" style="margin:0">${esc(tx("گردی گوشه‌ها","Corner radius"))}<input type="range" min="4" max="32" value="${c.r||20}" data-cu="r"></label></div>
+   <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="cuApply">✅ ${esc(tx("استفاده از تم دلخواه","Use my theme"))}</button><button class="btn alt" id="cuDark">🌙 ${esc(tx("پیشنهاد تیره","Dark preset"))}</button><button class="btn alt" id="cuLight">☀️ ${esc(tx("پیشنهاد روشن","Light preset"))}</button></div></section>`};
+const _bindSkinP=bindSkin;
+bindSkin=function(v){_bindSkinP(v);
+  v.querySelectorAll("[data-cu]").forEach(e=>e.oninput=()=>{const c=S.cust=S.cust||{};c[e.dataset.cu]=e.dataset.cu==="r"?+e.value:e.value;S.skin="custom";saveS();applySkin()});
+  const ap=$("cuApply");if(ap)ap.onclick=()=>{S.skin="custom";saveS();applySkin();renderView()};
+  const d=$("cuDark");if(d)d.onclick=()=>{S.cust={bg:"#10161c",sf:"#18222b",fg:"#e9eef2",ac:"#4cc9a0",hd:"#0b1116",r:20};S.skin="custom";saveS();applySkin();renderView()};
+  const l=$("cuLight");if(l)l.onclick=()=>{S.cust={bg:"#f5f7fa",sf:"#ffffff",fg:"#1c2733",ac:"#0f7a55",hd:"#0f7a55",r:20};S.skin="custom";saveS();applySkin();renderView()};
+};
 
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
