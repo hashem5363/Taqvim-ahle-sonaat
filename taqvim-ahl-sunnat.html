@@ -1640,12 +1640,20 @@ function vSettings(v){
     v.querySelectorAll("[data-nc]").forEach(b=>b.onclick=()=>{S.nColor=b.dataset.nc;saveS();syncNative();renderView()});
     try{
       const bs=()=>{try{return !!AppBridge.batteryOk()}catch(e){return false}};
-      let last=bs();
-      const refresh=(note)=>{const ok=bs();const sw=$("sBatSw"),st=$("batSt");if(sw)sw.checked=ok;if(st)st.innerHTML=ok?"<b style='color:#1b8a5a'>✅ "+esc(tx("بدون محدودیت","Unrestricted"))+"</b>":"<b style='color:#c0392b'>❌ "+esc(tx("محدود شده","Restricted"))+"</b>";if(note&&ok!==last)toast(ok?"✅ "+tx("محدودیت باتری برداشته شد","Battery restriction removed"):"ℹ️ "+tx("محدودیت باتری فعال شد","Battery restriction on"));last=ok};
-      const poll=()=>{clearInterval(window.__batPoll);let n=0;window.__batPoll=setInterval(()=>{n++;if(S.tab!=="settings"||n>40){clearInterval(window.__batPoll);return}refresh(true)},1000)};
+      let last=bs(),want=null,wTm=null;
+      const stTxt=ok=>ok?"<b style='color:#1b8a5a'>✅ "+esc(tx("بدون محدودیت","Unrestricted"))+"</b>":"<b style='color:#c0392b'>❌ "+esc(tx("محدود شده (بهینه‌سازی روشن)","Restricted (optimization on)"))+"</b>";
+      const refresh=(note)=>{const ok=bs();const sw=$("sBatSw"),st=$("batSt");
+        if(want!==null&&ok===want){want=null;clearTimeout(wTm)}
+        if(sw)sw.checked=want!==null?want:ok;
+        if(st)st.innerHTML=want!==null?"<b style='color:#b9770e'>⏳ "+esc(tx("منتظر تأیید شما در تنظیمات اندروید…","Waiting for your confirmation in Android settings…"))+"</b>":stTxt(ok);
+        if(note&&ok!==last&&want===null)toast(ok?"✅ "+tx("محدودیت باتری برداشته شد","Battery restriction removed"):"ℹ️ "+tx("بهینه‌سازی باتری دوباره روشن شد","Battery optimization on again"));last=ok};
+      const settle=()=>{if(want!==null&&bs()!==want){want=null;toast("ℹ️ "+tx("تغییری اعمال نشد؛ دوباره امتحان کنید","No change was made; try again"))}refresh(true)};
+      const poll=()=>{clearInterval(window.__batPoll);let n=0;window.__batPoll=setInterval(()=>{n++;if(S.tab!=="settings"){clearInterval(window.__batPoll);return}refresh(true);if(n>90){clearInterval(window.__batPoll);settle()}},1000)};
+      if(!window.__batVis){window.__batVis=1;const rf=()=>{if(S.tab==="settings"&&!document.hidden&&window.__batSettle)setTimeout(window.__batSettle,700)};document.addEventListener("visibilitychange",rf);window.addEventListener("focus",rf)}
+      window.__batSettle=settle;
       refresh(false);
-      const call=(fn)=>{try{AppBridge[fn]();poll()}catch(e){toast("⚠ "+tx("این گوشی از این گزینه پشتیبانی نمی‌کند","Not supported on this phone"))}};
-      $("sBatSw").onchange=()=>{const want=$("sBatSw").checked;$("sBatSw").checked=bs();toast(want?tx("در پنجرهٔ باز شده «اجازه» را بزنید","Tap Allow in the dialog"):tx("در فهرست، برنامه را روی «بهینه‌سازی» بگذارید","Set the app to Optimize in the list"));call(want?"openBatterySettings":"openBatteryList")};
+      const call=(fn)=>{try{if(typeof AppBridge[fn]!=="function"){if(fn==="openBatteryList"&&typeof AppBridge.openBatterySettings==="function")fn="openBatterySettings";else{want=null;refresh(false);toast("⚠ "+tx("این گزینه در این نسخه نیست؛ برنامه را به‌روز کنید","Not in this version; update the app"));return}}AppBridge[fn]();poll()}catch(e){want=null;refresh(false);toast("⚠ "+tx("این گوشی از این گزینه پشتیبانی نمی‌کند","Not supported on this phone"))}};
+      $("sBatSw").onchange=()=>{const on=$("sBatSw").checked;if(on===bs()){want=null;refresh(false);return}want=on;refresh(false);toast(on?tx("در پنجرهٔ باز شده «اجازه» را بزنید","Tap Allow in the dialog"):tx("در فهرست «همهٔ برنامه‌ها» این برنامه را پیدا کنید و روی «بهینه‌سازی» بگذارید","In the list, find this app and set it to Optimize"));call(on?"openBatterySettings":"openBatteryList")};
       $("batReq").onclick=()=>call("openBatterySettings");$("batList").onclick=()=>call("openBatteryList");$("batOem").onclick=()=>call("openAutoStart");
     }catch(e){}
     $("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};if($("sFs2"))$("sFs2").onclick=()=>{try{AppBridge.openFullScreenSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
@@ -3729,7 +3737,8 @@ function advBind(root){
   tog("nSt","statusBar");tog("nNx","nNext");tog("nTm","nTimes");tog("nEv2","nEv");tog("nWx2","nWx");
   tog("aBg","bgAdhan");tog("aSil","silentOk");tog("aKeep","keepOn");tog("aClose","autoClose");tog("aFade","fade");tog("aDua","duaOn");tog("aLock","duaLock");tog("aBis","bism");
   const op=(id,fn)=>{const e=q(id);if(e)e.onchange=()=>{const was=e.checked;e.checked=!was;try{NATIVE?AppBridge[fn]():toast(tx("فقط در برنامهٔ اندروید","Android app only"))}catch(x){}}};
-  op("pBat","openBatterySettings");op("pOver","openOverlaySettings");op("pNot","openAppNotifSettings");op("pAl","openExactSettings");
+  {const e=q("pBat");if(e)e.onchange=()=>{const was=e.checked;e.checked=!was;try{if(!NATIVE){toast(tx("فقط در برنامهٔ اندروید","Android app only"));return}const fn=!was&&typeof AppBridge.openBatteryList==="function"?"openBatteryList":"openBatterySettings";AppBridge[fn]()}catch(x){}}}
+  op("pOver","openOverlaySettings");op("pNot","openAppNotifSettings");op("pAl","openExactSettings");
   const g=q("pGps");if(g)g.onchange=()=>{try{navigator.geolocation.getCurrentPosition(()=>{S.gpsAsked=true;saveS();renderView()},()=>toast(tx("اجازهٔ موقعیت داده نشد","Location denied")))}catch(e){}};
 }
 const _vSet0=vSettings;
@@ -4192,14 +4201,16 @@ function vRamadan(v){
   const hy=hijri(days[0])[0],sy=CALF.solar(days[0])[0],gy=CALF.greg(days[0])[0];
   const imk=S.rmImsak===undefined?10:+S.rmImsak,ift=S.rmIft===undefined?2:+S.rmIft,useG=S.rmDate==="greg";
   const rmV=S.rmView||"simple",rmF=S.rmFilt||"all";
+  const offOpts=(()=>{const orig=S.hijriOff,out=[];try{for(const o of [-2,-1,0,1,2]){S.hijriOff=o;const st=rmStart(rmOff),c=CALF.solar(st);out.push({o,d:N(c[2])+" "+monthName("solar",c[1]),l:o>0?N(o)+" "+tx("روز زودتر","d earlier"):o<0?N(-o)+" "+tx("روز دیرتر","d later"):tx("طبق محاسبه","Calculated")})}}finally{S.hijriOff=orig;rmStart(rmOff)}return out})();
+
   const durF=m=>{m=Math.round(m);return N(Math.floor(m/60))+":"+N(String(m%60).padStart(2,"0"))};
   const rows=days.map((dt,i)=>{const tt=timesFor(dt),wi=wdIndex(dt),dd=useG?CALF.greg(dt):CALF.solar(dt);
     const dstr=N(String(dd[1]).padStart(2,"0")+"/"+String(dd[2]).padStart(2,"0"));
     return {dt,i,wi,tt,fri:wi===6,today:i===tIdx,
      all:{day:N(i+1),wd:L().wd[wi],date:dstr,sahur:hm(tt[0]-imk),fajr:hm(tt[0]),sun:hm(tt[1]),dhr:hm(tt[2]),asr:hm(tt[3]),iftar:hm(tt[4]+ift),isha:hm(tt[5]),len:durF(tt[4]+ift-tt[0])}}});
-  const COLS=[["day",tx("روز","Day"),1],["wd",tx("هفته","Week"),0],["date",useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),1],["sahur","🌙 "+tx("پایان سحر","Sahur end"),1],["fajr",tx("اذان صبح","Fajr"),1],["sun",tx("طلوع","Sunrise"),0],["dhr",tx("ظهر","Dhuhr"),0],["asr",tx("عصر","Asr"),0],["iftar","🌇 "+tx("افطار","Iftar"),1],["isha",tx("عشاء","Isha"),0],["len",tx("مدت روزه","Fast"),0]];
+  const COLS=[["day",tx("روز","Day"),1,tx("روز","Day")],["wd",tx("هفته","Week"),0,tx("هفته","Wk")],["date",useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),1,tx("تاریخ","Date")],["sahur","🌙 "+tx("پایان سحر","Sahur end"),1,tx("سحر","Sahur")],["fajr",tx("اذان صبح","Fajr"),1,tx("صبح","Fajr")],["sun",tx("طلوع","Sunrise"),0,tx("طلوع","Rise")],["dhr",tx("ظهر","Dhuhr"),0,tx("ظهر","Dhr")],["asr",tx("عصر","Asr"),0,tx("عصر","Asr")],["iftar","🌇 "+tx("افطار","Iftar"),1,tx("افطار","Ift")],["isha",tx("عشاء","Isha"),0,tx("عشاء","Isha")],["len",tx("مدت روزه","Fast"),0,tx("مدت","Len")]];
   const colsA=COLS.filter(c=>rmV==="full"||c[2]);
-  const cols=colsA.map(c=>c[1]);
+  const cols=colsA.map(c=>rmV==="full"?c[3]:c[1]);
   const fOk=r=>{const nn=r.i+2;return rmF==="all"||(rmF==="today"&&Math.abs(r.i-(tIdx>=0?tIdx:0))<=3)||(rmF==="odd"&&nn>=21&&[21,23,25,27,29].includes(nn))||(rmF==="last10"&&r.i>=days.length-10)||(rmF==="fri"&&r.fri)};
   const rowsV=rows.filter(fOk);
   const title=tx("اوقات شرعی ماه مبارک رمضان "+N(hy)+" هـ.ق","Prayer times for Ramadan "+hy+" AH");
@@ -4222,11 +4233,12 @@ function vRamadan(v){
     <label class="f" style="margin:0">${esc(tx("احتیاط افطار (بعد از غروب)","Iftar precaution (after sunset)"))} ${sel("rmIf",ift,[0,1,2,3,4,5,7,10].map(n=>[n,N(n)+" "+tx("دقیقه","min")]))}</label>
     <label class="f" style="margin:0">${esc(tx("تاریخ","Date"))} ${sel("rmDt",useG?"greg":"solar",[["solar",tx("شمسی","Solar")],["greg",tx("میلادی","Gregorian")]])}</label>
     <label class="f" style="margin:0">${esc(tx("تعدیل رؤیت هلال","Moon-sighting adjust"))} ${sel("rmAdj",S.hijriOff||0,[-2,-1,0,1,2].map(n=>[n,(n>0?"+":"")+N(n)+" "+tx("روز","d")]))}</label></div>
-   <div class="rmAdjBar" id="rmAdjBar"><b>🌙 ${esc(tx("رؤیت هلال","Moon sighting"))}</b>${[-1,0,1].map(n=>`<button class="chip" data-ra2="${n}" aria-pressed="${(+S.hijriOff||0)===n}">${n>0?"+":""}${N(n)} ${esc(tx("روز","d"))}</button>`).join("")}<div class="muted" style="font-size:12px;width:100%">${esc(tx("آغاز رمضان","Ramadan starts"))}: ${esc(dateLine("solar",days[0]))} · ${N(days.length)} ${esc(tx("روز","days"))} · ${esc(tx("شب‌های قدر (شب)","Qadr nights"))}: ${[21,23,25,27,29].filter(n=>n-2<days.length).map(n=>N(n)+"="+N(String(CALF.solar(days[n-2])[1]).padStart(2,"0")+"/"+String(CALF.solar(days[n-2])[2]).padStart(2,"0"))).join(" ، ")}</div></div>
+   <div class="rmAdjBar" id="rmAdjBar"><b style="width:100%">🌙 ${esc(tx("رؤیت هلال: آغاز رمضان","Moon sighting: start of Ramadan"))}</b>${offOpts.map(o=>`<button class="chip" data-ra2="${o.o}" aria-pressed="${(+S.hijriOff||0)===o.o}" style="flex:1 1 0;min-width:0;flex-direction:column;line-height:1.5;padding:6px 1px;font-size:12px"><b>${esc(o.d)}</b><small>${esc(o.l)}</small></button>`).join("")}<div class="muted" style="font-size:12px;width:100%;line-height:1.9">${esc(tx("اگر هلال دیده نشد «دیرتر» و اگر زودتر دیده شد «زودتر» را بزنید؛ جدول و شب‌های قدر خودکار جابه‌جا می‌شوند.","If the crescent was not seen choose later; if seen earlier choose earlier. The table and Qadr nights shift automatically."))}<br>${esc(tx("آغاز رمضان","Ramadan starts"))}: <b>${esc(dateLine("solar",days[0]))}</b> · ${N(days.length)} ${esc(tx("روز","days"))}<br>${esc(tx("شب‌های قدر (شب = تاریخ)","Qadr nights"))}: ${[21,23,25,27,29].filter(n=>n-2<days.length).map(n=>N(n)+" = "+N(String(CALF.solar(days[n-2])[1]).padStart(2,"0")+"/"+String(CALF.solar(days[n-2])[2]).padStart(2,"0"))).join(" ، ")}</div></div>
    <div class="rmNow" id="rmNow"></div>
    <div class="chips rmCtl" style="margin:6px 0">${[["simple",tx("📋 ساده","📋 Simple")],["full",tx("📊 کامل","📊 Full")]].map(([k,l])=>`<button class="chip" data-rv="${k}" aria-pressed="${rmV===k}">${esc(l)}</button>`).join("")}<span style="width:8px"></span>${[["all",tx("همهٔ روزها","All days")],["today",tx("اطراف امروز","Around today")],["last10",tx("۱۰ شب آخر","Last 10")],["odd",tx("شب‌های قدر","Qadr nights")],["fri",tx("جمعه‌ها","Fridays")]].map(([k,l])=>`<button class="chip" data-rf="${k}" aria-pressed="${rmF===k}">${esc(l)}</button>`).join("")}</div>
+   ${rmV==="full"?`<div class="muted" style="font-size:12px;margin-bottom:3px">↔ ${esc(tx("برای دیدن همهٔ ستون‌ها جدول را به چپ و راست بکشید، یا «ساده» را بزنید.","Swipe the table sideways to see all columns, or choose Simple."))}</div>`:""}
    <div class="rmWrap"><table class="rmTb ${rmV==="full"?"":"rmS"}"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
-   ${rowsV.map(r=>{const nn=r.i+2,qd=[21,23,25,27,29].includes(nn);return `<tr class="${r.fri?"fri ":""}${r.today?"today ":""}${qd?"qd ":""}${nn===27?"q27":""}" data-rd="${r.i}">${colsA.map(([k],j)=>`<td class="${k==="iftar"?"mg":k==="sahur"?"sh":""}">${esc(r.all[k])}${j===0&&qd?`<span class="qb">✨ ${esc(tx("شب "+N(nn)+(nn===27?" (قدر؛ پرامید)":" قدر"),"Night "+nn+(nn===27?" (Qadr, most hoped)":" (Qadr)")))}</span>`:""}${j===0&&r.today?`<span class="qb" style="color:#0f7a55">● ${esc(tx("امروز","Today"))}</span>`:""}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
+   ${rowsV.map(r=>{const nn=r.i+2,qd=[21,23,25,27,29].includes(nn);return `<tr class="${r.fri?"fri ":""}${r.today?"today ":""}${qd?"qd ":""}${nn===27?"q27":""}" data-rd="${r.i}">${colsA.map(([k],j)=>`<td class="${k==="iftar"?"mg":k==="sahur"?"sh":""}">${esc(k==="wd"&&rmV==="full"?String(r.all.wd).replace("‌","").slice(0,S.lang==="en"?3:1).replace(/^س$/,r.all.wd.startsWith("سه")?"س":"س"):r.all[k])}${j===0&&qd?`<span class="qb">✨ ${esc(tx("شب "+N(nn)+(nn===27?" (قدر؛ پرامید)":" قدر"),"Night "+nn+(nn===27?" (Qadr, most hoped)":" (Qadr)")))}</span>`:""}${j===0&&r.today?`<span class="qb" style="color:#0f7a55">● ${esc(tx("امروز","Today"))}</span>`:""}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
    <div class="qLeg"><span><i style="background:linear-gradient(90deg,#ffd700,#ff8c00)"></i>${esc(tx("ردیف طلایی = شبِ قدر پس از افطار همان روز آغاز می‌شود (شب‌های ۲۱، ۲۳، ۲۵، ۲۷، ۲۹)","Gold row = the Qadr night begins after iftar that day (nights 21, 23, 25, 27, 29)"))}</span><span><i style="background:#d4af37"></i>${esc(tx("امروز","Today"))}</span><span><i style="background:#c0392b"></i>${esc(tx("جمعه","Friday"))}</span></div>
    <p class="muted" style="font-size:12px;margin-top:8px">${esc(tx("احتیاط شرعی: پایان سحر چند دقیقه پیش از اذان صبح و افطار چند دقیقه پس از غروب محاسبه می‌شود (قابل تغییر). این جدول برای هر شهر، شهرستان، روستا یا کشوری که در تنظیمات (یا با GPS) انتخاب کنید محاسبه می‌شود.","Shar'i precaution: sahur ends a few minutes before Fajr and iftar is a few minutes after sunset (adjustable). The table is calculated for any city, town, village or country you choose in Settings (or by GPS)."))} ${esc(tx("آغاز و پایان رمضان به رؤیت هلال بستگی دارد؛ در صورت تفاوت، «تعدیل رؤیت هلال» را تنظیم کنید. اوقات بر اساس موقعیت و روش محاسبهٔ انتخاب‌شده در تنظیمات است؛ با اوقات رسمی مسجد محل خود مقایسه کنید.","Start and end of Ramadan depend on moon sighting; use the adjustment if it differs. Times follow the location and method chosen in Settings; compare with your local mosque."))}</p>
    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rmImg">🖼️ ${esc(tx("ذخیرهٔ جدول به‌صورت عکس","Save table as image"))}</button><button class="btn alt" id="rmSh">📤 ${esc(tx("اشتراک متنی","Share as text"))}</button><button class="btn alt" id="rmSet">⚙️ ${esc(tx("تنظیم شهر و روش","City & method"))}</button></div>
@@ -4258,7 +4270,7 @@ function vRamadan(v){
   ${on("dua")?`<section class="card"><h2 style="margin:0 0 6px">🤲 ${esc(tx("دعاها و اذکار رمضان","Duas and adhkar of Ramadan"))}</h2>${RM_D.map(([fa,en,ar,tf,te],i)=>`<div class="rmBox"><b>${esc(tx(fa,en))}</b><div class="rmAr">${esc(ar)}</div><div style="line-height:2">${esc(tx(tf,te))}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm alt" data-ds="${i}">🔊</button><button class="btn sm alt" data-dh="${i}">📤</button></div></div>`).join("")}</section>`:""}
   `;
   /* bindings */
-  const rv=()=>renderView();
+  const rv=()=>{const y=window.scrollY,w0=v.querySelector(".rmWrap"),sl=w0?w0.scrollLeft:0;renderView();window.scrollTo(0,y);const w1=document.querySelector("#view .rmWrap");if(w1)w1.scrollLeft=sl};
   v.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{S.rmShow[b.dataset.rs]=!on(b.dataset.rs);saveS();rv()});
   $("rmTrSel").onchange=e=>{S.rmTr=e.target.value;saveS();rmVerse(e.target.value)};rmVerse($("rmTrSel").value);
   v.querySelectorAll("[data-ra2]").forEach(b=>b.onclick=()=>{S.hijriOff=+b.dataset.ra2;saveS();rmCache={};rmI=null;try{syncNative()}catch(x){}rv()});
@@ -4270,7 +4282,7 @@ function vRamadan(v){
     let msg,ic;if(m<sa){msg=tx("تا پایان سحر","Until sahur ends")+" "+f(sa-m);ic="🌙"}else if(m<ifr){msg=tx("تا افطار","Until iftar")+" "+f(ifr-m);ic="🌇"}else{msg=tx("افطار شد؛ سحر فردا نزدیک است","Iftar time has passed");ic="✅"}
     nw.innerHTML=`<div class="rmNb"><div><small>🌙 ${esc(tx("پایان سحر","Sahur end"))}</small><b>${hm(sa)}</b></div><div><small>🌅 ${esc(tx("اذان صبح","Fajr"))}</small><b>${hm(fa)}</b></div><div class="g"><small>🌇 ${esc(tx("افطار","Iftar"))}</small><b>${hm(ifr)}</b></div></div><div class="rmCd">${ic} ${esc(msg)}</div>`};
     upd();clearInterval(window.__rmTm);window.__rmTm=setInterval(upd,15000)}
-   const wr=v.querySelector(".rmWrap"),tr=wr&&wr.querySelector("tr.today");if(wr&&tr){const th=wr.querySelector("thead");wr.scrollTop=Math.max(0,tr.offsetTop-(th?th.offsetHeight:0)-8)}}
+  }
   if($("rmPr")){$("rmPr").onclick=()=>{rmOff--;rmI=null;rv()};$("rmNx").onclick=()=>{rmOff++;rmI=null;rv()};
    $("rmImk").onchange=e=>{S.rmImsak=+e.target.value;saveS();rv()};$("rmIf").onchange=e=>{S.rmIft=+e.target.value;saveS();rv()};$("rmDt").onchange=e=>{S.rmDate=e.target.value;saveS();rv()};
    $("rmAdj").onchange=e=>{S.hijriOff=+e.target.value;saveS();rmCache={};rmI=null;try{syncNative()}catch(x){}rv()};
@@ -5036,7 +5048,7 @@ dariVerses=async function(i){const box=$("dv"+i);if(!box)return;if(!box.hidden){
 {const t0=RM_PAGES.find(p=>p[0]==="times");t0[2]="اوقات، آلارم و ابزارها";t0[3]="Times, alarm & tools";t0[4]=["table","alarm","khatm","fast","sadaqa"];const ti=RM_PAGES.findIndex(p=>p[0]==="tools");if(ti>=0)RM_PAGES.splice(ti,1)}
 (function(){const st=document.createElement("style");st.textContent=`
 .rmTb{min-width:680px;font-size:15px}
-.rmTb th{font-size:13px;padding:9px 4px;position:sticky;top:0;white-space:nowrap}
+.rmTb th{font-size:13px;padding:9px 4px;white-space:nowrap}
 .rmTb td{padding:10px 5px;font-size:15px;white-space:nowrap}
 .rmTb td:first-child{position:sticky;inset-inline-start:0;background:var(--surface);font-weight:700;z-index:1}
 .rmTb tr.today td{box-shadow:inset 0 2px 0 #d4af37,inset 0 -2px 0 #d4af37;font-size:16px}
@@ -5045,7 +5057,8 @@ dariVerses=async function(i){const box=$("dv"+i);if(!box)return;if(!box.hidden){
 .rmTb tr.q27 td{background:linear-gradient(90deg,rgba(255,200,0,.55),rgba(255,120,0,.4))!important;font-weight:800}
 .rmTb .qb{display:block;font-size:11px;color:#8a5a00;font-weight:700;margin-top:2px}
 .rmTb tr.qd td:first-child .qb{color:#2b1d00}
-.rmWrap{max-height:60vh;overflow:auto;border-radius:10px;border:1px solid var(--line)}
+.rmWrap{overflow-x:auto;overflow-y:visible;border-radius:10px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.rmTb:not(.rmS){min-width:540px}.rmTb:not(.rmS) td,.rmTb:not(.rmS) th{font-size:13px;padding:9px 3px;white-space:nowrap}.rmTb:not(.rmS) td:first-child{position:static}.rmTb:not(.rmS) .qb{font-size:10px;white-space:normal}
 .rmNb{display:flex;gap:8px;margin:8px 0}.rmNb>div{flex:1;text-align:center;padding:8px 4px;border-radius:12px;background:rgba(212,175,55,.15)}
 .rmNb>div.g{background:rgba(15,122,85,.18)}.rmNb small{display:block;font-size:12px;opacity:.8}.rmNb b{font-size:22px}
 .rmCd{text-align:center;font-weight:700;font-size:16px;padding:8px;border-radius:10px;background:rgba(212,175,55,.3);margin-bottom:6px}
@@ -6147,7 +6160,7 @@ async function autoLoc(force){
     if(!isFinite(la)){try{const p=await new Promise((res,rej)=>{if(!navigator.geolocation)return rej(0);navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:false,timeout:20000,maximumAge:600000})});la=p.coords.latitude;lo=p.coords.longitude}catch(e){}}
     S.alLast=Date.now();
     if(!isFinite(la)||!isFinite(lo)){saveS();return}
-    const moved=!S.useCustom||!isFinite(+S.cLat)||hav(+S.cLat,+S.cLng,la,lo)>3;
+    const moved=!S.useCustom||!isFinite(+S.cLat)||hav(+S.cLat,+S.cLng,la,lo)>5;
     let tzChanged=false;try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;tzChanged=z&&z!==S.cTzName}catch(e){}
     if(!moved&&!tzChanged){saveS();return}
     const [nk,nd]=nearestCity(la,lo),oldNear=S.cNear;
@@ -6156,7 +6169,7 @@ async function autoLoc(force){
     S.cTz=-new Date().getTimezoneOffset()/60;
     if(nk&&nk!==oldNear&&nd<300&&S.madhhab!=="j"){const c=CITY[nk];S.madhhab=c.madhhab;S.method=c.method}
     S.cPlace=null;saveS();lastDayKey="";rmCache={};
-    try{renderHeader();renderView();syncNative()}catch(e){}
+    try{renderHeader();if((window.scrollY||0)<40&&!document.querySelector('input:focus,textarea:focus'))renderView();syncNative()}catch(e){}
     toast("📡 "+tx("موقعیت و اوقات بروز شد","Location & times updated")+": "+loc().name);
     const nm=await revName(S.cLat,S.cLng);if(nm){S.cPlace=nm;S.cPlaceK=S.cLat+","+S.cLng;saveS();try{renderHeader()}catch(e){}}
   }catch(e){}finally{busy=false}
