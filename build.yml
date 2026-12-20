@@ -115,6 +115,8 @@ jobs:
               <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.READ_CALENDAR" />
+              <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
               <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
               <uses-feature android:name="android.hardware.location.gps" android:required="false" />
               <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
@@ -324,6 +326,7 @@ jobs:
 
           public class AdhanService extends Service {
               private MediaPlayer mp;
+              private PowerManager.WakeLock cpuLock;
               private Ringtone rt;
               private boolean alarm;
               private String name, url;
@@ -347,7 +350,14 @@ jobs:
                       return START_NOT_STICKY;
                   }
                   running = true;
+                  try { // keep the CPU awake for the whole adhan+dua, otherwise the delayed dua never starts with the screen off
+                      if (cpuLock == null) { cpuLock = ((PowerManager) getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "taqvim:adhan"); cpuLock.setReferenceCounted(false); }
+                      cpuLock.acquire(12 * 60000L);
+                  } catch (Exception e) { }
                   rawTried = false;
+                  duaDone = false;
+                  paused = false;
+                  opt = loadOpts();
                   pidx = in != null ? in.getIntExtra("pi", -1) : -1;
                   name = in != null ? in.getStringExtra("n") : null;
                   url = in != null ? in.getStringExtra("u") : null;
@@ -375,6 +385,7 @@ jobs:
                       PowerManager.WakeLock sw = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP | PowerManager.ON_AFTER_RELEASE, "taqvim:screen");
                       sw.acquire(20000);
                   } catch (Exception e) { }
+                  curB = b;
                   try {
                       if (Build.VERSION.SDK_INT >= 29) startForeground(Scheduler.ADHAN_ID, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
                       else startForeground(Scheduler.ADHAN_ID, b.build());
@@ -384,6 +395,15 @@ jobs:
                       di.putExtra("n", name); di.putExtra("pi", pidx); di.putExtra("alarm", alarm);
                       startActivity(di);
                   } catch (Exception e) { }
+                  if (!alarm && !opt.optBoolean("silentOk", true)) {
+                      try {
+                          android.media.AudioManager am = (android.media.AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                          if (am != null && am.getRingerMode() != android.media.AudioManager.RINGER_MODE_NORMAL) {
+                              h.postDelayed(this::stopSelf, 4000);
+                              return START_NOT_STICKY;
+                          }
+                      } catch (Exception e) { }
+                  }
                   java.io.File cf = alarm ? null : customFile();
                   if (cf != null) { rawTried = true; play(Uri.fromFile(cf), false); }
                   else if (!alarm || (url != null && url.length() > 0)) playRaw();
@@ -443,11 +463,12 @@ jobs:
                       mp.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
                       mp.setDataSource(this, u);
                       mp.setLooping(loop);
-                      mp.setOnPreparedListener(MediaPlayer::start);
+                      final boolean fade = !alarm && opt.optBoolean("fade", false) && !duaDone;
+                      mp.setOnPreparedListener(m -> { m.start(); if (fade) fadeIn(m); if (!alarm && !duaDone && !loop) watchAdhanEnd(m); });
                       mp.setOnCompletionListener(m -> { if (alarm) playAlarmTone(); else afterAdhan(); });
-                      mp.setOnErrorListener((m, w, e) -> { if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
+                      mp.setOnErrorListener((m, w, e) -> { if (!alarm && !duaDone && !loop && playedLong(m)) { afterAdhan(); return true; } if (duaDone && !alarm) { if (duaFile != null) { java.io.File ff = duaFile; duaFile = null; play(Uri.fromFile(ff), false); } else duaTts(); return true; } if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
                       mp.prepareAsync();
-                  } catch (Exception e) { if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); }
+                  } catch (Exception e) { if (duaDone && !alarm) { if (duaFile != null) { java.io.File ff = duaFile; duaFile = null; play(Uri.fromFile(ff), false); } else duaTts(); return; } if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); }
               }
 
               private PendingIntent adhanPi() {
@@ -458,6 +479,33 @@ jobs:
                   } catch (Exception e) { return Scheduler.openApp(this); }
               }
 
+              private org.json.JSONObject opt = new org.json.JSONObject();
+              private Notification.Builder curB;
+              private org.json.JSONObject loadOpts() {
+                  try { return new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getString("opts", "{}")); }
+                  catch (Exception e) { return new org.json.JSONObject(); }
+              }
+              private boolean screenLocked() {
+                  try {
+                      android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+                      PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                      return (km != null && km.isKeyguardLocked()) || (pm != null && !pm.isInteractive());
+                  } catch (Exception e) { return false; }
+              }
+              private void fadeIn(final MediaPlayer m) {
+                  final int[] n = {0};
+                  try { m.setVolume(0.05f, 0.05f); } catch (Exception e) { }
+                  h.postDelayed(new Runnable() { public void run() {
+                      try { n[0]++; float v = Math.min(1f, 0.05f + n[0] * 0.08f); m.setVolume(v, v); if (v < 1f && mp == m) h.postDelayed(this, 1000); } catch (Exception e) { }
+                  } }, 1000);
+              }
+              private void setNote(String text) {
+                  try {
+                      if (curB == null) return;
+                      curB.setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text));
+                      ((android.app.NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(Scheduler.ADHAN_ID, curB.build());
+                  } catch (Exception e) { }
+              }
               private boolean paused = false;
               private String duaTxtNow = "";
               private void togglePause() {
@@ -473,27 +521,47 @@ jobs:
               }
 
               private boolean duaDone = false;
+              private java.io.File duaFile = null;
               private android.speech.tts.TextToSpeech tts;
 
               // optional dua after the adhan: user's own audio file, else Arabic text-to-speech
               private void afterAdhan() {
                   if (duaDone || alarm) { stopSelf(); return; }
                   duaDone = true;
+                  long delay = 1000;
+                  try { delay = Math.max(0, Math.min(10, opt.optInt("duaDelay", 1))) * 1000L; } catch (Exception e) { }
+                  if (delay <= 0) { doDua(); return; }
+                  try { AdhanActivity.phase("🤲"); } catch (Exception e) { }
+                  h.postDelayed(this::doDua, delay);
+              }
+
+              private void doDua() {
                   try {
                       org.json.JSONObject o = new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getString("opts", "{}"));
-                      if (!o.optBoolean("duaOn", false)) { stopSelf(); return; }
+                      if (!o.optBoolean("duaOn", true)) { stopSelf(); return; }
+                      if (!o.optBoolean("duaLock", true) && screenLocked()) { stopSelf(); return; }
+                      setNote("🤲 دعای بعد از اذان — " + o.optString("duaTxt", ""));
                       boolean enl = "en".equals(o.optString("lng", "fa"));
-                      String tr = enl ? o.optString("duaEn", "") : o.optString("duaFa", "");
+                      String fa0 = o.optString("duaFa", ""), en0 = o.optString("duaEn", "");
+                      String tr = (fa0.length() > 0 && en0.length() > 0) ? (enl ? en0 + "\n" + fa0 : fa0 + "\n" + en0) : (fa0.length() > 0 ? fa0 : en0);
                       AdhanActivity.phase("🤲 " + o.optString("duaTxt", "") + (tr.length() > 0 ? "\n" + tr : ""));
+                      // 1) the dua mp3 that is bundled in the app (user's own file), 2) a downloaded dua file, 3) Arabic text-to-speech
+                      int rid = getResources().getIdentifier("dua_user", "raw", getPackageName());
                       java.io.File f = new java.io.File(getFilesDir(), "adhan_100.bin");
-                      if (f.exists() && f.length() > 1000) { play(Uri.fromFile(f), false); return; }
-                      if ("bundle".equals(o.optString("duaSrc", "bundle"))) {
-                          int rid = getResources().getIdentifier("dua_user", "raw", getPackageName());
-                          if (rid != 0) { play(Uri.parse("android.resource://" + getPackageName() + "/" + rid), false); return; }
-                      }
-                      final String txt = o.optString("duaTxt", "");
+                      if (rid != 0 && !"tts".equals(o.optString("duaSrc", "bundle"))) { duaFile = f.exists() && f.length() > 1000 ? f : null; play(Uri.parse("android.resource://" + getPackageName() + "/" + rid), false); return; }
+                      if (f.exists() && f.length() > 1000) { duaFile = null; play(Uri.fromFile(f), false); return; }
+                      duaTts();
+                  } catch (Exception e) { stopSelf(); }
+              }
+
+              private void duaTts() {
+                  try {
+                      org.json.JSONObject o = loadOpts();
+                      String t0 = o.optString("duaTxt", "");
+                      if (t0.length() == 0) t0 = "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ";
+                      final String txt = t0;
                       duaTxtNow = txt;
-                      if (txt.length() == 0) { stopSelf(); return; }
+                      if (tts != null) { try { tts.stop(); tts.shutdown(); } catch (Exception e) { } tts = null; }
                       tts = new android.speech.tts.TextToSpeech(this, st -> {
                           try {
                               if (st != android.speech.tts.TextToSpeech.SUCCESS) { stopSelf(); return; }
@@ -520,7 +588,27 @@ jobs:
                       rt = RingtoneManager.getRingtone(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
                       if (rt != null) rt.play();
                   } catch (Exception e) { }
+                  if (!alarm && !duaDone) { h.postDelayed(this::afterAdhan, 4000); return; } // the adhan could not play, still read the dua
                   h.postDelayed(this::stopSelf, 15000);
+              }
+
+              // some mp3 files report onError or never call onCompletion at their end: make sure the dua still follows the adhan
+              private boolean playedLong(MediaPlayer m) {
+                  try { return m.getCurrentPosition() > 15000; } catch (Exception e) { return false; }
+              }
+              private void watchAdhanEnd(final MediaPlayer m) {
+                  int d = 0;
+                  try { d = m.getDuration(); } catch (Exception e) { }
+                  if (d <= 0) d = 5 * 60000;
+                  final Runnable[] r = new Runnable[1];
+                  r[0] = () -> {
+                      if (duaDone || alarm || mp != m) return;
+                      boolean pl = false;
+                      try { pl = m.isPlaying(); } catch (Exception e) { }
+                      if (pl || paused) { h.postDelayed(r[0], 3000); return; }
+                      afterAdhan();
+                  };
+                  h.postDelayed(r[0], d + 2500L);
               }
 
               private void release() {
@@ -535,6 +623,7 @@ jobs:
                   AdhanActivity.close();
                   h.removeCallbacksAndMessages(null);
                   release();
+                  if (cpuLock != null) try { if (cpuLock.isHeld()) cpuLock.release(); } catch (Exception e) { }
                   if (rt != null) try { rt.stop(); } catch (Exception e) { }
                   if (tts != null) try { tts.stop(); tts.shutdown(); } catch (Exception e) { }
                   super.onDestroy();
@@ -668,11 +757,45 @@ jobs:
               @JavascriptInterface
               public void openBatterySettings() {
                   try {
+                      if (batteryOk()) { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); return; }
                       Intent i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:" + act.getPackageName()));
                       act.startActivity(i);
                   } catch (Exception e) {
                       try { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e2) { }
                   }
+              }
+
+              @JavascriptInterface
+              public void openBatteryList() {
+                  try { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); }
+                  catch (Exception e) { try { act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + act.getPackageName()))); } catch (Exception e2) { } }
+              }
+
+              @JavascriptInterface
+              public void openAutoStart() {
+                  String[][] oem = {
+                      {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
+                      {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
+                      {"com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"},
+                      {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
+                      {"com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity"},
+                      {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"},
+                      {"com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"},
+                      {"com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity"},
+                      {"com.samsung.android.sm_cn", "com.samsung.android.sm.ui.battery.BatteryActivity"},
+                      {"com.asus.mobilemanager", "com.asus.mobilemanager.autostart.AutoStartActivity"},
+                      {"com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"},
+                      {"com.transsion.phonemaster", "com.cyin.himgr.autostart.AutoStartActivity"}
+                  };
+                  for (String[] c : oem) {
+                      try {
+                          Intent i = new Intent();
+                          i.setComponent(new android.content.ComponentName(c[0], c[1]));
+                          act.startActivity(i);
+                          return;
+                      } catch (Exception e) { }
+                  }
+                  try { act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + act.getPackageName()))); } catch (Exception e) { }
               }
 
               @JavascriptInterface
@@ -759,6 +882,56 @@ jobs:
                       if (android.os.Build.VERSION.SDK_INT < 23) return true;
                       return ((android.os.PowerManager) act.getSystemService(android.content.Context.POWER_SERVICE)).isIgnoringBatteryOptimizations(act.getPackageName());
                   } catch (Exception e) { return false; }
+              }
+
+              @JavascriptInterface
+              public boolean calOk() {
+                  try { return Build.VERSION.SDK_INT < 23 || act.checkSelfPermission(android.Manifest.permission.READ_CALENDAR) == android.content.pm.PackageManager.PERMISSION_GRANTED; }
+                  catch (Exception e) { return false; }
+              }
+
+              @JavascriptInterface
+              public void askCal() {
+                  try { if (Build.VERSION.SDK_INT >= 23) act.requestPermissions(new String[]{android.Manifest.permission.READ_CALENDAR}, 77); } catch (Exception e) { }
+              }
+
+              // events of all calendars on the phone (Google, Samsung, ...) between two times
+              @JavascriptInterface
+              public String calEvents(double t0, double t1) {
+                  org.json.JSONArray out = new org.json.JSONArray();
+                  android.database.Cursor c = null;
+                  try {
+                      if (!calOk()) return "[]";
+                      android.net.Uri.Builder b = android.provider.CalendarContract.Instances.CONTENT_URI.buildUpon();
+                      android.content.ContentUris.appendId(b, (long) t0);
+                      android.content.ContentUris.appendId(b, (long) t1);
+                      c = act.getContentResolver().query(b.build(), new String[]{
+                              android.provider.CalendarContract.Instances.TITLE,
+                              android.provider.CalendarContract.Instances.BEGIN,
+                              android.provider.CalendarContract.Instances.ALL_DAY}, null, null, "begin ASC");
+                      int n = 0;
+                      while (c != null && c.moveToNext() && n < 400) {
+                          org.json.JSONObject o = new org.json.JSONObject();
+                          o.put("t", c.getString(0) == null ? "" : c.getString(0));
+                          o.put("b", c.getLong(1));
+                          o.put("a", c.getInt(2) == 1);
+                          out.put(o); n++;
+                      }
+                  } catch (Exception e) { }
+                  finally { try { if (c != null) c.close(); } catch (Exception e) { } }
+                  return out.toString();
+              }
+
+              @JavascriptInterface
+              public boolean overlayOk() {
+                  try { return android.os.Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(act); } catch (Exception e) { return true; }
+              }
+
+              @JavascriptInterface
+              public void openOverlaySettings() {
+                  try {
+                      act.startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + act.getPackageName())));
+                  } catch (Exception e) { try { act.openNotifSettings(); } catch (Exception e2) { } }
               }
 
               @JavascriptInterface
@@ -1010,7 +1183,8 @@ jobs:
                   cur = this;
                   try {
                       if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true); }
-                      getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                      if (optOn("keepOn")) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                      getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
                               | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON | WindowManager.LayoutParams.FLAG_ALLOW_LOCK_WHILE_SCREEN_ON);
                   } catch (Exception e) { }
                   String lng = "fa"; String name = getIntent().getStringExtra("n"); int pi = getIntent().getIntExtra("pi", -1);
@@ -1085,6 +1259,11 @@ jobs:
                   return t;
               }
 
+              boolean optOn(String k) {
+                  try { return new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, MODE_PRIVATE).getString("opts", "{}")).optBoolean(k, true); }
+                  catch (Exception e) { return true; }
+              }
+
               static void phase(final String s) {
                   final AdhanActivity a = cur; if (a == null) return;
                   a.runOnUiThread(() -> { try { if (a.phase != null) a.phase.setText(s); } catch (Exception e) { } });
@@ -1092,6 +1271,7 @@ jobs:
 
               static void close() {
                   final AdhanActivity a = cur; if (a == null) return;
+                  if (!a.optOn("autoClose")) { a.runOnUiThread(() -> { try { if (a.phase != null) a.phase.setText("✅"); } catch (Exception e) { } }); return; }
                   a.runOnUiThread(() -> { try { a.finish(); } catch (Exception e) { } });
               }
 
