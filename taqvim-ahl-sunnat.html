@@ -811,7 +811,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const cityLabel=c=>S.lang==="en"?c.en:c.fa;
 function loc(){
-  if(S.useCustom){const nc=S.cNear&&CITY[S.cNear];return {lat:+S.cLat,lng:+S.cLng,tz:S.cTzName||null,tzh:+S.cTz,name:nc?(S.cNearD<15?cityLabel(nc):t("around")+" "+cityLabel(nc)):(S.cName||(S.lang==="en"?"My location":"موقعیت من"))}}
+  if(S.useCustom){const nc=S.cNear&&CITY[S.cNear];return {lat:+S.cLat,lng:+S.cLng,tz:S.cTzName||null,tzh:+S.cTz,name:(S.cPlace&&S.cPlaceK===S.cLat+","+S.cLng)?S.cPlace:nc?(S.cNearD<15?cityLabel(nc):t("around")+" "+cityLabel(nc)):(S.cName||(S.lang==="en"?"My location":"موقعیت من"))}}
   const c=CITY[S.city];return {lat:c.lat,lng:c.lng,tz:c.tz,name:cityLabel(c)};
 }
 const fmtCache={};
@@ -1357,7 +1357,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_qaida:vQaida,t_assist:vAssist,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_qaida:vQaida,t_assist:vAssist,t_adab:vAdab,t_women:vWomen,t_eid:vEid,t_qada:vQada,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -1603,6 +1603,7 @@ function vSettings(v){
      <div class="dlist">${ADHAN_LIST.map(x=>`<a href="https://www.assabile.com/download/adhan/${x[0]}" target="_blank" rel="noopener"><span>${x[2]?esc(t("holy"))+" · ":""}${esc(x[1]||t("unknownM")+" #"+x[0])}</span><b>${esc(t("dl"))} ↓</b></a>`).join("")}</div></details>
    </section>
    <section class="card"><h2>${esc(t("bgT"))}</h2>${bgCustomHtml()}<div class="bgpick">${bgList().map((b,i)=>`<button data-bg="${i}" aria-pressed="${(S.bg==null?1:+S.bg)===i}" style="background-image:url(&quot;${b.u}&quot;);background-size:${b.tile?"auto":"cover"}" aria-label="bg ${i+1}"></button>`).join("")}<button data-bg="-1" aria-pressed="${+S.bg===-1}">${esc(t("noneBg"))}</button></div></section>
+   <section class="card"><label class="row" id="alBox" style="justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px;gap:8px"><span><b>📡 ${esc(tx("به‌روزرسانی خودکار موقعیت و اوقات","Auto-update location & times"))}</b><br><small class="muted">${esc(tx("هر جا اینترنت وصل شد، موقعیت (GPS) و اوقات شرعی خودکار بروز می‌شود. هر وقت خواستید خاموش کنید.","When online, location (GPS) and prayer times update automatically. Turn off anytime."))}</small><br><small id="alSt" class="muted"></small></span><span class="sw"><input type="checkbox" id="sAutoLoc" ${S.autoLoc!==false?"checked":""}><i></i></span></label></section>
    <section class="card"><h2>${esc(t("bgTitle"))}</h2>
     ${NATIVE?`<label class="row" style="gap:8px"><input type="checkbox" id="sBg" ${S.bgAdhan?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t("bgAdhan"))}</label>
     <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="sSt" ${S.statusBar?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t("statusBar"))}</label>
@@ -1611,7 +1612,11 @@ function vSettings(v){
     <p class="muted">${esc(t("bgNote"))}</p>
     <h3>${esc(t("nOpts"))}</h3>${[["nNext","nNext"],["nCard","nCard"],["nTimes","nTimes"],["nEv","nEv"],["nWx","nWx"],["nDay","nDay"]].map(([k,l])=>`<label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-no="${k}" ${S[k]!==false?"checked":""} style="width:20px;height:20px;accent-color:var(--green)">${esc(t(l))}</label>`).join("")}
     <h3>${esc(t("nColor"))}</h3><div class="row" style="gap:8px">${NCOLORS.map(c=>`<button class="csw" data-nc="${c}" aria-pressed="${(S.nColor||NCOLORS[0])===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
-    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><label class="row" style="gap:8px"><input type="checkbox" id="sBatSw" style="width:20px;height:20px;accent-color:var(--green)"> 🔋 ${esc(tx("بدون محدودیت باتری","Unrestricted battery"))}</label><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button><button class="btn sm alt" id="sFs2">🔒 ${esc(tx("نمایش روی صفحهٔ قفل","Show on lock screen"))}</button></div>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+    <div id="batBox" style="flex-basis:100%;border:1px solid var(--line);border-radius:14px;padding:10px"><b>🔋 ${esc(tx("بهینه‌سازی باتری (اختیاری)","Battery optimization (optional)"))}</b> <span id="batSt" style="margin-inline-start:6px"></span>
+      <p class="muted" style="margin:6px 0;line-height:1.8;font-size:13px">${esc(tx("برای پخش اذان و آلارم رمضان سر وقت، باید برنامه «بدون محدودیت» باشد. در بعضی گوشی‌ها (سامسونگ، شیائومی، هواوی…) علاوه بر آن باید «شروع خودکار / اجازهٔ اجرا در پس‌زمینه» هم روشن شود.","For on-time adhan the app must be unrestricted. On some phones also allow auto-start / background activity."))}</p>
+      <label class="row" style="gap:8px"><input type="checkbox" id="sBatSw" style="width:20px;height:20px;accent-color:var(--green)"> ${esc(tx("بدون محدودیت باتری (روشن/خاموش)","Unrestricted battery (on/off)"))}</label>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="batReq">✅ ${esc(tx("درخواست مجوز","Request"))}</button><button class="btn sm alt" id="batList">📋 ${esc(tx("فهرست بهینه‌سازی","Optimization list"))}</button><button class="btn sm alt" id="batOem">⚙️ ${esc(tx("شروع خودکار سازنده","Auto-start (OEM)"))}</button></div></div><button class="btn sm alt" id="sAN">🔔 ${esc(t("appNotif"))}</button><button class="btn sm alt" id="sFs2">🔒 ${esc(tx("نمایش روی صفحهٔ قفل","Show on lock screen"))}</button></div>
     <p class="muted">${esc(t("widgetNote"))}</p>`:`<p class="muted">${esc(t("nativeOnly"))}</p>`}
    </section>
    <section class="card"><h2>${esc(t("fontT"))}</h2><div class="fontpick">${FONTS.map(([f,l])=>`<button data-font="${esc(f)}" aria-pressed="${(S.font||"Vazirmatn")===f}" style="font-family:'${f}',Vazirmatn">${esc(l)} — بسم الله</button>`).join("")}</div>
@@ -1633,7 +1638,16 @@ function vSettings(v){
     try{const ok=x=>x?"✅":"❌";$("permSt").innerHTML=`${ok(AppBridge.notifOk())} اجازهٔ اعلان<br>${ok(AppBridge.canExact())} هشدار دقیق<br>${ok(AppBridge.fullScreenOk())} نمایش اذان روی صفحهٔ قفل<br>${ok(AppBridge.batteryOk())} خاموش بودن بهینه‌سازی باتری (برای اذان لازم است)`}catch(e){}
     v.querySelectorAll("[data-no]").forEach(c=>c.onchange=()=>{S[c.dataset.no]=c.checked;saveS();syncNative()});
     v.querySelectorAll("[data-nc]").forEach(b=>b.onclick=()=>{S.nColor=b.dataset.nc;saveS();syncNative();renderView()});
-    try{$("sBatSw").checked=AppBridge.batteryOk();$("sBatSw").onchange=()=>{const w=$("sBatSw");w.checked=AppBridge.batteryOk();toast(tx("در صفحهٔ باز شده «بدون محدودیت» را انتخاب/لغو کنید","Choose / revert “Unrestricted” on the page that opens"));try{AppBridge.openBatterySettings()}catch(e){}}}catch(e){}
+    try{
+      const bs=()=>{try{return !!AppBridge.batteryOk()}catch(e){return false}};
+      let last=bs();
+      const refresh=(note)=>{const ok=bs();const sw=$("sBatSw"),st=$("batSt");if(sw)sw.checked=ok;if(st)st.innerHTML=ok?"<b style='color:#1b8a5a'>✅ "+esc(tx("بدون محدودیت","Unrestricted"))+"</b>":"<b style='color:#c0392b'>❌ "+esc(tx("محدود شده","Restricted"))+"</b>";if(note&&ok!==last)toast(ok?"✅ "+tx("محدودیت باتری برداشته شد","Battery restriction removed"):"ℹ️ "+tx("محدودیت باتری فعال شد","Battery restriction on"));last=ok};
+      const poll=()=>{clearInterval(window.__batPoll);let n=0;window.__batPoll=setInterval(()=>{n++;if(S.tab!=="settings"||n>40){clearInterval(window.__batPoll);return}refresh(true)},1000)};
+      refresh(false);
+      const call=(fn)=>{try{AppBridge[fn]();poll()}catch(e){toast("⚠ "+tx("این گوشی از این گزینه پشتیبانی نمی‌کند","Not supported on this phone"))}};
+      $("sBatSw").onchange=()=>{const want=$("sBatSw").checked;$("sBatSw").checked=bs();toast(want?tx("در پنجرهٔ باز شده «اجازه» را بزنید","Tap Allow in the dialog"):tx("در فهرست، برنامه را روی «بهینه‌سازی» بگذارید","Set the app to Optimize in the list"));call(want?"openBatterySettings":"openBatteryList")};
+      $("batReq").onclick=()=>call("openBatterySettings");$("batList").onclick=()=>call("openBatteryList");$("batOem").onclick=()=>call("openAutoStart");
+    }catch(e){}
     $("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};if($("sFs2"))$("sFs2").onclick=()=>{try{AppBridge.openFullScreenSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
   $("sLang").onchange=e=>{const c=e.target.value;if(UIL.some(x=>x[0]===c)){S.lang="en";S.ui=c;loadDyn(c)}else{S.lang=c;S.ui=null}after()};
   $("sCountry").onchange=e=>{const c=COUNTRIES.find(x=>x[0]===e.target.value);S.city=c[0]+"-0";S.method=c[4];S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
@@ -2426,7 +2440,7 @@ function addTrSpeak(v){
 let permShown=false;
 function permFlow(){
   if(!NATIVE||permShown||$("overlay")&&!$("overlay").hidden||(S.permN||0)>=12)return;
-  const steps=[["notifOk","requestNotifications",tx("اجازهٔ اعلان","Notifications permission")],["canExact","openExactSettings",tx("اجازهٔ هشدار دقیق (آلارم و یادآوری)","Alarms & reminders permission")],["fullScreenOk","openFullScreenSettings",tx("نمایش اذان روی صفحهٔ قفل","Show adhan on lock screen")],["batteryOk","openBatterySettings",tx("خاموش کردن بهینه‌سازی باتری","Disable battery optimization")]];
+  const steps=[["notifOk","requestNotifications",tx("اجازهٔ اعلان","Notifications permission")],["canExact","openExactSettings",tx("اجازهٔ هشدار دقیق (آلارم و یادآوری)","Alarms & reminders permission")],["fullScreenOk","openFullScreenSettings",tx("نمایش اذان روی صفحهٔ قفل","Show adhan on lock screen")]];
   const bad=steps.find(x=>{try{return !AppBridge[x[0]]()}catch(e){return false}});
   if(!bad)return;permShown=true;S.permN=(S.permN||0)+1;saveS();
   const o=$("overlay");o.className="overlay";o.hidden=false;
@@ -3726,7 +3740,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="5.8";
+const APP_VER="6.0";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -4170,16 +4184,24 @@ async function rmVerse(code){
 }
 function vRamadan(v){
   const L0=loc(),today=dayUTC(...ymd(localNow(L0)));
-  S.rmShow=S.rmShow||{};const on=k=>S.rmShow[k]!==false;
+  S.rmShow=S.rmShow||{};S.rmShow.table=true;const on=k=>S.rmShow[k]!==false;
   const start=rmStart(rmOff),days=rmDays(start);
   if(!days.length){v.innerHTML=`<section class="card"><p class="muted">${esc(t("needNet"))}</p></section>`;return}
   const tIdx=days.findIndex(d=>d.getTime()===today.getTime());
   if(rmI==null||rmI>=days.length)rmI=tIdx>=0?tIdx:0;
   const hy=hijri(days[0])[0],sy=CALF.solar(days[0])[0],gy=CALF.greg(days[0])[0];
   const imk=S.rmImsak===undefined?10:+S.rmImsak,ift=S.rmIft===undefined?2:+S.rmIft,useG=S.rmDate==="greg";
+  const rmV=S.rmView||"simple",rmF=S.rmFilt||"all";
+  const durF=m=>{m=Math.round(m);return N(Math.floor(m/60))+":"+N(String(m%60).padStart(2,"0"))};
   const rows=days.map((dt,i)=>{const tt=timesFor(dt),wi=wdIndex(dt),dd=useG?CALF.greg(dt):CALF.solar(dt);
-    return {dt,i,wi,c:[N(i+1),L().wd[wi],N(String(dd[1]).padStart(2,"0")+"/"+String(dd[2]).padStart(2,"0")),hm(tt[0]-imk),hm(tt[0]),hm(tt[1]),hm(tt[2]),hm(tt[3]),hm(tt[4]+ift),hm(tt[5])],fri:wi===6,today:i===tIdx,tt}});
-  const cols=[tx("روز","Day"),tx("هفته","Week"),useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),tx("پایان سحر","Sahur end"),tx("اذان صبح","Fajr"),tx("طلوع","Sunrise"),tx("اذان ظهر","Dhuhr"),tx("اذان عصر","Asr"),tx("مغرب و افطار","Iftar"),tx("اذان عشاء","Isha")];
+    const dstr=N(String(dd[1]).padStart(2,"0")+"/"+String(dd[2]).padStart(2,"0"));
+    return {dt,i,wi,tt,fri:wi===6,today:i===tIdx,
+     all:{day:N(i+1),wd:L().wd[wi],date:dstr,sahur:hm(tt[0]-imk),fajr:hm(tt[0]),sun:hm(tt[1]),dhr:hm(tt[2]),asr:hm(tt[3]),iftar:hm(tt[4]+ift),isha:hm(tt[5]),len:durF(tt[4]+ift-tt[0])}}});
+  const COLS=[["day",tx("روز","Day"),1],["wd",tx("هفته","Week"),0],["date",useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),1],["sahur","🌙 "+tx("پایان سحر","Sahur end"),1],["fajr",tx("اذان صبح","Fajr"),1],["sun",tx("طلوع","Sunrise"),0],["dhr",tx("ظهر","Dhuhr"),0],["asr",tx("عصر","Asr"),0],["iftar","🌇 "+tx("افطار","Iftar"),1],["isha",tx("عشاء","Isha"),0],["len",tx("مدت روزه","Fast"),0]];
+  const colsA=COLS.filter(c=>rmV==="full"||c[2]);
+  const cols=colsA.map(c=>c[1]);
+  const fOk=r=>{const nn=r.i+2;return rmF==="all"||(rmF==="today"&&Math.abs(r.i-(tIdx>=0?tIdx:0))<=3)||(rmF==="odd"&&nn>=21&&[21,23,25,27,29].includes(nn))||(rmF==="last10"&&r.i>=days.length-10)||(rmF==="fri"&&r.fri)};
+  const rowsV=rows.filter(fOk);
   const title=tx("اوقات شرعی ماه مبارک رمضان "+N(hy)+" هـ.ق","Prayer times for Ramadan "+hy+" AH");
   const sub_=L0.name+" · "+tx("روش محاسبه","Method")+": "+((METHODS[S.method]&&METHODS[S.method].name)||S.method)+" · "+N(sy)+" / "+N(gy);
   const sel=(id,val,opts)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${a}" ${String(val)===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
@@ -4200,8 +4222,11 @@ function vRamadan(v){
     <label class="f" style="margin:0">${esc(tx("احتیاط افطار (بعد از غروب)","Iftar precaution (after sunset)"))} ${sel("rmIf",ift,[0,1,2,3,4,5,7,10].map(n=>[n,N(n)+" "+tx("دقیقه","min")]))}</label>
     <label class="f" style="margin:0">${esc(tx("تاریخ","Date"))} ${sel("rmDt",useG?"greg":"solar",[["solar",tx("شمسی","Solar")],["greg",tx("میلادی","Gregorian")]])}</label>
     <label class="f" style="margin:0">${esc(tx("تعدیل رؤیت هلال","Moon-sighting adjust"))} ${sel("rmAdj",S.hijriOff||0,[-2,-1,0,1,2].map(n=>[n,(n>0?"+":"")+N(n)+" "+tx("روز","d")]))}</label></div>
-   <div class="rmWrap"><table class="rmTb"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
-   ${rows.map(r=>{const nn=r.i+2,qd=[21,23,25,27,29].includes(nn);return `<tr class="${r.fri?"fri ":""}${r.today?"today ":""}${qd?"qd ":""}${nn===27?"q27":""}" data-rd="${r.i}">${r.c.map((x,j)=>`<td class="${j===8?"mg":""}">${esc(x)}${j===0&&qd?`<span class="qb">✨ ${esc(tx("شب "+N(nn)+(nn===27?" (قدر؛ پرامید)":" قدر"),"Night "+nn+(nn===27?" (Qadr, most hoped)":" (Qadr)")))}</span>`:""}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
+   <div class="rmAdjBar" id="rmAdjBar"><b>🌙 ${esc(tx("رؤیت هلال","Moon sighting"))}</b>${[-1,0,1].map(n=>`<button class="chip" data-ra2="${n}" aria-pressed="${(+S.hijriOff||0)===n}">${n>0?"+":""}${N(n)} ${esc(tx("روز","d"))}</button>`).join("")}<div class="muted" style="font-size:12px;width:100%">${esc(tx("آغاز رمضان","Ramadan starts"))}: ${esc(dateLine("solar",days[0]))} · ${N(days.length)} ${esc(tx("روز","days"))} · ${esc(tx("شب‌های قدر (شب)","Qadr nights"))}: ${[21,23,25,27,29].filter(n=>n-2<days.length).map(n=>N(n)+"="+N(String(CALF.solar(days[n-2])[1]).padStart(2,"0")+"/"+String(CALF.solar(days[n-2])[2]).padStart(2,"0"))).join(" ، ")}</div></div>
+   <div class="rmNow" id="rmNow"></div>
+   <div class="chips rmCtl" style="margin:6px 0">${[["simple",tx("📋 ساده","📋 Simple")],["full",tx("📊 کامل","📊 Full")]].map(([k,l])=>`<button class="chip" data-rv="${k}" aria-pressed="${rmV===k}">${esc(l)}</button>`).join("")}<span style="width:8px"></span>${[["all",tx("همهٔ روزها","All days")],["today",tx("اطراف امروز","Around today")],["last10",tx("۱۰ شب آخر","Last 10")],["odd",tx("شب‌های قدر","Qadr nights")],["fri",tx("جمعه‌ها","Fridays")]].map(([k,l])=>`<button class="chip" data-rf="${k}" aria-pressed="${rmF===k}">${esc(l)}</button>`).join("")}</div>
+   <div class="rmWrap"><table class="rmTb ${rmV==="full"?"":"rmS"}"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+   ${rowsV.map(r=>{const nn=r.i+2,qd=[21,23,25,27,29].includes(nn);return `<tr class="${r.fri?"fri ":""}${r.today?"today ":""}${qd?"qd ":""}${nn===27?"q27":""}" data-rd="${r.i}">${colsA.map(([k],j)=>`<td class="${k==="iftar"?"mg":k==="sahur"?"sh":""}">${esc(r.all[k])}${j===0&&qd?`<span class="qb">✨ ${esc(tx("شب "+N(nn)+(nn===27?" (قدر؛ پرامید)":" قدر"),"Night "+nn+(nn===27?" (Qadr, most hoped)":" (Qadr)")))}</span>`:""}${j===0&&r.today?`<span class="qb" style="color:#0f7a55">● ${esc(tx("امروز","Today"))}</span>`:""}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
    <div class="qLeg"><span><i style="background:linear-gradient(90deg,#ffd700,#ff8c00)"></i>${esc(tx("ردیف طلایی = شبِ قدر پس از افطار همان روز آغاز می‌شود (شب‌های ۲۱، ۲۳، ۲۵، ۲۷، ۲۹)","Gold row = the Qadr night begins after iftar that day (nights 21, 23, 25, 27, 29)"))}</span><span><i style="background:#d4af37"></i>${esc(tx("امروز","Today"))}</span><span><i style="background:#c0392b"></i>${esc(tx("جمعه","Friday"))}</span></div>
    <p class="muted" style="font-size:12px;margin-top:8px">${esc(tx("احتیاط شرعی: پایان سحر چند دقیقه پیش از اذان صبح و افطار چند دقیقه پس از غروب محاسبه می‌شود (قابل تغییر). این جدول برای هر شهر، شهرستان، روستا یا کشوری که در تنظیمات (یا با GPS) انتخاب کنید محاسبه می‌شود.","Shar'i precaution: sahur ends a few minutes before Fajr and iftar is a few minutes after sunset (adjustable). The table is calculated for any city, town, village or country you choose in Settings (or by GPS)."))} ${esc(tx("آغاز و پایان رمضان به رؤیت هلال بستگی دارد؛ در صورت تفاوت، «تعدیل رؤیت هلال» را تنظیم کنید. اوقات بر اساس موقعیت و روش محاسبهٔ انتخاب‌شده در تنظیمات است؛ با اوقات رسمی مسجد محل خود مقایسه کنید.","Start and end of Ramadan depend on moon sighting; use the adjustment if it differs. Times follow the location and method chosen in Settings; compare with your local mosque."))}</p>
    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rmImg">🖼️ ${esc(tx("ذخیرهٔ جدول به‌صورت عکس","Save table as image"))}</button><button class="btn alt" id="rmSh">📤 ${esc(tx("اشتراک متنی","Share as text"))}</button><button class="btn alt" id="rmSet">⚙️ ${esc(tx("تنظیم شهر و روش","City & method"))}</button></div>
@@ -4236,6 +4261,16 @@ function vRamadan(v){
   const rv=()=>renderView();
   v.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{S.rmShow[b.dataset.rs]=!on(b.dataset.rs);saveS();rv()});
   $("rmTrSel").onchange=e=>{S.rmTr=e.target.value;saveS();rmVerse(e.target.value)};rmVerse($("rmTrSel").value);
+  v.querySelectorAll("[data-ra2]").forEach(b=>b.onclick=()=>{S.hijriOff=+b.dataset.ra2;saveS();rmCache={};rmI=null;try{syncNative()}catch(x){}rv()});
+  v.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{S.rmView=b.dataset.rv;saveS();rv()});
+  v.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{S.rmFilt=b.dataset.rf;saveS();rv()});
+  {const nw=$("rmNow");if(nw){const tt=timesFor(today);const upd=()=>{if(!document.body.contains(nw)){clearInterval(window.__rmTm);return}
+    const d=new Date(),m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60,sa=tt[0]-imk,fa=tt[0],ifr=tt[4]+ift;
+    const f=x=>{x=Math.max(0,x);const h=Math.floor(x/60),mi=Math.floor(x%60);return N(h)+":"+N(String(mi).padStart(2,"0"))};
+    let msg,ic;if(m<sa){msg=tx("تا پایان سحر","Until sahur ends")+" "+f(sa-m);ic="🌙"}else if(m<ifr){msg=tx("تا افطار","Until iftar")+" "+f(ifr-m);ic="🌇"}else{msg=tx("افطار شد؛ سحر فردا نزدیک است","Iftar time has passed");ic="✅"}
+    nw.innerHTML=`<div class="rmNb"><div><small>🌙 ${esc(tx("پایان سحر","Sahur end"))}</small><b>${hm(sa)}</b></div><div><small>🌅 ${esc(tx("اذان صبح","Fajr"))}</small><b>${hm(fa)}</b></div><div class="g"><small>🌇 ${esc(tx("افطار","Iftar"))}</small><b>${hm(ifr)}</b></div></div><div class="rmCd">${ic} ${esc(msg)}</div>`};
+    upd();clearInterval(window.__rmTm);window.__rmTm=setInterval(upd,15000)}
+   const wr=v.querySelector(".rmWrap"),tr=wr&&wr.querySelector("tr.today");if(wr&&tr){const th=wr.querySelector("thead");wr.scrollTop=Math.max(0,tr.offsetTop-(th?th.offsetHeight:0)-8)}}
   if($("rmPr")){$("rmPr").onclick=()=>{rmOff--;rmI=null;rv()};$("rmNx").onclick=()=>{rmOff++;rmI=null;rv()};
    $("rmImk").onchange=e=>{S.rmImsak=+e.target.value;saveS();rv()};$("rmIf").onchange=e=>{S.rmIft=+e.target.value;saveS();rv()};$("rmDt").onchange=e=>{S.rmDate=e.target.value;saveS();rv()};
    $("rmAdj").onchange=e=>{S.hijriOff=+e.target.value;saveS();rmCache={};rmI=null;try{syncNative()}catch(x){}rv()};
@@ -4626,7 +4661,7 @@ const _vRam2=vRamadan;
 vRamadan=function(v){
   const savedS=S.rmShow=S.rmShow||{};
   _vRam2(v);
-  if(!rmPage)rmPage=S.rmPage||"times";
+  if(!rmPage){rmPage="times";S.rmPage="times"}
   const chipsSec=v.querySelector(".rmChips")&&v.querySelector(".rmChips").closest("section");
   /* tag sections */
   const map={};
@@ -5010,6 +5045,15 @@ dariVerses=async function(i){const box=$("dv"+i);if(!box)return;if(!box.hidden){
 .rmTb tr.q27 td{background:linear-gradient(90deg,rgba(255,200,0,.55),rgba(255,120,0,.4))!important;font-weight:800}
 .rmTb .qb{display:block;font-size:11px;color:#8a5a00;font-weight:700;margin-top:2px}
 .rmTb tr.qd td:first-child .qb{color:#2b1d00}
+.rmWrap{max-height:60vh;overflow:auto;border-radius:10px;border:1px solid var(--line)}
+.rmNb{display:flex;gap:8px;margin:8px 0}.rmNb>div{flex:1;text-align:center;padding:8px 4px;border-radius:12px;background:rgba(212,175,55,.15)}
+.rmNb>div.g{background:rgba(15,122,85,.18)}.rmNb small{display:block;font-size:12px;opacity:.8}.rmNb b{font-size:22px}
+.rmCd{text-align:center;font-weight:700;font-size:16px;padding:8px;border-radius:10px;background:rgba(212,175,55,.3);margin-bottom:6px}
+.rmTb td.sh{color:#8a5a00;font-weight:700}
+.rmTb th{z-index:2}
+.rmTb.rmS{min-width:0;table-layout:fixed}.rmTb.rmS td,.rmTb.rmS th{font-size:14px;padding:9px 2px;white-space:normal}.rmTb.rmS td:first-child{position:static}
+.rmAdjBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;padding:8px;border-radius:12px;background:rgba(212,175,55,.12)}
+.rmCtl{display:flex;flex-wrap:wrap;gap:6px}
 .qLeg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px}
 .qLeg i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:4px}
 `;document.head.appendChild(st)})();
@@ -5764,8 +5808,8 @@ TOOLS.unshift(["t_assist","🧠","t_assist"]);
 /* ===== v5.7: ابزارها — دسته‌بندی، آیکون‌های رنگی، جستجو، علاقه‌مندی ===== */
 (function(){
 const CATS=[
- ["worship","🕌","عبادت و قرآن","Worship & Quran","#1b8a5a",["t_qaida","t_qa","t_lib","t_hadith","t_guide","t_places","t_nasheed","t_zakat","t_alarm"]],
- ["learn","🎓","یادگیری و هوش","Learning & AI","#2e6bd6",["t_assist","t_edu","t_lang","t_aifree","t_ai","t_evsearch"]],
+ ["worship","🕌","عبادت و قرآن","Worship & Quran","#1b8a5a",["t_adab","t_eid","t_qada","t_qaida","t_qa","t_lib","t_hadith","t_guide","t_places","t_nasheed","t_zakat","t_alarm"]],
+ ["learn","🎓","یادگیری و هوش","Learning & AI","#2e6bd6",["t_women","t_assist","t_edu","t_lang","t_aifree","t_ai","t_evsearch"]],
  ["media","📡","ارتباط و رسانه","Media & community","#b9770e",["t_comm","t_chat","t_live","news","t_fb","t_studio","t_rec"]],
  ["daily","🧰","ابزار روزمره","Daily tools","#8e44ad",["t_calc","t_conv","t_weather","t_notes","t_trans","t_search"]],
  ["app","⚙️","برنامه","App","#566573",["settings","about"]]];
@@ -5880,6 +5924,431 @@ vQuran=function(v){
   v.querySelectorAll("[data-rsel]").forEach(b=>b.onclick=()=>{S.rec=b.dataset.rsel;saveS();toast("✓ "+tx("قاری انتخاب شد","Reciter selected"));renderView()});
   const q=$("rcQ");if(q)q.oninput=()=>{RS.q=q.value;clearTimeout(RS.t);RS.t=setTimeout(()=>{renderView();const j=$("rcQ");if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length)}},250)};
 };
+})();
+
+/* ===== v5.9 stories ===== */
+(function(){
+/*ST3*/const ST3=[
+["hikayat","🕯️","حکایت‌های اسلامی","Islamic Tales",[
+["جوانی که اجازهٔ گناه خواست","The Youth and the Prophet ﷺ","جوانی نزد پیامبر ﷺ آمد و گفت: «ای پیامبر الله، به من اجازهٔ زنا بده.» مردم او را سرزنش کردند. پیامبر ﷺ فرمود: «نزدیک بیا.» آنگاه پرسید: «آیا آن را برای مادرت می‌پسندی؟» گفت: «نه.» فرمود: «مردم هم آن را برای مادرانشان نمی‌پسندند.» همین‌طور دربارهٔ دختر، خواهر، عمه و خاله پرسید. سپس دست بر سینهٔ او نهاد و دعا کرد: «خدایا گناهش را ببخش، دلش را پاک کن و دامنش را نگه دار.» او دیگر چیزی از آن نمی‌خواست (احمد). درس: گفتگوی مهربان و منطقی، بهتر از تندی است."],
+["پیامبر ﷺ و همسایهٔ یهودی بیمار","The Prophet ﷺ Visits a Sick Boy","پسری یهودی خدمتکار پیامبر ﷺ بود. روزی بیمار شد و پیامبر ﷺ به عیادتش رفت، کنار سرش نشست و فرمود: «مسلمان شو.» پسر به پدرش که آنجا بود نگاه کرد؛ پدرش گفت: «از ابوالقاسم اطاعت کن.» پسر مسلمان شد و پیامبر ﷺ در حالی که می‌فرمود «ستایش الله را که او را از آتش نجات داد» بیرون رفت (بخاری). درس: عیادت بیمار و مهربانی با همهٔ مردم."],
+["ایستادن برای جنازه","Standing for a Funeral","جنازه‌ای از کنار پیامبر ﷺ گذشت و او ایستاد. گفتند: «ای پیامبر الله، جنازهٔ یک یهودی است.» فرمود: «آیا او جان نبود؟» (بخاری و مسلم). این حدیث احترام به انسان و یادآوری مرگ را نشان می‌دهد. درس: حرمت انسان، حتی پس از مرگ، و تأمل در پایان زندگی."],
+["زن بیمار صرع و بهشت","The Woman with Epilepsy","زنی سیاه‌پوست نزد پیامبر ﷺ آمد و گفت: «من به صرع مبتلا هستم و برهنه می‌شوم؛ برایم دعا کن.» فرمود: «اگر بخواهی صبر کن و بهشت از آن توست، و اگر بخواهی دعا می‌کنم تا الله شفایت دهد.» گفت: «صبر می‌کنم، اما دعا کن برهنه نشوم.» پیامبر ﷺ دعا کرد (بخاری و مسلم). درس: پاداش صبر در بیماری."],
+["ابوهریره و جام شیر","Abu Hurayra and the Cup of Milk","ابوهریره (رض) از گرسنگی در راه ایستاد تا کسی او را غذا دهد. پیامبر ﷺ او را دید و جام شیری آورد و فرمود: «اهل صفه را صدا کن.» او دلواپس بود که شیر کم است، اما همه نوشیدند و در پایان خودش نوشید تا سیر شد (بخاری). درس: برکت در ایثار و اولویت دادن به دیگران."],
+["اسید بن حضیر و فرشتگان","Usayd and the Angels","اسید بن حضیر (رض) شبی سورهٔ بقره را می‌خواند و اسبش نزدیک او می‌رمید. چون ساکت شد آرام گرفت؛ بار دیگر خواند و اسب رمید. نگاه کرد و ابری مانند چراغ‌ها دید. پیامبر ﷺ فرمود: «آن فرشتگان بودند که برای شنیدن قرآن نزدیک آمدند؛ اگر ادامه می‌دادی، می‌دیدی» (بخاری و مسلم). درس: قرآن، آرامش و فرشتگان را می‌آورد."],
+["صدای زیبای ابوموسی","The Voice of Abu Musa","پیامبر ﷺ شبی قرائت ابوموسی اشعری را شنید و فرمود: «به او از آواهای خانوادهٔ داوود داده شده است.» فردا به او گفت: «دیشب قرائتت را می‌شنیدم.» گفت: «اگر می‌دانستم، برایت زیباتر می‌خواندم» (بخاری و مسلم). درس: قرائت زیبا و شنیدن آن سنت است."],
+["ربیعه و همنشینی در بهشت","Rabi'a ibn Ka'b","ربیعه بن کعب (رض) خادم پیامبر ﷺ بود. شبی وضو و نیازهایش را آورد؛ پیامبر ﷺ فرمود: «چیزی بخواه.» گفت: «همراهی با تو را در بهشت می‌خواهم.» فرمود: «چیز دیگر؟» گفت: «همین است.» فرمود: «پس مرا بر نفس خود با فراوانی سجده کمک کن» (مسلم). درس: بلندهمتی و نقش نماز در رسیدن به بهشت."],
+["مهریهٔ علی و فاطمه","The Dowry of 'Ali and Fatima","علی (رض) برای خواستگاری فاطمه (رض) نزد پیامبر ﷺ رفت. پیامبر ﷺ پرسید: «چه داری؟» گفت: «زره حطمی‌ام.» پیامبر ﷺ فرمود: «آن را بفروش.» آن را فروخت و مهر قرار داد (روایت نسایی با اختلاف در جزئیات). زندگی ساده و فقیرانهٔ آنان الگوی دختران و داماد است. درس: سادگی در ازدواج."],
+["ابوحنیفه و پارچهٔ معیوب","Abu Hanifa and the Faulty Cloth","روایت شده است که امام ابوحنیفه تاجر پارچه بود. شریک او پارچه‌ای را فروخت و فراموش کرد عیبش را بگوید. امام وقتی فهمید فروشنده را پیدا نکرد و همهٔ سود آن معامله را صدقه داد. به نقل منابع مناقب، او امانت‌داری را پایه کار می‌دانست. درس: صداقت در تجارت."],
+["امام مالک و «نمی‌دانم»","Imam Malik: \"I Don't Know\"","به نقل ابن عبدالبر از هیثم بن جمیل: مردی از امام مالک ۴۸ مسئله پرسید و او به ۳۲ تای آن گفت «نمی‌دانم». امام مالک می‌گفت: «اهل علم می‌دانند «لا أدری» نیمی از دانش است» و کسی را که از گفتن آن می‌ترسد شایستهٔ فتوا نمی‌دانست. درس: فروتنی علمی و پرهیز از فتوای بی‌علم."],
+["امام شافعی و حفظ در کودکی","Imam Shafi'i as a Child","امام شافعی (۱۵۰ تا ۲۰۴ ه) به نقل منابع در هفت سالگی قرآن را حفظ کرد و در ده سالگی «موطأ» امام مالک را. او در کودکی تهی‌دست بود و گاه روی استخوان و پوست می‌نوشت تا از معلمش بیاموزد. بعدها با فقه شافعی و «الرسالة» که علم اصول فقه را بنیان نهاد معروف شد. درس: همت و علم‌دوستی در فقر."],
+["فضیل بن عیاض، از راهزن تا عابد","Fudayl ibn 'Iyad","روایت شده فضیل بن عیاض در جوانی راهزن بود. شبی از دیوار خانه‌ای بالا می‌رفت که شنید کسی این آیه را می‌خواند: «آیا وقت آن نرسیده که دل‌های مؤمنان برای یاد الله خاشع شود؟» (حدید ۱۶). گفت: «بله پروردگارا، وقتش رسیده» و توبه کرد. بعدها از زاهدان و محدثان مکه شد. درس: یک آیه می‌تواند دل را دگرگون کند."],
+["ابراهیم ادهم و پادشاهی","Ibrahim ibn Adham","به نقل کتاب‌های تذکره، ابراهیم ادهم از شاهزادگان بلخ (افغانستان امروز) بود و پس از شنیدن ندایی در شکار، توبه کرد، تاج و تخت را رها کرد و راه زهد در پیش گرفت. او با کار با دست روزی می‌خورد و از علمای زاهد شد. درس: دنیا فانی است و رهایی از آن بزرگی می‌آورد. (جزئیات روایت‌ها اختلاف دارند.)"],
+["بشر حافی و برگهٔ نام خدا","Bishr al-Hafi","روایت می‌شود بشر حافی روزی در راه ورقه‌ای دید که نام الله بر آن بود و پایمال می‌شد. آن را برداشت، خوشبو کرد و در جایی بلند گذاشت. می‌گویند همین احترام، سبب توبه و تغییر زندگی او شد و پس از آن پای برهنه راه می‌رفت و «حافی» نام گرفت. درس: بزرگداشت نام الله و هر آنچه شعائر اوست."],
+["شمع حکومت و شمع خانواده","The State Candle","نقل شده که عمر بن عبدالعزیز شب‌ها با شمع بیت‌المال به کارهای مردم می‌پرداخت. وقتی یکی از بستگانش برای کار شخصی آمد، شمع را خاموش کرد و گفت: «تا اینجا کار مسلمانان بود، اکنون سخن شخصی است؛ با شمع خودمان.» درس: پرهیز از استفادهٔ شخصی از اموال عمومی. (از روایت‌های شهرت‌یافتهٔ مناقب.)"],
+["عمر زیر درخت","'Umar Under the Tree","در روایتی مشهور آمده که فرستادهٔ پادشاه ایران به مدینه آمد و عمر (رض) را زیر درختی تنها و بی‌نگهبان خفته دید. شگفت‌زده گفت: «ای عمر، عدالت کردی، پس ایمن شدی و آرام خفتی.» (جزئیات روایت و نام فرستاده در منابع متفاوت است.) درس: عدالت، امنیت حاکم را تضمین می‌کند."],
+["تربیت با مهربانی","Raising Children with Gentleness","نقل شده که مردی از حسن بصری شکایت کرد پسرش به او گوش نمی‌دهد. حسن گفت: «با او مهربان باش و برایش دعا کن؛ دل‌ها با نرمی نرم می‌شوند.» پیامبر ﷺ فرمود: «هر که مهربانی ندارد، بر او مهربانی نمی‌شود» (بخاری و مسلم). درس: تربیت با مهربانی."],
+["راستگویی ابوذر","Abu Dharr's Honesty","ابوذر (رض) به صراحت و صداقت مشهور بود. پیامبر ﷺ دربارهٔ او فرمود: «آسمان سایه نیفکنده و زمین بر دوش نگرفته راستگوتر از ابوذر» (ترمذی). او همچنین به زهد و ساده‌زیستی معروف است و مردم را به انفاق فرا می‌خواند. درس: راستی و زهد."],
+["وقف عمر در خیبر","Umar's Endowment at Khaybar","به روایت بخاری، عمر (رض) زمینی در خیبر داشت که نزد پیامبر ﷺ مشورت کرد؛ فرمود: «اصل آن را وقف کن و ثمره‌اش را صدقه ده.» آن زمین نخستین وقف مشهور اسلام شد. درس: صدقهٔ جاریه و ماندگاری ثواب."],
+["سرپرست یتیم","Caring for Orphans","پیامبر ﷺ فرمود: «من و سرپرست یتیم در بهشت اینگونه‌ایم» و انگشت اشاره و میانی را نزدیک هم کرد (بخاری). همچنین فرمود بهترین خانه، خانه‌ای است که در آن یتیمی باشد و به او نیکی شود (ابن ماجه). درس: ارزش سرپرستی یتیم."],
+["صبر ایوب‌گونهٔ مادری","Patience of a Mother","روایت شده زنی نزد پیامبر ﷺ در کنار قبری گریه می‌کرد. فرمود: «از الله بترس و صبر کن.» گفت: «تو به مصیبت من گرفتار نشده‌ای.» او را نشناخت. چون فهمید او پیامبر ﷺ است، نزدش آمد و گفت نشناخته بودم. فرمود: «صبر آن است که در لحظهٔ نخست مصیبت باشد» (بخاری و مسلم). درس: صبر در ابتدای مصیبت."],
+["فروتنی و پذیرش نقد","Humility and Accepting Advice","از عمر (رض) نقل شده است که می‌گفت: «الله رحمت کند کسی را که عیب‌های مرا به من هدیه کند.» بزرگان سلف از اینکه دیگران خطایشان را بگویند ناراحت نمی‌شدند، بلکه سپاس می‌گفتند. درس: پذیرش نقد و فروتنی."]
+]]
+];
+ST3.push(
+["sahaba3","📜","حکایات صحابه","Companions' Anecdotes",[
+["ابوبکر و تمام مال","Abu Bakr Gave Everything","پیامبر ﷺ به صدقه فرمان داد. عمر (رض) گفت: امروز از ابوبکر پیشی می‌گیرم و نیمی از مالش را آورد. پیامبر ﷺ پرسید: «برای خانواده‌ات چه گذاشتی؟» گفت: «همان‌قدر.» ابوبکر (رض) همهٔ مالش را آورد و گفت: «برای آنان الله و رسولش را گذاشتم.» عمر گفت: «هرگز بر او پیشی نمی‌گیرم» (ترمذی و ابوداود). درس: توکل کامل و رقابت در نیکی."],
+["پرچم خیبر","The Banner of Khaybar","در خیبر، پیامبر ﷺ فرمود: «فردا پرچم را به مردی می‌دهم که الله و رسولش را دوست دارد و الله و رسولش او را دوست دارند.» مردم شب را در این فکر گذراندند که کیست. صبح علی (رض) را خواست؛ چشمانش درد می‌کرد، پیامبر ﷺ آب دهانش را بر چشمانش مالید و خوب شد و پرچم را به او داد (بخاری و مسلم). درس: محبت الله و رسول، معیار فضیلت."],
+["حیای عثمان","'Uthman's Modesty","پیامبر ﷺ در خانه با پوشش جمع نبود که ابوبکر و عمر اجازه خواستند و او همان‌طور پذیرفت. چون عثمان اجازه خواست، لباسش را مرتب کرد و فرمود: «آیا از کسی شرم نکنم که فرشتگان از او شرم می‌کنند؟» (مسلم). درس: حیا، زیور ایمان است."],
+["ابودجانه و شمشیر","Abu Dujana and the Sword","در احد پیامبر ﷺ شمشیری را نشان داد و فرمود: «چه کسی آن را به حقش می‌گیرد؟» چند نفر دست دراز کردند و او نداد. ابودجانه پرسید: «حقش چیست؟» فرمود: «با آن بر دشمن بزنی تا خم شود.» او گرفت و با دستاری سرخ که نشانهٔ مرگ‌جویی بود، با شجاعت جنگید (مسلم). درس: شجاعت و اطاعت."],
+["عمیر بن حمام و خرماها","'Umayr ibn al-Humam","در بدر پیامبر ﷺ فرمود: «به بهشتی برخیزید که پهنایش آسمان‌ها و زمین است.» عمیر که چند خرما می‌خورد، گفت: «به به! میان من و بهشت جز این نیست که کشته شوم؟» خرماها را انداخت و گفت: «اگر زنده بمانم تا اینها را بخورم، عمر درازی است» و جنگید تا شهید شد (مسلم). درس: شوق به آخرت."],
+["انس بن نضر در احد","Anas ibn al-Nadr at Uhud","انس بن نضر (عموی انس بن مالک) در بدر نبود و می‌گفت: «اگر الله مرا در جنگی بر مشرکان برساند، خواهد دید چه می‌کنم.» در احد وقتی شایع شد پیامبر ﷺ کشته شده، به سعد بن معاذ گفت: «بوی بهشت را از پیش احد می‌شنوم» و جنگید تا شهید شد؛ بیش از هشتاد زخم بر او شمرده شد (بخاری). درس: وفای به عهد."],
+["ابن ام مکتوم و اذان","Ibn Umm Maktum","عبدالله بن ام مکتوم نابینا بود و در اذان صبح مؤذن مدینه. وقتی روزی نزد پیامبر ﷺ آمد که با بزرگان مشغول گفتگو بود، آیات سورهٔ عبس نازل شد که او را گرامی داشت. پیامبر ﷺ پس از آن می‌فرمود: «خوش آمدی کسی که پروردگارم به خاطرش مرا سرزنش کرد» (ترمذی). درس: ارزش فقرا و ضعیفان نزد الله."],
+["بلال و صدای کفش‌ها","Bilal and the Sound of Footsteps","پیامبر ﷺ هنگام نماز صبح از بلال پرسید: «بهترین عملی که در اسلام انجام داده‌ای کدام است؟ زیرا صدای کفش‌هایت را در بهشت پیش خود شنیدم.» بلال گفت: «کاری که از آن بیشتر امید دارم این است که هر بار وضو می‌گیرم، آن‌قدر که الله برایم مقدر کرده نماز می‌خوانم» (بخاری و مسلم). درس: استمرار در عبادت کوچک."],
+["ابوالدرداء و سلمان","Abu al-Darda' and Salman","سلمان (رض) ابوالدرداء را دید که لباس کهنه پوشیده و همسرش مراقبت نمی‌کند؛ او گفت برادرت ابوالدرداء از دنیا نیاز ندارد. سلمان شب را نزدش ماند و او را از نماز شب بازداشت. آخرش گفت: «پروردگارت بر تو حقی دارد، جانت بر تو حقی دارد، خانواده‌ات بر تو حقی دارد؛ به هر ذی‌حقی حقش را بده.» پیامبر ﷺ فرمود: «سلمان راست گفت» (بخاری). درس: اعتدال در عبادت."],
+["جلیبیب","Julaybib","جلیبیب مردی کوتاه‌قد و فقیر بود. پیامبر ﷺ او را به دختری از انصار خواستگاری کرد و پدر و مادر دختر پذیرفتند، و دختر گفت: «رسول الله را رد نمی‌کنید.» جلیبیب در جنگی شهید شد و پیامبر ﷺ او را میان کشته‌ها یافت و فرمود: «او از من است و من از او» (مسلم). درس: معیار ارزش، ایمان است نه ظاهر و ثروت."],
+["معاذ و نماز طولانی","Mu'adh and the Long Prayer","معاذ بن جبل (رض) پس از نماز با پیامبر ﷺ، برای قومش امامت می‌کرد و نماز را طولانی می‌خواند. مردی نماز را رها کرد و به پیامبر ﷺ شکایت برد. پیامبر ﷺ سه بار فرمود: «معاذ، آیا فتنه‌گر هستی؟» و سفارش کرد: «سورهٔ شمس، ضحی و لیل را بخوان» (بخاری و مسلم). درس: رعایت حال مأمومان در امامت."],
+["ثابت بن قیس و آیهٔ حجرات","Thabit ibn Qays","وقتی آیهٔ «صدایتان را از صدای پیامبر بلندتر نکنید» نازل شد، ثابت بن قیس که صدایش بلند بود، ترسید عملش نابود شود و در خانه نشست. پیامبر ﷺ او را خواست و فرمود: «آیا راضی نیستی که زندگی ستوده کنی، شهید بمیری و وارد بهشت شوی؟» او در جنگ یمامه شهید شد (بخاری و مسلم). درس: ادب با پیامبر ﷺ و هراس از اعمال."],
+["ابولبابه و توبه","Abu Lubaba's Repentance","در محاصرهٔ بنی‌قریظه، ابولبابه ناخودآگاه با اشاره به گلو، خبر خطر را به آنان داد و بلافاصله پشیمان شد. به مسجد رفت، خود را به ستونی بست و گفت تا الله توبه‌ام را نپذیرد باز نمی‌شوم. چند روز بعد آیهٔ توبه نازل شد و پیامبر ﷺ او را باز کرد (سیرهٔ ابن‌هشام). درس: پشیمانی راستین و توبه."],
+["ابوسعید خدری و فاتحه","Abu Sa'id and al-Fatiha","گروهی از صحابه به قبیله‌ای رسیدند و میزبانی نکردند. مار بزرگ آنان را گزید و دنبال دارو گشتند. ابوسعید (رض) سورهٔ فاتحه را بر او خواند و او شفا یافت و آنان گوسفندانی به عنوان مزد دادند. پیامبر ﷺ فرمود: «از کجا دانستی که آن (فاتحه) رقیه است؟ در آنچه گرفتید، سهمی برای من نیز قرار دهید» (بخاری و مسلم). درس: شفای قرآن و جواز مزد بر رقیه."],
+["عبدالله بن سلام","'Abdullah ibn Salam","عبدالله بن سلام، از دانشمندان یهود مدینه، وقتی از آمدن پیامبر ﷺ شنید، نزدش آمد و پرسش‌هایی کرد که جز پیامبر نمی‌دانست و پاسخ گرفت. پیش از اعلام اسلام به پیامبر ﷺ گفت قومش اهل بهتان هستند، پس از او دربارهٔ خودش بپرس. وقتی پرسیدند، ستایش کردند؛ اما چون مسلمان شد، او را سرزنش کردند (بخاری). درس: حق‌جویی و تعصب قوم."],
+["عکاشه و هفتاد هزار","'Ukkasha and the Seventy Thousand","پیامبر ﷺ فرمود: هفتاد هزار نفر بدون حساب وارد بهشت می‌شوند؛ کسانی که رقیه نمی‌کنند، فال بد نمی‌زنند و بر پروردگارشان توکل می‌کنند. عکاشه بن محصن گفت: «دعا کن من از آنان باشم.» پیامبر ﷺ دعا کرد. مرد دیگر گفت: «من هم؟» فرمود: «عکاشه پیشی گرفت» (بخاری و مسلم). درس: توکل."],
+["ابن ام عبد و قرائت","Ibn Mas'ud's Recitation","ابن مسعود (رض) گفت پیامبر ﷺ به او فرمود: «برایم قرآن بخوان.» گفت: «بر تو بخوانم، در حالی که بر تو نازل شده؟» فرمود: «دوست دارم آن را از دیگری بشنوم.» او سورهٔ نساء را خواند تا به «چگونه خواهد بود وقتی از هر امتی شاهدی آوریم» رسید. فرمود: «بس است»؛ اشک از چشمانش می‌ریخت (بخاری و مسلم). درس: گوش دادن به قرآن با خشوع."],
+["عمر و فرات","'Umar and the Euphrates","از عمر (رض) نقل شده که می‌گفت: «اگر شتری بر ساحل فرات از دست برود و تلف شود، می‌ترسم الله مرا از آن بازخواست کند.» این سخن به عنوان نمونه‌ای از احساس مسئولیت حاکم در برابر ملت نقل می‌شود (از اقوال مشهور؛ سند آن در منابع متفاوت است). درس: مسئولیت زمامداران."],
+["عمرو بن جموح","'Amr ibn al-Jamuh","عمرو بن جموح پایی لنگ داشت و پسرانش خواستند او را از رفتن به احد منع کنند، چون لنگ‌ها معذورند. او نزد پیامبر ﷺ شکایت برد و گفت: «می‌خواهم با همین پای لنگ در بهشت قدم بگذارم.» پیامبر ﷺ به پسرانش فرمود: «او را رها کنید، شاید الله او را شهادت دهد» و او در احد شهید شد (سیره؛ احمد). درس: شوق شهادت و همت."]
+]]);
+
+const ST2=[
+["prophets2","🌿","پیامبران (۲)","Prophets (2)",[
+["هابیل و قابیل","Abel and Cain","قرآن می‌گوید دو پسر آدم قربانی‌ای تقدیم کردند؛ قربانی یکی پذیرفته شد و دیگری نه. آن‌که پذیرفته نشد از حسد گفت: «حتماً تو را می‌کشم.» برادرش گفت: «الله فقط از پرهیزگاران می‌پذیرد. اگر دستت را برای کشتنم دراز کنی، من دست به کشتن تو دراز نمی‌کنم؛ من از الله، پروردگار جهانیان می‌ترسم.» قابیل او را کشت و بعد زاغی را دید که زمین را می‌کَند تا مردهٔ زاغ دیگر را پنهان کند؛ آنگاه گفت: «وای بر من، آیا از این زاغ هم ناتوان‌ترم؟» و پشیمان شد (مائده ۲۷ تا ۳۱). درس: حسد، ریشهٔ بسیاری از گناهان است و پایان خونریزی، پشیمانی."],
+["اسماعیل (ع)، راستگوی وعده","Ishmael, True to His Promise","الله در سورهٔ مریم می‌فرماید: «در این کتاب از اسماعیل یاد کن؛ او در وعده راستگو بود و رسول و نبی بود. خانوادهٔ خود را به نماز و زکات فرمان می‌داد و نزد پروردگارش پسندیده بود» (مریم ۵۴ و ۵۵). او همراه پدرش ابراهیم (ع) در ساختن کعبه شرکت کرد و هر دو دعا کردند: «پروردگارا، از ما بپذیر؛ تویی شنوای دانا» (بقره ۱۲۷). درس: پایبندی به قول و تربیت خانواده بر نماز، از ویژگی‌های پیامبران است."],
+["مهمانان ابراهیم و مژدهٔ اسحاق","Abraham's Guests and the Glad Tidings","فرشتگان به صورت مهمان نزد ابراهیم (ع) آمدند و سلام کردند. او بی‌درنگ گوسالهٔ بریان‌شده‌ای آورد، اما دید دست به غذا نمی‌برند و از آنان ترسید. گفتند: «نترس، ما به سوی قوم لوط فرستاده شده‌ایم.» همسرش سارا ایستاده بود؛ به او مژدهٔ اسحاق و پس از او یعقوب داده شد. او از شگفتی گفت: «وای بر من، آیا من که پیرزنم فرزند می‌زایم؟» گفتند: «آیا از فرمان الله تعجب می‌کنی؟» (هود ۶۹ تا ۷۳). درس: آداب مهمان‌نوازی و اینکه فرمان الله فراتر از اسباب عادی است."],
+["ابراهیم (ع) و چهار پرنده","Abraham and the Four Birds","ابراهیم (ع) گفت: «پروردگارا، به من نشان بده چگونه مردگان را زنده می‌کنی.» الله فرمود: «مگر ایمان نیاورده‌ای؟» گفت: «چرا، ولی تا دلم آرام گیرد.» الله فرمود: چهار پرنده بگیر و آن‌ها را نزد خود ببر و تکه‌تکه کن، سپس بر هر کوهی بخشی از آن‌ها را بگذار و آن‌ها را بخوان؛ شتابان نزدت می‌آیند، و بدان که الله شکست‌ناپذیر و حکیم است (بقره ۲۶۰). درس: طلب اطمینان قلب، نشانهٔ ضعف ایمان نیست و قدرت الله در زنده کردن مردگان آشکار است."],
+["مردی که صد سال خوابید","The Man Who Slept a Hundred Years","قرآن از مردی می‌گوید که از کنار شهری ویران گذشت و گفت: «الله چگونه این را پس از مرگش زنده می‌کند؟» الله او را صد سال میراند و سپس زنده کرد و پرسید: «چقدر ماندی؟» گفت: «یک روز یا بخشی از روز.» فرمود: «بلکه صد سال ماندی؛ به غذا و نوشیدنی‌ات بنگر که تغییر نکرده، و به الاغت بنگر.» آنگاه استخوان‌های الاغ را بر هم نهاد و گوشت پوشاند. او گفت: «می‌دانم که الله بر هر چیز تواناست» (بقره ۲۵۹). مفسران دربارهٔ نام او نظرهای مختلفی گفته‌اند و قرآن نام او را نیاورده است."],
+["طالوت و جالوت و داوود","Talut, Jalut and David","بنی‌اسرائیل از پیامبر خود خواستند برایشان پادشاهی تعیین کند تا در راه الله بجنگند. الله طالوت را برگزید؛ آنان اعتراض کردند که او ثروتمند نیست. پیامبرشان گفت: الله او را برگزیده و در دانش و توان بدنی فزونی داده است. طالوت لشکر را با گذشتن از رودی آزمود و جز اندکی، همه از آن نوشیدند. در برابر جالوت، داوود جوان او را کشت و الله به او پادشاهی و حکمت داد (بقره ۲۴۶ تا ۲۵۱). درس: معیار رهبری، دانش و توانایی است نه ثروت، و پیروزی با صبر و توکل است."],
+["سلیمان (ع)، مورچه و هدهد","Solomon, the Ant and the Hoopoe","سلیمان (ع) با لشکری از جن و انس و پرندگان می‌رفت که مورچه‌ای گفت: «ای مورچگان به خانه‌هایتان بروید تا سلیمان و لشکرش ندانسته شما را پایمال نکنند.» سلیمان از سخنش لبخند زد و گفت: «پروردگارا، توفیقم ده تا شکر نعمتت را به جا آورم.» روزی هدهد خبر آورد که زنی (ملکهٔ سبا) بر قومی حکومت می‌کند که به‌جای الله، خورشید را سجده می‌کنند. سلیمان نامه‌ای نوشت و سرانجام ملکه با او به الله ایمان آورد (نمل ۱۷ تا ۴۴). درس: شکرگزاری در قدرت و دعوت با حکمت."],
+["الیاس (ع) و قومش","Elijah and His People","الیاس (ع) از پیامبران بنی‌اسرائیل بود. به قوم خود گفت: «آیا پرهیزگاری نمی‌کنید؟ آیا «بعل» را می‌خوانید و بهترین آفرینندگان را رها می‌کنید، الله را که پروردگار شما و پروردگار نیاکان پیشین شماست؟» قوم او را تکذیب کردند، اما الله بندگان مخلص خود را نجات داد و الله بر او در نسل‌های بعد سلامی نیکو قرار داد: «سلام بر الیاسین» (صافات ۱۲۳ تا ۱۳۰). درس: پرستش بت‌ها، هرچند زیبا و محبوب باشند، بی‌پایه است و عاقبت با موحدان است."],
+["موسی (ع) و دختران شعیب","Moses and the Daughters of Shu'ayb","موسی (ع) از مصر گریخته و به مدین رسیده بود. کنار چاه دید دو زن گوسفندانشان را عقب نگه داشته‌اند. بی‌آنکه چیزی بخواهد برایشان آب کشید، سپس به سایه رفت و دعا کرد: «پروردگارا، من به هر خیری که بر من نازل کنی نیازمندم.» یکی از دو دختر با حیا نزدش آمد و گفت پدرم تو را می‌خواند تا مزد آبکشی را بدهد. دختر گفت: «بهترین کسی که اجیر کنی، قوی و امین است.» موسی سال‌ها نزد او کار کرد و ازدواج کرد (قصص ۲۲ تا ۲۸). درس: کمک بی‌چشمداشت، حیا و ارزش قدرت و امانت."],
+["گاو بنی‌اسرائیل","The Cow of the Children of Israel","در میان بنی‌اسرائیل کسی کشته شد و هر گروهی دیگری را متهم کرد. موسی (ع) به فرمان الله گفت گاوی ذبح کنید. به‌جای اطاعت، دائم پرسیدند: رنگش چیست، چگونه است؟ و هر بار قید بیشتری بر خودشان افزوده شد تا سرانجام گاو را ذبح کردند، «و نزدیک بود نکنند». سپس به فرمان الله با پاره‌ای از آن گاو بر مرده زدند و زنده شد و قاتل را معرفی کرد (بقره ۶۷ تا ۷۳). درس: سختگیری و پرسش‌های بی‌جا دربارهٔ فرمان الله، کار را بر خود دشوار می‌کند."],
+["سامری و گوساله","The Samiri and the Calf","موسی (ع) برای مناجات به کوه طور رفت و برادرش هارون (ع) را جانشین قوم کرد. در نبود او، سامری از زیورهای قوم گوساله‌ای ساخت که صدایی داشت و گفت: این معبود شماست! هارون هشدار داد که این آزمایش است، اما بسیاری فریب خوردند. موسی خشمگین بازگشت و سرزنش کرد؛ هارون گفت: «ترسیدم بگویی میان بنی‌اسرائیل تفرقه انداختی.» گوساله را سوزاندند و در دریا پراکندند (طه ۸۳ تا ۹۸). درس: فریب ظاهر چشمگیر و ضرورت پایداری بر توحید."],
+["ساحران فرعون و ایمان آنان","Pharaoh's Magicians Believe","فرعون ساحران ماهر را جمع کرد تا بر موسی (ع) غلبه کنند. آنان طناب‌ها و عصاهایشان را انداختند و به نظر می‌رسید که می‌خزند. موسی عصایش را انداخت و همهٔ ساخته‌های آنان را بلعید. ساحران که حقیقت را از شعبده بازمی‌شناختند، بی‌درنگ به سجده افتادند و گفتند: «به پروردگار هارون و موسی ایمان آوردیم.» فرعون تهدید کرد دست‌وپایشان را می‌برد، اما گفتند: «هرچه می‌خواهی بکن؛ تو فقط در همین زندگی دنیا حکم می‌رانی» (طه ۶۵ تا ۷۳). درس: دانشِ درست، انسان را به ایمان می‌رساند."],
+["مؤمن آل فرعون","The Believer from Pharaoh's House","مردی از خاندان فرعون که ایمانش را پنهان می‌کرد، وقتی دید قصد کشتن موسی (ع) دارند، گفت: «آیا مردی را می‌کشید که می‌گوید پروردگار من الله است، در حالی که نشانه‌های روشن از جانب پروردگارتان آورده است؟» او با منطق و دلسوزی قوم را به یادآوری قیامت و ترک ستم فراخواند و گفت: «کارم را به الله می‌سپارم، همانا الله به بندگان بیناست.» الله او را از مکر آنان نگه داشت (غافر ۲۸ تا ۴۵). درس: سخن حق در برابر ستمگر، حتی از زبان یک فرد."],
+["یوسف (ع) در زندان و خواب پادشاه","Joseph in Prison and the King's Dream","دو جوان در زندان، خواب خود را برای یوسف (ع) گفتند. او پیش از تعبیر، آنان را به توحید فراخواند و بعد خواب را تعبیر کرد. سال‌ها بعد پادشاه مصر دید هفت گاو لاغر هفت گاو چاق را می‌خورند. یوسف گفت: هفت سال کشت فراوان می‌کارید؛ آنچه درو کردید جز اندکی برای خوردن، در خوشه نگه دارید؛ پس از آن هفت سال قحطی می‌آید. پادشاه او را آزاد کرد و یوسف سرپرست خزانه شد (یوسف ۳۶ تا ۵۶). درس: برنامه‌ریزی، امانت‌داری و صبر در سختی."],
+["مائدهٔ آسمانی عیسی (ع)","The Table Sent Down to Jesus","حواریون به عیسی (ع) گفتند: «آیا پروردگارت می‌تواند از آسمان مائده‌ای بر ما فرو فرستد؟» عیسی گفت: «از الله بترسید اگر مؤمنید.» گفتند: می‌خواهیم از آن بخوریم، دلمان آرام گیرد و بدانیم راست گفته‌ای. عیسی دعا کرد: «پروردگارا، مائده‌ای بر ما فرست که برای اولین و آخرین ما عید باشد.» الله پذیرفت و هشدار داد که هر کس پس از آن کفر ورزد، عذابی سخت خواهد دید (مائده ۱۱۲ تا ۱۱۵). درس: آزمودن الله به‌جای اطاعت، مسئولیت سنگینی می‌آورد."],
+["نوح (ع) و پسرش","Noah and His Son","وقتی طوفان آغاز شد، نوح (ع) پسرش را که کنار بود صدا زد: «پسرم، با ما سوار شو و با کافران مباش.» پسر گفت: «به کوهی پناه می‌برم که مرا از آب نگه دارد.» نوح گفت: «امروز هیچ نگه‌دارنده‌ای از فرمان الله نیست جز کسی که الله بر او رحم کند.» موجی میان آن دو افتاد و پسر غرق شد. نوح دربارهٔ او از الله پرسید و پاسخ شنید: «او از خانوادهٔ تو نیست؛ او عملی ناشایسته بود» (هود ۴۲ تا ۴۶). درس: ملاک نجات، ایمان و عمل است نه نسب و خویشاوندی."]
+]],
+["sirah","⭐","سیرهٔ پیامبر ﷺ","Life of the Prophet ﷺ",[
+["یتیمی و شیرخوارگی نزد حلیمه","Orphanhood and Halima's Care","پیامبر ﷺ پس از مرگ پدرش عبدالله و پیش از تولدش یا هم‌زمان آن، یتیم به دنیا آمد. طبق سیره، به رسم عرب‌ها او را برای شیر به حلیمهٔ سعدیه از قبیلهٔ بنی‌سعد سپردند تا در صحرا و هوای پاک رشد کند و زبان فصیح بیاموزد. چند سال بعد نزد مادرش آمنه بازگشت و در شش‌سالگی مادرش را از دست داد؛ سپس جدش عبدالمطلب و بعد عمویش ابوطالب از او نگه‌داری کردند. درس: یتیمی مانع بزرگی نیست و الله خود پناه بندگانش است (ضحی ۶)."],
+["داوری در نصب حجرالاسود","Arbitrating the Black Stone","قریش هنگام بازسازی کعبه، بر سر اینکه چه کسی حجرالاسود را در جایش بگذارد اختلاف کردند و نزدیک بود جنگ شود. قرار شد نخستین کسی که از در وارد شود داور باشد؛ او محمد ﷺ بود. همه گفتند: «امین است، راضی شدیم.» او ردایی خواست، سنگ را در آن گذاشت و گفت هر قبیله گوشه‌ای از ردا را بگیرد؛ سپس خودش سنگ را در جایش نهاد. درس: امانت‌داری و حکمت پیش از بعثت و حل اختلاف با مشورت و انصاف."],
+["بایکوت در شعب ابی‌طالب","The Boycott in the Valley","قریش علیه بنی‌هاشم و بنی‌مطلب پیمانی نوشتند که با آنان خرید و فروش و ازدواج نکنند. مسلمانان و خویشان پیامبر ﷺ حدود سه سال در درهٔ شعب ابی‌طالب محصور ماندند و از گرسنگی به برگ درختان پناه بردند. سرانجام چند نفر از قریش از این ظلم ناراضی شدند و صحیفه را باطل کردند. در عام الحزن نیز ابوطالب و خدیجه (رض) درگذشتند. درس: صبر بر سختی و اینکه گشایش پس از تنگناست."],
+["سفر طائف","The Journey to Ta'if","پس از وفات ابوطالب، پیامبر ﷺ به طائف رفت تا ثقیف را به اسلام دعوت کند، اما آنان او را رد کردند و کودکانشان را به آزارش واداشتند و سنگ زدند. عایشه (رض) پرسید: سخت‌ترین روز تو کدام بود؟ فرمود روز طائف؛ فرشتهٔ کوه‌ها گفت: اگر بخواهی دو کوه را بر آنان بر هم می‌زنم. پیامبر ﷺ فرمود: «بلکه امید دارم الله از نسل ایشان کسانی بیرون آورد که او را به یکتایی بپرستند» (بخاری و مسلم). درس: رحمت و امید حتی در برابر آزار."],
+["بنای مسجد و برادری مهاجر و انصار","Building the Mosque and Brotherhood","پیامبر ﷺ در مدینه نخست مسجد را ساخت و خود با اصحاب خشت حمل می‌کرد. سپس میان مهاجران و انصار عقد برادری بست. سعد بن ربیع به برادر مهاجرش عبدالرحمن بن عوف پیشنهاد داد نیمی از مال و یکی از دو همسرش را به او بدهد؛ عبدالرحمن گفت: «الله در مال و خانوادهٔ تو برکت دهد؛ بازار را به من نشان بده» و با تجارت خود بی‌نیاز شد (بخاری). درس: ایثار انصار و عزت‌نفس مهاجران."],
+["غزوهٔ بدر","The Battle of Badr","در رمضان سال دوم هجری، حدود سیصد و اندی مسلمان در برابر نزدیک هزار مشرک قریش در بدر ایستادند. پیامبر ﷺ شب پیش، در سایبان با تضرع دعا می‌کرد تا ردایش افتاد و ابوبکر (رض) او را دلداری داد. الله یاری را فرستاد و قرآن می‌فرماید: «الله شما را در بدر یاری کرد در حالی که ناتوان بودید» (آل‌عمران ۱۲۳). پیروزی بدر روز فرقان نام گرفت. درس: توکل و دعا در کنار تلاش، و یاری الله فراتر از شمار و ساز و برگ."],
+["غزوهٔ احد و درس اطاعت","Uhud and the Lesson of Obedience","در احد ابتدا مسلمانان پیشتاز بودند، اما تیراندازان کوه را به خیال پایان جنگ ترک کردند، و دشمن از پشت حمله کرد. پیامبر ﷺ زخمی شد و دندانش شکست؛ عده‌ای بازگشتند و حمزه (رض) و مصعب (رض) شهید شدند. قرآن این حادثه را درس‌آموز می‌داند: «و محمد جز پیامبری نیست که پیش از او پیامبرانی گذشته‌اند» (آل‌عمران ۱۴۴). درس: اطاعت از فرمانده، پرهیز از دنیاطلبی و استواری حتی هنگام شکست."],
+["خندق و صخرهٔ سخت","The Trench and the Hard Rock","وقتی احزاب مدینه را محاصره کردند، به پیشنهاد سلمان فارسی (رض) در شمال شهر خندق کندند. اصحاب گرسنه بودند و پیامبر ﷺ نیز دو سنگ بر شکم بسته بود. به صخره‌ای سخت رسیدند؛ پیامبر ﷺ با کلنگ زد و جرقه‌ای زد و فرمود: «الله اکبر» و بشارت فتح‌ها داد (روایت احمد و نسایی). با طوفان و تدبیر، احزاب بی‌نتیجه بازگشتند. درس: مشورت، تحمل گرسنگی و امید به وعدهٔ الله."],
+["صلح حدیبیه","The Treaty of Hudaybiyyah","پیامبر ﷺ با یاران برای عمره به مکه رفت، اما قریش مانع شد. پیمانی بسته شد که به ظاهر به زیان مسلمانان بود و برخی یاران ناراحت شدند. حتی «بسم الله الرحمن الرحیم» و «رسول الله» از متن برداشته شد و پیامبر ﷺ پذیرفت. ام سلمه (رض) پیشنهاد داد او خودش قربانی کند و سر بتراشد تا دیگران پیروی کنند. الله آن را «فتح آشکار» نامید (فتح ۱). درس: صلح، بسیار پیروزی می‌آورد و حکمت الله فراتر از ظاهر است."],
+["فتح مکه و عفو عمومی","The Conquest of Makkah","در رمضان سال هشتم، پیامبر ﷺ با ده هزار یار بدون جنگ مهم وارد مکه شد، با فروتنی که سرش تقریباً به پالان شتر می‌رسید. بتان را از کعبه زدود و به قریش که سال‌ها آزارش داده بودند گفت: «امروز بر شما سرزنشی نیست؛ بروید که آزادید.» (به نقل کتاب‌های سیره). بلال (رض) بر بام کعبه اذان گفت. درس: عفو در اوج قدرت و پیروزی همراه با فروتنی."],
+["خطبهٔ حجة الوداع","The Farewell Sermon","پیامبر ﷺ در سال دهم هجری در عرفات خطبه‌ای فرمود: خون و مال شما بر یکدیگر حرام است همچون حرمت این روز؛ ربا و خون‌خواهی جاهلی ملغی است؛ دربارهٔ زنان خدا را در نظر بگیرید؛ هیچ عربی بر عجمی برتری ندارد مگر به تقوا؛ و «کتاب الله و سنت من را رها نمی‌کنید که گمراه شوید» (مسلم). سپس آیهٔ «امروز دینتان را برایتان کامل کردم» نازل شد (مائده ۳). درس: برابری انسان‌ها و بنیاد حقوق بشر در اسلام."],
+["وفات پیامبر ﷺ و استواری ابوبکر","The Prophet's Passing and Abu Bakr's Firmness","وقتی پیامبر ﷺ درگذشت، عمر (رض) از شدت اندوه انکار می‌کرد. ابوبکر (رض) آمد، پیشانی او را بوسید و بیرون آمد و گفت: «هر که محمد را می‌پرستید، محمد مُرد؛ و هر که الله را می‌پرستد، الله زنده است و نمی‌میرد.» سپس آیهٔ «محمد جز پیامبری نیست...» را خواند (بخاری). عمر (رض) گفت گویی آن آیه را پیش از آن نشنیده بود. درس: دل بستن به الله نه به اشخاص، و استواری در بحران."]
+]],
+["sahaba2","🌙","صحابه (۲)","Companions (2)",[
+["حنظله، غسیل الملائکه","Handhala, Washed by Angels","حنظله بن ابی‌عامر شب عروسی‌اش بود که ندای جهاد احد را شنید. بدون غسل جنابت به میدان رفت و در نبرد شهید شد. پیامبر ﷺ فرمود: «فرشتگان او را غسل می‌دهند»؛ از همسرش پرسیدند و گفت از حالش چنین بود که برای جهاد شتافت (سیرهٔ ابن‌هشام و حاکم). از آن پس به «غسیل الملائکه» معروف شد. درس: شتاب به سوی فرمان الله و جایگاه شهید."],
+["سعد بن معاذ (رض)","Sa'd ibn Mu'adh","سعد بن معاذ بزرگ قبیلهٔ اوس بود. با اسلام آوردنش، همهٔ بنی‌عبدالاشهل مسلمان شدند. در جنگ خندق زخمی شد و دعا کرد که تا بنی‌قریظه را نبیند نمیرد. پیامبر ﷺ او را داور کرد و او بر پایهٔ شریعت آنان داوری کرد. پس از وفات او پیامبر ﷺ فرمود: «عرش رحمان به مرگ سعد بن معاذ لرزید» (بخاری و مسلم). درس: جایگاه رهبر امین و فداکاری برای دین."],
+["عبدالله بن عباس، دانشمند امت","Ibn 'Abbas, Scholar of the Ummah","ابن عباس (رض) پسرعموی پیامبر ﷺ بود. پیامبر ﷺ برای او دعا کرد: «بار الها، او را در دین فقیه گردان و تأویل را به او بیاموز» (احمد) و در روایت بخاری: «او را کتاب بیاموز». پس از وفات پیامبر، او به در خانهٔ صحابه می‌رفت تا حدیث بشنود و گاهی نیمروز بر آستانه می‌خوابید. به «حبر الامة» و «ترجمان القرآن» مشهور شد. درس: فروتنی در راه علم و اثر دعای پیامبر."],
+["عبدالله بن عمر و پیروی از سنت","Ibn 'Umar and Following the Sunnah","ابن عمر (رض) به پیروی دقیق از پیامبر ﷺ مشهور بود. نقل شده در سفر همان جاهایی را که پیامبر پیاده شده بود، پیاده می‌شد و همان جا نماز می‌خواند، و در حج هر مکان را که پیامبر ﷺ در آن دعا کرده بود قصد می‌کرد. او با آنکه پسر خلیفه بود، زاهدانه زیست و پیامبر ﷺ فرمود: «چه خوب مردی است عبدالله اگر شب نماز بخواند» و او بعد از آن شب‌ها کم می‌خوابید (بخاری). درس: محبت به پیامبر یعنی پیروی."],
+["ثمامة بن اثال و قدرت اخلاق","Thumama ibn Uthal","ثمامه از سران یمامه بود که سربازان مسلمان او را اسیر کردند و به مسجد مدینه بستند. پیامبر ﷺ سه روز با او نیکو رفتار کرد و سپس آزادش کرد. ثمامه غسل کرد، مسلمان شد و گفت: «به خدا هیچ چهره‌ای در زمین نزد من منفورتر از چهرهٔ تو نبود، اکنون محبوب‌ترین است» (بخاری و مسلم). او برای عمره به مکه رفت و تهدید کرد بدون اجازهٔ پیامبر، گندم یمامه به قریش نمی‌رسد. درس: اخلاق نیکو دل‌ها را می‌گشاید."],
+["کعب بن مالک و توبه‌اش","Ka'b ibn Malik's Repentance","کعب بن مالک بدون عذر از غزوهٔ تبوک جا ماند. وقتی پیامبر ﷺ بازگشت، راست گفت و دروغ نگفت. به دستور پیامبر، مسلمانان پنجاه روز با او و دو یارش سخن نگفتند تا زمین بر آنان تنگ شد. سپس آیهٔ توبه نازل شد: «و بر آن سه نفر نیز بخشید...» (توبه ۱۱۸). کعب گفت راستگویی مرا نجات داد و عهد کرد همیشه راست بگوید (بخاری و مسلم). درس: صداقت و توبهٔ حقیقی."],
+["ام سلیم و ابوطلحه، مهر اسلام","Umm Sulaym and Abu Talha","ابوطلحه که مشرک بود، ام سلیم (رض) را خواستگاری کرد. او پاسخ داد: «تو را رد نمی‌کنم، اما تو کافری و من مسلمانم؛ اگر مسلمان شوی، همان مهر من است و چیز دیگر نمی‌خواهم.» ابوطلحه اسلام آورد و انس بن مالک گفت: «هیچ مهری نشنیدم که از مهر ام سلیم ارزشمندتر باشد» (نسایی). درس: ارجحیت ایمان بر مال در ازدواج."],
+["ابوبکر و لشکر اسامه","Abu Bakr and Usama's Army","پیش از وفات، پیامبر ﷺ اسامه بن زید را فرمانده لشکری به شام تعیین کرده بود. پس از وفات و پیدایش فتنه‌هایی چون ارتداد، بسیاری پیشنهاد کردند لشکر نرود. ابوبکر (رض) گفت: «سوگند به آن‌که جانم در دست اوست، لشکری را که پیامبر ﷺ فرستاده بود، بازنمی‌گردانم.» لشکر رفت و پیروز بازگشت (تاریخ طبری). درس: پایبندی به تصمیم پیامبر و شجاعت در تصمیم."],
+["زید بن حارثه، فرزندخواندهٔ پیامبر","Zayd ibn Haritha","زید در کودکی در جنگی اسیر شد و در مکه فروخته شد و خدیجه او را به پیامبر ﷺ بخشید. پدرش پس از سال‌ها جستجو او را یافت و آمد تا او را ببرد. پیامبر ﷺ به زید اختیار داد؛ زید گفت: «هرگز کسی را بر تو برنمی‌گزینم.» پیامبر ﷺ او را آزاد کرد و فرزند خواند. او در قرآن تنها صحابی است که نامش آمده (احزاب ۳۷). درس: محبت و حسن رفتار، زنجیر محبت می‌سازد."],
+["صهیب رومی و هجرت","Suhayb ar-Rumi's Hijra","صهیب (رض) تاجر ثروتمندی بود که برای هجرت به مدینه از مکه می‌رفت. مشرکان گفتند: «تهی‌دست آمدی و مال اندوختی؛ ثروتت را نمی‌گذاریم ببری.» او همهٔ مالش را به آنان داد و رفت. پیامبر ﷺ فرمود: «معامله سودمند بود ای ابایحیی.» به روایت سیره، آیهٔ «و از مردم کسی است که جان خود را برای رضای الله می‌فروشد» دربارهٔ او نازل شد (بقره ۲۰۷). درس: دین را بر مال ترجیح دادن."],
+["عثمان (رض) و چاه رومه","'Uthman and the Well of Rumah","در مدینه آب شیرین کم بود و چاه رومه از آن مردی یهودی بود که آب را می‌فروخت. پیامبر ﷺ فرمود: «چه کسی چاه رومه را بخرد و دلوش را مثل دلوهای مسلمانان قرار دهد، در بهشت از آن بهتر دارد.» عثمان (رض) آن را خرید و برای همهٔ مردم وقف کرد (ترمذی و نسایی). درس: وقف و سخاوت برای منفعت عمومی."],
+["جابر و غذای خندق","Jabir and the Food of the Trench","جابر بن عبدالله دید پیامبر ﷺ از گرسنگی سنگ بر شکم بسته است. به خانه رفت و با همسرش یک بزغاله و اندکی جو را آماده کرد و پنهانی پیامبر را دعوت کرد. پیامبر ﷺ همهٔ یاران، حدود هزار نفر، را آورد، به دیگ و خمیر دعا کرد و همه خوردند و غذا همچنان باقی بود (بخاری). درس: برکت دعا و سخاوت خانوادهٔ جابر."],
+["عمر (رض) و مادر گرسنه","'Umar and the Hungry Mother","در برخی کتاب‌های تاریخ آمده است که عمر (رض) شبانه گشت می‌زد و زنی را دید که دیگی بر آتش دارد و کودکانش گریه می‌کنند. زن گفت: «با آب و سنگ آن‌ها را سرگرم می‌کنم تا بخوابند؛ الله میان من و عمر داوری کند.» عمر با گریه، آرد و روغن را بر دوش گرفت و خودش غذا پخت و تا سیر شدن کودکان نشست. درس: مسئولیت حاکم در برابر نیازمندان و فروتنی."],
+["علی (رض) و زره","'Ali and the Armor","در منابع تاریخی آمده است که علی (رض) در دوران خلافت زرهش را نزد مردی نصرانی دید و به قاضی شریح شکایت کرد. قاضی دلیل خواست و علی چنان که روایت شده فقط فرزندش و غلامش را شاهد آورد که پذیرفته نشد، و حکم به نفع نصرانی شد. آن مرد از این عدالت شگفت‌زده شد و مسلمان شد. درس: برابری همگان در برابر قانون حتی خلیفه."]
+]],
+["women","👩","بانوان نمونه","Exemplary Women",[
+["آسیه، همسر فرعون","Asiya, Pharaoh's Wife","قرآن آسیه را الگوی مؤمنان خوانده است: «الله برای مؤمنان زن فرعون را مثل می‌زند، آنگاه که گفت: پروردگارا، نزد خود در بهشت برایم خانه‌ای بساز و مرا از فرعون و کارش نجات ده و از ستمکاران برهان» (تحریم ۱۱). او موسی (ع) را از نیل گرفت و گفت: «روشنی چشم من و تو باشد، او را مکشید». درس: ایمان در سخت‌ترین محیط‌ها ممکن است."],
+["مادر موسی (ع)","The Mother of Moses","الله به مادر موسی الهام کرد: «او را شیر بده و چون بر او ترسیدی در دریا بیفکنش و نترس و غم مخور؛ ما او را به تو بازمی‌گردانیم و از پیامبران قرار می‌دهیم.» او نوزاد را به نیل سپرد و خواهرش را فرستاد تا دنبالش برود. فرعونیان او را یافتند و موسی از هر دایه‌ای شیر نخورد تا به مادرش بازگشت (قصص ۷ تا ۱۳). درس: توکل مادرانه و وعدهٔ الله حق است."],
+["هاجر و چشمهٔ زمزم","Hajar and the Spring of Zamzam","ابراهیم (ع) هاجر و پسرش اسماعیل را در بیابان مکه گذاشت و گفت الله شما را کفایت می‌کند. هاجر گفت: «آیا الله به این دستور داده؟» گفت آری. گفت: «پس ما را ضایع نمی‌کند.» وقتی آب تمام شد، هفت بار میان صفا و مروه دوید. فرشته با بال یا پاشنه، چشمه را شکافت و زمزم جوشید (بخاری). درس: تلاش و توکل؛ سعی حاجیان یادگار اوست."],
+["حفصه (رض) و نگهداری مصحف","Hafsa and the Safekeeping of the Quran","نسخهٔ مکتوب قرآن که به دستور ابوبکر (رض) گردآوری شد، پس از او نزد عمر و سپس نزد حفصه بنت عمر (رض)، همسر پیامبر ﷺ ماند. عثمان (رض) به او پیام داد و آن مصحف را برای نسخه‌برداری امضا کرد و آن را بازگرداند (بخاری). درس: نقش زنان در حفظ قرآن و امانت‌داری آنان."],
+["خنساء، شاعر و مادر شهیدان","Al-Khansa'","خنساء شاعرهٔ بزرگ عرب بود که برادرش صخر را در اشعارش می‌گریست. به نقل منابع، با چهار فرزندش به جنگ قادسیه رفت و شب آنان را اندرز داد که صبور باشند و در جهاد ثابت‌قدم بمانند. هر چهار به شهادت رسیدند و او گفت: «سپاس الله را که با شهادت آنان مرا گرامی داشت.» درس: صبر و رضا در مصیبت."],
+["ام عماره نسیبه در احد","Nusayba bint Ka'b at Uhud","نسیبه بنت کعب (ام عماره) در احد برای نخست آب می‌داد، اما چون دید برخی پراکنده شدند، شمشیر و سپر گرفت و از پیامبر ﷺ دفاع کرد و زخم‌های بسیار برداشت. پیامبر ﷺ دربارهٔ او فرمود: «از چپ و راست به هر طرف نگاه می‌کردم، او را در دفاع از من می‌دیدم» (به نقل ابن سعد و واقدی). درس: شجاعت زنان در حمایت از پیامبر ﷺ."],
+["صفیه بنت عبدالمطلب","Safiyya bint 'Abd al-Muttalib","صفیه (رض) عمهٔ پیامبر ﷺ بود. در خندق زنان را در دژ حسان بن ثابت جمع کرده بودند که مردی یهودی گرد دژ می‌گشت. حسان نترسید که او را بزند؛ صفیه چوبی برداشت، پایین آمد و او را از پا درآورد، سپس سرش را از دژ به بیرون انداخت (سیرهٔ ابن‌هشام). درس: هوشیاری و شجاعت، حتی از نیمهٔ ضعیف جامعه."],
+["رابعهٔ عدویه","Rabi'a al-'Adawiyya","رابعه (حدود ۱۰۰ تا ۱۸۰ ه) زاهدهٔ بصره بود که در کودکی یتیم شد و در بردگی افتاد، سپس آزاد شد و عمر را به عبادت گذراند. از او دعایی نقل شده که می‌گوید: «خدایا اگر تو را از ترس آتش می‌پرستم مرا در آتش بسوزان...». درس: محبت و اخلاص در عبادت. (دربارهٔ برخی گفته‌هایش در منابع اختلاف است.)"],
+["فاطمه فهری و دانشگاه قرویین","Fatima al-Fihri and al-Qarawiyyin","فاطمه فهری زنی از قیروان تونس بود که با خانواده به فاس مراکش آمد. پس از ارث پدرش، در سال ۸۵۹ میلادی مسجد قرویین را بنا نهاد که بعدها به مرکز علمی بزرگی تبدیل شد؛ یونسکو و گینس آن را قدیمی‌ترین دانشگاه جهان که هنوز فعال است می‌دانند. درس: وقف علمی و جایگاه زنان در تمدن اسلامی."],
+["ام ایمن، دایهٔ پیامبر ﷺ","Umm Ayman","برکه حبشیه، ام ایمن، کنیز آمنه بود و پس از او از پیامبر ﷺ پرستاری کرد. پیامبر ﷺ فرمود: «ام ایمن مادر دوم من است.» او با پیامبر ﷺ در جنگ‌ها به مداوای مجروحان می‌پرداخت. پس از وفات پیامبر ﷺ ابوبکر و عمر او را دیدار می‌کردند و او می‌گفت: «برای آنچه نزد الله است، برای پیامبر بهتر است؛ گریه‌ام برای قطع وحی است». درس: وفاداری و احترام به پرستاران."]
+]],
+["heroes","🛡️","بزرگان و قهرمانان تاریخ","Heroes of History",[
+["عبدالقادر گیلانی و راستگویی","Abd al-Qadir al-Jilani on Honesty","روایت مشهور است که شیخ عبدالقادر گیلانی در جوانی برای تحصیل به بغداد می‌رفت و مادرش چهل دینار در لباسش دوخت و سفارش کرد همیشه راست بگوید. کاروان را راهزنان گرفتند و وقتی پرسیدند چیزی داری، او راست گفت چهل دینار. بزرگ آنان متحیر شد و پرسید چرا. گفت به مادرم قول راستگویی داده‌ام. راهزن توبه کرد و دیگران هم. درس: راستگویی سبب نجات و هدایت است. (روایت مشهور در کتاب‌های مناقب.)"],
+["صلاح‌الدین ایوبی و فتح بیت‌المقدس","Saladin and the Liberation of Jerusalem","صلاح‌الدین ایوبی در سال ۵۸۳ ه (۱۱۸۷م) پس از نبرد حطین، بیت‌المقدس را باز پس گرفت. برخلاف قتل‌عام ۱۰۹۹ توسط صلیبی‌ها، او با ساکنان بر پایهٔ فدیه مدارا کرد و بسیاری را بدون فدیه یا با رأفت آزاد گذاشت. نام او نماد عدالت و جوانمردی ماند. درس: پیروزی توأم با عفو و عدالت."],
+["محمد فاتح و فتح قسطنطنیه","Mehmed the Conqueror","پیامبر ﷺ فرمود: «قسطنطنیه فتح می‌شود؛ پس چه نیکو امیری است آن امیر و چه نیکو لشکری است آن لشکر» (احمد). پس از قرن‌ها تلاش، سلطان محمد دوم (محمد فاتح) در ۸۵۷ ه (۱۴۵۳م) در ۲۱ سالگی آن را فتح کرد و ایاصوفیه را مسجد کرد. درس: همت بلند و عمل به بشارت‌های نبوی با برنامه‌ریزی."],
+["عمر مختار، شیر صحرا","Omar Mukhtar, Lion of the Desert","عمر مختار معلم قرآن و رهبر مقاومت لیبی در برابر استعمار ایتالیا بود. حدود بیست سال جنگید، در سال ۱۹۳۱ اسیر و اعدام شد. او در ۷۰ سالگی در دادگاه گفت: «ما می‌جنگیم تا پیروز شویم یا بمیریم.» درس: شجاعت، استواری و پیوند علم قرآن با دفاع از وطن."],
+["طارق بن زیاد و فتح اندلس","Tariq ibn Ziyad and al-Andalus","در سال ۹۲ ه (۷۱۱م) طارق بن زیاد با سپاهی از تنگه‌ای (که بعدها «جبل طارق» نام گرفت) عبور کرد و در نبرد وادی‌لکه پیروز شد. خطبهٔ مشهور «دریا پشت سر شما و دشمن پیش روی شماست» به او نسبت داده می‌شود؛ اصالت متن آن مورد بحث مورخان است. اندلس هشت قرن مرکز علم و تمدن شد. درس: همت و ایمان؛ و دقت در سنجش روایات تاریخی."],
+["یوسف بن تاشفین و زلاقه","Yusuf ibn Tashfin and Zallaqa","در سال ۴۷۹ ه (۱۰۸۶م) پس از سقوط طلیطله، مسلمانان اندلس از یوسف بن تاشفین، رهبر مرابطون، یاری خواستند. گفته می‌شود وقتی درباره خطر سپاه کاستیلیان به او هشدار دادند، گفت: «یا ایشان را در اندلس شکست می‌دهیم یا به صحرا بازمی‌گردیم». در نبرد زلاقه پیروز شد و عمر اندلس چند قرن طولانی‌تر شد. درس: اتحاد و یاری برادران."],
+["مولانا جلال‌الدین بلخی","Rumi of Balkh","جلال‌الدین محمد در حدود ۶۰۴ ه در بلخ (افغانستان امروز) به دنیا آمد، پدرش بهاءالدین ولد از علمای بزرگ بود. خانواده بر اثر هجوم مغول به قونیه مهاجرت کردند. مولانا فقیه و مدرس بود، سپس با شمس تبریزی آشنا شد و مثنوی معنوی و دیوان شمس را سرود. درس: محبت، علم و حکمت و میراث ادبی مشترک افغانستان و ترکیه و ایران."],
+["خواجه عبدالله انصاری هرات","Khwaja Abdullah Ansari of Herat","خواجه عبدالله انصاری (۳۹۶ تا ۴۸۱ ه) عالم حنبلی و صوفی هرات بود که به «پیر هرات» شهرت داشت. نثر مسجع و عارفانهٔ او در «مناجات‌نامه» و «طبقات الصوفیه» و «منازل السائرین» است و از ستایشگران قرآن و حدیث بود. آرامگاه او در گازرگاه هرات زیارتگاه است. درس: علم و عرفان بر پایهٔ کتاب و سنت."],
+["ابن بطوطه، جهانگرد مسلمان","Ibn Battuta, the Traveler","ابن بطوطه از طنجه مراکش در ۷۲۵ ه (۱۳۲۵م) برای حج بیرون آمد و حدود ۲۹ سال از شمال آفریقا تا هند و چین گشت. خاطراتش «تحفة النظار» (رحله) نام دارد که شامل سفر به خراسان و افغانستان هم هست. درس: دانایی از گردشگری و دیدن اقوام و احترام به فرهنگ‌ها."],
+["ابن خلدون و مقدمه","Ibn Khaldun and the Muqaddimah","ابن خلدون (۷۳۲ تا ۸۰۸ ه) در تونس زاده شد و در قاهره قاضی مالکی شد. در «مقدمه» جامعه‌شناسی و عمران را بنیان گذاشت و تحول دولت‌ها را بررسی کرد، و از «عصبیت» به عنوان نیروی پیوند اجتماعی یاد کرد. درس: تاریخ‌نگاری علمی و تحلیل علل اجتماعی."]
+]],
+["science","🔭","دانشمندان مسلمان","Muslim Scientists",[
+["خوارزمی و جبر","Al-Khwarizmi and Algebra","محمد بن موسی خوارزمی (حدود ۱۶۴ تا ۲۳۲ ه) در بیت‌الحکمه بغداد کار می‌کرد. کتاب «الجبر والمقابلة» او روش حل معادلات را آموزش داد و واژهٔ «الجبر» (algebra) از آن آمده است. واژهٔ «الگوریتم» نیز از نام او گرفته شده. درس: دانش خدمت به مردم است و مسلمانان در پایه‌گذاری آن نقش اساسی داشتند."],
+["ابن هیثم و نور","Ibn al-Haytham and Light","ابن هیثم (حدود ۳۵۴ تا ۴۳۰ ه) در بصره زاده شد و در قاهره زیست. کتاب المناظر را نوشت و با آزمایش نشان داد ما به دلیل نوری که از اشیا به چشم می‌رسد می‌بینیم، نه آنکه چشم پرتو بفرستد. از او به عنوان یکی از پیشگامان روش علمی تجربی یاد می‌شود. درس: آزمایش و شک روشمند."],
+["زهراوی، پدر جراحی","Al-Zahrawi, Father of Surgery","ابوالقاسم زهراوی (حدود ۳۲۴ تا ۴۰۴ ه) جراح قرطبه بود. دایرةالمعارف پزشکی ۳۰ جلدی او «التصریف» شامل بخش مهم جراحی و تصویر ابزارهای جراحی بود و قرن‌ها در اروپا تدریس می‌شد. درس: دقت علمی و خدمت به بیماران."],
+["ابوریحان بیرونی","Abu Rayhan al-Biruni","ابوریحان بیرونی (۳۶۲ تا ۴۴۰ ه) از خوارزم بود و مدتی در دربار سلطان محمود غزنوی در غزنی (افغانستان) زیست. او با اندازه‌گیری هندسی شعاع زمین را به‌دقت تعیین کرد، «القانون المسعودی» و «تحقیق ماللهند» را نوشت و دربارهٔ هند و فرهنگ آن مطالعه کرد. درس: علم‌دوستی و بی‌طرفی در پژوهش."],
+["ابن سینا و قانون","Ibn Sina and The Canon","ابن سینا (۳۷۰ تا ۴۲۸ ه) در بخارا زاده شد. در خودزندگی‌نامه‌اش می‌گوید قرآن را در ده سالگی حفظ کرد و در شانزده سالگی پزشکی آموخت. «القانون فی الطب» او قرن‌ها در دانشگاه‌های شرق و غرب تدریس می‌شد و «الشفا» او دایرةالمعارف فلسفه و علوم است. درس: پشتکار و تلفیق علم با ایمان."],
+["جابر بن حیان و شیمی","Jabir ibn Hayyan and Chemistry","جابر بن حیان (قرن دوم هجری) در منابع به عنوان بنیان‌گذار شیمی تجربی معرفی می‌شود و بسیاری از رساله‌ها به او منسوب است؛ البته مورخان دربارهٔ نسبت همهٔ آثار به او اختلاف دارند. فرایندهای تقطیر و تبلور و ساخت ابزارهای آزمایشگاهی در این مکتب رواج یافت. درس: آزمایش و دقت در شیمی."],
+["ابن نفیس و گردش خون","Ibn al-Nafis and Circulation","ابن نفیس (۶۰۷ تا ۶۸۷ ه) پزشک دمشق و قاهره بود. در شرح قانون ابن سینا توضیح داد که خون برای رسیدن از بطن راست به بطن چپ از ریه می‌گذرد، نه از دیوارهٔ قلب؛ و این گردش ریوی چند قرن پیش از اروپاییان بیان شد. درس: شهامت در تصحیح خطای دانشمندان بزرگ."],
+["جزری و ماشین‌های هوشمند","Al-Jazari and Ingenious Machines","بدیع‌الزمان جزری در سال ۶۰۲ ه (۱۲۰۶م) کتاب «الجامع بین العلم والعمل النافع فی صناعة الحیل» را نوشت و دستگاه‌هایی چون ساعت فیل، ماشین‌های آبی و دستگاه‌های خودکار را با طرح و نقشه شرح داد. بسیاری او را از پیشگامان مهندسی مکانیک می‌دانند. درس: خلاقیت و خدمت."],
+["بنوموسی و حیل","Banu Musa and Ingenious Devices","سه برادر بنوموسی (قرن سوم هجری) در بغداد کتاب «الحیل» را نوشتند که ده‌ها وسیله‌ٔ خودکار را شرح می‌دهد، از فواره تا شیرهای کنترل. آنان همچنین در نجوم و ریاضی مشارکت کردند. درس: همکاری خانوادگی در علم."]
+]],
+["akhlaq","💎","عبرت‌ها و حکایت‌های اخلاقی","Moral Tales",[
+["اصحاب اخدود","The People of the Ditch","مسلم و ترمذی روایت می‌کنند: پادشاهی ستمگر ساحری داشت که پسری را آموزش داد. آن پسر به راهبی گرایید و مؤمن شد. پادشاه او را تهدید کرد؛ پسر گفت من تو را نمی‌کشم مگر آنکه بگویی «بسم الله رب الغلام». مردم همه ایمان آوردند و پادشاه گودال‌هایی افروخت و مؤمنان را در آتش انداخت. زنی با کودکش تردید کرد و کودک گفت: «مادر صبر کن، تو بر حقی.» درس: ایمان بر جان مقدم است (بروج ۴ تا ۸)."],
+["راهب جریج و دعای مادر","Jurayj and His Mother","جریج راهب‌ی بود که در عبادتگاه نماز می‌خواند. مادرش او را صدا زد و او نماز را ادامه داد؛ مادر نفرین کرد که زانیه‌ها را ببیند. زنی بدکار او را متهم کرد. جریج وضو گرفت، نماز خواند و به کودک گفت: «پدرت کیست؟» کودک گفت «شبان». پیامبر ﷺ این را نقل کرد (بخاری و مسلم). درس: حق مادر و اینکه الله بندگان مخلص را رسوا نمی‌گذارد."],
+["پیس، کچل و نابینا","The Leper, the Bald Man and the Blind Man","پیامبر ﷺ فرمود: سه مرد از بنی‌اسرائیل را الله آزمود: پیس، کچل و نابینا. فرشته‌ای آمد و برای هر سه آرزویشان را برآورد. سپس به صورت فقیر برگشت و از آنان کمک خواست. پیس و کچل نعمت را به خود نسبت دادند و گفتند: «از پدرانم به ارث رسیده» و محروم شدند. نابینا گفت: «همه از الله است؛ هر چه خواستی بردار» و الله از او راضی شد (بخاری و مسلم). درس: شکر و بخشش."],
+["باغ، ابر و آوای آسمانی","The Garden and the Cloud","پیامبر ﷺ فرمود: مردی در بیابان از ابری صدایی شنید که می‌گفت: «باغ فلانی را آب بده.» ابر بر زمینی سنگلاخ بارید و آب در جوی‌ای جمع شد. مرد دنبالش رفت و دید مردی با بیل آب باغ را هدایت می‌کند. پرسید نامت چیست؟ همان نام را گفت. دلیل را پرسید؛ گفت: «من محصولش را ثلث می‌کنم: ثلثی صدقه، ثلثی برای خانواده و ثلثی دوباره در باغ» (مسلم). درس: صدقه برکت می‌آورد."],
+["گنجی که در زمین یافت شد","The Treasure in the Land","پیامبر ﷺ فرمود: مردی زمینی از دیگری خرید و در آن خمره‌ای پر از طلا یافت. گفت: «طلایت را بگیر که من زمین خریده‌ام نه طلا.» فروشنده گفت: «من زمین را با هرچه در آن است فروخته‌ام.» نزد قاضی رفتند؛ او گفت: آیا فرزند دارید؟ یکی پسر و دیگری دختر داشت. گفت آنان را به ازدواج هم درآورید و از آن طلا بر خودشان خرج کنید و صدقه دهید (بخاری و مسلم). درس: امانت و پرهیز از طمع."],
+["مردی که قرض هزار دینار داد","The Loan of a Thousand Dinars","پیامبر ﷺ از مردی از بنی‌اسرائیل خبر داد که هزار دینار قرض خواست. ضامن و شاهد خواست و گفت: «الله کفایت است.» پول را گرفت و سفر دریایی کرد، اما کشتی نبود. چوبی را کند، دینارها و نامه‌ای را در آن نهاد و گفت: «خدایا تو می‌دانی...» و به دریا انداخت. الله آن را به وام‌دهنده رساند. بعد وام‌گیر هم با هزار دینار دیگر آمد (بخاری). درس: صداقت و توکل در معاملات."],
+["صاحب دو باغ","The Owner of the Two Gardens","قرآن مَثَل دو مرد را می‌گوید: یکی دو باغ انگور و خرما با رودها داشت و به همسایه‌اش گفت: «من از تو مال و نفرات بیشترم»، و گمان کرد باغش هرگز نابود نمی‌شود. همسایهٔ مؤمنش گفت: «چرا نگفتی ما شاءالله لا قوة الا بالله؟» پس آفتی باغ را نابود کرد و او دست بر دست می‌زد و حسرت می‌خورد (کهف ۳۲ تا ۴۴). درس: غرور مال و یادآوری «ماشاءالله»."],
+["قارون و ثروتش","Qarun and His Wealth","قارون از قوم موسی (ع) بود و گنج‌هایی داشت که کلیدهایش را گروهی نیرومند به زحمت می‌بردند. قوم گفتند: «شاد مباش که الله شادمانان را دوست ندارد؛ و در آنچه الله به تو داده سرای آخرت را بجوی.» گفت: «این را به دانشی که نزد من است به دست آورده‌ام.» پس الله او و خانه‌اش را در زمین فرو برد (قصص ۷۶ تا ۸۲). درس: غرور ثروت و پایان تکبر."],
+["صاحبان باغ","The Owners of the Garden","قرآن از گروهی می‌گوید که باغ داشتند و سوگند خوردند صبح زود محصول را بچینند بی‌آنکه سهم فقرا را بدهند و «إن‌شاءالله» نگفتند. شب، بلایی بر باغ آمد و صبح آن را سوخته یافتند. بهترین‌شان گفت: «آیا به شما نگفتم چرا تسبیح نمی‌گویید؟» آنان گفتند: «پاک است پروردگارمان، ما ستمکار بودیم» (قلم ۱۷ تا ۳۳). درس: حق فقرا و یادآوری إن‌شاءالله."],
+["ابن عمر و چوپان","Ibn 'Umar and the Shepherd","نقل شده که ابن عمر (رض) در سفری با چوپانی روبه‌رو شد و برای آزمایش او گفت: «یکی از گوسفندانت را بفروش.» چوپان گفت: «از آنِ من نیست.» ابن عمر گفت: «به صاحبش بگو گرگ خورد.» چوپان پاسخ داد: «پس الله کجاست؟» ابن عمر گریه کرد و او را از بردگی خرید و آزاد کرد. درس: مراقبت الله و تقوای پنهان."],
+["بخشنده بدهکاران","The Man Who Forgave Debtors","پیامبر ﷺ فرمود: مردی بود که به مردم قرض می‌داد و به غلامش می‌گفت: «اگر نزد بدهکار تنگدستی دیدی از او درگذر، شاید الله از ما درگذرد.» چون مرد درگذشت، الله از او درگذشت (بخاری و مسلم). درس: ببخشید تا بخشوده شوید."]
+]]
+];
+ST2.push(...ST3);
+ST2.forEach(([id,icon,fa,en,items])=>STORIES.cats.push({id,icon,title:{fa,en,ar:fa},items:items.map(([tf,te,b])=>({t:{fa:tf,en:te,ar:tf},b:{fa:b,en:b,ar:b}}))}));
+let stQ="",stF="all";
+const stKey=(c,i)=>STORIES.cats[c].id+"_"+i;
+const stFav=(c,i)=>!!(S.stFav&&S.stFav[stKey(c,i)]);
+const stRead=(c,i)=>!!(S.xpDone&&S.xpDone["s"+c+"_"+i]);
+const stAll=()=>{const a=[];STORIES.cats.forEach((c,ci)=>c.items.forEach((x,i)=>a.push([ci,i])));return a};
+const stTxt=(ci,i)=>{const x=STORIES.cats[ci].items[i];return (x.t.fa||"")+" "+(x.t.en||"")+" "+(x.b.fa||"")};
+const stBtn=(ci,i)=>{const x=STORIES.cats[ci].items[i];return `<button class="btn alt" style="text-align:start;width:100%" data-sg="${ci}_${i}">${stFav(ci,i)?"⭐":stRead(ci,i)?"✅":"📖"} ${esc(stPick(x.t))} <small class="muted">· ${esc(stPick(STORIES.cats[ci].title))}</small></button>`};
+function stList(){const q=stQ.trim().toLowerCase();let a=stAll();
+  if(q)a=a.filter(([c,i])=>stTxt(c,i).toLowerCase().includes(q));
+  if(stF==="unread")a=a.filter(([c,i])=>!stRead(c,i));
+  if(stF==="read")a=a.filter(([c,i])=>stRead(c,i));
+  if(stF==="fav")a=a.filter(([c,i])=>stFav(c,i));return a}
+function stBindGo(v){v.querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>{const[c,i]=b.dataset.sg.split("_").map(Number);stC=c;stI=i;renderView();window.scrollTo(0,0)})}
+vStories=function(){
+  if(!stLang)stLang=S.lang==="en"?"en":S.lang==="ar"?"ar":"fa";
+  const sz=S.stSz||17;
+  const lg=`<div class="chips" style="margin-bottom:8px">${[["fa","فارسی / دری"],["ar","العربية"],["en","English"]].map(([c,n])=>`<button class="chip" data-sl="${c}" aria-pressed="${stLang===c}">${n}</button>`).join("")}</div>`;
+  const all=stAll(),total=all.length,rd=all.filter(([c,i])=>stRead(c,i)).length,fv=all.filter(([c,i])=>stFav(c,i)).length;
+  if(stC==null){
+    const d=Math.floor(Date.now()/864e5),dp=all[d%total];
+    const cats=STORIES.cats.map((c,i)=>{const r=c.items.filter((x,j)=>stRead(i,j)).length;return `<button data-sc="${i}"><span>${c.icon}</span>${esc(stPick(c.title))}<small style="display:block;opacity:.7">${N(r)}/${N(c.items.length)}</small></button>`}).join("");
+    return `${xpBar()}${lg}
+    <div class="rmNb" style="margin:0 0 8px"><div><small>📚 ${esc(tx("همهٔ داستان‌ها","All"))}</small><b>${N(total)}</b></div><div><small>✅ ${esc(tx("خوانده‌شده","Read"))}</small><b>${N(rd)}</b></div><div class="g"><small>⭐ ${esc(tx("علاقه‌مندی","Favorites"))}</small><b>${N(fv)}</b></div></div>
+    <div class="rmBox" style="margin-bottom:8px"><b>🌅 ${esc(tx("داستان امروز","Story of the day"))}</b><div style="margin-top:6px">${stBtn(dp[0],dp[1])}</div></div>
+    <div class="row" style="gap:6px;margin-bottom:8px"><button class="btn" id="stRand" style="flex:1">🎲 ${esc(tx("تصادفی","Random"))}</button><button class="btn alt" id="stUnr" style="flex:1">🆕 ${esc(tx("خوانده‌نشده","Unread"))}</button></div>
+    <input id="stQ" type="search" placeholder="🔎 ${esc(tx("جستجو در همهٔ داستان‌ها…","Search all stories…"))}" value="${esc(stQ)}" style="width:100%;margin-bottom:6px">
+    <div class="chips" style="margin-bottom:8px">${[["all",tx("همه","All")],["unread",tx("خوانده‌نشده","Unread")],["read",tx("خوانده‌شده","Read")],["fav",tx("⭐ علاقه‌مندی","⭐ Favorites")]].map(([k,l])=>`<button class="chip" data-sf="${k}" aria-pressed="${stF===k}">${esc(l)}</button>`).join("")}</div>
+    <div id="stRes">${(stQ||stF!=="all")?"":`<div class="tgrid">${cats}</div>`}</div>`}
+  const c=STORIES.cats[stC];
+  if(stI==null)return `${lg}<h3>${c.icon} ${esc(stPick(c.title))} <small class="muted">(${N(c.items.length)})</small></h3><div style="display:flex;flex-direction:column;gap:6px">${c.items.map((x,i)=>stBtn(stC,i)).join("")}</div><button class="btn alt" id="stBack" style="margin-top:10px">${esc(t("back"))}</button>`;
+  const x=c.items[stI],fav=stFav(stC,stI);
+  return `${lg}<div class="row" style="justify-content:space-between;align-items:center"><small class="muted">${c.icon} ${esc(stPick(c.title))} · ${N(stI+1)}/${N(c.items.length)}</small><span><button class="btn sm alt" id="szM">A−</button> <button class="btn sm alt" id="szP">A+</button> <button class="btn sm alt" id="stFv">${fav?"⭐":"☆"}</button></span></div>
+   <h3>${esc(stPick(x.t))}</h3><div style="line-height:2;font-size:${sz}px;white-space:pre-wrap" dir="${stLang==="en"?"ltr":"rtl"}">${esc(stPick(x.b))}</div>
+   <p class="muted" style="font-size:12px">${esc(tx("منبع: قرآن، صحاح و کتب سیره و تاریخ؛ روایت‌های تاریخی را با منابع معتبر تطبیق دهید.","Sources: Quran, Hadith and Sirah/history books; verify historical reports with reliable sources."))}</p>
+   <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${trWidget("sTr")}<button class="btn sm alt" id="sTrB">🌐 ${esc(tx("ترجمه","Translate"))}</button><button class="btn sm alt" id="sSpk">🔊</button><button class="btn sm alt" id="sCp">📋</button><button class="btn sm alt" id="sShare">📤</button></div><div id="sTrO" class="muted" style="margin-top:8px;white-space:pre-wrap"></div>
+   <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn alt" id="sPrev">⏮</button><button class="btn" id="sDone">✅ ${esc(tx("خواندم (+۵ امتیاز)","Done (+5 XP)"))}</button><button class="btn alt" id="sNext">⏭</button><button class="btn alt" id="stBack">${esc(t("back"))}</button></div>`};
+const _bs=bindStories;
+bindStories=function(v){
+  _bs(v);
+  stBindGo(v);
+  v.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{stF=b.dataset.sf;renderView()});
+  const q=$("stQ");
+  if(q){const fill=()=>{const r=$("stRes");if(!r)return;if(!stQ&&stF==="all"){renderView();return}const a=stList();r.innerHTML=a.length?`<div style="display:flex;flex-direction:column;gap:6px"><small class="muted">${N(a.length)} ${esc(tx("نتیجه","results"))}</small>${a.slice(0,80).map(([c,i])=>stBtn(c,i)).join("")}</div>`:`<p class="muted">${esc(tx("چیزی پیدا نشد","Nothing found"))}</p>`;stBindGo(r)};
+    q.oninput=()=>{const was=!stQ&&stF==="all";stQ=q.value;if(was){renderView();const q2=$("stQ");if(q2){q2.focus();q2.setSelectionRange(q2.value.length,q2.value.length)}}else fill()};
+    if(stQ||stF!=="all")fill()}
+  if($("stRand"))$("stRand").onclick=()=>{const a=stAll(),p=a[Math.floor(Math.random()*a.length)];stC=p[0];stI=p[1];renderView();window.scrollTo(0,0)};
+  if($("stUnr"))$("stUnr").onclick=()=>{const a=stAll().filter(([c,i])=>!stRead(c,i));if(!a.length){toast("🎉");return}const p=a[Math.floor(Math.random()*a.length)];stC=p[0];stI=p[1];renderView();window.scrollTo(0,0)};
+  if(stC!=null&&stI!=null){const x=STORIES.cats[stC].items[stI];
+    $("szM").onclick=()=>{S.stSz=Math.max(13,(S.stSz||17)-2);saveS();renderView()};
+    $("szP").onclick=()=>{S.stSz=Math.min(30,(S.stSz||17)+2);saveS();renderView()};
+    $("stFv").onclick=()=>{S.stFav=S.stFav||{};const k=stKey(stC,stI);if(S.stFav[k])delete S.stFav[k];else S.stFav[k]=1;saveS();renderView()};
+    $("sCp").onclick=()=>{try{navigator.clipboard.writeText(stPick(x.t)+"\n\n"+stPick(x.b)).then(()=>toast("✓"),()=>toast("✗"))}catch(e){toast("✗")}};
+    $("sDone").onclick=()=>{if(xpAddOnce("s"+stC+"_"+stI,5))toast("+5 XP 🎉");else toast("✓");}}
+};
+
+})();
+/* ===== v5.9: auto location ===== */
+(function(){
+let busy=false;
+async function revName(la,lo){try{const r=JSON.parse(await httpText("https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language="+(S.lang==="en"?"en":"fa")+"&lat="+la+"&lon="+lo));const a=r.address||{};return a.city||a.town||a.village||a.county||a.state||null}catch(e){return null}}
+async function autoLoc(force){
+  if(busy||S.autoLoc===false||!navigator.onLine)return;
+  if(!force&&Date.now()-(S.alLast||0)<20*60*1000)return;
+  busy=true;
+  try{let la,lo;
+    if(NATIVE){try{const d=String(await nCall("getLocation")).split(",");la=+d[0];lo=+d[1]}catch(e){}}
+    if(!isFinite(la)){try{const p=await new Promise((res,rej)=>{if(!navigator.geolocation)return rej(0);navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:false,timeout:20000,maximumAge:600000})});la=p.coords.latitude;lo=p.coords.longitude}catch(e){}}
+    S.alLast=Date.now();
+    if(!isFinite(la)||!isFinite(lo)){saveS();return}
+    const moved=!S.useCustom||!isFinite(+S.cLat)||hav(+S.cLat,+S.cLng,la,lo)>3;
+    let tzChanged=false;try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;tzChanged=z&&z!==S.cTzName}catch(e){}
+    if(!moved&&!tzChanged){saveS();return}
+    const [nk,nd]=nearestCity(la,lo),oldNear=S.cNear;
+    Object.assign(S,{useCustom:true,cLat:+la.toFixed(4),cLng:+lo.toFixed(4),cNear:nk,cNearD:nd,cName:null});
+    try{S.cTzName=Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch(e){S.cTzName=null}
+    S.cTz=-new Date().getTimezoneOffset()/60;
+    if(nk&&nk!==oldNear&&nd<300&&S.madhhab!=="j"){const c=CITY[nk];S.madhhab=c.madhhab;S.method=c.method}
+    S.cPlace=null;saveS();lastDayKey="";rmCache={};
+    try{renderHeader();renderView();syncNative()}catch(e){}
+    toast("📡 "+tx("موقعیت و اوقات بروز شد","Location & times updated")+": "+loc().name);
+    const nm=await revName(S.cLat,S.cLng);if(nm){S.cPlace=nm;S.cPlaceK=S.cLat+","+S.cLng;saveS();try{renderHeader()}catch(e){}}
+  }catch(e){}finally{busy=false}
+}
+window.__autoLoc=autoLoc;
+window.addEventListener("online",()=>setTimeout(()=>autoLoc(true),1500));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>autoLoc(false),1000)});
+setTimeout(()=>autoLoc(false),3500);
+setInterval(()=>autoLoc(false),30*60*1000);
+// settings switch
+const prev=window.__resume;
+function bind(){const sw=document.getElementById("sAutoLoc");if(!sw||sw.__b)return;sw.__b=1;
+  const st=document.getElementById("alSt");const upd=()=>{if(st)st.textContent=S.alLast?tx("آخرین بررسی: ","Last check: ")+new Date(S.alLast).toLocaleTimeString():""};upd();
+  sw.onchange=()=>{S.autoLoc=sw.checked;saveS();toast(sw.checked?tx("به‌روزرسانی خودکار روشن شد","Auto-update on"):tx("به‌روزرسانی خودکار خاموش شد","Auto-update off"));if(sw.checked)autoLoc(true).then(upd)}}
+setInterval(bind,700);
+})();
+/* ===== v6.0: نماز عید، نماز قضا، آخرین نسخه ===== */
+(function(){
+const acc=(id,ic,ti,body)=>`<details class="rmBox" ${id==="o"?"open":""} style="margin-bottom:8px"><summary style="font-weight:700;cursor:pointer;line-height:2">${ic} ${esc(ti)}</summary><div style="line-height:2;margin-top:6px">${body}</div></details>`;
+const ul=a=>`<ul style="padding-inline-start:20px;margin:4px 0">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const ol=a=>`<ol style="padding-inline-start:22px;margin:4px 0">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+const note=()=>`<p class="muted" style="font-size:12px">${esc(tx("این آموزش خلاصه و عمومی است؛ برای جزئیات و موارد خاص با مفتی یا عالم مورد اعتماد مذهب خود مشورت کنید.","This is a general summary; consult a trusted scholar/mufti of your madhhab for details."))}</p>`;
+/* ---------- نماز عید ---------- */
+const ET={m:null};
+function vEid(v){
+  const tk="اللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ، وَاللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ، وَلِلّٰهِ الْحَمْدُ";
+  const mh=ET.m||(S.madhhab==="s"?"s":S.madhhab==="h"?"h":"hanafi");
+  const M=[["hanafi",tx("حنفی","Hanafi")],["s",tx("شافعی","Shafi'i")],["m",tx("مالکی","Maliki")],["h",tx("حنبلی","Hanbali")]];
+  const mk=ET.m||"hanafi";
+  const TKB={hanafi:[tx("شش تکبیر زائد: سه تکبیر در رکعت اول پس از ثنا و پیش از تعوذ، سه تکبیر در رکعت دوم پس از قرائت و پیش از رکوع (سپس تکبیر رکوع).","Six extra takbirs: three in the first rak'ah after thana' and before ta'awwudh; three in the second rak'ah after the recitation and before ruku' (then the takbir of ruku')."),tx("با هر تکبیر زائد دست‌ها تا گوش‌ها بالا می‌رود و رها می‌شود؛ میان تکبیرها به اندازهٔ «سبحان الله» سکوت می‌شود. پس از سه تکبیر در رکعت اول دست‌ها بسته می‌شود؛ در رکعت دوم پس از سه تکبیر، دست‌ها رها می‌شود و تکبیر چهارم برای رکوع بدون بالا بردن دست است.","Hands are raised with each extra takbir and dropped; pause briefly between takbirs.")],
+   s:[tx("هفت تکبیر در رکعت اول (پس از تکبیر تحریمه و دعای استفتاح، پیش از تعوذ) و پنج تکبیر در رکعت دوم (پیش از قرائت).","Seven takbirs in the first rak'ah (after the opening takbir and opening du'a, before ta'awwudh) and five in the second (before recitation)."),tx("دست‌ها با هر تکبیر بالا می‌رود و میان تکبیرها «سبحان الله والحمد لله ولا إله إلا الله والله أکبر» گفته می‌شود.","Raise hands with each takbir; say a short tasbih between takbirs.")],
+   m:[tx("شش تکبیر زائد در رکعت اول (پس از تکبیر تحریمه) و پنج تکبیر در رکعت دوم، پیش از قرائت.","Six extra takbirs in the first rak'ah (after the opening takbir) and five in the second, before recitation."),tx("در این مذهب نزد بسیاری از مالکیان دست‌ها در تکبیرهای زائد بالا برده نمی‌شود.","In the Maliki school, hands are generally not raised in the extra takbirs.")],
+   h:[tx("شش تکبیر زائد در رکعت اول (پس از تکبیر تحریمه و دعای استفتاح) و پنج تکبیر در رکعت دوم، پیش از قرائت.","Six extra takbirs in the first rak'ah (after the opening takbir and opening du'a) and five in the second, before recitation."),tx("با هر تکبیر دست‌ها تا برابر شانه‌ها بالا می‌رود و میان تکبیرها ذکر و صلوات گفته می‌شود.","Raise hands to shoulder level; say dhikr between takbirs.")]};
+  const rul={hanafi:tx("واجب","Wajib"),s:tx("سنت مؤکد","Sunnah mu'akkadah"),m:tx("سنت مؤکد","Sunnah mu'akkadah"),h:tx("فرض کفایه","Fard kifaya")};
+  const html=`<p class="muted" style="margin:0 0 8px;line-height:1.8">${esc(tx("آموزش گام‌به‌گام نماز عید فطر و قربان، با تفاوت مذاهب.","Step-by-step Eid prayer (Fitr and Adha) with madhhab differences."))}</p>
+  <div class="chips" style="margin-bottom:10px">${M.map(([k,n])=>`<button class="chip" data-em="${k}" aria-pressed="${mk===k}">${esc(n)}</button>`).join("")}</div>
+  <div class="rmNb" style="margin:0 0 10px"><div><small>${esc(tx("حکم","Ruling"))}</small><b style="font-size:16px">${esc(rul[mk])}</b></div><div><small>${esc(tx("رکعت","Rak'ahs"))}</small><b>${N(2)}</b></div><div class="g"><small>${esc(tx("اذان","Adhan"))}</small><b style="font-size:16px">${esc(tx("ندارد","None"))}</b></div></div>
+  ${acc("o","📌",tx("خلاصه و حکم","Summary & ruling"),`<p>${esc(tx("نماز عید دو رکعت است، به جماعت و بدون اذان و اقامه، و خطبهٔ آن پس از نماز خوانده می‌شود. زمانش از بلند شدن آفتاب به اندازهٔ یک نیزه (حدود ۱۵ تا ۲۰ دقیقه پس از طلوع) تا پیش از زوال است. روی «تکبیرهای زائد» مذاهب اختلاف دارند.","Eid prayer is two rak'ahs in congregation with no adhan or iqama; the khutba comes after it. Its time is from when the sun has risen about a spear's length (≈15–20 min after sunrise) until before zawal. Madhhabs differ on the extra takbirs."))}</p>`)}
+  ${acc("1","1️⃣",tx("آماده‌سازی و آداب پیش از نماز","Preparation & etiquette"),ul(["غسل کنید، پاک‌ترین و بهترین لباس را بپوشید و خوشبو شوید (مردان).","در عید فطر پیش از رفتن به مصلی چند خرما (عدد فرد) بخورید؛ در عید قربان تا پس از نماز چیزی نخورید و از گوشت قربانی بخورید.","زکات فطر را پیش از نماز عید بدهید.","با تکبیرگویان به مصلا بروید و از راهی دیگر برگردید.","زنان و کودکان نیز تشویق می‌شوند حاضر شوند؛ زنان با رعایت حجاب و بدون عطر."].map(x=>x)))}
+  ${acc("2","2️⃣",tx("روش نماز، گام‌به‌گام","How to pray, step by step"),ol([tx("نیت: «نماز عید فطر (یا قربان) دو رکعت پشت امام»؛ تکبیر تحریمه می‌گویید.","Intention: Eid prayer (Fitr/Adha), two rak'ahs behind the imam; say the opening takbir.")].concat([TKB[mk][0],TKB[mk][1],tx("سپس سورهٔ فاتحه و یک سوره (سنت: «اعلی» در رکعت اول و «غاشیه» در دوم، یا «ق» و «قمر») خوانده می‌شود، و رکوع و سجود مانند نماز معمول است.","Then al-Fatiha and a surah (sunnah: al-A'la then al-Ghashiya, or Qaf then al-Qamar); ruku' and sujud as usual."),tx("پس از سلام، امام دو خطبه می‌خواند و حاضران گوش می‌دهند.","After the salam the imam gives two khutbas; listen attentively.")])))}
+  ${acc("3","📣",tx("تکبیرات عید","Takbirat of Eid"),`<p dir="rtl" style="font-size:20px;line-height:2.2;text-align:center">${tk}</p><div class="row" style="gap:6px"><button class="btn sm" id="eidSpk">🔊 ${esc(tx("بخوان","Read aloud"))}</button><button class="btn sm alt" id="eidCp">📋 ${esc(tx("کپی","Copy"))}</button></div><p class="muted" style="font-size:13px">${esc(tx("عید فطر: از شب عید تا شروع نماز. عید قربان: پس از هر نماز فرض از صبح روز عرفه (۹ ذی‌الحجه) تا عصر ۱۳ ذی‌الحجه (تکبیر تشریق؛ اقوال مذاهب در پایان آن اندکی فرق دارد).","Fitr: from the eve until the prayer starts. Adha: after every obligatory prayer from Fajr of 'Arafa (9 Dhul-Hijja) until Asr of the 13th (takbir al-tashriq; madhhabs differ slightly on the end).")) }</p>`)}
+  ${acc("4","👗",tx("سنت‌ها و آداب روز عید","Sunnahs of Eid day"),ul(["به یکدیگر بگویید: «تقبل الله منا ومنکم» (الله از ما و شما بپذیرد).","دیدار با خویشاوندان، عیادت بیماران، سرکشی به همسایگان و نوازش یتیمان.","شادی در حدود شرع، بدون اسراف و گناه.","در عید قربان قربانی کنید (پس از نماز عید، تا ۱۳ ذی‌الحجه).","به نیازمندان هدیه و صدقه بدهید."]))}
+  ${acc("5","❓",tx("پرسش‌های رایج","FAQ"),ul(["اگر نماز عید فوت شد؟ نزد حنفیان قضا ندارد؛ نزد شافعیان در همان روز یا پس از آن قابل قضا است (اقوال دیگر هم هست).","اگر در رکعت دوم رسیدم؟ پس از سلام امام، رکعت فوت‌شده را با تکبیرها بخوانید.","تکبیرها را فراموش کردم؟ نزد حنفیان سجدهٔ سهو لازم است و بنا بر برخی اقوال، نماز صحیح است؛ از عالم بپرسید.","نماز عید در خانه؟ نزد حنفیان در شهر به جماعت و در مصلا برگزار می‌شود؛ شافعیان قضا را جایز می‌دانند."]))}
+  ${note()}`;
+  sub(v,"🕌 "+esc(TLBL.t_eid),html);
+  v.querySelectorAll("[data-em]").forEach(b=>b.onclick=()=>{ET.m=b.dataset.em;renderView()});
+  if($("eidSpk"))$("eidSpk").onclick=()=>{try{speak(tk,"ar")}catch(e){}};
+  if($("eidCp"))$("eidCp").onclick=()=>{try{navigator.clipboard.writeText(tk).then(()=>toast("✓"),()=>toast("✗"))}catch(e){toast("✗")}};
+}
+/* ---------- نماز قضا ---------- */
+const QP=[["fajr",tx("صبح","Fajr")],["dhuhr",tx("ظهر","Dhuhr")],["asr",tx("عصر","Asr")],["maghrib",tx("مغرب","Maghrib")],["isha",tx("عشاء","Isha")],["witr",tx("وتر (حنفی)","Witr (Hanafi)")]];
+function qcnt(){S.qadaC=S.qadaC||{};return S.qadaC}
+function vQada(v){
+  const c=qcnt(),tot=QP.reduce((a,[k])=>a+(+c[k]||0),0);
+  const html=`<p class="muted" style="margin:0 0 8px;line-height:1.8">${esc(tx("آموزش نماز قضا، روش حساب‌کردن و شمارندهٔ قضاهای شما.","Make-up prayers: guidance, how to count, and your qada tracker."))}</p>
+  <div class="rmNb" style="margin:0 0 10px"><div><small>${esc(tx("باقی‌مانده","Remaining"))}</small><b>${N(tot)}</b></div><div class="g"><small>${esc(tx("خوانده‌شده","Done"))}</small><b>${N(+S.qadaDone||0)}</b></div></div>
+  <section class="rmBox"><b>🧮 ${esc(tx("شمارندهٔ قضا","Qada tracker"))}</b>
+   ${QP.map(([k,n])=>`<div class="adrow" style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span style="min-width:72px">${esc(n)}</span><span class="row" style="gap:4px"><button class="btn sm alt" data-qm="${k}">−</button><input type="number" min="0" data-qi="${k}" value="${+c[k]||0}" style="width:70px;text-align:center"><button class="btn sm alt" data-qp="${k}">+</button><button class="btn sm" data-qd="${k}" title="${esc(tx("قضا کردم","Prayed"))}">✅</button></span></div>`).join("")}
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm alt" id="qdReset">${esc(tx("صفر کردن همه","Reset all"))}</button></div>
+   <p class="muted" style="font-size:12px">${esc(tx("دکمهٔ ✅ یعنی یک نماز قضا خواندید؛ یکی از شمارنده کم می‌شود.","The ✅ button means you prayed one make-up prayer; the counter decreases by one."))}</p></section>
+  <section class="rmBox" style="margin-top:8px"><b>📅 ${esc(tx("محاسبه از روی مدت فوت‌شده","Estimate by missed period"))}</b>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0"><label class="f">${esc(tx("سال","Years"))} <input type="number" min="0" id="qcY" value="0" style="width:70px"></label><label class="f">${esc(tx("ماه","Months"))} <input type="number" min="0" max="11" id="qcM" value="0" style="width:70px"></label><label class="f">${esc(tx("روز","Days"))} <input type="number" min="0" id="qcD" value="0" style="width:70px"></label></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" id="qcGo">${esc(tx("محاسبه و افزودن به شمارنده","Calculate & add"))}</button></div><div id="qcOut" class="muted" style="margin-top:6px"></div>
+   <p class="muted" style="font-size:12px">${esc(tx("برای هر روز یک نماز از هر وقت (و وتر نزد حنفیان) حساب می‌شود. اگر تعداد دقیق نمی‌دانید، بر اساس «ظن غالب» و با احتیاط، عدد بیشتر را در نظر بگیرید.","Each day counts one of each prayer (and witr for Hanafis). If unsure, estimate with a strong-probability judgment and err on the higher side."))}</p></section>
+  <div style="margin-top:10px">
+  ${acc("o","📌",tx("حکم نماز قضا","Ruling"),`<p>${esc(tx("هر نمازی که بدون عذر یا از روی فراموشی و خواب فوت شود، قضای آن واجب است. پیامبر ﷺ فرمود: «هر کس نمازی را فراموش کرد یا از آن خوابید، هر زمان یادش آمد آن را بخواند» (بخاری و مسلم). هرچه زودتر قضا کنید بهتر است و باید توبه و استغفار هم کرد.","A missed prayer must be made up, whether missed due to forgetfulness, sleep or neglect. The Prophet ﷺ said: whoever forgets a prayer or sleeps through it should pray it when he remembers (Bukhari & Muslim). Do it as soon as possible, and repent."))}</p>`)}
+  ${acc("1","📝",tx("نیت قضا","Intention"),`<p>${esc(tx("در دل نیت کنید که «قضای نماز صبح (مثلاً اولین صبح فوت‌شده) را می‌خوانم»؛ نیازی به گفتن تاریخ دقیق نیست. تعیین نام نماز (صبح، ظهر…) لازم است. اگر نمی‌دانید کدام فوت شده، به احتیاط می‌گویید «اولین یا آخرین نماز ظهری که قضا دارم».","Intend in the heart: I pray the make-up of Fajr (the first missed one); the exact date isn't needed but the prayer's name is. If unsure which, say: the first/last Dhuhr I owe."))}</p>`)}
+  ${acc("2","🔢",tx("ترتیب قضا","Order"),ul(["نزد حنفیان، ترتیب میان نمازهای فوت‌شده و نیز میان آن‌ها و نماز وقت واجب است، مگر اینکه فوتی‌ها بیش از پنج وقت (شش نماز) شود یا وقت تنگ باشد یا فراموش شود.","نزد شافعیان، حنبلیان و مالکیان ترتیب سنت (یا در برخی اقوال واجب برای اندک) است؛ جزئیات در هر مذهب فرق دارد.","قضای نمازها را به ترتیب خودشان (صبح، ظهر، عصر، مغرب، عشاء) بخوانید."]))}
+  ${acc("3","⏰",tx("چه زمانی بخوانیم؟","When to pray qada"),ul(["قضا را در هر وقتی می‌شود خواند، به جز سه وقت مکروه: هنگام طلوع، نیمروز (زوال) و غروب (نزد حنفیان).","بهتر است هر روز همراه هر فرض یک یا چند قضا بخوانید یا وقتی را مشخص کنید.","سنت‌های فوت‌شده قضا ندارند؛ فقط سنت صبح اگر با فرض فوت شود تا پیش از ظهر نزد حنفیان قضا می‌شود."]))}
+  ${acc("4","🕌",tx("قضای نماز مسافر و مقیم","Traveler vs resident"),`<p>${esc(tx("نماز قضای سفر، بر اساس نمازی که در زمان فوت واجب بود، خوانده می‌شود: فوتیِ سفر را ۲ رکعت و فوتیِ اقامت را ۴ رکعت می‌خوانید، هر جا که باشید (نزد حنفیان).","Qada follows the prayer that was due at the time: a travel prayer is made up as 2 rak'ahs and a residence prayer as 4 (Hanafi)."))}</p>`)}
+  ${acc("5","📅",tx("برنامه‌ریزی برای قضای زیاد","Plan for many missed prayers"),ul(["با شمارنده‌ای که در بالا هست، تعداد را ثبت کنید.","هر روز با هر فرض، یک قضا اضافه کنید؛ یا به‌صورت «قضای عمری» روزی یک تا پنج نماز.","فقهای معاصر برای کسانی که قضای بسیار دارند، تسهیلاتی مانند ساده‌کردن سنت‌ها در قضا را بیان کرده‌اند؛ دربارهٔ آن با مفتی مشورت کنید."]))}
+  ${acc("6","🤲",tx("دعا و توبه","Dua & repentance"),`<p dir="rtl" style="font-size:19px;line-height:2.2;text-align:center">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ</p>`)}
+  </div>${note()}`;
+  sub(v,"⏳ "+esc(TLBL.t_qada),html);
+  const sv=()=>saveS();
+  v.querySelectorAll("[data-qp]").forEach(b=>b.onclick=()=>{const c=qcnt();c[b.dataset.qp]=(+c[b.dataset.qp]||0)+1;sv();renderView()});
+  v.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{const c=qcnt();c[b.dataset.qm]=Math.max(0,(+c[b.dataset.qm]||0)-1);sv();renderView()});
+  v.querySelectorAll("[data-qd]").forEach(b=>b.onclick=()=>{const c=qcnt(),k=b.dataset.qd;if((+c[k]||0)>0){c[k]--;S.qadaDone=(+S.qadaDone||0)+1;sv();renderView();toast("✅")}else toast("0")});
+  v.querySelectorAll("[data-qi]").forEach(i=>i.onchange=()=>{qcnt()[i.dataset.qi]=Math.max(0,Math.floor(+i.value||0));sv();renderView()});
+  if($("qdReset"))$("qdReset").onclick=()=>{if(confirm(tx("همهٔ شمارنده‌ها صفر شود؟","Reset all counters?"))){S.qadaC={};sv();renderView()}};
+  if($("qcGo"))$("qcGo").onclick=()=>{const d=Math.floor((+$("qcY").value||0)*354.37+(+$("qcM").value||0)*29.53+(+$("qcD").value||0));const c=qcnt();QP.forEach(([k])=>{c[k]=(+c[k]||0)+d});sv();toast("+"+N(d));renderView()};
+}
+window.vEid=vEid;window.vQada=vQada;
+Object.assign(TLBL,{t_eid:tx("آموزش نماز عید","Eid prayer guide"),t_qada:tx("نماز قضا","Make-up prayers (Qada)")});
+TOOLS.unshift(["t_qada","⏳","t_qada"]);TOOLS.unshift(["t_eid","🕌","t_eid"]);
+try{const c0=eval("CATS");}catch(e){}
+/* ---------- آخرین نسخه در درباره ---------- */
+const DL="https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",PG="https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest";
+const NEW=[["۶٫۰",tx("به‌روزرسانی خودکار موقعیت و اوقات، جدول رمضان جدید (ساده/کامل، شمارش معکوس، تعدیل هلال و شب قدر)، ۱۶۰ داستان و حکایت تازه، آموزش نماز عید و نماز قضا با شمارنده، باتری اختیاری.","Auto location & times, new Ramadan table, 160+ new stories, Eid prayer & Qada tools, optional battery setting.")],
+ ["۵٫۸",tx("تب قاریان با ۳۸ قاری و سبک‌های مختلف.","Reciters tab with 38 reciters.")],
+ ["۵٫۷",tx("آموزش قرآن و قاعدهٔ بغدادی، تجوید رنگی، دستیار هوشمند، صفحهٔ دسته‌بندی‌شدهٔ ابزارها.","Qaida & Tajweed, smart assistant, categorized tools page.")]];
+const _ab=vAbout;
+vAbout=function(v){_ab(v);const w=document.createElement("div");
+  w.innerHTML=`<section class="card" style="border:2px solid var(--green)"><h2 style="margin:0 0 6px">🆕 ${esc(tx("آخرین نسخه","Latest version"))} ${N(APP_VER)}</h2>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" style="text-decoration:none;text-align:center;flex:1" href="${DL}" target="_blank" rel="noopener">⬇️ ${esc(tx("دانلود آخرین نسخه","Download latest"))}</a><a class="btn alt" style="text-decoration:none;text-align:center;flex:1" href="${PG}" target="_blank" rel="noopener">📄 ${esc(tx("صفحهٔ نسخه‌ها","Releases page"))}</a></div>
+  <div class="row" style="gap:8px;margin-top:6px"><button class="btn sm alt" id="abShare">📤 ${esc(tx("اشتراک لینک دانلود","Share download link"))}</button><button class="btn sm alt" id="abCp">📋 ${esc(tx("کپی لینک","Copy link"))}</button></div>
+  <h3 style="margin:10px 0 4px">✨ ${esc(tx("تازه‌های نسخه‌های اخیر","What's new"))}</h3>${NEW.map(r=>`<div class="adrow"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>`).join("")}
+  <p class="muted" style="font-size:12px">${esc(tx("برای به‌روزرسانی، فایل APK جدید را دانلود و نصب کنید؛ اطلاعات شما حفظ می‌شود.","To update, download and install the new APK; your data is kept."))}</p></section>`;
+  const f=v.querySelector("section.card.about");v.insertBefore(w,f?f.nextSibling:v.firstChild);
+  const sh=w.querySelector("#abShare"),cp=w.querySelector("#abCp");
+  if(sh)sh.onclick=()=>shareText(tx("دانلود تقویم و اعمال روزانه اهل‌سنت:\n","Download:\n")+DL);
+  if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(DL).then(()=>toast("✓"),()=>toast("✗"))}catch(e){toast("✗")}}};
+})();
+
+/* ===== v6.0: آداب و سنن زندگی اسلامی (t_adab) ===== */
+(function(){
+const AD=[
+["🍽️","آداب خوردن و آشامیدن","Eating & drinking",["پیش از غذا «بسم الله» بگویید و اگر فراموش شد «بسم الله أوله وآخره».","با دست راست و از جلوی خود بخورید (بخاری و مسلم).","به غذا عیب نگیرید؛ دوست داشتید بخورید، نه، رها کنید.","نه بیش از حد؛ پیامبر ﷺ فرمود: «آدمی ظرفی بدتر از شکمش پر نکرده؛ به چند لقمه بسنده کند، و اگر نشد: یک سوم غذا، یک سوم آب، یک سوم نفس» (ترمذی).","پس از غذا: «الحمد لله الذی أطعمنا وسقانا وجعلنا مسلمین».","آب را در سه نفس و نشسته بنوشید و درون ظرف نفس نکشید."],"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ"],
+["🌙","آداب خواب","Sleep",["پیش از خواب وضو بگیرید و آیت‌الکرسی و سه قل را بخوانید.","به پهلوی راست بخوابید و دست راست را زیر گونه بگذارید.","دعا: «باسمک اللهم أموت وأحیا».","با برخاستن: «الحمد لله الذی أحیانا بعد ما أماتنا وإلیه النشور» (بخاری).","پیش از خواب آتش و چراغ را خاموش و در را ببندید."],"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"],
+["👕","آداب لباس","Clothing",["پوشیدن با «بسم الله» و دست راست و پای راست آغاز شود.","لباس پاک و آراسته بپوشید ولی بدون تکبر و اسراف.","مردان از ابریشم و طلا بپرهیزند و ازار را زیر ناف تا بالای مچ پا نگه دارند.","هنگام لباس نو: «اللهم لک الحمد أنت کسوتنیه…».","پوشش زنان و مردان با رعایت حیا باشد."],"اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ أَسْأَلُكَ خَيْرَهُ وَخَيْرَ مَا صُنِعَ لَهُ"],
+["🏠","آداب ورود و خروج از خانه","Entering & leaving home",["هنگام خروج: «بسم الله توکلت علی الله ولا حول ولا قوة إلا بالله» (ابوداود و ترمذی).","هنگام ورود: «بسم الله» بگویید و به اهل خانه سلام کنید.","پیش از ورود به خانهٔ دیگران سه بار اجازه بخواهید و اگر اجازه ندادند بازگردید (بخاری و مسلم).","هنگام ورود به خانه کفش را بیرون آورید و پاکیزگی را رعایت کنید."],"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"],
+["🤝","سلام و دیدار","Greeting & meeting",["سلام کردن سنت است و جواب آن واجب. «السلام علیکم ورحمة الله وبرکاته».","سوار بر پیاده، رونده بر نشسته و کم بر زیاد سلام می‌کند (بخاری).","مصافحه و روی گشاده؛ پیامبر ﷺ فرمود: «لبخند تو در روی برادرت صدقه است» (ترمذی).","در مجلس جایی که خالی است بنشینید و میان دو نفر بی‌اجازه ننشینید.","هنگام رفتن از مجلس سلام کنید."],"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ"],
+["🕌","آداب مسجد","Mosque etiquette",["با پای راست وارد شوید: «اللهم افتح لی أبواب رحمتک»، و با پای چپ خارج: «اللهم إنی أسألک من فضلک».","پیش از نشستن دو رکعت تحیة المسجد بخوانید (بخاری و مسلم).","با بوی بد (پیاز، سیر خام) به مسجد نروید.","در مسجد بلند صحبت نکنید و گم‌شدهٔ خود را جار نزنید.","در صف اول و کنار امام کوشش کنید و صف‌ها را راست و به هم بچسبانید."],"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ"],
+["🚶","آداب سفر","Travel",["دعای سفر: «سبحان الذی سخر لنا هذا…» (زخرف ۱۳ و ۱۴).","بهتر است در سفر همراه داشته باشید و امیری انتخاب کنید (ابوداود).","نماز را کوتاه (شکسته) و جمع کنید طبق مذهب.","بازگشت: «آیبون تائبون عابدون لربنا حامدون».","پیش از رفتن از خانواده خداحافظی و دعا کنید."],"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ"],
+["🤧","عطسه و خمیازه","Sneezing & yawning",["هنگام عطسه: «الحمد لله»؛ شنونده: «یرحمک الله»؛ و عطسه‌کننده: «یهدیکم الله ویصلح بالکم» (بخاری).","هنگام عطسه دهان را بپوشانید و صدا را کم کنید.","خمیازه را تا حد امکان باز دارید و دست بر دهان بگذارید (مسلم)."],"الْحَمْدُ لِلَّهِ"],
+["🚽","آداب قضای حاجت","Restroom etiquette",["هنگام ورود: «بسم الله، اللهم إنی أعوذ بک من الخبث والخبائث» و با پای چپ داخل شوید.","هنگام خروج با پای راست: «غفرانک» (ترمذی).","رو یا پشت به قبله نکنید (بخاری و مسلم)، با دست راست استنجا نکنید.","در راه مردم یا زیر درخت میوه و در آب ایستاده قضای حاجت نکنید.","پس از آن دست‌ها را بشویید."],"غُفْرَانَكَ"],
+["🧼","سنت‌های فطرت و پاکیزگی","Fitra & hygiene",["مسواک: «اگر بر امتم دشوار نبود، هر وضو آن‌ها را به مسواک فرمان می‌دادم» (بخاری و مسلم).","ختنه، کوتاه کردن سبیل، چیدن ناخن، کندن موی زیر بغل و موی زهار، و اعفای ریش (بخاری و مسلم).","این کارها حداکثر هر چهل روز تکرار شود (مسلم).","شستن دست‌ها پیش از غذا و پس از آن و پاکیزگی دهان."],""],
+["👪","حقوق والدین و فرزندان","Parents & children",["نیکی به پدر و مادر پس از توحید است (اسراء ۲۳) و «بهشت زیر پای مادران است» (به معنای مشهور).","با آنان با ادب و نرمی سخن بگویید و برایشان دعا کنید: «رب ارحمهما کما ربیانی صغیرا».","با فرزندان عادلانه رفتار کنید و بوسه و مهر را دریغ نکنید.","فرزندان را به نماز از هفت‌سالگی بیاموزید و در ده‌سالگی بر آن مراقبت کنید (ابوداود)."],"رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"],
+["💍","ازدواج و خانواده","Marriage",["خواستگاری، دیدن مخطوبه و رضایت دو طرف؛ مهر و نکاح با گواهان.","ولیمه با شادی و بدون اسراف و فراخواندن نیازمندان نیز.","دعای تبریک: «بارک الله لک وبارک علیک وجمع بینکما فی خیر» (ابوداود).","رعایت حقوق همسر و رفتار نیک: «بهترین شما بهترین شما برای خانواده‌اش است» (ترمذی)."],"بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ"],
+["👶","آداب نوزاد","Newborn",["اذان در گوش راست نوزاد (ابوداود و ترمذی؛ سند آن مورد بحث است).","تحنیک: کمی خرما جویده و به کام نوزاد مالیده شود (بخاری و مسلم).","نام نیکو انتخاب کنید و در روز هفتم نام‌گذاری، عقیقه (دو گوسفند برای پسر، یکی برای دختر) و تراشیدن موی سر و صدقهٔ هم‌وزن نقره سنت است.","ختنهٔ پسر."],""],
+["🏥","عیادت بیمار","Visiting the sick",["عیادت، حق مسلمان بر مسلمان است (بخاری و مسلم).","دعا: «لا بأس طهور إن شاء الله» و برای بیمار هفت بار «أسأل الله العظیم رب العرش العظیم أن یشفیک».","کوتاه بنشینید، و او را بیش از حد خسته نکنید.","در سختی بیماری صبر و ذکر را به او یادآوری کنید."],"أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ"],
+["🕊️","مرگ و تشییع","Death & funeral",["هنگام مصیبت: «إنا لله وإنا إلیه راجعون» و صبر.","برای میت: غسل، کفن و نماز جنازه و دفن، و شتاب در آن (بخاری و مسلم).","تسلیت دادن و غذا برای اهل میت: «برای آل جعفر غذا بپزید که امری مشغول‌شان کرده» (ترمذی).","سه روز سوگواری است و بر زن بیوه چهار ماه و ده روز (بخاری و مسلم).","نوحه و دریدن لباس منع شده است."],"إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ"],
+["🗣️","آداب سخن گفتن","Speech",["«هر که به الله و روز آخرت ایمان دارد، سخن خیر بگوید یا خاموش بماند» (بخاری و مسلم).","از غیبت، دروغ، تهمت و مسخره کردن بپرهیزید.","درست و شمرده سخن بگویید؛ پیامبر ﷺ تند و سریع صحبت نمی‌کرد.","میان دو نفر در حال گفتگو سخن نگویید و صبر کنید تا کلامش تمام شود.","سخن نیک و نرم، صدقه است (بخاری)."],""],
+["🛒","آداب کسب و تجارت","Trade",["صداقت و امانت: «تاجر راستگوی امین با پیامبران و صدیقان و شهیدان است» (ترمذی).","عیب کالا را بگویید و کم‌فروشی نکنید.","اگر خریدار سختی دارد، تخفیف و مهلت بدهید: «الله رحمت کند آسانگیری فروشنده و خریدار» (بخاری).","ربا و قمار را رها کنید و مال حرام نخورید."],""],
+["🏘️","همسایه و مهمان","Neighbors & guests",["جبرئیل همواره دربارهٔ همسایه سفارش می‌کرد تا گمان کردم او را وارث قرار می‌دهد (بخاری و مسلم).","مهمان را گرامی بدارید: «هر که به الله و روز آخرت ایمان دارد، مهمانش را گرامی بدارد» (بخاری و مسلم).","مهمان‌داری تا سه روز است و بیشتر صدقه.","هنگام دعوت، دعوت‌کننده را اجابت کنید، مگر عذر یا حرام در آن باشد."],""],
+["🕋","آداب روز جمعه","Friday etiquette",["غسل، مسواک، عطر و لباس نیکو.","سورهٔ کهف و بسیاری صلوات بر پیامبر ﷺ (حاکم و بیهقی).","زودتر به مسجد رفتن و گوش دادن به خطبه بدون سخن و بازی (بخاری و مسلم).","ساعتی در جمعه هست که دعا مستجاب می‌شود."],""],
+["🌅","آداب صبح و شام","Morning & evening",["اذکار صبح و شام: آیت‌الکرسی، سه قل (سه بار)، «اللهم بک أصبحنا…».","نماز صبح را به جماعت و ذکر پس از آن را ترک نکنید.","شب‌ها پیش از خواب ذکر و استغفار و توبه."],"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ"]
+];
+const T={q:""};
+function vAdab(v){
+  const q=T.q.trim().toLowerCase();
+  const list=AD.filter(a=>!q||(a[1]+" "+a[2]+" "+a[3].join(" ")).toLowerCase().includes(q));
+  const html=`<p class="muted" style="margin:0 0 8px;line-height:1.8">${esc(tx("آداب و سنت‌های زندگی روزانه بر اساس قرآن و سنت صحیح؛ با دعاهای مناسب.","Daily Islamic manners and sunnahs from the Quran and authentic Sunnah, with relevant duas."))}</p>
+  <input id="adQ" type="search" value="${esc(T.q)}" placeholder="🔎 ${esc(tx("جستجو (خواب، مسجد، سفر…)","Search (sleep, mosque, travel…)"))}" style="width:100%;margin-bottom:8px">
+  <div id="adL">${list.map((a,i)=>`<details class="rmBox" style="margin-bottom:8px"><summary style="font-weight:700;cursor:pointer;line-height:2">${a[0]} ${esc(tx(a[1],a[2]))}</summary><ul style="padding-inline-start:20px;line-height:2;margin:6px 0">${a[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${a[4]?`<p dir="rtl" style="font-size:19px;line-height:2.2;text-align:center;margin:4px 0">${a[4]}</p><div class="row" style="gap:6px"><button class="btn sm" data-as="${i}">🔊</button><button class="btn sm alt" data-ac="${i}">📋</button></div>`:""}</details>`).join("")||`<p class="muted">${esc(tx("چیزی پیدا نشد","Nothing found"))}</p>`}</div>
+  <p class="muted" style="font-size:12px">${esc(tx("برخی احادیث سند ضعیف یا مورد بحث دارند؛ برای تحقیق به کتاب‌های معتبر یا عالم مراجعه کنید.","Some reports have weaker or disputed chains; verify with reliable books or a scholar."))}</p>`;
+  sub(v,"🌿 "+esc(TLBL.t_adab),html);
+  const bind=()=>{v.querySelectorAll("[data-as]").forEach(b=>b.onclick=()=>{try{speak(list[+b.dataset.as][4],"ar")}catch(e){}});
+    v.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(list[+b.dataset.ac][4]).then(()=>toast("✓"),()=>toast("✗"))}catch(e){toast("✗")}})};
+  bind();
+  const qi=$("adQ");qi.oninput=()=>{T.q=qi.value;const p=qi.selectionStart;renderView();const n=$("adQ");if(n){n.focus();n.setSelectionRange(p,p)}};
+}
+window.vAdab=vAdab;
+Object.assign(TLBL,{t_adab:tx("آداب و سنن زندگی","Islamic manners & sunnahs")});
+TOOLS.unshift(["t_adab","🌿","t_adab"]);
+})();
+
+/* ===== v6.0: فقه جامع بانوان (t_women) ===== */
+(function(){
+const WM={m:null};
+const ul=a=>`<ul style="padding-inline-start:20px;margin:4px 0">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const acc=(o,ic,ti,b)=>`<details class="rmBox" ${o?"open":""} style="margin-bottom:8px"><summary style="font-weight:700;cursor:pointer;line-height:2">${ic} ${esc(ti)}</summary><div style="line-height:2;margin-top:6px">${b}</div></details>`;
+const MD=[["hanafi","حنفی","Hanafi"],["s","شافعی","Shafi'i"],["m","مالکی","Maliki"],["h","حنبلی","Hanbali"]];
+const HZ={hanafi:["۳ شبانه‌روز (۷۲ ساعت)","۱۰ شبانه‌روز","۴۰ روز"],s:["یک شبانه‌روز (۲۴ ساعت)","۱۵ شبانه‌روز","۶۰ روز"],m:["حداقل ندارد (حتی یک لحظه)","۱۵ روز برای دختر عادی؛ برای عادتدار تا ۱۵ روز","۶۰ روز"],h:["یک شبانه‌روز","۱۵ شبانه‌روز","۴۰ روز (برخی تا ۶۰)"]};
+function dstr(d){return d.toLocaleDateString(S.lang==="en"?"en-GB":"fa-IR-u-ca-persian",{day:"numeric",month:"long",year:"numeric"})}
+function stats(){const L=(S.wCycle||[]).filter(x=>x[0]).map(x=>[new Date(x[0]),x[1]?new Date(x[1]):null]).sort((a,b)=>a[0]-b[0]);if(!L.length)return null;
+  const cyc=[],dur=[];for(let i=1;i<L.length;i++)cyc.push(Math.round((L[i][0]-L[i-1][0])/864e5));L.forEach(x=>{if(x[1])dur.push(Math.round((x[1]-x[0])/864e5)+1)});
+  const av=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;const ac=av(cyc)||+S.wLen||28,ad=av(dur)||6;
+  const last=L[L.length-1][0],next=new Date(+last+ac*864e5);return {L,ac,ad,last,next,n:L.length}}
+function vWomen(v){
+  const mk=WM.m||(S.madhhab==="s"?"s":"hanafi");
+  const st=stats(),hz=HZ[mk],today=new Date(),dd=st?Math.round((st.next-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5):null;
+  const html=`<p class="muted" style="margin:0 0 8px;line-height:1.8">${esc(tx("راهنمای جامع احکام بانوان: عادت ماهانه، نفاس، استحاضه، غسل و عبادات؛ همراه با تفاوت مذاهب و دفتر یادداشت ماهانه.","A comprehensive guide to women's fiqh: menstruation, postnatal bleeding, istihada, ghusl and worship, with madhhab differences and a cycle log."))}</p>
+  <div class="chips" style="margin-bottom:10px">${MD.map(([k,a,b])=>`<button class="chip" data-wm="${k}" aria-pressed="${mk===k}">${esc(tx(a,b))}</button>`).join("")}</div>
+  <div class="rmNb" style="margin:0 0 10px"><div><small>${esc(tx("حداقل حیض","Min haid"))}</small><b style="font-size:13px">${esc(hz[0])}</b></div><div><small>${esc(tx("حداکثر حیض","Max haid"))}</small><b style="font-size:13px">${esc(hz[1])}</b></div><div class="g"><small>${esc(tx("حداکثر نفاس","Max nifas"))}</small><b style="font-size:13px">${esc(hz[2])}</b></div></div>
+  <section class="rmBox" style="margin-bottom:8px"><b>📔 ${esc(tx("دفتر یادداشت ماهانه","Cycle log"))}</b>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0"><label class="f">${esc(tx("شروع","Start"))} <input type="date" id="wcS"></label><label class="f">${esc(tx("پایان","End"))} <input type="date" id="wcE"></label><button class="btn sm" id="wcAdd">${esc(tx("افزودن","Add"))}</button></div>
+   ${st?`<div class="rmCd" style="margin-top:6px">${esc(tx("میانگین دوره","Avg cycle"))}: ${N(st.ac)} ${esc(tx("روز","d"))} · ${esc(tx("میانگین عادت","Avg period"))}: ${N(st.ad)} ${esc(tx("روز","d"))}</div><p style="margin:6px 0">${esc(tx("پیش‌بینی شروع بعدی","Next expected"))}: <b>${esc(dstr(st.next))}</b> (${dd>=0?N(dd)+" "+esc(tx("روز دیگر","days left")):N(-dd)+" "+esc(tx("روز گذشته","days ago"))})</p>
+   <details><summary>${esc(tx("سابقه","History"))} (${N(st.n)})</summary>${st.L.map((x,i)=>`<div class="adrow" style="display:flex;justify-content:space-between"><span>${esc(dstr(x[0]))}${x[1]?" → "+esc(dstr(x[1])):""}</span><button class="btn sm alt" data-wd="${i}">🗑</button></div>`).join("")}</details>`:`<p class="muted">${esc(tx("با ثبت تاریخ‌ها، پیش‌بینی دورهٔ بعد را می‌بینید. این داده‌ها فقط در گوشی شما می‌ماند.","Log dates to see a prediction. Data stays on your device."))}</p>`}
+   <div class="adrow" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span>🌙 ${esc(tx("روزه‌های قضا","Fasts to make up"))}</span><span class="row" style="gap:4px"><button class="btn sm alt" id="wfM">−</button><b>${N(+S.wFast||0)}</b><button class="btn sm alt" id="wfP">+</button></span></div></section>
+  ${acc(1,"📌",tx("حیض (عادت ماهانه) چیست؟","What is haid"),`<p>${esc(tx("حیض خونی طبیعی است که در زمان‌های معین از رحم زنان بالغ و سالم می‌آید. رنگ‌های سرخ، سیاه، زرد و گلی در دوران عادت، حیض است. پیامبر ﷺ فرمود: «این چیزی است که الله بر دختران آدم مقرر کرده است» (بخاری و مسلم).","Haid is the natural blood that comes at regular times from healthy adult women. The Prophet ﷺ said: this is something Allah has decreed for the daughters of Adam (Bukhari & Muslim)."))}</p>`+ul([`${tx("کمترین مدت","Minimum")}: ${hz[0]}`,`${tx("بیشترین مدت","Maximum")}: ${hz[1]}`,tx("کمترین فاصلهٔ دو حیض (طهر) نزد اغلب ۱۵ روز است.","Minimum purity between two periods is 15 days for most schools.")]))}
+  ${acc(0,"🚫",tx("آنچه در حیض ممنوع است","Forbidden during haid"),ul(["نماز و روزه (روزه قضا دارد، نماز قضا ندارد) (بخاری و مسلم).","طواف کعبه و ورود به مسجد (نزد اغلب مذاهب).","لمس مصحف و تلاوت قرآن: نزد حنفیان و شافعیان ممنوع؛ نزد مالکیان تلاوت جایز است و در حنبلی اقوال مختلف. ذکر، دعا، تسبیح و شنیدن قرآن جایز است.","آمیزش با همسر؛ سایر استمتاع‌های مباح بر اساس مذهب جایز است."]))}
+  ${acc(0,"✅",tx("آنچه جایز است","Allowed during haid"),ul(["ذکر، دعا، تسبیح، استغفار، صلوات و شنیدن قرآن و درس.","تعلیم و تعلم دینی بدون لمس مصحف (نزد حنفیان و شافعیان با پوشش‌های جداگانه).","خدمت به همسر، پخت‌وپز، همنشینی و مصافحه؛ پیامبر ﷺ با عایشه (رض) در عادت ماهانه با نرمی رفتار می‌کرد.","شرکت در مجالس علم و عید با حضور در مصلا بدون نماز (بخاری و مسلم)."]))}
+  ${acc(0,"🔚",tx("پاک شدن و علامت‌ها","Signs of purity"),ul(["پایان خون و دیدن «قصة بیضاء» (ترشح سفید) یا خشک ماندن پنبه علامت پاکی است (بخاری).","اگر خون پیش از حداکثر قطع شد، بنابر مذهب غسل کرده و نماز بخوانید؛ اگر مدتی کمتر از حداقل بود، حیض نیست و استحاضه یا خون فساد است.","رنگ‌های زرد و گلی پس از پاکی، حیض شمرده نمی‌شود (ابوداود)."]))}
+  ${acc(0,"🚿",tx("غسل حیض و نفاس، گام‌به‌گام","Ghusl step by step"),`<ol style="padding-inline-start:22px;margin:4px 0">${["نیت دل: «غسل حیض/نفاس برای پاکی و نماز».","«بسم الله» و شستن دو دست و محل نجاست.","وضوی کامل نماز.","آب را سه بار بر سر ریختن تا ریشهٔ موها و پوست سر خیس شود.","سپس آب بر شانهٔ راست و سپس چپ و بقیهٔ بدن ریختن؛ هر جای بدن باید خیس شود (از جمله ناف و لای انگشتان).","دهان و بینی را آب دادن (نزد حنفیان فرض است).","زن لازم نیست موی بافته را باز کند، اگر آب به ریشه‌ها برسد (مسلم)."].map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="muted" style="font-size:13px">${esc(tx("فرض غسل: حنفی: مضمضه، استنشاق، شستن همهٔ بدن؛ شافعی/حنبلی/مالکی: نیت و رساندن آب به تمام بدن (مالکی دلک را هم لازم می‌داند).","Fard of ghusl: Hanafi: rinsing mouth, nose and the whole body; others: intention and covering the whole body (Maliki also requires rubbing)."))}</p>`)}
+  ${acc(0,"👶",tx("نفاس و بعد از زایمان","Nifas"),ul([`${tx("حداکثر نفاس","Max nifas")}: ${hz[2]}`,"نفاس خون پس از زایمان است و احکام آن همچون حیض است (نماز، روزه، آمیزش).","اگر پیش از حداکثر پاک شد، غسل کنید و نماز و روزه را ادامه دهید.","خون پس از سقط: اگر عضو آدمی شکل گرفته باشد نفاس است (حنفی).","روزه‌های فوت‌شده در نفاس قضا دارد، نماز ندارد."]))}
+  ${acc(0,"🩸",tx("استحاضه و خون ناپاک","Istihada"),ul(["خونی که خارج از زمان و مدت حیض و نفاس می‌آید «استحاضه» است و مانع نماز و روزه نیست.","بانوی مستحاضه برای هر نماز وضو می‌گیرد (نزد حنفیان برای هر وقت) و نماز را می‌خواند.","خود را تمیز و پوشش بگذارد: «خون رگ است، نه حیض؛ غسل کن و نماز بخوان» (بخاری).","اگر سابقهٔ عادت معین دارد، عادت خود را مبنا قرار دهد و پس از آن غسل کند."]))}
+  ${acc(0,"🌙",tx("حیض و روزه (رمضان)","Haid and fasting"),ul(["اگر در روز رمضان خون دیدید (حتی لحظهٔ غروب) روزه باطل است و باید قضا کرد.","اگر پیش از اذان صبح پاک شدید و نیت کردید، روزه درست است و غسل می‌تواند بعد از اذان انجام شود (حنفی).","در رمضان با حیض خوردن علنی را مراعات کنید.","قضای روزه را تا رمضان بعد انجام دهید. شمارندهٔ بالا برای یادآوری شما است."]))}
+  ${acc(0,"🕋",tx("حیض در حج و عمره","Haid in Hajj"),ul(["طواف باید با طهارت باشد؛ بانوی دچار حیض تا پاک شدن صبر کند (بخاری و مسلم).","سایر مناسک (سعی در وقوف و منا، رمی) برای او جایز است، و طواف وداع از او ساقط می‌شود.","در صورت ضرورت در مسیر سفر، به مفتی مراجعه کنند."]))}
+  ${acc(0,"🧕",tx("پوشش و عورت در نماز","Awrah in prayer"),ul(["نزد جمهور: همهٔ بدن زن جز صورت و دو کف دست و برخی قدم‌ها (حنفی) عورت است.","در نماز سر و موی و گردن و ساق پا باید پوشیده باشد.","لباس باید ضخیم و بدون نمایش شکل بدن باشد.","در حضور نامحرم، پوشش کامل جز آنچه در قرآن استثنا شده."]))}
+  ${acc(0,"🤱",tx("بارداری و شیردهی","Pregnancy & nursing"),ul(["بانوان باردار و شیرده اگر از روزه به جان خود یا فرزند بترسند، می‌توانند روزه نگیرند و قضا کنند (برخی مذاهب فدیه هم می‌دانند).","در بارداری خونریزی حیض نیست (نزد حنفیان)، بلکه استحاضه است.","شیردهی دو سال کامل برای کسی که بخواهد شیردهی را تمام کند (بقره ۲۳۳)."]))}
+  ${acc(0,"💞",tx("حقوق و آداب خانوادگی","Family etiquette"),ul(["مهر حق زن است و شوهر باید نفقه و مسکن بدهد.","معاشرت نیکو: «بهترین شما بهترین شما برای همسرش است» (ترمذی).","زن در مال خود مستقل است و شوهر بدون اجازه حق ندارد.","مشورت با زن در کارها، به‌ویژه در امور خانواده، سنت است."]))}
+  <p class="muted" style="font-size:12px">${esc(tx("این بخش خلاصه است و بر اساس مذاهب چهارگانه تنظیم شده؛ در موارد خاص (استحاضه، عادت نامنظم، حامله، حج) با عالمه یا مفتی مورد اعتماد مشورت کنید.","This is a summary; in special cases (istihada, irregular cycles, pregnancy, Hajj) consult a trusted scholar/mufti."))}</p>`;
+  sub(v,"🌸 "+esc(TLBL.t_women),html);
+  v.querySelectorAll("[data-wm]").forEach(b=>b.onclick=()=>{WM.m=b.dataset.wm;renderView()});
+  $("wcAdd").onclick=()=>{const a=$("wcS").value,b=$("wcE").value;if(!a){toast("!");return}S.wCycle=S.wCycle||[];S.wCycle.push([a,b||null]);saveS();renderView()};
+  v.querySelectorAll("[data-wd]").forEach(b=>b.onclick=()=>{const st2=stats();const x=st2.L[+b.dataset.wd];const k=(S.wCycle||[]).findIndex(y=>new Date(y[0]).getTime()===x[0].getTime());if(k>=0){S.wCycle.splice(k,1);saveS();renderView()}});
+  $("wfP").onclick=()=>{S.wFast=(+S.wFast||0)+1;saveS();renderView()};$("wfM").onclick=()=>{S.wFast=Math.max(0,(+S.wFast||0)-1);saveS();renderView()};
+}
+window.vWomen=vWomen;
+Object.assign(TLBL,{t_women:tx("فقه جامع بانوان","Women's fiqh")});
+TOOLS.unshift(["t_women","🌸","t_women"]);
 })();
 
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
