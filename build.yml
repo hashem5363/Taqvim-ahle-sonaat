@@ -208,6 +208,25 @@ jobs:
           </LinearLayout>
           EOF
 
+          cat > $P/app/src/main/res/layout/n_uni.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/nu_root" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:orientation="vertical" android:padding="8dp" android:background="#FF14A3A0" android:layoutDirection="rtl">
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                  <TextView android:id="@+id/nu_num" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/circle_w" android:gravity="center" android:textSize="20sp" android:textStyle="bold" android:textColor="#FF14A3A0" />
+                  <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp" android:paddingEnd="4dp">
+                      <TextView android:id="@+id/nu_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFFFF" android:textSize="16sp" android:textStyle="bold" android:maxLines="1" android:gravity="center" />
+                      <TextView android:id="@+id/nu_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F0FFFFFF" android:textSize="12sp" android:maxLines="1" android:gravity="center" />
+                  </LinearLayout>
+              </LinearLayout>
+              <TextView android:id="@+id/nu_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFFFF" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:gravity="center" android:paddingTop="4dp" />
+              <TextView android:id="@+id/nu_times" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F0FFFFFF" android:textSize="12sp" android:maxLines="2" android:gravity="center" android:paddingTop="3dp" />
+              <TextView android:id="@+id/nu_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFF4C2" android:textSize="12sp" android:maxLines="3" android:gravity="center" android:paddingTop="3dp" />
+              <TextView android:id="@+id/nu_wx" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F0FFFFFF" android:textSize="12sp" android:maxLines="1" android:gravity="center" android:paddingTop="3dp" />
+          </LinearLayout>
+          EOF
+
           cat > $P/app/src/main/res/layout/n_ev.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -1953,6 +1972,23 @@ jobs:
                   JSONObject day = today(p, now);
                   int col = color(o);
                   if (nm != null) {
+                      // unified turquoise card (single notification)
+                      if (statusOn && day != null && o.optBoolean("uni", true)) {
+                          try {
+                              RemoteViews rv = uniViews(c, day, col, nextP, o, false), rb = uniViews(c, day, col, nextP, o, true);
+                              Notification.Builder b = builder(c, CH_STATUS)
+                                      .setContentTitle(day.optString("l1")).setContentText(nextP != null ? nextP.optString("st") : day.optString("l2"))
+                                      .setOngoing(true).setShowWhen(false).setGroup("g_date").setSortKey("a").setColor(col)
+                                      .setContentIntent(openApp(c));
+                              if (Build.VERSION.SDK_INT >= 23 && o.optBoolean("dayIcon", true)) b.setSmallIcon(dayIcon(day.optString("num")));
+                              custom(b, rv, rb);
+                              if (Build.VERSION.SDK_INT < 26) b.setPriority(Notification.PRIORITY_LOW);
+                              nm.notify(DATE_ID, b.build());
+                              nm.cancel(STATUS_ID); nm.cancel(TIMES_ID); nm.cancel(WX_ID); nm.cancel(EV_ID);
+                              updateWidgets(c, day, col, nextP);
+                              return;
+                          } catch (Exception e) { }
+                      }
                       // next prayer
                       if (statusOn && o.optBoolean("next", true) && nextP != null) {
                           Notification.Builder b = builder(c, CH_STATUS)
@@ -2026,6 +2062,34 @@ jobs:
                   } else {
                       b.setContent(rv);
                   }
+              }
+
+              static RemoteViews uniViews(Context c, JSONObject d, int col, JSONObject nextP, JSONObject o, boolean big) {
+                  RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.n_uni);
+                  rv.setInt(R.id.nu_root, "setBackgroundColor", 0xFF14A3A0);
+                  rv.setTextViewText(R.id.nu_num, d.optString("num"));
+                  rv.setTextViewText(R.id.nu_l1, d.optString("l1"));
+                  rv.setTextViewText(R.id.nu_l2, d.optString("l2"));
+                  String nx = nextP != null ? (nextP.optString("st") + (nextP.optString("sd").length() > 0 ? "  ·  " + nextP.optString("sd") : "")) : "";
+                  rv.setTextViewText(R.id.nu_next, nx);
+                  rv.setViewVisibility(R.id.nu_next, nx.length() > 0 && o.optBoolean("next", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  String ev = d.optString("ev"), wx = d.optString("wx");
+                  StringBuilder tm = new StringBuilder();
+                  JSONArray n = d.optJSONArray("names"), t = d.optJSONArray("times");
+                  if (n != null && t != null) {
+                      int[] pick = {0, 2, 3, 4, 5};
+                      for (int k = 0; k < pick.length; k++) {
+                          int i = pick[k];
+                          if (i < n.length() && i < t.length()) { if (tm.length() > 0) tm.append("  "); tm.append(n.optString(i).split(" ")[0]).append(" ").append(t.optString(i)); }
+                      }
+                  }
+                  rv.setTextViewText(R.id.nu_times, tm.toString());
+                  rv.setTextViewText(R.id.nu_ev, ev);
+                  rv.setTextViewText(R.id.nu_wx, wx);
+                  rv.setViewVisibility(R.id.nu_times, big && tm.length() > 0 && o.optBoolean("times", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  rv.setViewVisibility(R.id.nu_ev, ev.length() > 0 && o.optBoolean("ev", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  rv.setViewVisibility(R.id.nu_wx, big && wx.length() > 0 && o.optBoolean("wxOn", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  return rv;
               }
 
               static RemoteViews dateViews(Context c, JSONObject d, int col) {
