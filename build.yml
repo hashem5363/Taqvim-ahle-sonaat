@@ -150,6 +150,22 @@ jobs:
                       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
                       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
                   </receiver>
+                  <receiver android:name=".WidgetSmall" android:exported="true" android:label="اذان بعدی (کوچک)">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetSquare" android:exported="true" android:label="تاریخ و اذان (مربع)">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_square_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetEvents" android:exported="true" android:label="مناسبت، رمضان و هوا">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_events_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetQuote" android:exported="true" android:label="آیه و حدیث تصادفی">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quote_info" />
+                  </receiver>
                   <service android:name=".KeepAliveService" android:exported="false" android:foregroundServiceType="specialUse">
                       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="prayer time reminders" />
                   </service>
@@ -819,6 +835,22 @@ jobs:
 
               @JavascriptInterface
               public boolean keepAliveOn() { return act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getBoolean("keep", false); }
+
+              @JavascriptInterface
+              public void notifyUpdate(String title, String text, String url) {
+                  try {
+                      Scheduler.channels(act);
+                      android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                      i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                      android.app.PendingIntent pi = android.app.PendingIntent.getActivity(act, 7001, i, Scheduler.piFlags());
+                      android.app.Notification.Builder b = Scheduler.builder(act, Scheduler.CH_REMIND)
+                              .setContentTitle(title).setContentText(text)
+                              .setStyle(new android.app.Notification.BigTextStyle().bigText(text))
+                              .setAutoCancel(true).setContentIntent(pi);
+                      android.app.NotificationManager nm = (android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+                      if (nm != null) nm.notify(7001, b.build());
+                  } catch (Exception e) { }
+              }
 
               @JavascriptInterface
               public void shareText(String txt) {
@@ -1570,6 +1602,146 @@ jobs:
           }
           EOF
 
+          cat > $P/app/src/main/res/layout/widget_small.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_num" android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/circle_w" android:gravity="center" android:textSize="20sp" android:textStyle="bold" />
+              <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="8dp">
+                  <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#FF1B2A26" android:maxLines="1" />
+                  <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="1" />
+              </LinearLayout>
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_square.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="8dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_num" android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/circle_w" android:gravity="center" android:textSize="28sp" android:textStyle="bold" />
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textStyle="bold" android:textColor="#FF1B2A26" android:maxLines="1" android:paddingTop="4dp" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="2" />
+              <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:paddingTop="4dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_events.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:padding="10dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold" android:textColor="#FF1B2A26" android:maxLines="1" />
+              <TextView android:id="@+id/x_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#FF1B2A26" android:maxLines="4" android:paddingTop="4dp" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#FF55655F" android:maxLines="2" android:paddingTop="4dp" />
+              <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:paddingTop="4dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_small_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="110dp" android:minHeight="40dp" android:targetCellWidth="2" android:targetCellHeight="1"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_small"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_square_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="110dp" android:minHeight="110dp" android:targetCellWidth="2" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_square"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_events_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="250dp" android:minHeight="110dp" android:targetCellWidth="4" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_events"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetSmall.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetSmall extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetSquare.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetSquare extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetEvents.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetEvents extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_quote.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="12dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="17sp" android:textStyle="bold" android:textColor="#FF0B5F5C" android:maxLines="3" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textColor="#FF1B2A26" android:maxLines="4" android:paddingTop="6dp" />
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="1" android:paddingTop="4dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_quote_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="250dp" android:minHeight="110dp" android:targetCellWidth="4" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_quote"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetQuote.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetQuote extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
           cat > $P/app/src/main/java/ir/hashem/taqvim/KeepAliveService.java <<'EOF'
           package ir.hashem.taqvim;
 
@@ -1892,9 +2064,66 @@ jobs:
                   return rv;
               }
 
+              static void updateExtra(Context c, JSONObject day, int col, JSONObject nextP) {
+                  try {
+                      AppWidgetManager wm = AppWidgetManager.getInstance(c);
+                      String nx = nextP != null ? nextP.optString("st") : "";
+                      String l1 = day != null ? day.optString("l1") : "تقویم اهل سنت";
+                      String l2 = day != null ? day.optString("l2") : "برنامه را یک بار باز کنید";
+                      String num = day != null ? day.optString("num") : "";
+                      int[] a = wm.getAppWidgetIds(new ComponentName(c, WidgetSmall.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_small);
+                          rv.setTextViewText(R.id.x_num, num); rv.setTextColor(R.id.x_num, col);
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setTextViewText(R.id.x_l1, l1);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetSquare.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_square);
+                          rv.setTextViewText(R.id.x_num, num); rv.setTextColor(R.id.x_num, col);
+                          rv.setTextViewText(R.id.x_l1, l1); rv.setTextViewText(R.id.x_l2, l2);
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetEvents.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_events);
+                          String ev = day != null ? day.optString("ev") : "";
+                          String wx = day != null ? day.optString("wx") : "";
+                          rv.setTextViewText(R.id.x_l1, l1);
+                          rv.setTextViewText(R.id.x_ev, ev.length() > 0 ? ev : l2);
+                          rv.setTextViewText(R.id.x_l2, wx);
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetQuote.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_quote);
+                          JSONArray qs = day != null ? day.optJSONArray("qs") : null;
+                          String ar = "", fa = "", src = l1;
+                          if (qs != null && qs.length() > 0) {
+                              int k = (int) ((System.currentTimeMillis() / 1800000L) % qs.length());
+                              JSONArray q = qs.optJSONArray(k);
+                              if (q != null) { ar = q.optString(0); fa = q.optString(1); src = q.optString(2); }
+                          }
+                          rv.setTextViewText(R.id.x_ev, ar);
+                          rv.setTextViewText(R.id.x_l2, fa);
+                          rv.setTextViewText(R.id.x_l1, src);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                  } catch (Exception e) { }
+              }
+
               static void updateWidgets(Context c, JSONObject day, int col, JSONObject nextP) {
                   try {
                       AppWidgetManager wm = AppWidgetManager.getInstance(c);
+                      updateExtra(c, day, col, nextP);
                       int[] ids = wm.getAppWidgetIds(new ComponentName(c, WidgetProvider.class));
                       if (ids == null || ids.length == 0) return;
                       RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
