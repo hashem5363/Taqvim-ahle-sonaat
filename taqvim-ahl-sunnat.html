@@ -1775,7 +1775,7 @@ function syncNative(){
         names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),wx:(d===0?wxLine().replace(/ · $/,""):""),wxh:tx("آب‌وهوا","Weather"),ev:asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
     }
     al.sort((a,b)=>a.t-b.t);
-    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,duaOn:!!S.duaOn,duaTxt:S.duaOn?duaText():"",duaFa:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).fa:"",duaEn:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).en:"",duaSrc:((S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts")?"bundle":"tts",lng:S.lang==="en"?"en":"fa",dayIcon:S.nDay!==false,silentOk:S.silentOk!==false,keepOn:S.keepOn!==false,autoClose:S.autoClose!==false,fade:!!S.fade,duaLock:S.duaLock!==false,duaDelay:(S.duaDelay===undefined?1:S.duaDelay),color:S.nColor||NCOLORS[0]};
+    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,uni:S.nUni!==false,duaOn:!!S.duaOn,duaTxt:S.duaOn?duaText():"",duaFa:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).fa:"",duaEn:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).en:"",duaSrc:((S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts")?"bundle":"tts",lng:S.lang==="en"?"en":"fa",dayIcon:S.nDay!==false,silentOk:S.silentOk!==false,keepOn:S.keepOn!==false,autoClose:S.autoClose!==false,fade:!!S.fade,duaLock:S.duaLock!==false,duaDelay:(S.duaDelay===undefined?1:S.duaDelay),color:S.nColor||NCOLORS[0]};
     if(typeof AppBridge.schedule2==="function")AppBridge.schedule2(JSON.stringify(al),JSON.stringify(stt),JSON.stringify(opts));
     else AppBridge.schedule(JSON.stringify(al.filter(x=>x.k==="p")),!!S.bgAdhan,!!S.statusBar);
   }catch(e){}
@@ -3750,7 +3750,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="6.5";
+const APP_VER="6.6";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -6259,7 +6259,7 @@ TOOLS.unshift(["t_qada","⏳","t_qada"]);TOOLS.unshift(["t_eid","🕌","t_eid"])
 try{const c0=eval("CATS");}catch(e){}
 /* ---------- آخرین نسخه در درباره ---------- */
 const DL="https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",PG="https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest";
-const NEW=[["۶٫۵",tx("دکمهٔ «ادامه از آخرین جا»، ارتقای دکمهٔ شناور، جدول و رؤیت هلال رمضان در ابتدای صفحه.","Resume button, upgraded floating button, Ramadan table & moon sighting at top.")],["۶٫۴",tx("داشبورد روز: حلقهٔ شمارش معکوس تا اذان، ثبت نمازهای روزانه و زنجیرهٔ روزهای پیاپی.","Day dashboard: adhan countdown ring, daily prayer tracker and streak.")],["۶٫۳",tx("فقه جامع چهار مذهب با ترجمه به هر زبان، ویجت آیه و حدیث تصادفی، اعلان نسخهٔ جدید با تأیید مدیر.","Fiqh of four schools with translation, random ayah/hadith widget, admin-approved update notice.")],["۶٫۲",tx("۸ تم گرافیکی تازه، دکمهٔ شناور جمع‌شونده برای همهٔ بخش‌ها، پنل کلیدهای فعال/غیرفعال در هر صفحه، ۱۴۸ زبان، نمای جدید تقویم (ماه/هفته/سال) و ۳ ویجت جدید گوشی.","8 new themes, collapsible floating button, per-page switches panel, 148 languages, new calendar views and 3 new phone widgets.")],["۶٫۱",tx("مرکز مدیریت و عیب‌یابی (سلامت برنامه، پشتیبان‌گیری و بازیابی، گزارش خطا)، روزه‌های سنت با ثبت و پیاپی‌ها، راهنمای حج و عمره.","Admin & diagnostics centre (health check, backup/restore, report), Sunnah fasts log, Hajj & Umrah guide.")],["۶٫۰",tx("به‌روزرسانی خودکار موقعیت و اوقات، جدول رمضان جدید (ساده/کامل، شمارش معکوس، تعدیل هلال و شب قدر)، ۱۶۰ داستان و حکایت تازه، آموزش نماز عید و نماز قضا با شمارنده، باتری اختیاری.","Auto location & times, new Ramadan table, 160+ new stories, Eid prayer & Qada tools, optional battery setting.")],
+const NEW=[["۶٫۶",tx("نوار اعلان فیروزه‌ای واحد، تم‌های فانوس/کرم/هلال، خوانایی متن ورودی‌ها در همهٔ تم‌ها، احادیث و داستان‌های صحیح تازه، اطلاعیهٔ آنلاین.","Unified turquoise status card, lantern/cream/crescent themes, readable inputs in all themes, more sahih hadith & stories, online notices.")],["۶٫۵",tx("دکمهٔ «ادامه از آخرین جا»، ارتقای دکمهٔ شناور، جدول و رؤیت هلال رمضان در ابتدای صفحه.","Resume button, upgraded floating button, Ramadan table & moon sighting at top.")],["۶٫۴",tx("داشبورد روز: حلقهٔ شمارش معکوس تا اذان، ثبت نمازهای روزانه و زنجیرهٔ روزهای پیاپی.","Day dashboard: adhan countdown ring, daily prayer tracker and streak.")],["۶٫۳",tx("فقه جامع چهار مذهب با ترجمه به هر زبان، ویجت آیه و حدیث تصادفی، اعلان نسخهٔ جدید با تأیید مدیر.","Fiqh of four schools with translation, random ayah/hadith widget, admin-approved update notice.")],["۶٫۲",tx("۸ تم گرافیکی تازه، دکمهٔ شناور جمع‌شونده برای همهٔ بخش‌ها، پنل کلیدهای فعال/غیرفعال در هر صفحه، ۱۴۸ زبان، نمای جدید تقویم (ماه/هفته/سال) و ۳ ویجت جدید گوشی.","8 new themes, collapsible floating button, per-page switches panel, 148 languages, new calendar views and 3 new phone widgets.")],["۶٫۱",tx("مرکز مدیریت و عیب‌یابی (سلامت برنامه، پشتیبان‌گیری و بازیابی، گزارش خطا)، روزه‌های سنت با ثبت و پیاپی‌ها، راهنمای حج و عمره.","Admin & diagnostics centre (health check, backup/restore, report), Sunnah fasts log, Hajj & Umrah guide.")],["۶٫۰",tx("به‌روزرسانی خودکار موقعیت و اوقات، جدول رمضان جدید (ساده/کامل، شمارش معکوس، تعدیل هلال و شب قدر)، ۱۶۰ داستان و حکایت تازه، آموزش نماز عید و نماز قضا با شمارنده، باتری اختیاری.","Auto location & times, new Ramadan table, 160+ new stories, Eid prayer & Qada tools, optional battery setting.")],
  ["۵٫۸",tx("تب قاریان با ۳۸ قاری و سبک‌های مختلف.","Reciters tab with 38 reciters.")],
  ["۵٫۷",tx("آموزش قرآن و قاعدهٔ بغدادی، تجوید رنگی، دستیار هوشمند، صفحهٔ دسته‌بندی‌شدهٔ ابزارها.","Qaida & Tajweed, smart assistant, categorized tools page.")]];
 const _ab=vAbout;
@@ -7126,6 +7126,131 @@ function show(){
 }
 window.__resumeShow=show;window.__resumeSet=on=>{S.resume=on;saveS()};
 setTimeout(()=>{show();booting=false},1800);
+})();
+
+/* ===== v6.6: خوانایی ورودی‌ها در همهٔ تم‌ها، تم‌های سبک تصویر، اطلاعیهٔ آنلاین، حدیث و داستان ===== */
+(function(){
+// 1) خوانایی نوشتهٔ ورودی‌ها در هر تم
+const cs=document.createElement("style");cs.id="inputfix";
+cs.textContent=`
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]),select,textarea{background:var(--surface2)!important;color:var(--fg)!important;-webkit-text-fill-color:var(--fg)!important;border:1.5px solid var(--line);border-radius:12px;caret-color:var(--green)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+::placeholder{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;opacity:.9}
+select option,select optgroup{background:var(--surface);color:var(--fg)}
+input:-webkit-autofill{-webkit-text-fill-color:var(--fg)!important;box-shadow:0 0 0 40px var(--surface2) inset!important}
+`;document.head.appendChild(cs);
+function lum(h){h=String(h||"#fff").replace("#","");if(h.length===3)h=h.split("").map(x=>x+x).join("");const n=parseInt(h.slice(0,6),16)||16777215;return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255}
+let dk="";try{SKINS.forEach(k=>{if(k[3]&&lum(k[3][0])<0.45)dk+=`html[data-skin="${k[0]}"]{color-scheme:dark}\n`})}catch(e){}
+const cs2=document.createElement("style");cs2.textContent=dk;document.head.appendChild(cs2);
+
+// 2) تم‌های سبک تصویر (فانوس، هلال، مسجد، طاق)
+const svg=(w,h,body)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>${body}</svg>`)}")`;
+const mosque=(c,o)=>`<g fill='${c}' fill-opacity='${o}'><path d='M0 300v-60h40v-50h10v50h30v-40c0-25 20-40 40-60 20 20 40 35 40 60v40h40v-70h8v70h30v60z'/><path d='M200 300v-90c0-30 25-50 50-80 25 30 50 50 50 80v90z'/><circle cx='250' cy='120' r='9'/><path d='M340 300v-120h10v-18h8v18h10v120z'/><path d='M360 300v-50c0-18 14-28 30-45 16 17 30 27 30 45v50z'/></g>`;
+const skyBg=(a,b,c)=>svg(400,300,`<defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='400' height='300' fill='url(#g)'/><path d='M330 40a26 26 0 1 0 22 40a20 20 0 1 1-22-40z' fill='${c}'/><g fill='${c}' fill-opacity='.8'><circle cx='60' cy='50' r='1.6'/><circle cx='150' cy='30' r='1.2'/><circle cx='250' cy='64' r='1.4'/><circle cx='110' cy='90' r='1'/><circle cx='300' cy='120' r='1.2'/></g>${mosque('#04201c','.55')}`);
+const lant=(x,y,c)=>`<g transform='translate(${x} ${y})'><path d='M0-46v18' stroke='${c}' stroke-width='1.5'/><path d='M-9-28h18l5 8h-28z' fill='${c}'/><path d='M-14-20h28l-3 34h-22z' fill='${c}' fill-opacity='.35' stroke='${c}' stroke-width='1.5'/><ellipse cx='0' cy='-2' rx='4' ry='7' fill='#ffd36b'/><path d='M-9 14h18l-4 8h-10z' fill='${c}'/></g>`;
+const lanterns=(c)=>svg(360,200,lant(40,60,c)+lant(320,40,c));
+const NEWS=[
+ ["lantern","فانوس شبانه (سبز و زر)","Night lantern (green & gold)",{dark:1,r:24,bg:"#0a2f2a",sf:"#0f3f38",s2:"#14524a",fg:"#fbf3d9",mu:"#b9cdbf",ln:"#d8b45f55",ac:"#e2bd62",ad:"#c49a3a",tl:"#155a50",h1:"#0a2f2a",h2:"#0f5a4f",oh:"#f6dc8e",oa:"#062019",nv:"#08261f"},
+  `html[data-skin="lantern"] body{background-image:${skyBg("#0a2f2a","#071f1b","#f3d98b")},${lanterns("#e2bd62")};background-repeat:no-repeat,no-repeat;background-position:center bottom,top;background-size:cover,100% auto;background-attachment:fixed,fixed}
+   html[data-skin="lantern"] .hdr{background-image:linear-gradient(180deg,#0a2f2aee,#0f5a4fdd)!important;border-bottom:1px solid #e2bd6288}
+   html[data-skin="lantern"] .card{border:1px solid #e2bd6255;background:linear-gradient(160deg,#0f3f38f2,#0b332df2);box-shadow:0 10px 30px #0008,inset 0 0 0 3px #0f3f38,inset 0 0 0 4px #e2bd6233}
+   html[data-skin="lantern"] .card h2{color:#f2d98a}`],
+ ["cream","کرم و فیروزه (سبک تصویر)","Cream & turquoise (ad style)",{r:26,bg:"#e8f3ef",sf:"#fffdf6",s2:"#f3efe0",fg:"#12362f",mu:"#5f7a72",ln:"#d9e6df",ac:"#0f8f7f",ad:"#0b6f63",tl:"#d4efe8",h1:"#0b5b50",h2:"#14a3a0",oh:"#ffffff",oa:"#ffffff"},
+  `html[data-skin="cream"] body{background-image:linear-gradient(180deg,#bfe7de 0,#e8f3ef 260px)!important}
+   html[data-skin="cream"] .hdr{background-image:linear-gradient(180deg,#0b4a42,#0f7a70),${svg(400,140,mosque('#ffffff','.12'))}!important;background-repeat:no-repeat;background-position:center,center bottom;background-size:cover,100% auto;border-radius:0 0 26px 26px}
+   html[data-skin="cream"] .card{box-shadow:0 10px 28px #0b5b501f;border:1px solid #e1ece6}
+   html[data-skin="cream"] .card h2{color:#0b6f63}`],
+ ["crescent","هلال و ستاره (سرمه‌ای)","Crescent & stars (navy)",{dark:1,r:24,bg:"#0b1b3a",sf:"#112a52",s2:"#173766",fg:"#f4f1e2",mu:"#aab7d4",ln:"#7fb2ff44",ac:"#f0cf6b",ad:"#d3ae3a",tl:"#173766",h1:"#0b1b3a",h2:"#1d3f7a",oh:"#f0cf6b",oa:"#081428",nv:"#09162f"},
+  `html[data-skin="crescent"] body{background-image:${skyBg("#0b1b3a","#0a1631","#f0cf6b")};background-repeat:no-repeat;background-position:center bottom;background-size:cover;background-attachment:fixed}
+   html[data-skin="crescent"] .hdr{background-image:linear-gradient(180deg,#0b1b3aee,#1d3f7add)!important}
+   html[data-skin="crescent"] .card{border:1px solid #7fb2ff33;box-shadow:0 10px 30px #0008}`]
+];
+const st=document.createElement("style");st.id="skincss4";
+st.textContent=NEWS.map(k=>skinCss(k[0],k[3])+"\n"+k[4]).join("\n")+"\n"+NEWS.map(k=>lum(k[3].bg)<0.45?`html[data-skin="${k[0]}"]{color-scheme:dark}`:"").join("\n");
+document.head.appendChild(st);
+const ci=SKINS.findIndex(k=>k[0]==="custom");const items=NEWS.map(k=>[k[0],k[1],k[2],[k[3].bg,k[3].h1,k[3].ac]]);
+if(ci>=0)SKINS.splice(ci,0,...items);else SKINS.push(...items);
+try{applySkin()}catch(e){}
+
+// 3) احادیث صحیح تازه
+const HN=[
+["الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ","مسلمان کسی است که مسلمانان از زبان و دستش در امان باشند.","A Muslim is one from whose tongue and hand the Muslims are safe.","بخاری ۱۰ · مسلم ۴۰"],
+["مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ","هر کس به خدا و روز آخرت ایمان دارد، سخن خیر بگوید یا سکوت کند.","Whoever believes in Allah and the Last Day, let him speak good or remain silent.","بخاری ۶۱۳۸ · مسلم ۴۷"],
+["الدِّينُ النَّصِيحَةُ","دین، خیرخواهی است.","The religion is sincere advice.","مسلم ۵۵"],
+["لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ","پهلوان کسی نیست که دیگران را به زمین بزند؛ پهلوان کسی است که هنگام خشم خود را کنترل کند.","The strong one is not the wrestler; the strong one is he who controls himself in anger.","بخاری ۶۱۱۴ · مسلم ۲۶۰۹"],
+["الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","سخن نیکو صدقه است.","A good word is charity.","بخاری ۲۹۸۹ · مسلم ۱۰۰۹"],
+["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","بهترین شما کسی است که قرآن را بیاموزد و به دیگران بیاموزاند.","The best of you are those who learn the Qur'an and teach it.","بخاری ۵۰۲۷"],
+["مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ","هر که راهی برای طلب علم بپیماید، خداوند به سبب آن راهی به سوی بهشت را برایش آسان می‌کند.","Whoever treads a path seeking knowledge, Allah eases for him a path to Paradise.","مسلم ۲۶۹۹"],
+["الطُّهُورُ شَطْرُ الْإِيمَانِ","پاکیزگی نیمی از ایمان است.","Cleanliness is half of faith.","مسلم ۲۲۳"],
+["كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ","دو کلمه بر زبان سبک، در ترازو سنگین و نزد خدای رحمان محبوب‌اند: «سبحان الله و بحمده، سبحان الله العظیم».","Two words light on the tongue, heavy on the scale, beloved to the Most Merciful: Subhan Allah wa bihamdih, Subhan Allah al-Azim.","بخاری ۶۴۰۶ · مسلم ۲۶۹۴"],
+["مَنْ لَا يَرْحَمُ لَا يُرْحَمُ","کسی که رحم نکند، به او رحم نمی‌شود.","He who does not show mercy will not be shown mercy.","بخاری ۵۹۹۷ · مسلم ۲۳۱۸"],
+["لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ","کسی که به اندازهٔ ذره‌ای کبر در دل دارد وارد بهشت نمی‌شود (مگر آنکه خداوند او را ببخشد/پاک کند).","He who has an atom's weight of pride in his heart will not enter Paradise.","مسلم ۹۱"],
+["أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","محبوب‌ترین کارها نزد خدا، پایدارترین آن‌هاست هرچند اندک باشد.","The most beloved deeds to Allah are the most consistent, even if few.","بخاری ۶۴۶۵ · مسلم ۷۸۲"],
+["مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ","هر که رمضان را با ایمان و به امید پاداش روزه بگیرد، گناهان گذشته‌اش آمرزیده می‌شود.","Whoever fasts Ramadan with faith and seeking reward, his past sins are forgiven.","بخاری ۳۸ · مسلم ۷۶۰"],
+["الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا","مؤمن برای مؤمن مانند ساختمانی است که بخش‌هایش یکدیگر را محکم می‌کنند.","The believer to the believer is like a building, each part strengthening the other.","بخاری ۴۸۱ · مسلم ۲۵۸۵"],
+["مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ","هر که به کار خیری راهنمایی کند، پاداشی مانند پاداش انجام‌دهندهٔ آن دارد.","Whoever guides to good has a reward like that of the one who does it.","مسلم ۱۸۹۳"],
+["إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ","خداوند به صورت‌ها و اموال شما نمی‌نگرد، بلکه به دل‌ها و کارهای شما می‌نگرد.","Allah does not look at your appearance or wealth, but at your hearts and deeds.","مسلم ۲۵۶۴"],
+["الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ","مؤمن نیرومند بهتر و نزد خدا محبوب‌تر از مؤمن ناتوان است، و در هر دو خیر است.","The strong believer is better and more beloved to Allah than the weak believer, and in both there is good.","مسلم ۲۶۶۴"],
+["مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ","هر که دو نماز خنک (صبح و عصر) را بخواند وارد بهشت می‌شود.","Whoever prays the two cool prayers (Fajr and Asr) will enter Paradise.","بخاری ۵۷۴ · مسلم ۶۳۵"],
+["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ وَالنَّاسِ أَجْمَعِينَ","هیچ‌یک از شما مؤمن نیست تا من نزد او از پدر و فرزند و همهٔ مردم محبوب‌تر باشم.","None of you truly believes until I am more beloved to him than his father, his child and all people.","بخاری ۱۵ · مسلم ۴۴"],
+["مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ","هر که به خدا و روز آخرت ایمان دارد، مهمانش را گرامی بدارد.","Whoever believes in Allah and the Last Day, let him honour his guest.","بخاری ۶۰۱۸ · مسلم ۴۷"]
+];
+try{const have=new Set(HADITH.map(h=>h[0]));HN.forEach(h=>{if(!have.has(h[0]))HADITH.push(h)});window.__hadithCount=HADITH.length}catch(e){}
+
+// 4) داستان‌های صحیح (خلاصه)
+const SN=[
+["صحیحین: داستان‌ها","📚",[
+["سه نفر در غار","The three men in the cave","به روایت بخاری و مسلم (خلاصه): سه مرد در غاری پناه بردند و سنگی بزرگ دهانهٔ غار را بست. گفتند: جز با یادکردن بهترین کارهایمان برای خدا نجات نمی‌یابیم. اولی از نیکی به پدر و مادرش گفت که شیر آنان را پیش از خانواده می‌داد و تا بیدار شدنشان با کاسه ایستاد. دومی از پرهیز از گناه با دختر عمویش در اوج نیاز گفت. سومی از امانت‌داری گفت: مزد کارگری را سرمایه‌گذاری کرد تا گله‌ای شد و همه را به او برگرداند. با هر دعا، سنگ کمی کنار رفت تا غار باز شد. درس: اخلاص و اعمال نیک، وسیلهٔ نجات در سختی‌هاست."],
+["توبهٔ مردی که نود و نه نفر را کشت","The man who repented","به روایت بخاری و مسلم (خلاصه): مردی از امت‌های پیشین نود و نه نفر را کشته بود. نزد راهبی رفت و پرسید توبه دارد؟ گفت نه؛ او را هم کشت. سپس نزد عالمی رفت. عالم گفت: چه چیز میان تو و توبه فاصله می‌اندازد؟ به سرزمینی برو که مردمش خدا را می‌پرستند. در راه مرد و فرشتگان رحمت و عذاب دربارهٔ او اختلاف کردند؛ به نزدیکی‌اش به سرزمین نیکان حکم شد و آمرزیده شد. درس: درِ توبه باز است و هیچ گناهی از رحمت خدا بزرگ‌تر نیست."],
+["سقایت سگ تشنه","The thirsty dog","پیامبر ﷺ فرمود (بخاری و مسلم، خلاصه): زنی بدکار سگی را دید که از تشنگی دور چاهی می‌چرخید و نزدیک بود بمیرد. موزه‌اش را درآورد و با روسری‌اش از چاه آب کشید و به او نوشاند؛ خداوند او را بخشید. گفتند: ای رسول خدا، آیا در رسیدگی به حیوانات هم پاداش داریم؟ فرمود: در هر جگر تر (جاندار) پاداشی است. درس: مهربانی با هر موجود زنده ارزش دارد."],
+["ابرص، کچل و نابینا","The leper, the bald and the blind","به روایت بخاری و مسلم (خلاصه): خداوند سه نفر را آزمود: پیس، کچل و نابینا. فرشته‌ای به شکل انسان نزد آنان آمد و آنچه آرزو داشتند به آن‌ها داد و بعد از ثروتمند شدن، از هر یک چیزی طلب کرد. پیس و کچل ناسپاسی کردند و به حال اول برگشتند؛ نابینا گفت: هر چه می‌خواهی بردار که همه از خداست. فرشته گفت: خدا از تو راضی است و از آن دو ناراضی. درس: شکر نعمت و فروتنی."],
+["صدای ابر و باغ","The voice in the cloud","به روایت مسلم (خلاصه): مردی در بیابان صدایی از ابر شنید: «باغ فلانی را آبیاری کن». ابر بر سنگلاخی بارید و آب در جویی جمع شد. مرد دنبال آب رفت و باغداری را دید که با بیل آب را به باغ می‌برد. نامش را پرسید؛ همان نامی بود که شنیده بود. باغدار گفت: از محصولش یک‌سوم را صدقه می‌دهم، یک‌سوم را برای خانواده و یک‌سوم را دوباره در باغ سرمایه‌گذاری می‌کنم. درس: صدقه برکت می‌آورد."],
+["خریدار زمین و گنج","The treasure in the land","به روایت بخاری و مسلم (خلاصه): مردی از دیگری زمینی خرید و در آن کوزه‌ای پر از طلا یافت. خریدار گفت: طلایت را بگیر که من فقط زمین خریده‌ام. فروشنده گفت: من زمین را با هر چه در آن است فروختم. نزد قاضی رفتند و او پیشنهاد کرد طلا را میان پسر یکی و دختر دیگری که با هم ازدواج کنند بدهند تا خرج‌شان شود و صدقه دهند. درس: امانت‌داری و پرهیز از مال مشکوک."]
+]]
+];
+try{if(typeof STORIES!=="undefined"){SN.forEach(([fa,ic,items])=>{const id="sahih_"+fa.length;if(!STORIES.cats.find(c=>c.id===id))STORIES.cats.push({id,icon:ic,title:{fa,en:"Stories from the Sahihayn",ar:fa},items:items.map(([tf,te,b])=>({t:{fa:tf,en:te,ar:tf},b:{fa:b,en:b,ar:b}}))})});window.__storyCount=STORIES.cats.reduce((a,c)=>a+c.items.length,0)}}catch(e){}
+
+// 5) اطلاعیه/تبلیغ آنلاین (از update.json → notices)
+const URL_J="https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonaat/main/update.json";
+S.noticeSeen=S.noticeSeen||{};
+async function pull(force){
+  try{
+    if(S.noticeOff||navigator.onLine===false)return;
+    if(!force&&S.noticeChk&&Date.now()-S.noticeChk<6*3600e3)return;
+    const j=JSON.parse(await httpText(URL_J+"?n="+Date.now()));S.noticeChk=Date.now();
+    const list=(j&&j.notices||[]).filter(n=>n&&n.approved===true&&n.id&&!S.noticeSeen[n.id]&&(!n.until||Date.parse(n.until)>Date.now()));
+    S.noticeCur=list[0]||null;
+    if(S.noticeCur&&S.noticeNotified!==S.noticeCur.id&&(!S.noticeLastAt||Date.now()-S.noticeLastAt>24*3600e3)){
+      S.noticeNotified=S.noticeCur.id;S.noticeLastAt=Date.now();const n=S.noticeCur;
+      try{if(typeof AppBridge!=="undefined"&&typeof AppBridge.notifyUpdate==="function")AppBridge.notifyUpdate(tx(n.title_fa||"اطلاعیه",n.title_en||n.title_fa||"Notice"),tx(n.text_fa||"",n.text_en||n.text_fa||""),n.url||"https://github.com/hashem5363/Taqvim-ahle-sonaat")}catch(e){}
+    }
+    saveS();if(S.tab==="home")inject();
+  }catch(e){}
+}
+function inject(){
+  const v=$("view");if(!v)return;const o=$("noticeBn");if(o)o.remove();
+  const n=S.noticeCur;if(!n||S.noticeOff||S.noticeSeen[n.id])return;
+  const d=document.createElement("section");d.id="noticeBn";d.className="card";d.style.cssText="border:2px solid var(--gold,#c9a24a);overflow:hidden;padding:0";
+  const img=n.img&&/^https:\/\//.test(n.img)?`<img src="${esc(n.img)}" alt="" style="width:100%;display:block;max-height:220px;object-fit:cover">`:"";
+  d.innerHTML=`${img}<div style="padding:12px"><b style="font-size:15px">${esc(tx(n.title_fa||"",n.title_en||n.title_fa||""))}</b><div class="muted" style="font-size:13px;margin:5px 0 8px;line-height:1.8">${esc(tx(n.text_fa||"",n.text_en||n.text_fa||""))}</div><div class="row" style="gap:6px">${n.url?`<button class="btn sm" id="ntGo">${esc(tx(n.btn_fa||"مشاهده","Open"))}</button>`:""}<button class="btn sm alt" id="ntX">${esc(tx("بستن","Close"))}</button></div></div>`;
+  const first=[...v.children].find(c=>c.id!=="swBar"&&c.id!=="updBn")||null;v.insertBefore(d,first);
+  if($("ntGo"))$("ntGo").onclick=()=>{S.noticeSeen[n.id]=1;saveS();openUrl(n.url)};
+  $("ntX").onclick=()=>{S.noticeSeen[n.id]=1;S.noticeCur=null;saveS();d.remove()};
+}
+const _rv=renderView;renderView=function(){_rv.apply(this,arguments);try{if(S.tab==="home")inject()}catch(e){}};
+window.__noticePull=()=>pull(true);setTimeout(()=>pull(false),9000);setInterval(()=>pull(false),3600e3);
+// کلیدهای تنظیمات: اطلاعیه‌ها + نوار واحد اعلان
+const _vs=vSettings;
+vSettings=function(v){_vs.apply(this,arguments);try{
+  const sw=(id,on)=>`<span class="sw"><input type="checkbox" id="${id}" ${on?"checked":""}><i></i></span>`;
+  const c=document.createElement("section");c.className="card";
+  c.innerHTML=`<h2>📣 ${esc(tx("اطلاعیه‌ها و نوار اعلان","Notices & status card"))}</h2>
+   <label class="row" style="justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)"><span>${esc(tx("دریافت اطلاعیه و پیشنهاد آنلاین از سازنده","Receive online notices from the developer"))}</span>${sw("sNotice",!S.noticeOff)}</label>
+   <label class="row" style="justify-content:space-between;gap:8px;padding:7px 0"><span>${esc(tx("نوار اعلان فیروزه‌ای واحد (تاریخ، نماز بعدی، مناسبت)","Single turquoise status card (date, next prayer, occasions)"))}</span>${sw("sUni",S.nUni!==false)}</label>`;
+  v.appendChild(c);
+  $("sNotice").onchange=e=>{S.noticeOff=!e.target.checked;saveS()};
+  $("sUni").onchange=e=>{S.nUni=e.target.checked;saveS();try{if(typeof syncNative==="function")syncNative()}catch(x){}toast(tx("با باز شدن دوبارهٔ برنامه اعمال می‌شود","Applied on next refresh"))};
+}catch(e){console.error(e)}};
 })();
 
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
