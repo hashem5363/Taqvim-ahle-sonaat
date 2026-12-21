@@ -1,7 +1,21 @@
 {
-  "version": "6.5",
-  "approved": false,
+  "version": "6.6",
+  "approved": true,
   "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
-  "notes_fa": "فقه جامع چهار مذهب، ویجت‌های جدید، تم‌های تازه و دکمهٔ شناور.",
-  "notes_en": "Fiqh of the four schools, new widgets, themes and floating button."
+  "notes_fa": "نوار اعلان فیروزه‌ای واحد، تم‌های جدید، خوانایی متن‌ها، حدیث و داستان‌های تازه.",
+  "notes_en": "Unified status card, new themes, readable inputs, new hadith and stories.",
+  "notices": [
+    {
+      "id": "promo-1",
+      "approved": false,
+      "title_fa": "اعمال روزانه اهل‌سنت",
+      "title_en": "Sunni Daily Deeds",
+      "text_fa": "هر روز یک قدم به آرامش؛ اذان، اذکار، قرآن و تقویم. اپ را به دوستانتان معرفی کنید.",
+      "text_en": "One step to peace every day. Share the app with friends.",
+      "btn_fa": "دانلود و اشتراک",
+      "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
+      "img": "",
+      "until": "2027-12-31"
+    }
+  ]
 }
