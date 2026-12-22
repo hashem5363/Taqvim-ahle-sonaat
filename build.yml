@@ -166,6 +166,14 @@ jobs:
                       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
                       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quote_info" />
                   </receiver>
+                  <receiver android:name=".WidgetTimes" android:exported="true" android:label="اوقات شرعی (۵ نماز)">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_times_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetRamadan" android:exported="true" android:label="شمارش معکوس رمضان">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ramadan_info" />
+                  </receiver>
                   <service android:name=".KeepAliveService" android:exported="false" android:foregroundServiceType="specialUse">
                       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="prayer time reminders" />
                   </service>
@@ -856,18 +864,29 @@ jobs:
               public boolean keepAliveOn() { return act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getBoolean("keep", false); }
 
               @JavascriptInterface
-              public void notifyUpdate(String title, String text, String url) {
+              public String notifyUpdate(String title, String text, String url) {
                   try {
                       Scheduler.channels(act);
+                      android.app.NotificationManager nm = (android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return "no-manager";
+                      if (android.os.Build.VERSION.SDK_INT >= 24 && !nm.areNotificationsEnabled()) return "notifications-disabled";
                       android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
                       i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
                       android.app.PendingIntent pi = android.app.PendingIntent.getActivity(act, 7001, i, Scheduler.piFlags());
                       android.app.Notification.Builder b = Scheduler.builder(act, Scheduler.CH_REMIND)
                               .setContentTitle(title).setContentText(text)
                               .setStyle(new android.app.Notification.BigTextStyle().bigText(text))
-                              .setAutoCancel(true).setContentIntent(pi);
+                              .setAutoCancel(true).setContentIntent(pi).setShowWhen(true);
+                      nm.notify(7001, b.build());
+                      return "ok";
+                  } catch (Exception e) { return "error: " + e.getMessage(); }
+              }
+
+              @JavascriptInterface
+              public void clearNotice() {
+                  try {
                       android.app.NotificationManager nm = (android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
-                      if (nm != null) nm.notify(7001, b.build());
+                      if (nm != null) nm.cancel(7001);
                   } catch (Exception e) { }
               }
 
@@ -1761,6 +1780,74 @@ jobs:
           }
           EOF
 
+          cat > $P/app/src/main/res/layout/widget_times.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="10dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="14sp" android:textColor="#FF1B2A26" android:textStyle="bold" android:maxLines="1" />
+              <TextView android:id="@+id/x_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textColor="#FF1B2A26" android:maxLines="3" android:paddingTop="6dp" android:lineSpacingExtra="3dp" />
+              <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:textColor="#FF1B2A26" android:textStyle="bold" android:maxLines="1" android:paddingTop="6dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_ramadan.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="10dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="40sp" android:textStyle="bold" android:textColor="#FF14A3A0" />
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textColor="#FF1B2A26" android:textStyle="bold" android:maxLines="2" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="1" android:paddingTop="3dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_times_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="250dp" android:minHeight="110dp" android:targetCellWidth="4" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_times"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_ramadan_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="110dp" android:minHeight="110dp" android:targetCellWidth="2" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_ramadan"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetTimes.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetTimes extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetRamadan.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetRamadan extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
           cat > $P/app/src/main/java/ir/hashem/taqvim/KeepAliveService.java <<'EOF'
           package ir.hashem.taqvim;
 
@@ -2162,6 +2249,35 @@ jobs:
                           rv.setTextViewText(R.id.x_ev, ev.length() > 0 ? ev : l2);
                           rv.setTextViewText(R.id.x_l2, wx);
                           rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetTimes.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_times);
+                          StringBuilder tm = new StringBuilder();
+                          JSONArray pn = day != null ? day.optJSONArray("names") : null, pt = day != null ? day.optJSONArray("times") : null;
+                          if (pn != null && pt != null) {
+                              int[] pick = {0, 2, 3, 4, 5};
+                              for (int k = 0; k < pick.length; k++) {
+                                  int i2 = pick[k];
+                                  if (i2 < pn.length() && i2 < pt.length()) { if (tm.length() > 0) tm.append(k == 3 ? "\n" : "   "); tm.append(pn.optString(i2).split(" ")[0]).append(" ").append(pt.optString(i2)); }
+                              }
+                          }
+                          rv.setTextViewText(R.id.x_l1, l1);
+                          rv.setTextViewText(R.id.x_ev, tm.toString());
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetRamadan.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_ramadan);
+                          String rm = day != null ? day.optString("rm") : "";
+                          String[] pr = rm.split("\\|", 2);
+                          rv.setTextViewText(R.id.x_num, pr.length > 0 ? pr[0] : "");
+                          rv.setTextViewText(R.id.x_l1, pr.length > 1 ? pr[1] : "رمضان");
+                          rv.setTextViewText(R.id.x_l2, l1);
                           rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
                           wm.updateAppWidget(a, rv);
                       }
