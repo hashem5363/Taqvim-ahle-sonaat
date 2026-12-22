@@ -1,21 +1,22 @@
 {
-  "version": "6.8",
-  "approved": true,
+  "version": "6.9",
+  "approved": false,
   "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
   "notes_fa": "رفع باگ ذخیرهٔ جدول رمضان، دکمهٔ شناور اطلاعیه‌ها، اعلان بهتر، ویجت‌های جدید و مطالب آموزشی، حدیث و داستان بیشتر.",
   "notes_en": "Ramadan table save fix, notices floating button, better notifications, new widgets, more lessons, hadith and stories.",
   "notices": [
     {
       "id": "promo-1",
-      "approved": true,
-      "title_fa": " سلام بروزترین نسخه آماده نصب میباشد اعمال روزانه اهل‌سنت",
+      "approved": false,
+      "title_fa": "اعمال روزانه اهل‌سنت",
       "title_en": "Sunni Daily Deeds",
-      "text_fa": " هر روز یک قدم به آرامش؛ اذان، اذکار، قرآن اوقات شرعی رمضان و تقویم و کلی امکانات کاربردی و متنوع دیگر.... برادران و خواهران عزیز و مسلمان نسخه جدید اپلیکیشن اذان و اعمال روزانه اهل‌سنت را به دوستانتان معرفی کنید و در صدقه جاریه سهیم باشیم با تشکر فراوان از شما هاشم محمدی.",
+      "text_fa": "هر روز یک قدم به آرامش؛ اذان، اذکار، قرآن و تقویم. اپ را به دوستانتان معرفی کنید.",
       "text_en": "One step to peace every day. Share the app with friends.",
       "btn_fa": "دانلود و اشتراک",
       "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
       "img": "",
       "until": "2027-12-31"
     }
-  ]
+  ],
+  "irStarts": {}
 }
