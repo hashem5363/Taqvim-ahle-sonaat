@@ -1771,7 +1771,7 @@ function syncNative(){
       for(const x of itemsOn(dt).map(o=>o.x)){if(!x.tm||x.d||!x.rem||!["t","rm","ap","md","bd"].includes(x.k||"t")||(S.ngK||{})[x.k||"t"]===false)continue;const [h,m]=x.tm.split(":").map(Number);const ms=at(h*60+m);if(ms>nowMs)al.push({t:ms,k:"task",n:((TKIND.find(a=>a[0]===(x.k||"t"))||[])[1]||"")+" "+x.s,a:false})}
       const cb=S.calBase,others=["solar","hijri","greg"].filter(c=>c!==cb),ev=evForNotif(dt);
       const mid=(tt[4]+tt[0]+1440)/2;
-      stt.push({qs:quotePack(dt,d),d0,d1,num:N(CALF[cb](dt)[2]),l1:L().wd[wi]+" "+dateLine(cb,dt),l2:others.map(c=>dateLine(c,dt)).join(" · "),
+      stt.push({qs:quotePack(dt,d),rm:d<3?rmWidgetText(dt):"",d0,d1,num:N(CALF[cb](dt)[2]),l1:L().wd[wi]+" "+dateLine(cb,dt),l2:others.map(c=>dateLine(c,dt)).join(" · "),
         names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),wx:(d===0?wxLine().replace(/ · $/,""):""),wxh:tx("آب‌وهوا","Weather"),ev:asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
     }
     al.sort((a,b)=>a.t-b.t);
@@ -2991,6 +2991,7 @@ function ayahShareText(a){return "﴿"+a.x+"﴾\n["+SURAHS[a.s-1]+" : "+a.n+"]"+
 /* ---------- XP / levels ---------- */
 function xpAdd(n,tag){S.xp=(S.xp||0)+n;if(tag){S.xpDone=S.xpDone||{};if(S.xpDone[tag])return;S.xpDone[tag]=1}saveS()}
 function xpAddOnce(tag,n){S.xpDone=S.xpDone||{};if(S.xpDone[tag])return false;S.xpDone[tag]=1;S.xp=(S.xp||0)+n;saveS();return true}
+function rmWidgetText(dt){try{const h=hijri(dt);if(h[1]===9)return N(h[2])+"|"+tx("روز ماه رمضان","Ramadan day");let sd=rmStart(0);if(sd<dt)sd=rmStart(1);const d=Math.max(0,Math.round((sd-dt)/86400000));return N(d)+"|"+tx("روز تا رمضان","days to Ramadan")}catch(e){return ""}}
 function quotePack(dt,d){if(d>=3)return [];try{const out=[];const seed=Math.floor(dt.getTime()/86400000);const pick=(arr,k,src)=>{for(let n=0;n<40&&out.length<k+(src==="ح"?6:0);n++){const r=arr[(seed*7+n*13)%arr.length];if(r&&r[0].length<140&&r[1].length<170)out.push([r[0],r[1],src==="آ"?tx("قرآن کریم","Holy Quran"):tx("حدیث شریف","Hadith")])}};pick(AYAT,6,"آ");pick(HADITH,6,"ح");for(let i=out.length-1;i>0;i--){const j=(seed*31+i*17)%(i+1);[out[i],out[j]]=[out[j],out[i]]}return out.slice(0,10)}catch(e){return []}}
 function xpInfo(){const x=S.xp||0;let lv=1,need=50,base=0;while(x>=base+need){base+=need;lv++;need=Math.round(need*1.35)}const names=[["🌱","مبتدی","Beginner"],["📗","طالب","Student"],["📘","آگاه","Aware"],["🕌","نمازگزار","Devout"],["⭐","دانشجو","Scholar"],["🌙","عالم","Learned"],["👑","استاد","Master"]];const nm=names[Math.min(lv-1,names.length-1)];return {x,lv,base,need,pct:Math.round((x-base)/need*100),ic:nm[0],name:S.lang==="en"?nm[2]:nm[1]}}
 function xpBar(){const i=xpInfo();return `<div class="evlist" style="margin-bottom:10px"><div class="ev"><b>${i.ic} ${esc(tx("سطح","Level"))} ${N(i.lv)} · ${esc(i.name)}</b> · ${N(i.x)} XP<div style="height:10px;background:var(--surface2);border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${i.pct}%;background:linear-gradient(90deg,var(--green),var(--gold))"></div></div><small class="muted">${N(i.x-i.base)}/${N(i.need)} → ${esc(tx("سطح بعد","next level"))}</small></div></div>`}
@@ -3750,7 +3751,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="6.6";
+const APP_VER="6.8";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -4212,6 +4213,7 @@ function vRamadan(v){
   const COLS=[["day",tx("روز","Day"),1,tx("روز","Day")],["wd",tx("هفته","Week"),0,tx("هفته","Wk")],["date",useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),1,tx("تاریخ","Date")],["sahur","🌙 "+tx("پایان سحر","Sahur end"),1,tx("سحر","Sahur")],["fajr",tx("اذان صبح","Fajr"),1,tx("صبح","Fajr")],["sun",tx("طلوع","Sunrise"),0,tx("طلوع","Rise")],["dhr",tx("ظهر","Dhuhr"),0,tx("ظهر","Dhr")],["asr",tx("عصر","Asr"),0,tx("عصر","Asr")],["iftar","🌇 "+tx("افطار","Iftar"),1,tx("افطار","Ift")],["isha",tx("عشاء","Isha"),0,tx("عشاء","Isha")],["len",tx("مدت روزه","Fast"),0,tx("مدت","Len")]];
   const colsA=COLS.filter(c=>rmV==="full"||c[2]);
   const cols=colsA.map(c=>rmV==="full"?c[3]:c[1]);
+  rows.forEach(r=>{r.c=colsA.map(cc=>r.all[cc[0]])});
   const fOk=r=>{const nn=r.i+2;return rmF==="all"||(rmF==="today"&&Math.abs(r.i-(tIdx>=0?tIdx:0))<=3)||(rmF==="odd"&&nn>=21&&[21,23,25,27,29].includes(nn))||(rmF==="last10"&&r.i>=days.length-10)||(rmF==="fri"&&r.fri)};
   const rowsV=rows.filter(fOk);
   const title=tx("اوقات شرعی ماه مبارک رمضان "+N(hy)+" هـ.ق","Prayer times for Ramadan "+hy+" AH");
@@ -7232,10 +7234,10 @@ function inject(){
   const n=S.noticeCur;if(!n||S.noticeOff||S.noticeSeen[n.id])return;
   const d=document.createElement("section");d.id="noticeBn";d.className="card";d.style.cssText="border:2px solid var(--gold,#c9a24a);overflow:hidden;padding:0";
   const img=n.img&&/^https:\/\//.test(n.img)?`<img src="${esc(n.img)}" alt="" style="width:100%;display:block;max-height:220px;object-fit:cover">`:"";
-  d.innerHTML=`${img}<div style="padding:12px"><b style="font-size:15px">${esc(tx(n.title_fa||"",n.title_en||n.title_fa||""))}</b><div class="muted" style="font-size:13px;margin:5px 0 8px;line-height:1.8">${esc(tx(n.text_fa||"",n.text_en||n.text_fa||""))}</div><div class="row" style="gap:6px">${n.url?`<button class="btn sm" id="ntGo">${esc(tx(n.btn_fa||"مشاهده","Open"))}</button>`:""}<button class="btn sm alt" id="ntX">${esc(tx("بستن","Close"))}</button></div></div>`;
+  d.innerHTML=`${img}<div style="padding:12px"><b style="font-size:15px">${esc(tx(n.title_fa||"",n.title_en||n.title_fa||""))}</b><div class="muted" style="font-size:13px;margin:5px 0 8px;line-height:1.8">${esc(tx(n.text_fa||"",n.text_en||n.text_fa||""))}</div><div class="row" style="gap:6px">${n.url?`<button class="btn sm" id="ntGo">${esc(tx(n.btn_fa||"مشاهده","Open"))}</button>`:""}<button class="btn sm alt" id="ntX">⛔ ${esc(tx("توقف نمایش","Stop showing"))}</button></div></div>`;
   const first=[...v.children].find(c=>c.id!=="swBar"&&c.id!=="updBn")||null;v.insertBefore(d,first);
-  if($("ntGo"))$("ntGo").onclick=()=>{S.noticeSeen[n.id]=1;saveS();openUrl(n.url)};
-  $("ntX").onclick=()=>{S.noticeSeen[n.id]=1;S.noticeCur=null;saveS();d.remove()};
+  if($("ntGo"))$("ntGo").onclick=()=>{openUrl(n.url)};
+  $("ntX").onclick=()=>{S.noticeSeen[n.id]=1;S.noticeCur=null;saveS();d.remove();try{AppBridge.clearNotice()}catch(e){}try{window.__adRefresh()}catch(e){}};
 }
 const _rv=renderView;renderView=function(){_rv.apply(this,arguments);try{if(S.tab==="home")inject()}catch(e){}};
 window.__noticePull=()=>pull(true);setTimeout(()=>pull(false),9000);setInterval(()=>pull(false),3600e3);
@@ -7251,6 +7253,124 @@ vSettings=function(v){_vs.apply(this,arguments);try{
   $("sNotice").onchange=e=>{S.noticeOff=!e.target.checked;saveS()};
   $("sUni").onchange=e=>{S.nUni=e.target.checked;saveS();try{if(typeof syncNative==="function")syncNative()}catch(x){}toast(tx("با باز شدن دوبارهٔ برنامه اعمال می‌شود","Applied on next refresh"))};
 }catch(e){console.error(e)}};
+})();
+
+/* ===== v6.7: دکمهٔ شناور اطلاعیه/بروزرسانی + اعلان پایدار + متن ویجت رمضان ===== */
+(function(){
+const st=document.createElement("style");st.textContent=`
+#adFab{position:fixed;left:10px;bottom:150px;z-index:57;width:50px;height:50px;border-radius:50%;border:2px solid #ffffffaa;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:22px;box-shadow:0 8px 20px #0006;cursor:pointer;display:none;align-items:center;justify-content:center;animation:adPulse 2s infinite}
+#adFab b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@keyframes adPulse{0%{box-shadow:0 0 0 0 #f59e0b88,0 8px 20px #0006}70%{box-shadow:0 0 0 14px #f59e0b00,0 8px 20px #0006}100%{box-shadow:0 0 0 0 #f59e0b00,0 8px 20px #0006}}
+`;document.head.appendChild(st);
+const cmp=(a,b)=>{const x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0};
+const pend=()=>{const a=[];const n=S.noticeCur;if(n&&!S.noticeOff&&!(S.noticeSeen||{})[n.id])a.push({k:"n",n});const u=S.updInfo;if(u&&cmp(u.v,APP_VER)>0&&!(S.updHide&&S.updHide===u.v))a.push({k:"u",u});return a};
+function nativeNote(t,x,u){try{if(typeof AppBridge!=="undefined"&&typeof AppBridge.notifyUpdate==="function")return String(AppBridge.notifyUpdate(t,x,u))}catch(e){return "error: "+e.message}return "unsupported"}
+function refresh(){
+  let b=$("adFab");const p=pend();
+  if(!p.length||S.adFabOff){if(b)b.style.display="none";return}
+  if(!b){b=document.createElement("button");b.id="adFab";b.setAttribute("aria-label","notices");b.onclick=open;document.body.appendChild(b)}
+  b.innerHTML="📣<b>"+N(p.length)+"</b>";b.style.display="flex";
+}
+function open(){
+  const o=$("overlay");if(!o)return;const p=pend();const close=()=>{o.hidden=true;o.className="";o.innerHTML="";refresh()};
+  const sw=(id,on)=>`<span class="sw"><input type="checkbox" id="${id}" ${on?"checked":""}><i></i></span>`;
+  let h="";
+  p.forEach(it=>{
+    if(it.k==="u"){const u=it.u;h+=`<div class="card" style="margin:8px 0"><b>🆕 ${esc(tx("نسخهٔ جدید "+u.v,"New version "+u.v))}</b><div class="muted" style="font-size:13px;margin:4px 0">${esc(tx(u.fa||"برای دریافت امکانات تازه دانلود و نصب کنید.",u.en||"Download & install for new features."))}</div><div class="row" style="gap:6px"><button class="btn sm" id="adUg">⬇️ ${esc(tx("دانلود و نصب","Download & install"))}</button><button class="btn sm alt" id="adUh">${esc(tx("بعداً","Later"))}</button></div></div>`}
+    else{const n=it.n;h+=`<div class="card" style="margin:8px 0">${n.img&&/^https:\/\//.test(n.img)?`<img src="${esc(n.img)}" alt="" style="width:100%;border-radius:12px;margin-bottom:8px">`:""}<b>📣 ${esc(tx(n.title_fa||"",n.title_en||n.title_fa||""))}</b><div class="muted" style="font-size:13px;margin:4px 0;line-height:1.8">${esc(tx(n.text_fa||"",n.text_en||n.text_fa||""))}</div><div class="row" style="gap:6px;flex-wrap:wrap">${n.url?`<button class="btn sm" id="adNg">${esc(tx(n.btn_fa||"مشاهده","Open"))}</button>`:""}<button class="btn sm alt" id="adNs">⛔ ${esc(tx("توقف نمایش این اطلاعیه","Stop showing this"))}</button></div></div>`}
+  });
+  if(!p.length)h=`<p class="muted">${esc(tx("اطلاعیهٔ تازه‌ای نیست.","No new notices."))}</p>`;
+  o.className="overlay";o.hidden=false;
+  o.innerHTML=`<div class="box" dir="${(typeof RTL==="function"&&RTL())?"rtl":"ltr"}" style="max-height:86vh;overflow:auto;width:min(92vw,440px)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📣 ${esc(tx("اطلاعیه‌ها و بروزرسانی","Notices & updates"))}</h3><button class="btn sm alt" id="adX">✕</button></div>${h}
+   <label class="row" style="justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)"><span style="font-size:14px">${esc(tx("نمایش دکمهٔ شناور اطلاعیه","Show notice floating button"))}</span>${sw("adFo",!S.adFabOff)}</label>
+   <label class="row" style="justify-content:space-between;gap:8px;padding:8px 0"><span style="font-size:14px">${esc(tx("دریافت اطلاعیه‌های آنلاین","Receive online notices"))}</span>${sw("adNo",!S.noticeOff)}</label>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm alt" id="adT">🔔 ${esc(tx("آزمایش اعلان","Test notification"))}</button><button class="btn sm alt" id="adR">🔄 ${esc(tx("بررسی آنلاین","Check now"))}</button></div><div class="muted" id="adMsg" style="font-size:12px;margin-top:6px"></div></div>`;
+  $("adX").onclick=close;o.onclick=e=>{if(e.target===o)close()};
+  if($("adUg"))$("adUg").onclick=()=>openUrl(S.updInfo.url);
+  if($("adUh"))$("adUh").onclick=()=>{S.updHide=S.updInfo.v;saveS();try{AppBridge.clearNotice()}catch(e){}open()};
+  if($("adNg"))$("adNg").onclick=()=>openUrl(S.noticeCur.url);
+  if($("adNs"))$("adNs").onclick=()=>{S.noticeSeen[S.noticeCur.id]=1;S.noticeCur=null;saveS();try{AppBridge.clearNotice()}catch(e){}const bn=$("noticeBn");if(bn)bn.remove();open()};
+  $("adFo").onchange=e=>{S.adFabOff=!e.target.checked;saveS();refresh()};
+  $("adNo").onchange=e=>{S.noticeOff=!e.target.checked;saveS();refresh()};
+  $("adT").onclick=()=>{const r=nativeNote(tx("آزمایش اعلان","Test notification"),tx("اگر این را در نوار اعلان می‌بینید، اعلان‌ها درست کار می‌کنند.","If you see this in the status bar, notifications work."),"https://github.com/hashem5363/Taqvim-ahle-sonaat");$("adMsg").textContent=r==="ok"?tx("ارسال شد ✓ نوار اعلان را بررسی کنید.","Sent ✓ check the notification shade."):r==="unsupported"?tx("این نسخهٔ APK از اعلان پشتیبانی نمی‌کند؛ نسخهٔ جدید را نصب کنید.","This APK does not support it; install the latest."):r==="notifications-disabled"?tx("اعلان‌های برنامه در تنظیمات گوشی خاموش است.","App notifications are turned off in phone settings."):r};
+  $("adR").onclick=async()=>{$("adMsg").textContent="…";try{await window.__noticePull();await window.__updCheck();}catch(e){}refresh();$("adMsg").textContent=tx("بررسی شد.","Checked.")+" "+N(pend().length)};
+}
+window.__adRefresh=refresh;
+setInterval(refresh,4000);setTimeout(refresh,1500);
+// اعلان سیستمی دوباره هر ۲۴ ساعت تا زمانی که کاربر متوقف نکرده
+setInterval(()=>{try{const n=S.noticeCur;if(n&&!S.noticeOff&&!S.noticeSeen[n.id]&&(!S.adNotifAt||Date.now()-S.adNotifAt>24*3600e3)){S.adNotifAt=Date.now();S.noticeNotifRes=nativeNote(tx(n.title_fa||"اطلاعیه",n.title_en||n.title_fa||"Notice"),tx(n.text_fa||"",n.text_en||n.text_fa||""),n.url||"https://github.com/hashem5363/Taqvim-ahle-sonaat");saveS()}}catch(e){}},15000);
+})();
+
+/* ===== v6.8: افزایش آموزش، حدیث و داستان ===== */
+(function(){
+// --- احادیث (دسته‌ی دوم) ---
+const HN=[
+["إِنَّمَا بُعِثْتُ لِأُتَمِّمَ صَالِحَ الْأَخْلَاقِ","من برانگیخته شدم تا نیکوییِ اخلاق را کامل کنم.","I was sent only to perfect good character.","مسند احمد ۸۹۵۲ (صحیح)"],
+["خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي","بهترین شما کسی است که با خانواده‌اش بهتر باشد و من با خانواده‌ام از همه بهترم.","The best of you is the best to his family, and I am the best to my family.","ترمذی ۳۸۹۵ (صحیح)"],
+["لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ","کسی که از مردم تشکر نکند، از خدا تشکر نکرده است.","He who does not thank people does not thank Allah.","ترمذی ۱۹۵۵ · ابوداود ۴۸۱۱ (صحیح)"],
+["الْمُسْلِمُ أَخُو الْمُسْلِمِ لَا يَظْلِمُهُ وَلَا يُسْلِمُهُ","مسلمان برادر مسلمان است؛ به او ستم نمی‌کند و او را (به دشمن) وانمی‌گذارد.","A Muslim is the brother of a Muslim; he does not wrong him nor abandon him.","بخاری ۲۴۴۲ · مسلم ۲۵۸۰"],
+["مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ","هر که گرفتاری مؤمنی را در دنیا برطرف کند، خداوند گرفتاری‌ای از گرفتاری‌های روز قیامت او را برطرف می‌کند.","Whoever relieves a believer of a worldly hardship, Allah will relieve him of a hardship on the Day of Resurrection.","مسلم ۲۶۹۹"],
+["الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى","دست بخشنده بهتر از دست گیرنده است.","The upper hand is better than the lower hand.","بخاری ۱۴۲۷ · مسلم ۱۰۳۴"],
+["مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ","صدقه از مال چیزی کم نمی‌کند.","Charity does not decrease wealth.","مسلم ۲۵۸۸"],
+["مَنْ كَانَ آخِرُ كَلَامِهِ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ","هر که آخرین سخنش «لا إله إلا الله» باشد، وارد بهشت می‌شود.","Whoever's last words are 'La ilaha illa Allah' will enter Paradise.","ابوداود ۳۱۱۶ (صحیح)"],
+["رَغِمَ أَنْفُ رَجُلٍ ذُكِرْتُ عِنْدَهُ فَلَمْ يُصَلِّ عَلَيَّ","خاک بر سر کسی که نام من نزدش برده شود و بر من درود نفرستد.","May the nose of the man be rubbed in dust who hears my name and does not send blessings on me.","ترمذی ۳۵۴۶ (حسن صحیح)"],
+["مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا","هر که یک بار بر من درود فرستد، خداوند ده بار بر او درود می‌فرستد.","Whoever sends blessings upon me once, Allah sends blessings upon him ten times.","مسلم ۴۰۸"],
+["إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ","وقتی انسان بمیرد عملش قطع می‌شود مگر از سه چیز: صدقهٔ جاریه، علمی که از آن بهره برده شود، یا فرزند صالحی که برایش دعا کند.","When a person dies his deeds end except three: ongoing charity, beneficial knowledge, or a righteous child who prays for him.","مسلم ۱۶۳۱"],
+["الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ","دنیا زندان مؤمن و بهشت کافر است.","The world is the prison of the believer and the paradise of the disbeliever.","مسلم ۲۹۵۶"],
+["كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ","در دنیا چنان باش که گویی غریب یا رهگذری.","Be in this world as if you were a stranger or a traveller.","بخاری ۶۴۱۶"],
+["نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ","دو نعمت است که بسیاری از مردم در آن دو زیان می‌بینند: سلامتی و فراغت.","Two blessings in which many people are cheated: health and free time.","بخاری ۶۴۱۲"],
+["الْمَرْءُ مَعَ مَنْ أَحَبَّ","انسان با کسی است که دوستش دارد.","A person is with those whom he loves.","بخاری ۶۱۶۸ · مسلم ۲۶۴۰"],
+["لَا ضَرَرَ وَلَا ضِرَارَ","نه زیان رساندن و نه متقابلاً زیان زدن.","There should be neither harming nor reciprocating harm.","ابن ماجه ۲۳۴۰ (صحیح)"],
+["الْحَيَاءُ لَا يَأْتِي إِلَّا بِخَيْرٍ","حیا جز خیر نمی‌آورد.","Modesty brings nothing but good.","بخاری ۶۱۱۷ · مسلم ۳۷"],
+["مَنْ غَشَّنَا فَلَيْسَ مِنَّا","هر که ما را فریب دهد از ما نیست.","He who cheats us is not one of us.","مسلم ۱۰۱"],
+["إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ","راستگویی به نیکی راه می‌برد و نیکی به بهشت.","Truthfulness leads to righteousness and righteousness leads to Paradise.","بخاری ۶۰۹۴ · مسلم ۲۶۰۷"]
+];
+try{const have=new Set(HADITH.map(h=>h[0]));HN.forEach(h=>{if(!have.has(h[0]))HADITH.push(h)});window.__hadithCount=HADITH.length}catch(e){}
+
+// --- داستان‌ها ---
+const SN=[["داستان‌های سیرت و حکمت","🌟",[
+["هجرت و غار ثور","The Hijrah and the cave","وقتی قریش قصد جان پیامبر ﷺ را کردند، ایشان با ابوبکر صدیق رضی‌الله‌عنه شبانه از مکه خارج شد و سه شب در غار ثور ماند. مشرکان تا دهانهٔ غار آمدند. ابوبکر نگران شد و گفت اگر یکی زیر پایش را ببیند ما را می‌بیند. پیامبر ﷺ فرمود: «ای ابوبکر، دربارهٔ دو نفری که خدا سومی آن‌هاست چه گمان داری؟» (بخاری). قرآن می‌فرماید: «لا تَحزَن إنَّ اللهَ معنا». درس: توکل بر خدا همراه با تدبیر."],
+["مسلمان شدن عمر رضی‌الله‌عنه","How Umar accepted Islam","عمر بن خطاب پیش از اسلام با اسلام دشمن بود. روایت مشهور سیره می‌گوید با شمشیر بیرون آمد و به او گفتند ابتدا خانوادهٔ خودت را ببین: خواهرش فاطمه و همسرش سعید مسلمان شده بودند. در خانهٔ آنان آیات سورهٔ طه را شنید و دلش نرم شد و نزد پیامبر ﷺ رفت و اسلام آورد. (روایتی مشهور در منابع سیرت؛ سند آن مورد بحث است). درس: قدرت هدایت در دست خداست."],
+["صلح حدیبیه","The treaty of Hudaybiyyah","در سال ششم هجری پیامبر ﷺ با یاران برای عمره به مکه آمد و قریش مانع شد. پیمان صلحی بسته شد که ظاهراً به زیان مسلمانان بود و برخی یاران ناراحت شدند، اما قرآن آن را «فتح آشکار» نامید (سورهٔ فتح). در سایهٔ آرامش، اسلام گسترش یافت و دو سال بعد مکه فتح شد. (بخاری). درس: صبر و نگاه بلندمدت."],
+["بزرگواری در فتح مکه","Mercy at the conquest of Makkah","پیامبر ﷺ پس از فتح مکه، در برابر کسانی که سال‌ها آزارش داده بودند ایستاد و فرمود: «چه گمان دارید که با شما بکنم؟» گفتند: «برادری بزرگوار و پسر برادری بزرگوار.» فرمود: «بروید که همه آزادید.» (به روایت سیره، بیهقی). درس: عفو در اوج قدرت."],
+["گریهٔ ستون مسجد","The weeping palm trunk","به روایت بخاری: پیامبر ﷺ در خطبه به تنهٔ نخلی تکیه می‌داد. وقتی منبر ساخته شد و بر آن رفت، از آن تنه صدایی مانند ناله شنیده شد. پیامبر ﷺ پایین آمد و او را در آغوش گرفت تا آرام شد. حسن بصری می‌گفت: ای مردم، چوب برای پیامبر شوق دارد، شما برای او مشتاق‌ترید. درس: عشق به رسول خدا ﷺ."],
+["اصحاب صُفّه","The People of the Bench","گروهی از یاران فقیر پیامبر ﷺ در صُفّهٔ مسجد نبوی زندگی می‌کردند و به آموختن علم مشغول بودند؛ ابوهریره از آنان بود. پیامبر ﷺ هرگاه صدقه می‌رسید به آنان می‌فرستاد و از هدیه‌ها با آنان شریک می‌شد. (بخاری). درس: همدلی با نیازمندان و ارزش طلب علم."],
+["ایثار ابوبکر","Abu Bakr's sacrifice","روایت شده که ابوبکر رضی‌الله‌عنه همهٔ مالش را در راه خدا آورد و پیامبر ﷺ پرسید: «برای خانواده‌ات چه گذاشتی؟» گفت: «خدا و رسولش را.» (ترمذی، حدیث حسن). درس: توکل و ایثار."],
+["گفت‌وگوی ربیعة بن کعب","Rabi'ah's request","ربیعه بن کعب خادم پیامبر ﷺ بود. شبی وضو و نیازهای ایشان را آماده کرد. پیامبر ﷺ فرمود: «چیزی بخواه.» گفت: «همراهی تو را در بهشت می‌خواهم.» فرمود: «چیز دیگر؟» گفت: «همین.» فرمود: «پس با سجده‌های بسیار مرا بر خودت یاری کن.» (مسلم ۴۸۹). درس: نماز و سجدهٔ بسیار."]
+]]];
+try{if(typeof STORIES!=="undefined"){SN.forEach(([fa,ic,items])=>{const id="seer_"+fa.length;if(!STORIES.cats.find(c=>c.id===id))STORIES.cats.push({id,icon:ic,title:{fa,en:"Seerah & wisdom stories",ar:fa},items:items.map(([tf,te,b])=>({t:{fa:tf,en:te,ar:tf},b:{fa:b,en:b,ar:b}}))})});window.__storyCount=STORIES.cats.reduce((a,c)=>a+c.items.length,0)}}catch(e){}
+
+// --- آموزش‌ها (دوره‌های جدید) ---
+const T=(fa,en,b)=>({t:{fa,en,ar:fa},b:{fa:b[0],en:b[1],ar:b[0]}});
+const COURSES=[
+{id:"wudu_salah",icon:"💧",title:{fa:"وضو و نماز گام‌به‌گام",en:"Wudu & prayer step by step",ar:"الوضوء والصلاة خطوة بخطوة"},lessons:[
+ T("وضوی کامل","Complete wudu",["نیت، گفتن «بسم الله»، شستن کف دست‌ها، مضمضه و استنشاق، شستن صورت، شستن دست‌ها تا آرنج، مسح سر، مسح گوش‌ها و شستن پاها تا برآمدگی مچ؛ هر عضو بنا بر سنت سه بار. بعد از وضو: «أشهد أن لا إله إلا الله وحده لا شریک له وأشهد أن محمداً عبده ورسوله». (جزئیات فقهی هر مذهب در ابزار «فقه جامع» است.)","Intend, say Bismillah, wash the hands, rinse mouth and nose, wash the face, arms to the elbows, wipe the head and ears, wash the feet to the ankles; each three times as sunnah. After wudu say the testimony of faith."]),
+ T("ترتیب رکعت نماز","Order of a rak'ah",["تکبیر احرام، دعای استفتاح (در برخی مذاهب)، تعوذ و بسم الله، فاتحه، سورهٔ دیگر، رکوع با «سبحان ربی العظیم»، برخاستن با «سمع الله لمن حمده»، دو سجده با «سبحان ربی الاعلی» و نشستن میان آن‌ها. در پایان دو رکعت تشهد و در آخر سلام.","Takbir, opening supplication, ta'awwudh and basmala, Fatiha, a surah, ruku' (Subhana Rabbiyal-Azim), rising, two sujud (Subhana Rabbiyal-A'la) with a sitting between, then tashahhud and salam."]),
+ T("شرایط صحت نماز","Conditions of prayer",["طهارت از حدث و نجاست، پوشاندن عورت، رو به قبله، داخل شدن وقت و نیت. اگر وقت و قبله مشکوک است، با تحری و جستجو عمل شود و در صورت عذر، احکام جداگانه دارد.","Purity, covering the awrah, facing the qiblah, the time having entered, and intention."]),
+ T("سجدهٔ سهو","Prostration of forgetfulness",["اگر کسی در نماز فراموش کرد و رکعتی کم یا زیاد خواند یا واجبی را ترک کرد، دو سجده برای جبران می‌کند. محل سجدهٔ سهو (پیش از سلام یا بعد از آن) میان مذاهب فرق دارد؛ به مذهب خود مراجعه کنید.","If a person adds or misses something in prayer by mistake, two prostrations compensate; the place (before/after salam) differs between schools."]),
+ T("آداب رفتن به مسجد","Etiquette of the mosque",["با آرامش و وقار برو، با پای راست وارد شو و دعای ورود بخوان، پیش از نشستن دو رکعت تحیة المسجد بخوان، صف‌ها را کامل و فشرده کن و صدایت را بلند نکن. (حدیث: «اگر یکی از شما وارد مسجد شد پیش از نشستن دو رکعت بخواند» — بخاری و مسلم)","Walk calmly, enter with the right foot, pray two rak'ahs before sitting, straighten the rows and keep your voice low."])
+]},
+{id:"seerah_basics",icon:"🕋",title:{fa:"آشنایی با سیرت پیامبر ﷺ",en:"Introduction to the Seerah",ar:"مدخل إلى السيرة النبوية"},lessons:[
+ T("ولادت و کودکی","Birth & childhood",["پیامبر ﷺ در مکه و در سال فیل (حدود ۵۷۰ میلادی) متولد شد. پدرش پیش از تولد و مادرش آمنه در شش‌سالگی او وفات کرد؛ سپس زیر نظر جدش عبدالمطلب و بعد عمویش ابوطالب بزرگ شد و به راستگویی و امانت‌داری «امین» لقب گرفت.","He was born in Makkah around 570 CE, lost his parents early, was raised by his grandfather then uncle Abu Talib and was known as 'al-Amin' (the trustworthy)."]),
+ T("آغاز وحی","The beginning of revelation",["در چهل‌سالگی در غار حِرا جبرئیل علیه‌السلام با «اقرأ باسم ربک الذی خلق» نزد او آمد. همسرش خدیجه رضی‌الله‌عنها نخستین کسی بود که ایمان آورد و او را دلداری داد. (بخاری ۳)","At forty, in the cave of Hira, Jibril brought the first revelation 'Iqra'. Khadijah was the first to believe and comforted him."]),
+ T("هجرت به مدینه","The Hijrah",["پس از سیزده سال دعوت در مکه و آزار فراوان، با فرمان خدا به مدینه هجرت کرد. مسجد قبا و مسجد نبوی ساخته شد، میان مهاجران و انصار پیوند برادری بسته شد و نخستین جامعهٔ اسلامی شکل گرفت. سال هجرت، آغاز تاریخ هجری قمری است.","After thirteen years of calling in Makkah he migrated to Madinah. Mosques were built, the Muhajirun and Ansar were joined as brothers; the Hijri calendar begins with the Hijrah."]),
+ T("فتح مکه و وفات","Conquest of Makkah & passing",["در سال هشتم هجری مکه بدون جنگ مهم و با عفو عمومی فتح شد. پیامبر ﷺ در سال یازدهم هجری در مدینه وفات یافت و در حجرهٔ عایشه رضی‌الله‌عنها به خاک سپرده شد.","In 8 AH Makkah was opened with general amnesty. He passed away in Madinah in 11 AH."])
+]},
+{id:"akhlaq_daily",icon:"🤝",title:{fa:"اخلاق و رفتار روزانه",en:"Daily character & manners",ar:"الأخلاق اليومية"},lessons:[
+ T("راستگویی و امانت","Truthfulness & trust",["پیامبر ﷺ فرمود: «راستگویی به نیکی و نیکی به بهشت راه می‌برد» (بخاری و مسلم). نشانهٔ منافق سه چیز است: چون سخن گوید دروغ می‌گوید، چون وعده دهد خلف می‌کند، و چون امانت بسپارند خیانت می‌کند (بخاری و مسلم).","Truthfulness leads to righteousness; the signs of hypocrisy include lying, breaking promises and betraying trust."]),
+ T("حق همسایه","Rights of the neighbour",["جبرئیل آن‌قدر دربارهٔ همسایه سفارش کرد که پیامبر ﷺ گمان برد او را وارث قرار می‌دهد (بخاری و مسلم). به همسایه سلام کن، حال او را بپرس، از غذایت بده و آزارش مرسان.","Jibril kept advising about the neighbour until the Prophet thought he would be made an heir. Greet, check on, share food with and never harm your neighbour."]),
+ T("حق والدین","Honouring parents",["«و پروردگارت حکم کرد که جز او را نپرستید و به پدر و مادر نیکی کنید» (اسراء ۲۳). نیکی یعنی اطاعت در کار خیر، خدمت، دعا و صله‌رحم؛ حتی «اُف» نگفتن.","Be dutiful to your parents: obey in good, serve them, pray for them, and never say 'uff' to them."]),
+ T("مدیریت خشم","Controlling anger",["پیامبر ﷺ به مردی که وصیت خواست سه بار فرمود: «خشمگین مباش» (بخاری). راهکارها: گفتن «اعوذ بالله من الشیطان الرجیم»، وضو گرفتن، نشستن یا دراز کشیدن و سکوت.","The Prophet told a man three times: 'Do not become angry'. Say the ta'awwudh, make wudu, sit or lie down and keep silent."]),
+ T("آداب خوردن","Etiquette of eating",["با «بسم الله» شروع کن، با دست راست بخور، از جلوی خودت بخور، شکم را از غذا پر نکن (ثلث غذا، ثلث آب، ثلث نفس) و بعد از غذا «الحمد لله» بگو.","Say Bismillah, eat with the right hand, from what is in front of you, don't overfill the stomach, and praise Allah afterwards."])
+]},
+{id:"ramadan_course",icon:"🌙",title:{fa:"درسنامهٔ رمضان",en:"Ramadan course",ar:"دورة رمضان"},lessons:[
+ T("فضیلت و آداب رمضان","Virtues & etiquette",["رمضان ماه قرآن است (بقره ۱۸۵). سحری برکت دارد (بخاری و مسلم)، افطار با خرما یا آب، دعا هنگام افطار، تراویح، ختم قرآن، صدقه و پرهیز از غیبت و لغو.","Ramadan is the month of the Qur'an. Suhoor is blessed; break the fast with dates or water, make du'a, pray tarawih, read Qur'an, give charity and avoid backbiting."]),
+ T("مفطرات روزه","What breaks the fast",["خوردن و آشامیدن عمدی، جماع در روز، قی عمدی و (به نظر برخی مذاهب) موارد دیگر. فراموشی روزه را باطل نمی‌کند. جزئیات هر مذهب را در «فقه جامع» ببینید.","Deliberate eating/drinking and intercourse break the fast; forgetting does not. See the fiqh tool for school-specific details."]),
+ T("شب قدر","Laylat al-Qadr",["شب قدر بهتر از هزار ماه است (قدر ۳). پیامبر ﷺ فرمود آن را در دهه آخر و در شب‌های فرد بجویید (بخاری). دعای پیشنهادی: «اللهم إنك عفو تحب العفو فاعف عني» (ترمذی).","Laylat al-Qadr is better than a thousand months; seek it in the odd nights of the last ten. Say: Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni."]),
+ T("زکات فطر","Zakat al-Fitr",["بر هر مسلمان واجب است پیش از نماز عید پرداخت شود (بخاری و مسلم). مقدار و نوع آن را در «فقه جامع» و ابزار زکات ببینید.","Obligatory on every Muslim to give before the Eid prayer."])
+]}
+];
+try{if(typeof EDU!=="undefined"){COURSES.forEach(c=>{if(!EDU.courses.find(x=>x.id===c.id))EDU.courses.push(c)});window.__eduLessons=EDU.courses.reduce((a,c)=>a+c.lessons.length,0)}}catch(e){}
 })();
 
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
