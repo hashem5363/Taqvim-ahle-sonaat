@@ -115,6 +115,8 @@ jobs:
               <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.READ_CALENDAR" />
+              <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
               <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
               <uses-feature android:name="android.hardware.location.gps" android:required="false" />
               <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
@@ -134,7 +136,9 @@ jobs:
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
+                  <activity android:name=".AdhanActivity" android:exported="false" android:launchMode="singleTask" android:taskAffinity="" android:excludeFromRecents="true" android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@android:style/Theme.Material.NoActionBar" />
                   <receiver android:name=".AlarmReceiver" android:exported="false" />
+                  <receiver android:name=".NoticeCheck" android:exported="false" />
                   <receiver android:name=".BootReceiver" android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -146,6 +150,30 @@ jobs:
                   <receiver android:name=".WidgetProvider" android:exported="true">
                       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
                       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetSmall" android:exported="true" android:label="اذان بعدی (کوچک)">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetSquare" android:exported="true" android:label="تاریخ و اذان (مربع)">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_square_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetEvents" android:exported="true" android:label="مناسبت، رمضان و هوا">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_events_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetQuote" android:exported="true" android:label="آیه و حدیث تصادفی">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quote_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetTimes" android:exported="true" android:label="اوقات شرعی (۵ نماز)">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_times_info" />
+                  </receiver>
+                  <receiver android:name=".WidgetRamadan" android:exported="true" android:label="شمارش معکوس رمضان">
+                      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ramadan_info" />
                   </receiver>
                   <service android:name=".KeepAliveService" android:exported="false" android:foregroundServiceType="specialUse">
                       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="prayer time reminders" />
@@ -186,6 +214,25 @@ jobs:
                   <TextView android:id="@+id/nd_l2" android:layout_width="match_parent" android:layout_height="wrap_content"
                       android:textColor="#F0FFFFFF" android:textSize="12sp" android:maxLines="1" android:gravity="center" />
               </LinearLayout>
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/layout/n_uni.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/nu_root" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:orientation="vertical" android:padding="8dp" android:background="#FF14A3A0" android:layoutDirection="rtl">
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                  <TextView android:id="@+id/nu_num" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/circle_w" android:gravity="center" android:textSize="20sp" android:textStyle="bold" android:textColor="#FF14A3A0" />
+                  <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp" android:paddingEnd="4dp">
+                      <TextView android:id="@+id/nu_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFFFF" android:textSize="16sp" android:textStyle="bold" android:maxLines="1" android:gravity="center" />
+                      <TextView android:id="@+id/nu_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F0FFFFFF" android:textSize="12sp" android:maxLines="1" android:gravity="center" />
+                  </LinearLayout>
+              </LinearLayout>
+              <TextView android:id="@+id/nu_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFFFF" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:gravity="center" android:paddingTop="4dp" />
+              <TextView android:id="@+id/nu_times" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F0FFFFFF" android:textSize="12sp" android:maxLines="2" android:gravity="center" android:paddingTop="3dp" />
+              <TextView android:id="@+id/nu_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFF4C2" android:textSize="12sp" android:maxLines="3" android:gravity="center" android:paddingTop="3dp" />
+              <TextView android:id="@+id/nu_wx" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F0FFFFFF" android:textSize="12sp" android:maxLines="1" android:gravity="center" android:paddingTop="3dp" />
           </LinearLayout>
           EOF
 
@@ -323,6 +370,7 @@ jobs:
 
           public class AdhanService extends Service {
               private MediaPlayer mp;
+              private PowerManager.WakeLock cpuLock;
               private Ringtone rt;
               private boolean alarm;
               private String name, url;
@@ -335,6 +383,7 @@ jobs:
               public int onStartCommand(Intent in, int flags, int id) {
                   String act = in != null ? in.getAction() : null;
                   if ("STOP".equals(act)) { stopSelf(); return START_NOT_STICKY; }
+                  if ("PAUSE".equals(act)) { togglePause(); return START_NOT_STICKY; }
                   if ("SNOOZE".equals(act)) {
                       getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).edit()
                               .putLong("snoozeT", System.currentTimeMillis() + 10 * 60000L)
@@ -345,7 +394,14 @@ jobs:
                       return START_NOT_STICKY;
                   }
                   running = true;
+                  try { // keep the CPU awake for the whole adhan+dua, otherwise the delayed dua never starts with the screen off
+                      if (cpuLock == null) { cpuLock = ((PowerManager) getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "taqvim:adhan"); cpuLock.setReferenceCounted(false); }
+                      cpuLock.acquire(12 * 60000L);
+                  } catch (Exception e) { }
                   rawTried = false;
+                  duaDone = false;
+                  paused = false;
+                  opt = loadOpts();
                   pidx = in != null ? in.getIntExtra("pi", -1) : -1;
                   name = in != null ? in.getStringExtra("n") : null;
                   url = in != null ? in.getStringExtra("u") : null;
@@ -361,17 +417,37 @@ jobs:
                           .setDeleteIntent(sp);
                   b.setVisibility(Notification.VISIBILITY_PUBLIC);
                   b.setPriority(Notification.PRIORITY_MAX);
-                  if (!alarm) b.setFullScreenIntent(Scheduler.openApp(this), true);
+                  if (!alarm) b.setFullScreenIntent(adhanPi(), true);
                   if (alarm) {
                       PendingIntent sz = PendingIntent.getService(this, 10, new Intent(this, AdhanService.class).setAction("SNOOZE"), Scheduler.piFlags());
                       b.addAction(new Notification.Action.Builder(null, "۱۰ دقیقه بعد", sz).build());
                       b.setCategory(Notification.CATEGORY_ALARM);
-                      b.setFullScreenIntent(Scheduler.openApp(this), true);
+                      b.setFullScreenIntent(adhanPi(), true);
                   }
+                  try { // wake the screen and try to show the adhan screen directly (helps Android 12/13 lock screens)
+                      PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                      PowerManager.WakeLock sw = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP | PowerManager.ON_AFTER_RELEASE, "taqvim:screen");
+                      sw.acquire(20000);
+                  } catch (Exception e) { }
+                  curB = b;
                   try {
                       if (Build.VERSION.SDK_INT >= 29) startForeground(Scheduler.ADHAN_ID, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
                       else startForeground(Scheduler.ADHAN_ID, b.build());
                   } catch (Exception e) { }
+                  try {
+                      Intent di = new Intent(this, AdhanActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                      di.putExtra("n", name); di.putExtra("pi", pidx); di.putExtra("alarm", alarm);
+                      startActivity(di);
+                  } catch (Exception e) { }
+                  if (!alarm && !opt.optBoolean("silentOk", true)) {
+                      try {
+                          android.media.AudioManager am = (android.media.AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                          if (am != null && am.getRingerMode() != android.media.AudioManager.RINGER_MODE_NORMAL) {
+                              h.postDelayed(this::stopSelf, 4000);
+                              return START_NOT_STICKY;
+                          }
+                      } catch (Exception e) { }
+                  }
                   java.io.File cf = alarm ? null : customFile();
                   if (cf != null) { rawTried = true; play(Uri.fromFile(cf), false); }
                   else if (!alarm || (url != null && url.length() > 0)) playRaw();
@@ -431,11 +507,124 @@ jobs:
                       mp.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
                       mp.setDataSource(this, u);
                       mp.setLooping(loop);
-                      mp.setOnPreparedListener(MediaPlayer::start);
-                      mp.setOnCompletionListener(m -> { if (alarm) playAlarmTone(); else stopSelf(); });
-                      mp.setOnErrorListener((m, w, e) -> { if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
+                      final boolean fade = !alarm && opt.optBoolean("fade", false) && !duaDone;
+                      mp.setOnPreparedListener(m -> { m.start(); if (fade) fadeIn(m); if (!alarm && !duaDone && !loop) watchAdhanEnd(m); });
+                      mp.setOnCompletionListener(m -> { if (alarm) playAlarmTone(); else afterAdhan(); });
+                      mp.setOnErrorListener((m, w, e) -> { if (!alarm && !duaDone && !loop && playedLong(m)) { afterAdhan(); return true; } if (duaDone && !alarm) { if (duaFile != null) { java.io.File ff = duaFile; duaFile = null; play(Uri.fromFile(ff), false); } else duaTts(); return true; } if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
                       mp.prepareAsync();
-                  } catch (Exception e) { if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); }
+                  } catch (Exception e) { if (duaDone && !alarm) { if (duaFile != null) { java.io.File ff = duaFile; duaFile = null; play(Uri.fromFile(ff), false); } else duaTts(); return; } if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); }
+              }
+
+              private PendingIntent adhanPi() {
+                  try {
+                      Intent i = new Intent(this, AdhanActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                      i.putExtra("n", name); i.putExtra("pi", pidx); i.putExtra("alarm", alarm);
+                      return PendingIntent.getActivity(this, 11, i, Scheduler.piFlags());
+                  } catch (Exception e) { return Scheduler.openApp(this); }
+              }
+
+              private org.json.JSONObject opt = new org.json.JSONObject();
+              private Notification.Builder curB;
+              private org.json.JSONObject loadOpts() {
+                  try { return new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getString("opts", "{}")); }
+                  catch (Exception e) { return new org.json.JSONObject(); }
+              }
+              private boolean screenLocked() {
+                  try {
+                      android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+                      PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                      return (km != null && km.isKeyguardLocked()) || (pm != null && !pm.isInteractive());
+                  } catch (Exception e) { return false; }
+              }
+              private void fadeIn(final MediaPlayer m) {
+                  final int[] n = {0};
+                  try { m.setVolume(0.05f, 0.05f); } catch (Exception e) { }
+                  h.postDelayed(new Runnable() { public void run() {
+                      try { n[0]++; float v = Math.min(1f, 0.05f + n[0] * 0.08f); m.setVolume(v, v); if (v < 1f && mp == m) h.postDelayed(this, 1000); } catch (Exception e) { }
+                  } }, 1000);
+              }
+              private void setNote(String text) {
+                  try {
+                      if (curB == null) return;
+                      curB.setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text));
+                      ((android.app.NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(Scheduler.ADHAN_ID, curB.build());
+                  } catch (Exception e) { }
+              }
+              private boolean paused = false;
+              private String duaTxtNow = "";
+              private void togglePause() {
+                  try {
+                      if (tts != null) {
+                          if (!paused) { tts.stop(); paused = true; }
+                          else { paused = false; android.os.Bundle b = new android.os.Bundle(); b.putInt(android.speech.tts.TextToSpeech.Engine.KEY_PARAM_STREAM, android.media.AudioManager.STREAM_ALARM); tts.speak(duaTxtNow, android.speech.tts.TextToSpeech.QUEUE_FLUSH, b, "dua"); }
+                      } else if (mp != null) {
+                          if (mp.isPlaying()) { mp.pause(); paused = true; } else { mp.start(); paused = false; }
+                      }
+                      AdhanActivity.paused(paused);
+                  } catch (Exception e) { }
+              }
+
+              private boolean duaDone = false;
+              private java.io.File duaFile = null;
+              private android.speech.tts.TextToSpeech tts;
+
+              // optional dua after the adhan: user's own audio file, else Arabic text-to-speech
+              private void afterAdhan() {
+                  if (duaDone || alarm) { stopSelf(); return; }
+                  duaDone = true;
+                  long delay = 1000;
+                  try { delay = Math.max(0, Math.min(10, opt.optInt("duaDelay", 1))) * 1000L; } catch (Exception e) { }
+                  if (delay <= 0) { doDua(); return; }
+                  try { AdhanActivity.phase("🤲"); } catch (Exception e) { }
+                  h.postDelayed(this::doDua, delay);
+              }
+
+              private void doDua() {
+                  try {
+                      org.json.JSONObject o = new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getString("opts", "{}"));
+                      if (!o.optBoolean("duaOn", true)) { stopSelf(); return; }
+                      if (!o.optBoolean("duaLock", true) && screenLocked()) { stopSelf(); return; }
+                      setNote("🤲 دعای بعد از اذان — " + o.optString("duaTxt", ""));
+                      boolean enl = "en".equals(o.optString("lng", "fa"));
+                      String fa0 = o.optString("duaFa", ""), en0 = o.optString("duaEn", "");
+                      String tr = (fa0.length() > 0 && en0.length() > 0) ? (enl ? en0 + "\n" + fa0 : fa0 + "\n" + en0) : (fa0.length() > 0 ? fa0 : en0);
+                      AdhanActivity.phase("🤲 " + o.optString("duaTxt", "") + (tr.length() > 0 ? "\n" + tr : ""));
+                      // 1) the dua mp3 that is bundled in the app (user's own file), 2) a downloaded dua file, 3) Arabic text-to-speech
+                      int rid = getResources().getIdentifier("dua_user", "raw", getPackageName());
+                      java.io.File f = new java.io.File(getFilesDir(), "adhan_100.bin");
+                      if (rid != 0 && !"tts".equals(o.optString("duaSrc", "bundle"))) { duaFile = f.exists() && f.length() > 1000 ? f : null; play(Uri.parse("android.resource://" + getPackageName() + "/" + rid), false); return; }
+                      if (f.exists() && f.length() > 1000) { duaFile = null; play(Uri.fromFile(f), false); return; }
+                      duaTts();
+                  } catch (Exception e) { stopSelf(); }
+              }
+
+              private void duaTts() {
+                  try {
+                      org.json.JSONObject o = loadOpts();
+                      String t0 = o.optString("duaTxt", "");
+                      if (t0.length() == 0) t0 = "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ";
+                      final String txt = t0;
+                      duaTxtNow = txt;
+                      if (tts != null) { try { tts.stop(); tts.shutdown(); } catch (Exception e) { } tts = null; }
+                      tts = new android.speech.tts.TextToSpeech(this, st -> {
+                          try {
+                              if (st != android.speech.tts.TextToSpeech.SUCCESS) { stopSelf(); return; }
+                              int lr = tts.setLanguage(new java.util.Locale("ar"));
+                              if (lr < 0) lr = tts.setLanguage(new java.util.Locale("ar", "SA"));
+                              if (lr < 0) lr = tts.setLanguage(new java.util.Locale("fa"));
+                              if (lr < 0) { AdhanActivity.phase("🤲 (صدای عربی در گوشی نصب نیست؛ فایل صوتی دعا را از پنل اذان دانلود کنید)"); h.postDelayed(() -> stopSelf(), 6000); return; }
+                              h.postDelayed(() -> stopSelf(), 90000);
+                              tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                                  @Override public void onStart(String id) { }
+                                  @Override public void onDone(String id) { h.post(() -> stopSelf()); }
+                                  @Override public void onError(String id) { h.post(() -> stopSelf()); }
+                              });
+                              android.os.Bundle b = new android.os.Bundle();
+                              b.putInt(android.speech.tts.TextToSpeech.Engine.KEY_PARAM_STREAM, android.media.AudioManager.STREAM_ALARM);
+                              tts.speak(txt, android.speech.tts.TextToSpeech.QUEUE_FLUSH, b, "dua");
+                          } catch (Exception e) { stopSelf(); }
+                      });
+                  } catch (Exception e) { stopSelf(); }
               }
 
               private void fallback() {
@@ -443,7 +632,27 @@ jobs:
                       rt = RingtoneManager.getRingtone(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
                       if (rt != null) rt.play();
                   } catch (Exception e) { }
+                  if (!alarm && !duaDone) { h.postDelayed(this::afterAdhan, 4000); return; } // the adhan could not play, still read the dua
                   h.postDelayed(this::stopSelf, 15000);
+              }
+
+              // some mp3 files report onError or never call onCompletion at their end: make sure the dua still follows the adhan
+              private boolean playedLong(MediaPlayer m) {
+                  try { return m.getCurrentPosition() > 15000; } catch (Exception e) { return false; }
+              }
+              private void watchAdhanEnd(final MediaPlayer m) {
+                  int d = 0;
+                  try { d = m.getDuration(); } catch (Exception e) { }
+                  if (d <= 0) d = 5 * 60000;
+                  final Runnable[] r = new Runnable[1];
+                  r[0] = () -> {
+                      if (duaDone || alarm || mp != m) return;
+                      boolean pl = false;
+                      try { pl = m.isPlaying(); } catch (Exception e) { }
+                      if (pl || paused) { h.postDelayed(r[0], 3000); return; }
+                      afterAdhan();
+                  };
+                  h.postDelayed(r[0], d + 2500L);
               }
 
               private void release() {
@@ -455,9 +664,12 @@ jobs:
                   boolean wasAdhan = running && !alarm;
                   running = false;
                   if (wasAdhan) MainActivity.closeAfterAdhan();
+                  AdhanActivity.close();
                   h.removeCallbacksAndMessages(null);
                   release();
+                  if (cpuLock != null) try { if (cpuLock.isHeld()) cpuLock.release(); } catch (Exception e) { }
                   if (rt != null) try { rt.stop(); } catch (Exception e) { }
+                  if (tts != null) try { tts.stop(); tts.shutdown(); } catch (Exception e) { }
                   super.onDestroy();
               }
           }
@@ -539,7 +751,10 @@ jobs:
           import android.webkit.JavascriptInterface;
 
           import java.io.ByteArrayOutputStream;
+          import java.io.File;
+          import java.io.FileOutputStream;
           import java.io.InputStream;
+          import java.io.OutputStream;
           import java.net.HttpURLConnection;
           import java.net.URL;
 
@@ -586,11 +801,45 @@ jobs:
               @JavascriptInterface
               public void openBatterySettings() {
                   try {
+                      if (batteryOk()) { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); return; }
                       Intent i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:" + act.getPackageName()));
                       act.startActivity(i);
                   } catch (Exception e) {
                       try { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e2) { }
                   }
+              }
+
+              @JavascriptInterface
+              public void openBatteryList() {
+                  try { act.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); }
+                  catch (Exception e) { try { act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + act.getPackageName()))); } catch (Exception e2) { } }
+              }
+
+              @JavascriptInterface
+              public void openAutoStart() {
+                  String[][] oem = {
+                      {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
+                      {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
+                      {"com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"},
+                      {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
+                      {"com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity"},
+                      {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"},
+                      {"com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"},
+                      {"com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity"},
+                      {"com.samsung.android.sm_cn", "com.samsung.android.sm.ui.battery.BatteryActivity"},
+                      {"com.asus.mobilemanager", "com.asus.mobilemanager.autostart.AutoStartActivity"},
+                      {"com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"},
+                      {"com.transsion.phonemaster", "com.cyin.himgr.autostart.AutoStartActivity"}
+                  };
+                  for (String[] c : oem) {
+                      try {
+                          Intent i = new Intent();
+                          i.setComponent(new android.content.ComponentName(c[0], c[1]));
+                          act.startActivity(i);
+                          return;
+                      } catch (Exception e) { }
+                  }
+                  try { act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + act.getPackageName()))); } catch (Exception e) { }
               }
 
               @JavascriptInterface
@@ -616,6 +865,51 @@ jobs:
               public boolean keepAliveOn() { return act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getBoolean("keep", false); }
 
               @JavascriptInterface
+              public String notifyUpdate(String title, String text, String url) {
+                  try {
+                      Scheduler.channels(act);
+                      android.app.NotificationManager nm = (android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return "no-manager";
+                      if (android.os.Build.VERSION.SDK_INT >= 24 && !nm.areNotificationsEnabled()) return "notifications-disabled";
+                      android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                      i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                      android.app.PendingIntent pi = android.app.PendingIntent.getActivity(act, 7001, i, Scheduler.piFlags());
+                      android.app.Notification.Builder b = Scheduler.builder(act, Scheduler.CH_REMIND)
+                              .setContentTitle(title).setContentText(text)
+                              .setStyle(new android.app.Notification.BigTextStyle().bigText(text))
+                              .setAutoCancel(true).setContentIntent(pi).setShowWhen(true);
+                      nm.notify(7001, b.build());
+                      return "ok";
+                  } catch (Exception e) { return "error: " + e.getMessage(); }
+              }
+
+              @JavascriptInterface
+              public void noticeSync(String json) { NoticeCheck.sync(act, json); }
+
+              @JavascriptInterface
+              public void noticeCheckNow() {
+                  new Thread(new Runnable() { public void run() { try { NoticeCheck.check(act, true); } catch (Throwable e) { } } }).start();
+              }
+
+              @JavascriptInterface
+              public void clearNotice() {
+                  try {
+                      android.app.NotificationManager nm = (android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+                      if (nm != null) nm.cancel(7001);
+                  } catch (Exception e) { }
+              }
+
+              @JavascriptInterface
+              public void shareText(String txt) {
+                  try {
+                      android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+                      i.setType("text/plain");
+                      i.putExtra(android.content.Intent.EXTRA_TEXT, txt);
+                      act.startActivity(android.content.Intent.createChooser(i, null));
+                  } catch (Exception e) { }
+              }
+
+              @JavascriptInterface
               public boolean saveFile(String name, String mime, String b64) {
                   try {
                       byte[] d = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
@@ -623,8 +917,11 @@ jobs:
                           android.content.ContentValues v = new android.content.ContentValues();
                           v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
                           v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mime);
-                          v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Download/TaqvimRecordings");
-                          android.net.Uri u = act.getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                          android.net.Uri col; String m = mime == null ? "" : mime;
+                          if (m.startsWith("image/")) { v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Taqvim"); col = android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI; }
+                          else if (m.startsWith("video/")) { v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Movies/Taqvim"); col = android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI; }
+                          else { v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Download/TaqvimRecordings"); col = android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI; }
+                          android.net.Uri u = act.getContentResolver().insert(col, v);
                           if (u == null) return false;
                           java.io.OutputStream o = act.getContentResolver().openOutputStream(u);
                           o.write(d); o.close();
@@ -667,6 +964,56 @@ jobs:
               }
 
               @JavascriptInterface
+              public boolean calOk() {
+                  try { return Build.VERSION.SDK_INT < 23 || act.checkSelfPermission(android.Manifest.permission.READ_CALENDAR) == android.content.pm.PackageManager.PERMISSION_GRANTED; }
+                  catch (Exception e) { return false; }
+              }
+
+              @JavascriptInterface
+              public void askCal() {
+                  try { if (Build.VERSION.SDK_INT >= 23) act.requestPermissions(new String[]{android.Manifest.permission.READ_CALENDAR}, 77); } catch (Exception e) { }
+              }
+
+              // events of all calendars on the phone (Google, Samsung, ...) between two times
+              @JavascriptInterface
+              public String calEvents(double t0, double t1) {
+                  org.json.JSONArray out = new org.json.JSONArray();
+                  android.database.Cursor c = null;
+                  try {
+                      if (!calOk()) return "[]";
+                      android.net.Uri.Builder b = android.provider.CalendarContract.Instances.CONTENT_URI.buildUpon();
+                      android.content.ContentUris.appendId(b, (long) t0);
+                      android.content.ContentUris.appendId(b, (long) t1);
+                      c = act.getContentResolver().query(b.build(), new String[]{
+                              android.provider.CalendarContract.Instances.TITLE,
+                              android.provider.CalendarContract.Instances.BEGIN,
+                              android.provider.CalendarContract.Instances.ALL_DAY}, null, null, "begin ASC");
+                      int n = 0;
+                      while (c != null && c.moveToNext() && n < 400) {
+                          org.json.JSONObject o = new org.json.JSONObject();
+                          o.put("t", c.getString(0) == null ? "" : c.getString(0));
+                          o.put("b", c.getLong(1));
+                          o.put("a", c.getInt(2) == 1);
+                          out.put(o); n++;
+                      }
+                  } catch (Exception e) { }
+                  finally { try { if (c != null) c.close(); } catch (Exception e) { } }
+                  return out.toString();
+              }
+
+              @JavascriptInterface
+              public boolean overlayOk() {
+                  try { return android.os.Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(act); } catch (Exception e) { return true; }
+              }
+
+              @JavascriptInterface
+              public void openOverlaySettings() {
+                  try {
+                      act.startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + act.getPackageName())));
+                  } catch (Exception e) { try { act.openNotifSettings(); } catch (Exception e2) { } }
+              }
+
+              @JavascriptInterface
               public boolean notifOk() {
                   try { return ((android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE)).areNotificationsEnabled(); } catch (Exception e) { return true; }
               }
@@ -686,7 +1033,17 @@ jobs:
               public void speak(String text, String lang) { act.speak(text, lang); }
 
               @JavascriptInterface
+              public void stopSpeak() { act.stopSpeak(); }
+
+              @JavascriptInterface
               public void startCompass() { act.startCompass(); }
+              @JavascriptInterface
+              public String declination(double lat, double lng, double alt) {
+                  try {
+                      android.hardware.GeomagneticField gf = new android.hardware.GeomagneticField((float) lat, (float) lng, (float) alt, System.currentTimeMillis());
+                      return String.format(java.util.Locale.US, "%.2f", gf.getDeclination());
+                  } catch (Exception e) { return ""; }
+              }
 
               @JavascriptInterface
               public void stopCompass() { act.stopCompass(); }
@@ -725,6 +1082,49 @@ jobs:
               public void getLocation(String cb) { act.runOnUiThread(() -> act.askLocation(cb)); }
 
               @JavascriptInterface
+              public void httpReq(final String method, final String url, final String data, final String cb) {
+                  new Thread(() -> {
+                      int code = -1; String body;
+                      try {
+                          HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                          c.setRequestMethod(method); c.setConnectTimeout(15000); c.setReadTimeout(25000);
+                          c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) TaqvimApp");
+                          if (data != null && data.length() > 0) {
+                              c.setDoOutput(true); c.setRequestProperty("Content-Type", "text/plain; charset=utf-8");
+                              OutputStream o = c.getOutputStream(); o.write(data.getBytes("UTF-8")); o.close();
+                          }
+                          code = c.getResponseCode();
+                          InputStream in = code < 400 ? c.getInputStream() : c.getErrorStream();
+                          ByteArrayOutputStream out = new ByteArrayOutputStream();
+                          if (in != null) { byte[] buf = new byte[8192]; int n; while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); if (out.size() > 4000000) break; } in.close(); }
+                          body = out.toString("UTF-8");
+                      } catch (Exception e) { body = String.valueOf(e.getMessage()); }
+                      act.js("window.__nativeCb&&window.__nativeCb(" + q(cb) + ",true," + q(code + "|" + body) + ")");
+                  }).start();
+              }
+
+              @JavascriptInterface
+              public void downloadAdhan(final int idx, final String url, final String cb) {
+                  new Thread(() -> {
+                      boolean ok = false;
+                      try {
+                          HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                          c.setConnectTimeout(15000); c.setReadTimeout(30000);
+                          c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) TaqvimApp");
+                          InputStream in = c.getInputStream();
+                          File f = new File(act.getFilesDir(), "adhan_" + idx + ".bin");
+                          FileOutputStream o = new FileOutputStream(f);
+                          byte[] buf = new byte[8192]; int n; long tot = 0;
+                          while ((n = in.read(buf)) > 0) { o.write(buf, 0, n); tot += n; if (tot > 12000000) break; }
+                          o.close(); in.close();
+                          ok = tot > 1000;
+                          if (!ok) f.delete();
+                      } catch (Exception e) { }
+                      act.js("window.__nativeCb&&window.__nativeCb(" + q(cb) + "," + ok + ",\"\")");
+                  }).start();
+              }
+
+              @JavascriptInterface
               public void httpGet(final String url, final String cb) {
                   new Thread(() -> {
                       String body = null; boolean ok = false;
@@ -756,6 +1156,172 @@ jobs:
           public class BootReceiver extends BroadcastReceiver {
               @Override
               public void onReceive(Context c, Intent in) { Scheduler.scheduleNext(c); try { KeepAliveService.resume(c); } catch (Exception e) { } }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/NoticeCheck.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.app.AlarmManager;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.net.Uri;
+          import android.os.Build;
+          import java.io.BufferedReader;
+          import java.io.InputStream;
+          import java.io.InputStreamReader;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          public class NoticeCheck extends BroadcastReceiver {
+              static final String URL_JSON = "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonaat/main/update.json";
+              static final String NP = "notice_prefs";
+              static final long EVERY = 3L * 3600 * 1000;
+
+              @Override
+              public void onReceive(final Context c, Intent in) {
+                  final PendingResult pr = goAsync();
+                  new Thread(new Runnable() {
+                      public void run() {
+                          try { check(c, false); } catch (Throwable e) { }
+                          try { pr.finish(); } catch (Throwable e) { }
+                      }
+                  }).start();
+              }
+
+              static PendingIntent alarmPi(Context c) {
+                  Intent i = new Intent(c, NoticeCheck.class);
+                  return PendingIntent.getBroadcast(c, 7100, i, Scheduler.piFlags());
+              }
+
+              static void schedule(Context c) {
+                  try {
+                      AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+                      if (am == null) return;
+                      SharedPreferences p = c.getSharedPreferences(NP, Context.MODE_PRIVATE);
+                      if (p.getBoolean("off", false)) { am.cancel(alarmPi(c)); return; }
+                      am.setInexactRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 10 * 60 * 1000L, EVERY, alarmPi(c));
+                  } catch (Throwable e) { }
+              }
+
+              static void sync(Context c, String json) {
+                  try {
+                      JSONObject o = new JSONObject(json);
+                      SharedPreferences.Editor ed = c.getSharedPreferences(NP, Context.MODE_PRIVATE).edit();
+                      ed.putString("ver", o.optString("ver", "0"));
+                      ed.putBoolean("off", o.optBoolean("off", false));
+                      ed.putString("seen", o.optJSONArray("seen") == null ? "[]" : o.optJSONArray("seen").toString());
+                      ed.putString("uhide", o.optString("uhide", ""));
+                      ed.apply();
+                      schedule(c);
+                  } catch (Throwable e) { }
+              }
+
+              static int cmp(String a, String b) {
+                  String[] x = a.split("\\."), y = b.split("\\.");
+                  for (int i = 0; i < Math.max(x.length, y.length); i++) {
+                      int u = 0, v = 0;
+                      try { u = i < x.length ? Integer.parseInt(x[i].replaceAll("[^0-9]", "")) : 0; } catch (Exception e) { }
+                      try { v = i < y.length ? Integer.parseInt(y[i].replaceAll("[^0-9]", "")) : 0; } catch (Exception e) { }
+                      if (u != v) return u > v ? 1 : -1;
+                  }
+                  return 0;
+              }
+
+              static boolean seen(SharedPreferences p, String id) {
+                  try {
+                      JSONArray a = new JSONArray(p.getString("seen", "[]"));
+                      for (int i = 0; i < a.length(); i++) if (id.equals(a.optString(i))) return true;
+                  } catch (Exception e) { }
+                  return false;
+              }
+
+              static String fetch() throws Exception {
+                  HttpURLConnection h = (HttpURLConnection) new URL(URL_JSON + "?t=" + System.currentTimeMillis()).openConnection();
+                  h.setConnectTimeout(15000);
+                  h.setReadTimeout(15000);
+                  h.setUseCaches(false);
+                  if (h.getResponseCode() != 200) return null;
+                  InputStream is = h.getInputStream();
+                  BufferedReader r = new BufferedReader(new InputStreamReader(is, "UTF-8"));
+                  StringBuilder sb = new StringBuilder();
+                  String l;
+                  while ((l = r.readLine()) != null) { sb.append(l).append('\n'); if (sb.length() > 400000) break; }
+                  r.close();
+                  return sb.toString();
+              }
+
+              static void post(Context c, int id, String title, String text, String url) {
+                  try {
+                      Scheduler.channels(c);
+                      NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return;
+                      if (Build.VERSION.SDK_INT >= 24 && !nm.areNotificationsEnabled()) return;
+                      PendingIntent pi;
+                      if (url != null && url.startsWith("https://")) {
+                          Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                          i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                          pi = PendingIntent.getActivity(c, id, i, Scheduler.piFlags());
+                      } else pi = Scheduler.openApp(c);
+                      android.app.Notification.Builder b = Scheduler.builder(c, Scheduler.CH_REMIND)
+                              .setContentTitle(title).setContentText(text)
+                              .setStyle(new android.app.Notification.BigTextStyle().bigText(text))
+                              .setAutoCancel(true).setContentIntent(pi).setShowWhen(true);
+                      nm.notify(id, b.build());
+                  } catch (Throwable e) { }
+              }
+
+              /** Runs in a background thread; works even when the app is closed. */
+              static void check(Context c, boolean force) throws Exception {
+                  SharedPreferences p = c.getSharedPreferences(NP, Context.MODE_PRIVATE);
+                  if (p.getBoolean("off", false)) return;
+                  long now = System.currentTimeMillis();
+                  if (!force && now - p.getLong("last", 0) < 2L * 3600 * 1000) return;
+                  String body = fetch();
+                  if (body == null) return;
+                  p.edit().putLong("last", now).apply();
+                  JSONObject j = new JSONObject(body);
+                  String ver = p.getString("ver", "0");
+                  SharedPreferences.Editor ed = p.edit();
+                  String nv = j.optString("version", "");
+                  if (j.optBoolean("approved", false) && nv.length() > 0 && cmp(nv, ver) > 0 && !nv.equals(p.getString("uhide", ""))) {
+                      if (now - p.getLong("uAt", 0) > 24L * 3600 * 1000 || !nv.equals(p.getString("uVer", ""))) {
+                          String fa = j.optString("notes_fa", "نسخهٔ جدید برنامه آماده است. برای دریافت لمس کنید.");
+                          post(c, 7001, "نسخهٔ جدید " + nv + " آماده است", fa, j.optString("url", "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk"));
+                          ed.putLong("uAt", now).putString("uVer", nv);
+                      }
+                  }
+                  JSONArray ns = j.optJSONArray("notices");
+                  if (ns != null) {
+                      int shown = 0;
+                      for (int i = 0; i < ns.length() && shown < 3; i++) {
+                          JSONObject n = ns.optJSONObject(i);
+                          if (n == null || !n.optBoolean("approved", false)) continue;
+                          String id = n.optString("id", "");
+                          if (id.length() == 0 || seen(p, id)) continue;
+                          String until = n.optString("until", "");
+                          if (until.length() >= 10) {
+                              try {
+                                  java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+                                  java.util.Date d = f.parse(until.substring(0, 10));
+                                  if (d != null && d.getTime() + 24L * 3600 * 1000 < now) continue;
+                              } catch (Exception e) { }
+                          }
+                          String key = "n_" + id;
+                          if (now - p.getLong(key, 0) < 24L * 3600 * 1000) continue;
+                          post(c, 7002 + (Math.abs(id.hashCode()) % 500), n.optString("title_fa", "اطلاعیه"), n.optString("text_fa", ""), n.optString("url", ""));
+                          ed.putLong(key, now);
+                          shown++;
+                      }
+                  }
+                  ed.apply();
+              }
           }
           EOF
 
@@ -824,6 +1390,153 @@ jobs:
           }
           EOF
 
+          cat > $P/app/src/main/java/ir/hashem/taqvim/AdhanActivity.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.graphics.Typeface;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.widget.Button;
+          import android.widget.LinearLayout;
+          import android.widget.ScrollView;
+          import android.widget.TextView;
+          import org.json.JSONObject;
+
+          // Native adhan screen: shown over the lock screen / when the screen is off, closes by itself after the adhan and dua.
+          public class AdhanActivity extends Activity {
+              static AdhanActivity cur;
+              TextView phase;
+              Button pauseBtn;
+              boolean isEn = false;
+              static void paused(final boolean p) {
+                  final AdhanActivity a = cur; if (a == null) return;
+                  a.runOnUiThread(() -> { try { if (a.pauseBtn != null) a.pauseBtn.setText(p ? (a.isEn ? "Resume" : "ادامه") : (a.isEn ? "Pause" : "مکث")); } catch (Exception e) { } });
+              }
+
+              static final String[] AR = {
+                  "اللهُ أَكْبَرُ اللهُ أَكْبَرُ", "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ", "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ",
+                  "حَيَّ عَلَى الصَّلَاةِ", "حَيَّ عَلَى الْفَلَاحِ", "اللهُ أَكْبَرُ اللهُ أَكْبَرُ", "لَا إِلَهَ إِلَّا اللهُ"};
+              static final String[] FA = {
+                  "خدا بزرگ‌تر است", "گواهی می‌دهم که معبودی جز الله نیست", "گواهی می‌دهم که محمد ﷺ فرستادهٔ الله است",
+                  "بشتابید به‌سوی نماز", "بشتابید به‌سوی رستگاری", "خدا بزرگ‌تر است", "معبودی جز الله نیست"};
+              static final String[] EN = {
+                  "Allah is the Greatest", "I bear witness that there is no god but Allah", "I bear witness that Muhammad is the Messenger of Allah",
+                  "Come to prayer", "Come to success", "Allah is the Greatest", "There is no god but Allah"};
+
+              @Override
+              protected void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  cur = this;
+                  try {
+                      if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true); }
+                      if (optOn("keepOn")) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                      getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                              | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON | WindowManager.LayoutParams.FLAG_ALLOW_LOCK_WHILE_SCREEN_ON);
+                  } catch (Exception e) { }
+                  String lng = "fa"; String name = getIntent().getStringExtra("n"); int pi = getIntent().getIntExtra("pi", -1);
+                  try { lng = new JSONObject(getSharedPreferences(Scheduler.PREFS, MODE_PRIVATE).getString("opts", "{}")).optString("lng", "fa"); } catch (Exception e) { }
+                  final boolean en = "en".equals(lng); isEn = en;
+                  LinearLayout root = new LinearLayout(this);
+                  root.setOrientation(LinearLayout.VERTICAL);
+                  root.setGravity(Gravity.CENTER_HORIZONTAL);
+                  root.setPadding(40, 90, 40, 60);
+                  root.setBackgroundColor(Color.parseColor("#0a3526"));
+                  final boolean alarm = getIntent().getBooleanExtra("alarm", false);
+                  if (alarm) { buildAlarm(root, name, en); setContentView(root); return; }
+                  TextView ic = tv("🕌", 72, "#e8c867", false); root.addView(ic);
+                  root.addView(tv(name == null ? "" : name, 38, "#e8c867", true));
+                  root.addView(tv(alarm ? (en ? "Wake-up alarm" : "آلارم بیداری") : (en ? "It is time for prayer" : "وقت نماز فرا رسید"), 18, "#cfe8dc", false));
+                  LinearLayout box = new LinearLayout(this);
+                  box.setOrientation(LinearLayout.VERTICAL);
+                  box.setPadding(0, 40, 0, 20);
+                  if (alarm) { ic.setText("⏰"); }
+                  for (int i = 0; !alarm && i < AR.length; i++) {
+                      box.addView(tv(AR[i], 24, "#ffffff", true));
+                      box.addView(tv(en ? EN[i] : FA[i], 15, "#a9d4c0", false));
+                  }
+                  if (!alarm && pi == 0) { box.addView(tv("الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ", 24, "#e8c867", true)); box.addView(tv(en ? "Prayer is better than sleep" : "نماز از خواب بهتر است", 15, "#a9d4c0", false)); }
+                  ScrollView sv = new ScrollView(this); sv.addView(box);
+                  root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+                  phase = tv("", 19, "#e8c867", true); root.addView(phase);
+                  LinearLayout row = new LinearLayout(this); row.setGravity(Gravity.CENTER);
+                  Button stop = new Button(this); stop.setText(alarm ? (en ? "Stop alarm" : "توقف آلارم") : (en ? "Stop" : "توقف اذان")); stop.setTextSize(18);
+                  stop.setOnClickListener(v -> { try { startService(new Intent(this, AdhanService.class).setAction("STOP")); } catch (Exception e) { } finish(); });
+                  Button close = new Button(this); close.setText(en ? "Close" : "بستن"); close.setTextSize(18);
+                  close.setOnClickListener(v -> finish());
+                  pauseBtn = new Button(this); pauseBtn.setText(en ? "Pause" : "مکث"); pauseBtn.setTextSize(18);
+                  pauseBtn.setOnClickListener(v -> { try { startService(new Intent(this, AdhanService.class).setAction("PAUSE")); } catch (Exception e) { } });
+                  row.addView(pauseBtn, new LinearLayout.LayoutParams(0, -2, 1f));
+                  row.addView(stop, new LinearLayout.LayoutParams(0, -2, 1f));
+                  if (alarm) {
+                      Button sz = new Button(this); sz.setText(en ? "Snooze 10 min" : "۱۰ دقیقه بعد"); sz.setTextSize(18);
+                      sz.setOnClickListener(v -> { try { startService(new Intent(this, AdhanService.class).setAction("SNOOZE")); } catch (Exception e) { } finish(); });
+                      row.addView(sz, new LinearLayout.LayoutParams(0, -2, 1f));
+                  } else row.addView(close, new LinearLayout.LayoutParams(0, -2, 1f));
+                  root.addView(row);
+                  setContentView(root);
+              }
+
+              private void buildAlarm(LinearLayout root, String name, boolean en) {
+                  root.setBackgroundColor(Color.parseColor("#1b1b2f"));
+                  root.setGravity(Gravity.CENTER);
+                  root.addView(tv("⏰", 90, "#ffffff", false));
+                  final TextView clock = tv("", 64, "#ffffff", true);
+                  root.addView(clock);
+                  root.addView(tv(name == null ? "" : name, 26, "#e8c867", true));
+                  root.addView(tv(en ? "Wake up!" : "وقت بیداری است", 20, "#cfd8ff", false));
+                  final android.os.Handler hh = new android.os.Handler();
+                  hh.post(new Runnable() { public void run() {
+                      try { clock.setText(new java.text.SimpleDateFormat("HH:mm").format(new java.util.Date())); } catch (Exception e) { }
+                      if (cur == AdhanActivity.this) hh.postDelayed(this, 10000);
+                  } });
+                  Button stop = new Button(this); stop.setText(en ? "STOP" : "توقف آلارم"); stop.setTextSize(24);
+                  stop.setOnClickListener(v -> { try { startService(new Intent(this, AdhanService.class).setAction("STOP")); } catch (Exception e) { } finish(); });
+                  Button snz = new Button(this); snz.setText(en ? "Snooze 10 min" : "۱۰ دقیقه بعد"); snz.setTextSize(18);
+                  snz.setOnClickListener(v -> { try { startService(new Intent(this, AdhanService.class).setAction("SNOOZE")); } catch (Exception e) { } finish(); });
+                  LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, 170); lp.topMargin = 80;
+                  root.addView(stop, lp);
+                  LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(-1, 130); lp2.topMargin = 24;
+                  root.addView(snz, lp2);
+              }
+
+              private TextView tv(String s, int sp, String col, boolean bold) {
+                  TextView t = new TextView(this); t.setText(s); t.setTextSize(sp); t.setTextColor(Color.parseColor(col));
+                  t.setGravity(Gravity.CENTER); t.setPadding(0, 6, 0, 6); if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+                  return t;
+              }
+
+              boolean optOn(String k) {
+                  try { return new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, MODE_PRIVATE).getString("opts", "{}")).optBoolean(k, true); }
+                  catch (Exception e) { return true; }
+              }
+
+              static void phase(final String s) {
+                  final AdhanActivity a = cur; if (a == null) return;
+                  a.runOnUiThread(() -> { try { if (a.phase != null) a.phase.setText(s); } catch (Exception e) { } });
+              }
+
+              static void close() {
+                  final AdhanActivity a = cur; if (a == null) return;
+                  if (!a.optOn("autoClose")) { a.runOnUiThread(() -> { try { if (a.phase != null) a.phase.setText("✅"); } catch (Exception e) { } }); return; }
+                  a.runOnUiThread(() -> { try { a.finish(); } catch (Exception e) { } });
+              }
+
+              @Override
+              public void onBackPressed() {
+                  try { startService(new Intent(this, AdhanService.class).setAction("STOP")); } catch (Exception e) { }
+                  finish();
+              }
+
+              @Override
+              protected void onDestroy() { if (cur == this) cur = null; super.onDestroy(); }
+          }
+          EOF
           cat > $P/app/src/main/java/ir/hashem/taqvim/MainActivity.java <<'EOF'
           package ir.hashem.taqvim;
 
@@ -860,6 +1573,7 @@ jobs:
                       } else if (ttsReady) say(text, lang);
                   });
               }
+              void stopSpeak() { runOnUiThread(() -> { try { if (tts != null) tts.stop(); } catch (Exception e) { } }); }
               void say(String text, String lang) {
                   Locale l = "ar".equals(lang) ? new Locale("ar") : Locale.US;
                   int r = tts.setLanguage(l);
@@ -1108,6 +1822,214 @@ jobs:
           }
           EOF
 
+          cat > $P/app/src/main/res/layout/widget_small.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_num" android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/circle_w" android:gravity="center" android:textSize="20sp" android:textStyle="bold" />
+              <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="8dp">
+                  <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#FF1B2A26" android:maxLines="1" />
+                  <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="1" />
+              </LinearLayout>
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_square.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="8dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_num" android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/circle_w" android:gravity="center" android:textSize="28sp" android:textStyle="bold" />
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textStyle="bold" android:textColor="#FF1B2A26" android:maxLines="1" android:paddingTop="4dp" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="2" />
+              <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:textStyle="bold" android:maxLines="2" android:paddingTop="4dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_events.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:padding="10dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold" android:textColor="#FF1B2A26" android:maxLines="1" />
+              <TextView android:id="@+id/x_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#FF1B2A26" android:maxLines="4" android:paddingTop="4dp" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#FF55655F" android:maxLines="2" android:paddingTop="4dp" />
+              <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:paddingTop="4dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_small_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="110dp" android:minHeight="40dp" android:targetCellWidth="2" android:targetCellHeight="1"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_small"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_square_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="110dp" android:minHeight="110dp" android:targetCellWidth="2" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_square"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_events_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="250dp" android:minHeight="110dp" android:targetCellWidth="4" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_events"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetSmall.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetSmall extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetSquare.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetSquare extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetEvents.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetEvents extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_quote.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="12dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="17sp" android:textStyle="bold" android:textColor="#FF0B5F5C" android:maxLines="3" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textColor="#FF1B2A26" android:maxLines="4" android:paddingTop="6dp" />
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="1" android:paddingTop="4dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_quote_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="250dp" android:minHeight="110dp" android:targetCellWidth="4" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_quote"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetQuote.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetQuote extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_times.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="10dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="14sp" android:textColor="#FF1B2A26" android:textStyle="bold" android:maxLines="1" />
+              <TextView android:id="@+id/x_ev" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textColor="#FF1B2A26" android:maxLines="3" android:paddingTop="6dp" android:lineSpacingExtra="3dp" />
+              <TextView android:id="@+id/x_next" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:textColor="#FF1B2A26" android:textStyle="bold" android:maxLines="1" android:paddingTop="6dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/layout/widget_ramadan.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/x_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:gravity="center" android:padding="10dp" android:background="@drawable/w_bg" android:layoutDirection="rtl">
+              <TextView android:id="@+id/x_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="40sp" android:textStyle="bold" android:textColor="#FF14A3A0" />
+              <TextView android:id="@+id/x_l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="13sp" android:textColor="#FF1B2A26" android:textStyle="bold" android:maxLines="2" />
+              <TextView android:id="@+id/x_l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="11sp" android:textColor="#FF55655F" android:maxLines="1" android:paddingTop="3dp" />
+          </LinearLayout>
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_times_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="250dp" android:minHeight="110dp" android:targetCellWidth="4" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_times"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/res/xml/widget_ramadan_info.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="110dp" android:minHeight="110dp" android:targetCellWidth="2" android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000" android:initialLayout="@layout/widget_ramadan"
+              android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetTimes.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetTimes extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/WidgetRamadan.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          public class WidgetRamadan extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+                  Scheduler.scheduleNext(c);
+              }
+          }
+          EOF
+
           cat > $P/app/src/main/java/ir/hashem/taqvim/KeepAliveService.java <<'EOF'
           package ir.hashem.taqvim;
 
@@ -1264,6 +2186,7 @@ jobs:
 
               static void scheduleNext(Context c) {
                   channels(c);
+                  try { NoticeCheck.schedule(c); } catch (Throwable e) { }
                   SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
                   JSONObject o = opts(p);
                   boolean adhanOn = o.optBoolean("adhanOn", p.getBoolean("adhanOn", false));
@@ -1319,6 +2242,23 @@ jobs:
                   JSONObject day = today(p, now);
                   int col = color(o);
                   if (nm != null) {
+                      // unified turquoise card (single notification)
+                      if (statusOn && day != null && o.optBoolean("uni", true)) {
+                          try {
+                              RemoteViews rv = uniViews(c, day, col, nextP, o, false), rb = uniViews(c, day, col, nextP, o, true);
+                              Notification.Builder b = builder(c, CH_STATUS)
+                                      .setContentTitle(day.optString("l1")).setContentText(nextP != null ? nextP.optString("st") : day.optString("l2"))
+                                      .setOngoing(true).setShowWhen(false).setGroup("g_date").setSortKey("a").setColor(col)
+                                      .setContentIntent(openApp(c));
+                              if (Build.VERSION.SDK_INT >= 23 && o.optBoolean("dayIcon", true)) b.setSmallIcon(dayIcon(day.optString("num")));
+                              custom(b, rv, rb);
+                              if (Build.VERSION.SDK_INT < 26) b.setPriority(Notification.PRIORITY_LOW);
+                              nm.notify(DATE_ID, b.build());
+                              nm.cancel(STATUS_ID); nm.cancel(TIMES_ID); nm.cancel(WX_ID); nm.cancel(EV_ID);
+                              updateWidgets(c, day, col, nextP);
+                              return;
+                          } catch (Exception e) { }
+                      }
                       // next prayer
                       if (statusOn && o.optBoolean("next", true) && nextP != null) {
                           Notification.Builder b = builder(c, CH_STATUS)
@@ -1394,6 +2334,34 @@ jobs:
                   }
               }
 
+              static RemoteViews uniViews(Context c, JSONObject d, int col, JSONObject nextP, JSONObject o, boolean big) {
+                  RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.n_uni);
+                  rv.setInt(R.id.nu_root, "setBackgroundColor", 0xFF14A3A0);
+                  rv.setTextViewText(R.id.nu_num, d.optString("num"));
+                  rv.setTextViewText(R.id.nu_l1, d.optString("l1"));
+                  rv.setTextViewText(R.id.nu_l2, d.optString("l2"));
+                  String nx = nextP != null ? (nextP.optString("st") + (nextP.optString("sd").length() > 0 ? "  ·  " + nextP.optString("sd") : "")) : "";
+                  rv.setTextViewText(R.id.nu_next, nx);
+                  rv.setViewVisibility(R.id.nu_next, nx.length() > 0 && o.optBoolean("next", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  String ev = d.optString("ev"), wx = d.optString("wx");
+                  StringBuilder tm = new StringBuilder();
+                  JSONArray n = d.optJSONArray("names"), t = d.optJSONArray("times");
+                  if (n != null && t != null) {
+                      int[] pick = {0, 2, 3, 4, 5};
+                      for (int k = 0; k < pick.length; k++) {
+                          int i = pick[k];
+                          if (i < n.length() && i < t.length()) { if (tm.length() > 0) tm.append("  "); tm.append(n.optString(i).split(" ")[0]).append(" ").append(t.optString(i)); }
+                      }
+                  }
+                  rv.setTextViewText(R.id.nu_times, tm.toString());
+                  rv.setTextViewText(R.id.nu_ev, ev);
+                  rv.setTextViewText(R.id.nu_wx, wx);
+                  rv.setViewVisibility(R.id.nu_times, big && tm.length() > 0 && o.optBoolean("times", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  rv.setViewVisibility(R.id.nu_ev, ev.length() > 0 && o.optBoolean("ev", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  rv.setViewVisibility(R.id.nu_wx, big && wx.length() > 0 && o.optBoolean("wxOn", true) ? android.view.View.VISIBLE : android.view.View.GONE);
+                  return rv;
+              }
+
               static RemoteViews dateViews(Context c, JSONObject d, int col) {
                   RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.n_date);
                   rv.setInt(R.id.nd_root, "setBackgroundColor", col);
@@ -1430,9 +2398,95 @@ jobs:
                   return rv;
               }
 
+              static void updateExtra(Context c, JSONObject day, int col, JSONObject nextP) {
+                  try {
+                      AppWidgetManager wm = AppWidgetManager.getInstance(c);
+                      String nx = nextP != null ? nextP.optString("st") : "";
+                      String l1 = day != null ? day.optString("l1") : "تقویم اهل سنت";
+                      String l2 = day != null ? day.optString("l2") : "برنامه را یک بار باز کنید";
+                      String num = day != null ? day.optString("num") : "";
+                      int[] a = wm.getAppWidgetIds(new ComponentName(c, WidgetSmall.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_small);
+                          rv.setTextViewText(R.id.x_num, num); rv.setTextColor(R.id.x_num, col);
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setTextViewText(R.id.x_l1, l1);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetSquare.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_square);
+                          rv.setTextViewText(R.id.x_num, num); rv.setTextColor(R.id.x_num, col);
+                          rv.setTextViewText(R.id.x_l1, l1); rv.setTextViewText(R.id.x_l2, l2);
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetEvents.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_events);
+                          String ev = day != null ? day.optString("ev") : "";
+                          String wx = day != null ? day.optString("wx") : "";
+                          rv.setTextViewText(R.id.x_l1, l1);
+                          rv.setTextViewText(R.id.x_ev, ev.length() > 0 ? ev : l2);
+                          rv.setTextViewText(R.id.x_l2, wx);
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetTimes.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_times);
+                          StringBuilder tm = new StringBuilder();
+                          JSONArray pn = day != null ? day.optJSONArray("names") : null, pt = day != null ? day.optJSONArray("times") : null;
+                          if (pn != null && pt != null) {
+                              int[] pick = {0, 2, 3, 4, 5};
+                              for (int k = 0; k < pick.length; k++) {
+                                  int i2 = pick[k];
+                                  if (i2 < pn.length() && i2 < pt.length()) { if (tm.length() > 0) tm.append(k == 3 ? "\n" : "   "); tm.append(pn.optString(i2).split(" ")[0]).append(" ").append(pt.optString(i2)); }
+                              }
+                          }
+                          rv.setTextViewText(R.id.x_l1, l1);
+                          rv.setTextViewText(R.id.x_ev, tm.toString());
+                          rv.setTextViewText(R.id.x_next, nx); rv.setTextColor(R.id.x_next, col);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetRamadan.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_ramadan);
+                          String rm = day != null ? day.optString("rm") : "";
+                          String[] pr = rm.split("\\|", 2);
+                          rv.setTextViewText(R.id.x_num, pr.length > 0 ? pr[0] : "");
+                          rv.setTextViewText(R.id.x_l1, pr.length > 1 ? pr[1] : "رمضان");
+                          rv.setTextViewText(R.id.x_l2, l1);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                      a = wm.getAppWidgetIds(new ComponentName(c, WidgetQuote.class));
+                      if (a != null && a.length > 0) {
+                          RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_quote);
+                          JSONArray qs = day != null ? day.optJSONArray("qs") : null;
+                          String ar = "", fa = "", src = l1;
+                          if (qs != null && qs.length() > 0) {
+                              int k = (int) ((System.currentTimeMillis() / 1800000L) % qs.length());
+                              JSONArray q = qs.optJSONArray(k);
+                              if (q != null) { ar = q.optString(0); fa = q.optString(1); src = q.optString(2); }
+                          }
+                          rv.setTextViewText(R.id.x_ev, ar);
+                          rv.setTextViewText(R.id.x_l2, fa);
+                          rv.setTextViewText(R.id.x_l1, src);
+                          rv.setOnClickPendingIntent(R.id.x_root, openApp(c));
+                          wm.updateAppWidget(a, rv);
+                      }
+                  } catch (Exception e) { }
+              }
+
               static void updateWidgets(Context c, JSONObject day, int col, JSONObject nextP) {
                   try {
                       AppWidgetManager wm = AppWidgetManager.getInstance(c);
+                      updateExtra(c, day, col, nextP);
                       int[] ids = wm.getAppWidgetIds(new ComponentName(c, WidgetProvider.class));
                       if (ids == null || ids.length == 0) return;
                       RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
@@ -1495,6 +2549,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/res/raw
           if [ -f adhan_user.mp3 ]; then cp adhan_user.mp3 android/app/src/main/res/raw/adhan_user.mp3; fi
+          if [ -f dua_user.mp3 ]; then cp dua_user.mp3 android/app/src/main/res/raw/dua_user.mp3; mkdir -p android/app/src/main/assets; cp dua_user.mp3 android/app/src/main/assets/dua_user.mp3; fi
           ls -la android/app/src/main/res/raw
 
       - name: Download offline adhan audio
