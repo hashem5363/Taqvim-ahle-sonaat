@@ -1,18 +1,18 @@
 {
   "version": "6.9",
-  "approved": true,
+  "approved": false,
   "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
   "notes_fa": "رفع باگ ذخیرهٔ جدول رمضان، دکمهٔ شناور اطلاعیه‌ها، اعلان بهتر، ویجت‌های جدید و مطالب آموزشی، حدیث و داستان بیشتر.",
   "notes_en": "Ramadan table save fix, notices floating button, better notifications, new widgets, more lessons, hadith and stories.",
   "notices": [
     {
-      "id": "promo-3",
+      "id": "promo-2",
       "approved": true,
-      "title_fa": "اعمال روزانه اهل‌سنت",
-      "title_en": "Sunni Daily Deeds",
-      "text_fa": "هر روز یک قدم به آرامش با ذکر و یاد الله تبارک و تعالی؛ اذان، اذکار، قرآن و تقویم، اوقات شرعی رمضان، قبله نمای دیجیتالی، ارکان اسلام، صله رحم، بهترين و بروزترین اپلیکیشن اسلامی اهل‌سنت(اذان و اعمال روزانه اهل‌سنت) ارسال و تبلیغ برنامه جامع اذان و اعمال روزانه اهل‌سنت را فراموش نکنید و به دوستانتان معرفی کنید و در ثواب اخروی آن شریک شوید با تشکر فراوان از شما عزیزان برادر کوچک شما هاشم محمدی .",
-      "text_en": "One step to peace every day. Share the app with friends.",
-      "btn_fa": "دانلود و اشتراک",
+      "title_fa": "🕌 تقویم و اعمال روزانه اهل‌سنت — رایگان و بدون تبلیغ",
+      "title_en": "🕌 Sunni Calendar & Daily Deeds — free, no ads",
+      "text_fa": "همراه همیشگی مسلمان، در یک برنامه:\n⏰ اذان و اوقات دقیق نماز با قبله‌نمای پیشرفته (نماد کعبه)\n📖 قرآن با ترجمه، سورهٔ یاسین با صدا و کاملاً آفلاین\n🌙 جدول و راهنمای رمضان، تقویم هجری قمری، شمسی و میلادی با مناسبت‌های ایران، افغانستان و جهان\n📿 تسبیح‌شمار زیبا، اذکار و دعاهای روزانه\n🌟 زندگینامهٔ بزرگان، حیات صحابه و بانوان نمونه، ارکان اسلام، شش کلمه، عقیده، علامات قیامت و صلهٔ رحم\n👶 نام‌های اسلامی و افغانی با معنی\nبه ۱۴۸ زبان دنیا. همین حالا دانلود کنید و برای ثواب، به دوستان و خانواده‌تان هم معرفی کنید.",
+      "text_en": "A Muslim's daily companion in one app:\n⏰ Accurate prayer times, adhan and an advanced qibla compass\n📖 Quran with translation, Surah Yasin with audio — fully offline\n🌙 Ramadan guide, Hijri/Solar/Gregorian calendar with Iranian, Afghan and world occasions\n📿 Tasbih counter, daily adhkar and duas\n🌟 Biographies, Companions, pillars of Islam, six kalimas, creed and family ties\n👶 Islamic & Afghan baby names with meanings\nIn 148 languages. Download now and share it with family and friends.",
+      "btn_fa": "دانلود و معرفی به دوستان",
       "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
       "img": "",
       "until": "2027-12-31"
