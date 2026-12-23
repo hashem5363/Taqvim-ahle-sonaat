@@ -3797,6 +3797,7 @@ function advHtml(){
    ${swRow("aFade",tx("پخش افزایشی اذان","Gradually increasing volume"),tx("صدا آرام آرام بلند می‌شود","Volume rises slowly"),d("fade",false))}
    ${swRow("aDua",tx("دعای بعد از اذان","Dua after adhan"),"",d("duaOn",true))}
    ${swRow("aLock",tx("دعا در صفحهٔ قفل و خاموش","Dua on lock / screen off"),tx("اگر خاموش باشد، دعا فقط وقتی گوشی باز است خوانده می‌شود","If off, dua plays only when the phone is unlocked"),d("duaLock",true))}
+   <!--duaDelay-->
    ${swRow("aBis",tx("«بسم الله» هنگام ورود به برنامه","Bismillah on app entry"),"",d("bism",true))}</section>`;
 }
 function advBind(root){
@@ -4110,10 +4111,7 @@ function vAI(v){
     let h=o();
     const dl=(S.duaDelay===undefined?1:S.duaDelay);
     const sel=`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>${esc(tx("فاصلهٔ دعا بعد از اذان","Delay of dua after adhan"))}</b><br><small>${esc(tx("چند ثانیه بعد از پایان اذان، دعا شروع شود","Seconds after the adhan ends before the dua starts"))}</small></div><select id="aDelay">${[0,1,2,3,5,10].map(n=>`<option value="${n}" ${dl===n?"selected":""}>${N(n)} ${esc(tx("ثانیه","s"))}</option>`).join("")}</select></div>`;
-    h=h.replace(/(<label class="sw"><input type="checkbox" id="aLock")/,"$1");
-    const k=h.indexOf('id="aLock"');
-    const e=h.indexOf('</div>',h.indexOf('</div>',k)+1)+6;
-    h=h.slice(0,e)+sel+h.slice(e);
+    h=h.replace("<!--duaDelay-->",sel);
     let fs=true;try{fs=NATIVE&&typeof AppBridge.fullScreenOk==="function"?!!AppBridge.fullScreenOk():true}catch(x){}
     const row=swRow("pFs",tx("نمایش آلارم و اذان روی صفحهٔ قفل","Alarm & adhan over lock screen"),tx("برای دیدن دکمهٔ توقف روی صفحهٔ قفل (اندروید ۱۴ به بالا)","Needed to show the Stop button on the lock screen (Android 14+)"),fs);
     h=h.replace('<p class="muted">'+esc(tx("اندروید اجازه نمی‌دهد برنامه خودش این‌ها را تغییر دهد؛ با زدن کلید، صفحهٔ تنظیمات همان مورد باز می‌شود.","Android lets only you change these; tapping opens the matching system page.")),row+'<p class="muted">'+esc(tx("اندروید اجازه نمی‌دهد برنامه خودش این‌ها را تغییر دهد؛ با زدن کلید، صفحهٔ تنظیمات همان مورد باز می‌شود.","Android lets only you change these; tapping opens the matching system page.")));
@@ -4239,12 +4237,12 @@ function rmCanvas(R){
   g.fillText("شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ",W/2,225);g.fillText("هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ",W/2,275);
   g.fillStyle="#fdf3c8";g.font="20px "+F;g.fillText(R.note,W/2,330);
   const cols=R.cols,cw=(W-80)/cols.length;
-  const row=(y,cells,bg,fg,bold)=>{g.fillStyle=bg;g.fillRect(40,y,W-80,rh-4);g.fillStyle=fg;g.font=(bold?"bold ":"")+"20px "+F;cells.forEach((tx_,i)=>g.fillText(tx_,40+cw*(cols.length-1-i)+cw/2,y+27))};
+  const row=(y,cells,bg,fg,bold)=>{g.fillStyle=bg;g.fillRect(40,y,W-80,rh-4);g.fillStyle=fg;g.font=(bold?"bold ":"")+"20px "+F;cells.forEach((tx_,i)=>g.fillText(tx_,40+cw*(cols.length-1-i)+cw/2,y+27,cw-10))};
   row(top,cols,"#d4af37","#2b1d00",true);
   rows.forEach((r,i)=>row(top+(i+1)*rh,r.c,r.today?"#ffe9a0":i%2?"#efe4bf":"#f7f0d8",r.fri?"#c0392b":"#1b1b1b",r.fri||r.today));
   const fy=top+(rows.length+1)*rh+40;g.fillStyle="#f5d36b";g.font="bold 24px "+F;
   g.fillText("تهیه و تنظیم: هاشم محمدی",W/2,fy);g.fillStyle="#fdf3c8";g.font="21px "+F;
-  g.fillText("شماره تماس: 0098-913-951-8100",W/2,fy+38);g.fillText("ایمیل: Hashem5363@gmail.com",W/2,fy+72);
+  g.fillText("شماره تماس: \u206600989139518100\u2069",W/2,fy+38);g.fillText("ایمیل: \u2066Hashem5363@gmail.com\u2069",W/2,fy+72);
   return c;
 }
 async function rmVerse(code){
@@ -4276,7 +4274,7 @@ function vRamadan(v){
     const dstr=N(String(dd[1]).padStart(2,"0")+"/"+String(dd[2]).padStart(2,"0"));
     return {dt,i,wi,tt,fri:wi===6,today:i===tIdx,
      all:{day:N(i+1),wd:L().wd[wi],date:dstr,sahur:hm(tt[0]-imk),fajr:hm(tt[0]),sun:hm(tt[1]),dhr:hm(tt[2]),asr:hm(tt[3]),iftar:hm(tt[4]+ift),isha:hm(tt[5]),len:durF(tt[4]+ift-tt[0])}}});
-  const COLS=[["day",tx("روز","Day"),1,tx("روز","Day")],["wd",tx("هفته","Week"),0,tx("هفته","Wk")],["date",useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),1,tx("تاریخ","Date")],["sahur","🌙 "+tx("پایان سحر","Sahur end"),1,tx("سحر","Sahur")],["fajr",tx("اذان صبح","Fajr"),1,tx("صبح","Fajr")],["sun",tx("طلوع","Sunrise"),0,tx("طلوع","Rise")],["dhr",tx("ظهر","Dhuhr"),0,tx("ظهر","Dhr")],["asr",tx("عصر","Asr"),0,tx("عصر","Asr")],["iftar","🌇 "+tx("افطار","Iftar"),1,tx("افطار","Ift")],["isha",tx("عشاء","Isha"),0,tx("عشاء","Isha")],["len",tx("مدت روزه","Fast"),0,tx("مدت","Len")]];
+  const COLS=[["day",tx("روز","Day"),1,tx("روز","Day")],["wd",tx("هفته","Week"),0,tx("هفته","Wk")],["date",useG?tx("میلادی","Gregorian"):tx("شمسی","Solar"),1,tx("تاریخ","Date")],["sahur","🌙 "+tx("پایان سحر","Sahur end"),1,tx("سحر","Sahur")],["fajr",tx("اذان صبح","Fajr"),1,tx("صبح","Fajr")],["sun",tx("طلوع","Sunrise"),0,tx("طلوع","Rise")],["dhr",tx("ظهر","Dhuhr"),0,tx("ظهر","Dhr")],["asr",tx("عصر","Asr"),0,tx("عصر","Asr")],["iftar","🌇 "+tx("افطار","Iftar"),1,tx("افطار","Ift")],["isha",tx("عشاء","Isha"),0,tx("عشاء","Isha")],["len",tx("مدت روزه","Fast"),0,tx("مدت روزه","Fast")]];
   const colsA=COLS.filter(c=>rmV==="full"||c[2]);
   const cols=colsA.map(c=>rmV==="full"?c[3]:c[1]);
   rows.forEach(r=>{r.c=colsA.map(cc=>r.all[cc[0]])});
@@ -4311,7 +4309,7 @@ function vRamadan(v){
    <div class="qLeg"><span><i style="background:linear-gradient(90deg,#ffd700,#ff8c00)"></i>${esc(tx("ردیف طلایی = شبِ قدر پس از افطار همان روز آغاز می‌شود (شب‌های ۲۱، ۲۳، ۲۵، ۲۷، ۲۹)","Gold row = the Qadr night begins after iftar that day (nights 21, 23, 25, 27, 29)"))}</span><span><i style="background:#d4af37"></i>${esc(tx("امروز","Today"))}</span><span><i style="background:#c0392b"></i>${esc(tx("جمعه","Friday"))}</span></div>
    <p class="muted" style="font-size:12px;margin-top:8px">${esc(tx("احتیاط شرعی: پایان سحر چند دقیقه پیش از اذان صبح و افطار چند دقیقه پس از غروب محاسبه می‌شود (قابل تغییر). این جدول برای هر شهر، شهرستان، روستا یا کشوری که در تنظیمات (یا با GPS) انتخاب کنید محاسبه می‌شود.","Shar'i precaution: sahur ends a few minutes before Fajr and iftar is a few minutes after sunset (adjustable). The table is calculated for any city, town, village or country you choose in Settings (or by GPS)."))} ${esc(tx("آغاز و پایان رمضان به رؤیت هلال بستگی دارد؛ در صورت تفاوت، «تعدیل رؤیت هلال» را تنظیم کنید. اوقات بر اساس موقعیت و روش محاسبهٔ انتخاب‌شده در تنظیمات است؛ با اوقات رسمی مسجد محل خود مقایسه کنید.","Start and end of Ramadan depend on moon sighting; use the adjustment if it differs. Times follow the location and method chosen in Settings; compare with your local mosque."))}</p>
    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rmImg">🖼️ ${esc(tx("ذخیرهٔ جدول به‌صورت عکس","Save table as image"))}</button><button class="btn alt" id="rmSh">📤 ${esc(tx("اشتراک متنی","Share as text"))}</button><button class="btn alt" id="rmSet">⚙️ ${esc(tx("تنظیم شهر و روش","City & method"))}</button></div>
-   <div class="rmFoot"><b>${esc(tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi"))}</b><br>${esc(tx("شماره تماس","Phone"))}: <span dir="ltr">0098-913-951-8100</span><br>${esc(tx("ایمیل","Email"))}: Hashem5363@gmail.com</div></section>`:""}
+   <div class="rmFoot"><b>${esc(tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi"))}</b><br>${esc(tx("شماره تماس","Phone"))}: <span dir="ltr">00989139518100</span><br>${esc(tx("ایمیل","Email"))}: Hashem5363@gmail.com</div></section>`:""}
   ${on("alarm")?`<section class="card"><h2 style="margin:0 0 6px">⏰ ${esc(tx("سحر و هشدار رمضان","Ramadan sahur & alerts"))}</h2>
    <p class="muted">${esc(tx("این هشدارها فقط در روزهای رمضان به صدا درمی‌آیند و در صفحهٔ قفل دکمهٔ توقف دارند. اول باید در «تنظیمات» مجوزهای هشدار و اعلان داده شده باشد.","These alerts ring only during Ramadan and show a Stop button on the lock screen. Grant the alarm and notification permissions in Settings first."))}</p>
    ${[["wake","⏰","ساعت بیداری برای سحری","Wake up for sahur",[30,45,60,75,90,120],"قبل از اذان صبح","before Fajr"],["imsak","⏳","هشدار نزدیک پایان سحر","Sahur ending warning",[5,10,15,20,30],"قبل از اذان صبح","before Fajr"],["iftar","🌇","یادآور نزدیک افطار","Iftar reminder",[5,10,15,20,30],"قبل از اذان مغرب","before Maghrib"]].map(([k,ic,fa,en,ops,wf,we])=>`<div class="adrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${ic} ${esc(tx(fa,en))}</b><br><small>${esc(tx(wf,we))}: ${sel("rmB_"+k,A(k).before,ops.map(n=>[n,N(n)+" "+tx("دقیقه","min")]))}</small></div><label class="sw"><input type="checkbox" id="rmA_${k}" ${A(k).on?"checked":""}><i></i></label></div>`).join("")}
@@ -4357,7 +4355,7 @@ function vRamadan(v){
    $("rmAdj").onchange=e=>{S.rmOff=+e.target.value;saveS();rmCache={};rmI=null;try{syncNative()}catch(x){}rv()};
    v.querySelectorAll("[data-rd]").forEach(r=>r.onclick=()=>{rmI=+r.dataset.rd;rv()});
    $("rmSet").onclick=()=>go("settings");
-   const txt=()=>title+"\n"+sub_+"\n\n"+cols.join(" | ")+"\n"+rows.map(r=>(r.c||[]).join(" | ")).join("\n")+"\n\n"+tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi")+"\n0098-913-951-8100 · Hashem5363@gmail.com";
+   const txt=()=>title+"\n"+sub_+"\n\n"+cols.join(" | ")+"\n"+rows.map(r=>(r.c||[]).join(" | ")).join("\n")+"\n\n"+tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi")+"\n"+tx("شماره تماس","Phone")+": \u206600989139518100\u2069\n"+tx("ایمیل","Email")+": \u2066Hashem5363@gmail.com\u2069";
    $("rmSh").onclick=()=>shareText(txt());
    $("rmImg").onclick=()=>{try{const cv=rmCanvas({title,sub:sub_,note:tx("آغاز و پایان ماه به رؤیت هلال بستگی دارد","Start and end of the month depend on moon sighting"),cols,rows:rows.map(r=>({c:r.c,fri:r.fri,today:r.today}))});
      cv.toBlob(b=>{if(!b){toast(tx("ساخت عکس ناموفق بود","Could not create image"));return}recExport({name:"ramadan-"+hy,ext:"png",mime:"image/png",blob:b})},"image/png")}catch(e){toast(tx("ساخت عکس ناموفق بود","Could not create image"))}};}
@@ -8026,7 +8024,7 @@ function vYasin(v){
     const idx=YD.ar.map((_,i)=>i).filter(i=>(!o.fo||o.fav[i])&&(!q||strip(YD.ar[i]).includes(q)||String((YD.fa||[])[i]||"").toLowerCase().includes(q)||String((YD.en||[])[i]||"").toLowerCase().includes(q)||String(i+1)===q));
     const SW=[["ar",tx("متن عربی","Arabic text")],["fa",tx("ترجمهٔ فارسی","Persian translation")],["en",tx("ترجمهٔ انگلیسی","English translation")],["fol",tx("دنبال‌کردن آیه هنگام پخش (تقریبی)","Follow verse while playing (approx.)")],["loop",tx("تکرار پخش","Repeat")],["fo",tx("فقط آیه‌های نشان‌شده","Starred only")]];
     body=`<div class="ysPl">
-      <div class="row" style="justify-content:center;gap:10px;align-items:center"><button class="btn sm alt" id="ysBk">⏪ ۱۰</button><button class="btn" id="ysPlay" style="font-size:26px;min-width:72px">${aud&&!aud.paused?"⏸":"▶"}</button><button class="btn sm alt" id="ysFw">۱۰ ⏩</button></div>
+      <div class="row" style="justify-content:center;gap:10px;align-items:center;direction:ltr"><button class="btn sm alt" id="ysBk">⏪ ۱۰</button><button class="btn" id="ysPlay" style="font-size:26px;min-width:72px">${aud&&!aud.paused?"⏸":"▶"}</button><button class="btn sm alt" id="ysFw">۱۰ ⏩</button></div>
       <input type="range" id="ysSl" min="0" max="1000" value="0" style="width:100%;margin:10px 0 2px;direction:ltr">
       <div class="row" style="justify-content:space-between;font-size:13px"><span id="ysTm" style="direction:ltr">${fmt(0)}</span><span id="ysCur" class="muted"></span></div>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><label class="muted" style="font-size:13px">${esc(tx("سرعت","Speed"))}</label><select id="ysRate">${[.75,1,1.25,1.5,2].map(r=>`<option value="${r}" ${+o.rate===r?"selected":""}>${N(r)}×</option>`).join("")}</select>
@@ -8044,7 +8042,7 @@ function vYasin(v){
   v.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{qTab=b.dataset.qt;renderView()});
   if(!YD){const r=$("ysRetry");if(r)r.onclick=()=>{YL="idle";renderView()};return}
   const a=A();
-  $("ysPlay").onclick=()=>{if(a.paused)a.play().catch(()=>{const e=$("ysErr");if(e)e.textContent="⚠"});else a.pause()};
+  $("ysPlay").onclick=()=>{if(a.paused)a.play().catch(()=>{const e=$("ysErr");if(e)e.textContent=tx("پخش صدا ممکن نشد. برنامه را به نسخهٔ جدید به‌روز کنید.","Could not play the audio. Please update the app.")});else a.pause()};
   $("ysBk").onclick=()=>{a.currentTime=Math.max(0,a.currentTime-10)};
   $("ysFw").onclick=()=>{a.currentTime=Math.min(a.duration||1e9,a.currentTime+10)};
   const sl=$("ysSl");sl.onpointerdown=()=>{sl.__drag=1};sl.onchange=()=>{sl.__drag=0;if(a.duration)a.currentTime=sl.value/1000*a.duration};sl.onpointerup=()=>{sl.__drag=0};
@@ -8778,4 +8776,15 @@ setInterval(tick,1000);
 if(S.wake)applyWake();
 if(NATIVE){syncNative();try{if(!load("sc_np",0)){save("sc_np",1);AppBridge.requestNotifications()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncNative()});
+</script>
+
+<script>
+/* دکمه‌های شناور هنگام پیمایش و روی کلیدها کنار می‌روند */
+(function(){
+const st=document.createElement("style");st.textContent="#resBtn,#adFab,#resTip{transition:transform .25s,opacity .25s}body.scrolling #resBtn,body.scrolling #adFab,body.scrolling #resTip,body.atRows #resBtn,body.atRows #adFab,body.atRows #resTip{transform:translateX(-90px);opacity:0;pointer-events:none;animation:none}";document.head.appendChild(st);
+const view=document.getElementById("view");if(!view)return;
+function check(){const hit=[...view.querySelectorAll(".sw")].some(e=>{const r=e.getBoundingClientRect();return r.left<80&&r.bottom>innerHeight-260&&r.top<innerHeight-60});document.body.classList.toggle("atRows",hit)}
+let tm;addEventListener("scroll",()=>{document.body.classList.add("scrolling");clearTimeout(tm);tm=setTimeout(()=>{document.body.classList.remove("scrolling");check()},700)},{passive:true});
+new MutationObserver(()=>requestAnimationFrame(check)).observe(view,{childList:true});check();
+})();
 </script>
