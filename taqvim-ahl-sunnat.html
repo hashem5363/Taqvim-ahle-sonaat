@@ -1,4 +1,5 @@
 <title>تقویم و اعمال روزانه اهل‌سنت</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6332,7 +6333,7 @@ const NEW=[["۶٫۹",tx("مناسبت‌های ایران طبق تقویم رس
 const _ab=vAbout;
 vAbout=function(v){_ab(v);const w=document.createElement("div");
   w.innerHTML=`<section class="card" style="border:2px solid var(--green)"><h2 style="margin:0 0 6px">🆕 ${esc(tx("آخرین نسخه","Latest version"))} ${N(APP_VER)}</h2>
-  <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" style="text-decoration:none;text-align:center;flex:1" href="${DL}" target="_blank" rel="noopener">⬇️ ${esc(tx("دانلود آخرین نسخه","Download latest"))}</a><a class="btn alt" style="text-decoration:none;text-align:center;flex:1" href="${PG}" target="_blank" rel="noopener">📄 ${esc(tx("صفحهٔ نسخه‌ها","Releases page"))}</a></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" style="text-decoration:none;text-align:center;flex:1" href="${DL}" target="_blank" rel="noopener">⬇️ ${esc(tx("دانلود آخرین نسخه","Download latest"))}</a></div>
   <div class="row" style="gap:8px;margin-top:6px"><button class="btn sm alt" id="abShare">📤 ${esc(tx("اشتراک لینک دانلود","Share download link"))}</button><button class="btn sm alt" id="abCp">📋 ${esc(tx("کپی لینک","Copy link"))}</button></div>
   <h3 style="margin:10px 0 4px">✨ ${esc(tx("تازه‌های نسخه‌های اخیر","What's new"))}</h3>${NEW.map(r=>`<div class="adrow"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>`).join("")}
   <p class="muted" style="font-size:12px">${esc(tx("برای به‌روزرسانی، فایل APK جدید را دانلود و نصب کنید؛ اطلاعات شما حفظ می‌شود.","To update, download and install the new APK; your data is kept."))}</p></section>`;
@@ -7974,10 +7975,132 @@ setTimeout(sync,1500);setInterval(sync,4000);
 window.__noticeSync=sync;
 })();
 
+/* ===== سورهٔ یاسین (آفلاین) با صدای قاری فایل کاربر ===== */
+(function(){
+const AUD="yasin_user.mp3",KEY="yasin_v2";
+let YD=null,YL="idle",aud=null,sleepT=null,sleepAt=0,cur=-1,W=null;
+const ys=()=>{let o=S.ys;if(!o||typeof o!=="object")o=S.ys={};const d={ar:1,fa:1,en:0,size:26,fol:1,rate:1,loop:0,fav:{},fo:0,q:""};for(const k in d)if(o[k]===undefined)o[k]=d[k];if(!o.fav||typeof o.fav!=="object")o.fav={};return o};
+const strip=s=>String(s).replace(/[ً-ٰٟۖ-ۭ]/g,"");
+const ok=d=>d&&Array.isArray(d.ar)&&d.ar.length>=80;
+function weights(){if(W&&W.n===YD.ar.length)return W;const w=YD.ar.map(a=>Math.max(8,strip(a).replace(/\s/g,"").length));const tot=w.reduce((a,b)=>a+b,0);let c=0;const cum=w.map(x=>{c+=x;return c/tot});W={n:w.length,cum};return W}
+function verseAt(t,dur){if(!dur||!YD)return -1;const f=t/dur,cu=weights().cum;for(let i=0;i<cu.length;i++)if(f<=cu[i])return i;return cu.length-1}
+function verseTime(i,dur){const cu=weights().cum;return (i?cu[i-1]:0)*dur}
+function rerender(){if(S.tab==="quran"&&qTab==="yasin")renderView()}
+function loadYasin(){
+  if(YD||YL==="loading")return;YL="loading";
+  const done=d=>{YD=d;YL="ok";rerender()};
+  const fail=()=>{YL="err";rerender()};
+  try{const c=localStorage.getItem(KEY);if(c){const d=JSON.parse(c);if(ok(d)){done(d);return}}}catch(e){}
+  const online=async()=>{try{
+      const d=await qJson("https://api.alquran.cloud/v1/surah/36/editions/quran-uthmani,fa.fooladvand,en.sahih");
+      const o={ar:d[0].ayahs.map(a=>a.text.replace(/^\ufeff/,"")),fa:d[1].ayahs.map(a=>a.text),en:d[2].ayahs.map(a=>a.text)};
+      if(!ok(o))throw 0;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}done(o)}catch(e){fail()}};
+  try{const x=new XMLHttpRequest();x.open("GET","yasin.json");
+    x.onload=()=>{try{const d=JSON.parse(x.responseText);if(ok(d)){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}done(d);return}}catch(e){}online()};
+    x.onerror=online;x.send()}catch(e){online()}
+}
+function A(){if(!aud){aud=new Audio(AUD);aud.preload="auto";aud.onended=()=>{if(ys().loop){aud.currentTime=0;aud.play().catch(()=>{})}else{upPlay()}};
+  aud.ontimeupdate=tickA;aud.onplay=upPlay;aud.onpause=upPlay;aud.onloadedmetadata=tickA;
+  aud.onerror=()=>{const e=document.getElementById("ysErr");if(e)e.textContent=tx("فایل صوتی پیدا نشد. فایل yasin_user.mp3 را در گیت‌هاب کنار برنامه بگذارید.","Audio file not found. Upload yasin_user.mp3 to the repo.")}}
+  aud.playbackRate=ys().rate;return aud}
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return N(Math.floor(s/60)+":"+String(s%60).padStart(2,"0"))};
+function upPlay(){const b=document.getElementById("ysPlay");if(b)b.textContent=aud&&!aud.paused?"⏸":"▶"}
+function tickA(){
+  const a=aud;if(!a)return;const sl=document.getElementById("ysSl"),tm=document.getElementById("ysTm");
+  if(sl&&a.duration&&!sl.__drag)sl.value=Math.round(a.currentTime/a.duration*1000);
+  if(tm)tm.textContent=fmt(a.currentTime)+" / "+fmt(a.duration);
+  const i=verseAt(a.currentTime,a.duration);
+  if(i!==cur){cur=i;document.querySelectorAll(".ysV.now").forEach(e=>e.classList.remove("now"));
+    const e=document.getElementById("ysV"+i);if(e){e.classList.add("now");if(ys().fol&&!a.paused)e.scrollIntoView({block:"center",behavior:"smooth"})}
+    const cu=document.getElementById("ysCur");if(cu)cu.textContent=i>=0?tx("آیهٔ ","Verse ")+N(i+1):""}
+}
+function setSleep(m){clearTimeout(sleepT);sleepT=null;sleepAt=0;if(m>0){sleepAt=Date.now()+m*60000;sleepT=setTimeout(()=>{try{aud&&aud.pause()}catch(e){}sleepAt=0;toast("😴 ✓")},m*60000)}}
+function vYasin(v){
+  const o=ys();
+  const top=`<div class="chips" style="margin-bottom:12px">${[["read",t("reader")],["radio",t("radio")],["dari","🎧 "+tx("ترجمهٔ صوتی دری — ۳۰ جزء","Dari audio — 30 juz")],["yasin","📖 "+tx("سورهٔ یاسین","Surah Yasin")]].map(([k,l])=>`<button class="chip" data-qt="${k}" aria-pressed="${qTab===k}">${esc(l)}</button>`).join("")}</div>`;
+  if(YL==="idle")loadYasin();
+  let body;
+  if(!YD){body=`<p class="muted">${YL==="err"?esc(tx("متن سوره پیدا نشد. اگر برای بار اول است یک بار با اینترنت باز کنید؛ بعد از آن کاملاً آفلاین کار می‌کند.","Text not found. Open once with internet; afterwards it works fully offline.")):esc(t("loading"))}</p>${YL==="err"?`<button class="btn" id="ysRetry">${esc(tx("تلاش دوباره","Retry"))}</button>`:""}`}
+  else{
+    const q=strip(o.q||"").toLowerCase();
+    const idx=YD.ar.map((_,i)=>i).filter(i=>(!o.fo||o.fav[i])&&(!q||strip(YD.ar[i]).includes(q)||String((YD.fa||[])[i]||"").toLowerCase().includes(q)||String((YD.en||[])[i]||"").toLowerCase().includes(q)||String(i+1)===q));
+    const SW=[["ar",tx("متن عربی","Arabic text")],["fa",tx("ترجمهٔ فارسی","Persian translation")],["en",tx("ترجمهٔ انگلیسی","English translation")],["fol",tx("دنبال‌کردن آیه هنگام پخش (تقریبی)","Follow verse while playing (approx.)")],["loop",tx("تکرار پخش","Repeat")],["fo",tx("فقط آیه‌های نشان‌شده","Starred only")]];
+    body=`<div class="ysPl">
+      <div class="row" style="justify-content:center;gap:10px;align-items:center"><button class="btn sm alt" id="ysBk">⏪ ۱۰</button><button class="btn" id="ysPlay" style="font-size:26px;min-width:72px">${aud&&!aud.paused?"⏸":"▶"}</button><button class="btn sm alt" id="ysFw">۱۰ ⏩</button></div>
+      <input type="range" id="ysSl" min="0" max="1000" value="0" style="width:100%;margin:10px 0 2px;direction:ltr">
+      <div class="row" style="justify-content:space-between;font-size:13px"><span id="ysTm" style="direction:ltr">${fmt(0)}</span><span id="ysCur" class="muted"></span></div>
+      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><label class="muted" style="font-size:13px">${esc(tx("سرعت","Speed"))}</label><select id="ysRate">${[.75,1,1.25,1.5,2].map(r=>`<option value="${r}" ${+o.rate===r?"selected":""}>${N(r)}×</option>`).join("")}</select>
+        <label class="muted" style="font-size:13px">😴</label><select id="ysSlp"><option value="0">${esc(tx("خاموش‌شدن خودکار","Sleep timer"))}</option>${[5,10,15,30].map(m=>`<option value="${m}">${N(m)} ${esc(tx("دقیقه","min"))}</option>`).join("")}</select></div>
+      <div id="ysErr" class="muted" style="font-size:12px;margin-top:6px"></div></div>
+     <div class="ctSw" style="margin:10px 0">${SW.map(([k,n])=>`<label class="row" style="justify-content:space-between;padding:6px 0"><span>${esc(n)}</span><span class="sw"><input type="checkbox" data-ysw="${k}" ${o[k]?"checked":""}><i></i></span></label>`).join("")}
+      <label class="row" style="justify-content:space-between;padding:6px 0;gap:10px"><span>${esc(tx("اندازهٔ خط","Font size"))}</span><input type="range" id="ysSz" min="20" max="44" value="${o.size}" style="width:55%"></label></div>
+     <div class="row" style="gap:8px;margin-bottom:10px"><input id="ysQ" type="search" placeholder="🔎 ${esc(tx("جستجو یا شمارهٔ آیه…","Search or verse no.…"))}" value="${esc(o.q)}" style="flex:1"><button class="btn sm alt" id="ysAll">📋 ${esc(tx("کپی سوره","Copy surah"))}</button></div>
+     <small class="muted" style="display:block;margin-bottom:8px">${esc(tx("آیه‌ها: ","Verses: "))}${N(idx.length)} / ${N(YD.ar.length)} · ${esc(tx("ضربه روی شمارهٔ آیه، پخش را به جای تقریبی آن می‌برد (زمان‌بندی آیه‌ها تقریبی است).","Tap a verse number to jump to its approximate time (timing is approximate)."))}</small>
+     ${idx.map(i=>`<div class="ysV" id="ysV${i}" style="padding:10px 4px;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between;align-items:center"><button class="chip" data-ysj="${i}">${N(i+1)}</button><span style="display:flex;gap:6px"><button class="btn sm alt" data-ysf="${i}">${o.fav[i]?"⭐":"☆"}</button><button class="btn sm alt" data-ysc="${i}">📋</button><button class="btn sm alt" data-yss="${i}">📤</button></span></div>
+       ${o.ar?`<div dir="rtl" style="font-family:var(--f-quran,Amiri,'Amiri Quran',serif);font-size:${o.size}px;line-height:2.2;text-align:right;margin:6px 0">${esc(YD.ar[i])}</div>`:""}
+       ${o.fa&&YD.fa&&YD.fa[i]?`<div style="font-size:15px;line-height:1.9;margin:4px 0">${esc(YD.fa[i])}</div>`:""}
+       ${o.en&&YD.en&&YD.en[i]?`<div dir="ltr" class="muted" style="font-size:14px;line-height:1.7;margin:4px 0;text-align:left">${esc(YD.en[i])}</div>`:""}</div>`).join("")||`<p class="muted">${esc(tx("آیه‌ای پیدا نشد.","No verses found."))}</p>`}`}
+  v.innerHTML=`<section class="card">${top}<h2 style="margin:0 0 4px">📖 ${esc(tx("سورهٔ یاسین","Surah Yasin"))} — ۸۳ ${esc(tx("آیه","verses"))}</h2><p class="muted" style="font-size:13px;margin:0 0 10px">${esc(tx("متن و ترجمه + صدای قاریِ همین فایل؛ بعد از اولین بارگیری کاملاً آفلاین.","Text, translation and the recitation from your audio file; fully offline after first load."))}</p>${body}</section>`;
+  v.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{qTab=b.dataset.qt;renderView()});
+  if(!YD){const r=$("ysRetry");if(r)r.onclick=()=>{YL="idle";renderView()};return}
+  const a=A();
+  $("ysPlay").onclick=()=>{if(a.paused)a.play().catch(()=>{const e=$("ysErr");if(e)e.textContent="⚠"});else a.pause()};
+  $("ysBk").onclick=()=>{a.currentTime=Math.max(0,a.currentTime-10)};
+  $("ysFw").onclick=()=>{a.currentTime=Math.min(a.duration||1e9,a.currentTime+10)};
+  const sl=$("ysSl");sl.onpointerdown=()=>{sl.__drag=1};sl.onchange=()=>{sl.__drag=0;if(a.duration)a.currentTime=sl.value/1000*a.duration};sl.onpointerup=()=>{sl.__drag=0};
+  $("ysRate").onchange=e=>{o.rate=+e.target.value;a.playbackRate=o.rate;saveS()};
+  $("ysSlp").onchange=e=>{setSleep(+e.target.value);toast("😴 "+(+e.target.value?N(e.target.value)+" "+tx("دقیقه","min"):"✓"))};
+  v.querySelectorAll("[data-ysw]").forEach(c=>c.onchange=()=>{o[c.dataset.ysw]=c.checked?1:0;if(c.dataset.ysw==="loop")a.loop=false;saveS();renderView()});
+  $("ysSz").oninput=e=>{o.size=+e.target.value;v.querySelectorAll(".ysV div[dir=rtl]").forEach(d=>d.style.fontSize=o.size+"px");saveS()};
+  $("ysQ").oninput=e=>{o.q=e.target.value.trim();clearTimeout(window.__ysT);window.__ysT=setTimeout(()=>{renderView();const i=$("ysQ");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)};
+  const txt=i=>YD.ar[i]+" ﴿"+(i+1)+"﴾"+(YD.fa&&YD.fa[i]?"\n"+YD.fa[i]:"")+(YD.en&&YD.en[i]?"\n"+YD.en[i]:"")+"\n(یاسین "+(i+1)+")";
+  v.querySelectorAll("[data-ysj]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ysj;const go=()=>{a.currentTime=verseTime(i,a.duration);a.play().catch(()=>{})};if(a.duration)go();else{a.onloadedmetadata=()=>{tickA();go()};a.load()}});
+  v.querySelectorAll("[data-ysf]").forEach(b=>b.onclick=()=>{const i=b.dataset.ysf;o.fav[i]=!o.fav[i];saveS();const y=scrollY;renderView();scrollTo(0,y)});
+  v.querySelectorAll("[data-ysc]").forEach(b=>b.onclick=()=>{const t_=txt(+b.dataset.ysc);try{navigator.clipboard.writeText(t_);toast("📋 ✓")}catch(e){shareText(t_)}});
+  v.querySelectorAll("[data-yss]").forEach(b=>b.onclick=()=>shareText(txt(+b.dataset.yss)+"\n\n"+tx("تقویم و اعمال روزانه اهل‌سنت","Sunni Calendar")));
+  $("ysAll").onclick=()=>{const t_=YD.ar.map((_,i)=>txt(i)).join("\n\n");try{navigator.clipboard.writeText(t_);toast("📋 ✓")}catch(e){shareText(t_)}};
+  tickA();upPlay();
+}
+const _vq=vQuran;
+vQuran=function(v){
+  if(qTab==="yasin"){return vYasin(v)}
+  _vq.apply(this,arguments);
+  try{const ch=v.querySelector(".chips");if(ch&&!ch.querySelector("[data-qt=yasin]")){const b=document.createElement("button");b.className="chip";b.dataset.qt="yasin";b.setAttribute("aria-pressed","false");b.textContent="📖 "+tx("سورهٔ یاسین","Surah Yasin");b.onclick=()=>{qTab="yasin";renderView()};ch.appendChild(b)}}catch(e){}
+};
+try{const m=window.DISPATCH;}catch(e){}
+const st=document.createElement("style");st.textContent=`.ysV.now{background:rgba(19,166,160,.16);border-radius:10px}.ysPl{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface2)}`;document.head.appendChild(st);
+})();
+
+/* ===== v6.9 اصلاح پرش و کشیدن افقی ===== */
+(function(){
+const HS=".nmAlpha,.rmWrap,.chips,.tsbZ,.bgpick,.ctChap,.tabs2,[data-hs]";
+const KEEPY=["t_names","t_arkan","t_fadail","t_qiyamah","t_aqeedah","t_kalimas","t_rahm"];
+let lastTab=null;
+const _r=renderView;
+renderView=function(){
+  const same=lastTab===S.tab;let pos=null,y=window.scrollY;
+  try{if(same){pos=[];document.querySelectorAll("#view "+HS).forEach(e=>{pos.push(e.scrollLeft)})}}catch(e){}
+  const out=_r.apply(this,arguments);
+  try{
+    if(same&&pos){const els=document.querySelectorAll("#view "+HS);if(els.length===pos.length)els.forEach((e,i)=>{if(pos[i])e.scrollLeft=pos[i]})}
+    if(same&&KEEPY.includes(S.tab))window.scrollTo(0,y);
+    lastTab=S.tab;
+  }catch(e){}
+  return out;
+};
+const st=document.createElement("style");
+st.textContent=`html,body{overflow-x:clip;overscroll-behavior-x:none}
+.nmAlpha,.rmWrap,.chips,.tsbZ,.bgpick,.ctChap{touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:none;max-width:100%}
+.nmAlpha{flex-wrap:nowrap}.nmAlpha .chip{flex:0 0 auto}
+#rmLive{min-height:28px}
+.rmWrap{overflow-x:auto;overflow-y:hidden}`;
+document.head.appendChild(st);
+})();
+
 /* ===== v6.9: نام‌های اسلامی و افغانی ===== */
 (function(){
 const RAW=`آدم|m|qr|Adam|نخستین انسان و نخستین پیامبر؛ از «ادیم زمین» یعنی خاک آفریده شده|The first human and first prophet, created from earth
-آسیه|f|qr|Asiya|همسر مؤمن فرعون؛ به معنی «درمان‌کننده» و «نگهبان»|Believing wife of Pharaoh; 'one who heals and supports'
+آسیه|f|ar|Asiya|همسر مؤمن فرعون (در قرآن بدون ذکر نام آمده)؛ «درمان‌کننده» و «نگهبان»|Believing wife of Pharaoh; 'one who heals and supports'
 ابراهیم|m|qr|Ibrahim|پیامبر الله و «خلیل الله»؛ به معنی «پدر مهربان»|Prophet and 'Friend of Allah'; 'father of nations'
 ابوبکر|m|sa|Abu Bakr|لقب نخستین خلیفه؛ «پدر شتر جوان»، نماد صدق و وفا|First caliph, 'as-Siddiq', symbol of truthfulness
 ابوذر|m|sa|Abu Dharr|نام صحابی راستگو و زاهد؛ «صاحب ذرّ»|A truthful, ascetic companion
@@ -8046,7 +8169,7 @@ const RAW=`آدم|m|qr|Adam|نخستین انسان و نخستین پیامبر
 خنساء|f|sa|Khansa|غزال؛ شاعرهٔ مادر شهیدان|Gazelle; the poetess, mother of martyrs
 خولة|f|sa|Khawla|غزال؛ صحابیه‌ای که الله شکایتش را شنید|Gazelle; she whose complaint Allah heard
 داود|m|qr|Dawud|پیامبر الله؛ صاحب زبور|Prophet, given the Zabur
-دانیال|m|qr|Daniyal|پیامبر؛ «الله داور من است»|Prophet; 'Allah is my judge'
+دانیال|m|ar|Daniyal|پیامبر یا مرد صالح در روایات؛ در قرآن نام او نیامده؛ «الله داور من است»|Prophet; 'Allah is my judge'
 زکریا|m|qr|Zakariyya|پیامبر الله، پدر یحیی|Prophet, father of Yahya
 ذوالقرنین|m|qr|Dhul-Qarnayn|پادشاه نیکوکار و مؤمن در قرآن|The righteous king in the Quran
 رابعه|f|ar|Rabi'a|چهارمین؛ رابعهٔ عدویه، عارفهٔ بزرگ|Fourth; Rabi'a al-Adawiyya
@@ -8070,7 +8193,7 @@ const RAW=`آدم|m|qr|Adam|نخستین انسان و نخستین پیامبر
 زهره|f|ar|Zuhra|ستارهٔ درخشان و گل|Venus; blossom
 زید|m|sa|Zayd|فزونی و بالندگی؛ زید بن حارثه|Growth; Zayd ibn Haritha
 زینب|f|sa|Zaynab|درخت خوش‌منظر و خوشبو؛ دختر پیامبر ﷺ|Fragrant tree; daughter of the Prophet ﷺ
-سارا|f|qr|Sara|بانوی نجیب؛ همسر ابراهیم|Noble lady; wife of Ibrahim
+سارا|f|ar|Sara|بانوی نجیب؛ همسر ابراهیم (در قرآن بدون ذکر نام)|Noble lady; wife of Ibrahim
 ساجد|m|ar|Sajid|سجده‌کننده|One who prostrates
 سالم|m|ar|Salim|سالم و بی‌عیب|Safe and sound
 سعد|m|sa|Sa'd|نیک‌بختی؛ سعد بن ابی‌وقاص|Good fortune
@@ -8212,7 +8335,7 @@ const RAW=`آدم|m|qr|Adam|نخستین انسان و نخستین پیامبر
 نورا|f|ar|Nura|روشن و تابان|Luminous
 هارون|m|qr|Harun|پیامبر الله، برادر موسی|Prophet Harun
 هاشم|m|sa|Hashim|جد پیامبر ﷺ؛ «شکننده» (نان)|Ancestor of the Prophet ﷺ
-هاجر|f|qr|Hajar|مادر اسماعیل؛ نماد توکل|Mother of Isma'il
+هاجر|f|ar|Hajar|مادر اسماعیل؛ نماد توکل (در قرآن بدون ذکر نام)|Mother of Isma'il
 هادی|m|ar|Hadi|راهنما|Guide
 هدایت|u|ar|Hidayat|راهنمایی|Guidance
 هود|m|qr|Hud|پیامبر الله به سوی عاد|Prophet to Ad
@@ -8356,13 +8479,47 @@ const RAW=`آدم|m|qr|Adam|نخستین انسان و نخستین پیامبر
 هستی|f|fa|Hasti|وجود و جهان|Existence
 هانیه|f|ar|Haniya|شادمان و خوشحال|Happy
 هدیه|f|ar|Hadiya|پیشکش و هدیه|Gift
-یلدا|f|fa|Yalda|بلندترین شب سال؛ زایش|Longest night of the year`;
+یلدا|f|fa|Yalda|بلندترین شب سال؛ زایش|Longest night of the year
+ذوالکفل|m|qr|Dhul-Kifl|پیامبری صابر و نیکوکار که در قرآن آمده|A patient righteous prophet named in the Quran
+عزیر|m|qr|Uzayr|مردی صالح که در سورهٔ توبه آمده؛ «یاری‌شده»|A righteous man mentioned in the Quran; 'helped'
+طالوت|m|qr|Talut|فرمانده بنی‌اسرائیل که در قرآن آمده؛ «بلندقامت»|Commander of the Israelites named in the Quran
+جالوت|m|qr|Jalut|فرمانده ستمگر که داود او را شکست داد؛ نام قرآنی (نام نیکو نیست)|Tyrant defeated by Dawud, named in the Quran
+جبرئیل|m|qr|Jibril|فرشتهٔ وحی؛ «بندهٔ الله»|The angel of revelation; 'servant of Allah'
+یوشع|m|ar|Yusha|جانشین موسی؛ در قرآن بدون ذکر نام آمده|Successor of Musa (unnamed in the Quran)
+بنیامین|m|ar|Binyamin|برادر کوچک یوسف؛ «پسر دست راست»|Younger brother of Yusuf; 'son of the right hand'
+هابیل|m|ar|Habil|پسر نیک آدم؛ در قرآن بدون ذکر نام آمده|Righteous son of Adam (unnamed in the Quran)
+هدی|f|qr|Huda|راهنمایی و هدایت؛ واژه‌ای قرآنی|Guidance; a Quranic word
+سکینه|f|qr|Sakina|آرامش و وقار؛ واژهٔ قرآنی|Tranquility; a Quranic word
+فردوس|f|qr|Firdaws|برترین بهشت؛ در قرآن آمده|The highest Paradise; named in the Quran
+جنت|f|qr|Jannat|بهشت|Paradise
+سلسبیل|f|qr|Salsabil|چشمه‌ای در بهشت|A spring in Paradise
+تسنیم|f|qr|Tasnim|چشمه‌ای بلندمرتبه در بهشت|A spring in Paradise
+سندس|f|qr|Sundus|ابریشم سبز بهشتی|Fine green silk of Paradise
+سلام|u|qr|Salam|صلح و درود؛ از نام‌های الله|Peace; a name of Allah
+فجر|f|qr|Fajr|سپیده‌دم؛ نام سوره‌ای از قرآن|Dawn; a Quran chapter
+ضحی|f|qr|Duha|چاشتگاه؛ نام سوره‌ای از قرآن|Forenoon; a Quran chapter
+نصر|m|qr|Nasr|یاری؛ نام سوره‌ای از قرآن|Victory; a Quran chapter
+قمر|u|qr|Qamar|ماه؛ نام سوره‌ای از قرآن|Moon; a Quran chapter
+شمس|m|qr|Shams|خورشید؛ نام سوره‌ای از قرآن|Sun; a Quran chapter
+لیل|f|qr|Layl|شب؛ نام سوره‌ای از قرآن|Night; a Quran chapter
+رؤوف|m|qr|Rauf|بسیار مهربان؛ از نام‌های الله|Most kind; a name of Allah
+سمیع|m|qr|Sami|شنوا؛ از نام‌های الله|All-Hearing; a name of Allah
+بصیر|m|qr|Basir|بینا؛ از نام‌های الله|All-Seeing; a name of Allah
+علیم|m|qr|Alim|دانا؛ از نام‌های الله|All-Knowing; a name of Allah
+حفیظ|m|qr|Hafiz|نگهبان؛ از نام‌های الله|Guardian; a name of Allah
+مبین|m|qr|Mubin|روشن و آشکار؛ واژهٔ قرآنی|Clear; a Quranic word
+مروه|f|qr|Marwa|کوهی در مکه که در قرآن آمده|A hill in Makkah named in the Quran
+قارون|m|qr|Qarun|ثروتمند متکبر قرآنی (نام نیکو نیست)|Arrogant rich man in the Quran (not a good name)
+اسراء|f|qr|Isra|سفر شبانه؛ نام سوره‌ای از قرآن|Night journey; a Quran chapter
+مائده|f|qr|Maida|خوان نعمت؛ نام سوره‌ای از قرآن|Table spread; a Quran chapter`;
 const OR={ar:["عربی","Arabic","🕌"],qr:["قرآنی","Quranic","📖"],sa:["صحابه","Companions","🌟"],fa:["پارسی/دری","Persian/Dari","🇦🇫"],ps:["پشتو","Pashto","🇦🇫"]};
 const ALPHA="آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی";
 const D=RAW.split("\n").filter(Boolean).map(l=>{const a=l.split("|");return {n:a[0],g:a[1],o:a[2],l:a[3],fa:a[4],en:a[5]}});
 const norm=s=>String(s).replace(/[أإٱ]/g,"ا").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[ً-ْ]/g,"");
 const first=n=>{const c=norm(n)[0];return c};
 const cmpA=(a,b)=>{const x=norm(a.n),y=norm(b.n);const L=s=>{const i=ALPHA.indexOf(s[0]);return i<0?99:i};const d=L(x)-L(y);return d||x.localeCompare(y,"fa")};
+const QN=new Set("محمد احمد آدم ادریس نوح هود صالح ابراهیم اسماعیل اسحاق یعقوب یوسف لوط شعیب ایوب موسی هارون داود سلیمان الیاس الیسع یونس ذوالکفل زکریا یحیی عیسی لقمان عزیر طالوت جالوت ذوالقرنین عمران مریم یاسین طاها جبرئیل میکائیل زید قارون هامان".split(" "));
+const isQ=d=>d.o==="qr"||QN.has(norm(d.n));
 D.sort(cmpA);
 const st=()=>{let o=S.nm;if(!o||typeof o!=="object")o=S.nm={fav:{},tab:"is",g:"all",o:"all",let:"",q:"",sw:{mean:1,lat:1,org:1,big:0,cmp:0},lg:"en",sort:"az",more:60};
   o.fav=o.fav||{};o.sw=Object.assign({mean:1,lat:1,org:1,big:0,cmp:0},o.sw||{});return o};
@@ -8372,11 +8529,11 @@ const gl={m:["👦","پسر","Boy"],f:["👧","دختر","Girl"],u:["⚥","هر 
 const key=d=>d.n+"|"+d.g;
 function pool(o){
   return D.filter(d=>{
-    if(o.tab==="is"&&!["ar","qr","sa"].includes(d.o))return false;
+    if(o.tab==="is"&&!(["ar","qr","sa"].includes(d.o)||isQ(d)))return false;
     if(o.tab==="af"&&!["fa","ps"].includes(d.o))return false;
     if(o.tab==="fav"&&!o.fav[key(d)])return false;
     if(o.g!=="all"&&d.g!==o.g&&!(d.g==="u"&&o.g!=="all"))return false;
-    if(o.o!=="all"&&d.o!==o.o)return false;
+    if(o.o!=="all"&&!(o.o==="qr"?isQ(d):d.o===o.o))return false;
     return true});
 }
 function view(v){
@@ -8390,7 +8547,7 @@ function view(v){
   const shown=L.slice(0,o.more||60);
   const orgs=Object.keys(OR);
   const lang=`<select id="nmLg">${TRLANGS.filter(l=>l[0]).map(([c,n])=>`<option value="${c}" ${(o.lg||"en")===c?"selected":""}>${n}</option>`).join("")}</select>`;
-  const item=d=>`<section class="card nmCard ${sw.cmp?"cmp":""}"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><b style="font-size:${sw.big?26:21}px">${esc(d.n)}</b>${sw.lat?` <span class="muted" style="font-size:13px;direction:ltr;unicode-bidi:isolate">${esc(d.l)}</span>`:""}</div><div style="white-space:nowrap">${gl[d.g][0]}${sw.org?` <small class="nmOr">${OR[d.o][2]} ${esc(tx(OR[d.o][0],OR[d.o][1]))}</small>`:""}</div></div>
+  const item=d=>`<section class="card nmCard ${sw.cmp?"cmp":""}"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><b style="font-size:${sw.big?26:21}px">${esc(d.n)}</b>${sw.lat?` <span class="muted" style="font-size:13px;direction:ltr;unicode-bidi:isolate">${esc(d.l)}</span>`:""}</div><div style="white-space:nowrap">${gl[d.g][0]}${sw.org?` <small class="nmOr">${OR[d.o][2]} ${esc(tx(OR[d.o][0],OR[d.o][1]))}${d.o!=="qr"&&isQ(d)?" · 📖 "+esc(tx("در قرآن آمده","In the Quran")):""}</small>`:""}</div></div>
     ${sw.mean?`<p class="ctTx" style="font-size:${sw.big?16.5:14}px;margin:4px 0">${esc(en?d.en:d.fa)}</p>`:""}
     <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm alt" data-nf="${esc(key(d))}">${o.fav[key(d)]?"⭐":"☆"}</button><button class="btn sm alt" data-nc="${esc(key(d))}">📋</button><button class="btn sm alt" data-ns="${esc(key(d))}">📤</button><button class="btn sm alt" data-np="${esc(key(d))}">🔊</button><button class="btn sm alt" data-nt="${esc(key(d))}">🌐</button></div>
     <div class="muted" data-nto="${esc(key(d))}" style="margin-top:4px;white-space:pre-wrap"></div></section>`;
