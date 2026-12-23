@@ -6,13 +6,13 @@
   "notes_en": "Ramadan table save fix, notices floating button, better notifications, new widgets, more lessons, hadith and stories.",
   "notices": [
     {
-      "id": "promo-2",
+      "id": "promo-4",
       "approved": true,
       "title_fa": "🕌 تقویم و اعمال روزانه اهل‌سنت — رایگان و بدون تبلیغ",
       "title_en": "🕌 Sunni Calendar & Daily Deeds — free, no ads",
       "text_fa": "همراه همیشگی مسلمان، در یک برنامه:\n⏰ اذان و اوقات دقیق نماز با قبله‌نمای پیشرفته (نماد کعبه)\n📖 قرآن با ترجمه، سورهٔ یاسین با صدا و کاملاً آفلاین\n🌙 جدول و راهنمای رمضان، تقویم هجری قمری، شمسی و میلادی با مناسبت‌های ایران، افغانستان و جهان\n📿 تسبیح‌شمار زیبا، اذکار و دعاهای روزانه\n🌟 زندگینامهٔ بزرگان، حیات صحابه و بانوان نمونه، ارکان اسلام، شش کلمه، عقیده، علامات قیامت و صلهٔ رحم\n👶 نام‌های اسلامی و افغانی با معنی\nبه ۱۴۸ زبان دنیا. همین حالا دانلود کنید و برای ثواب، به دوستان و خانواده‌تان هم معرفی کنید.",
       "text_en": "A Muslim's daily companion in one app:\n⏰ Accurate prayer times, adhan and an advanced qibla compass\n📖 Quran with translation, Surah Yasin with audio — fully offline\n🌙 Ramadan guide, Hijri/Solar/Gregorian calendar with Iranian, Afghan and world occasions\n📿 Tasbih counter, daily adhkar and duas\n🌟 Biographies, Companions, pillars of Islam, six kalimas, creed and family ties\n👶 Islamic & Afghan baby names with meanings\nIn 148 languages. Download now and share it with family and friends.",
-      "btn_fa": "دانلود و معرفی به دوستان",
+      "btn_fa": "دانلود و معرفی به دوستانتان صدقه جاریه میباشد",
       "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
       "img": "",
       "until": "2027-12-31"
