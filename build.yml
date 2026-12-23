@@ -138,6 +138,7 @@ jobs:
                   </activity>
                   <activity android:name=".AdhanActivity" android:exported="false" android:launchMode="singleTask" android:taskAffinity="" android:excludeFromRecents="true" android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@android:style/Theme.Material.NoActionBar" />
                   <receiver android:name=".AlarmReceiver" android:exported="false" />
+                  <receiver android:name=".NoticeCheck" android:exported="false" />
                   <receiver android:name=".BootReceiver" android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -883,6 +884,14 @@ jobs:
               }
 
               @JavascriptInterface
+              public void noticeSync(String json) { NoticeCheck.sync(act, json); }
+
+              @JavascriptInterface
+              public void noticeCheckNow() {
+                  new Thread(new Runnable() { public void run() { try { NoticeCheck.check(act, true); } catch (Throwable e) { } } }).start();
+              }
+
+              @JavascriptInterface
               public void clearNotice() {
                   try {
                       android.app.NotificationManager nm = (android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
@@ -1028,6 +1037,13 @@ jobs:
 
               @JavascriptInterface
               public void startCompass() { act.startCompass(); }
+              @JavascriptInterface
+              public String declination(double lat, double lng, double alt) {
+                  try {
+                      android.hardware.GeomagneticField gf = new android.hardware.GeomagneticField((float) lat, (float) lng, (float) alt, System.currentTimeMillis());
+                      return String.format(java.util.Locale.US, "%.2f", gf.getDeclination());
+                  } catch (Exception e) { return ""; }
+              }
 
               @JavascriptInterface
               public void stopCompass() { act.stopCompass(); }
@@ -1140,6 +1156,172 @@ jobs:
           public class BootReceiver extends BroadcastReceiver {
               @Override
               public void onReceive(Context c, Intent in) { Scheduler.scheduleNext(c); try { KeepAliveService.resume(c); } catch (Exception e) { } }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/ir/hashem/taqvim/NoticeCheck.java <<'EOF'
+          package ir.hashem.taqvim;
+
+          import android.app.AlarmManager;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.net.Uri;
+          import android.os.Build;
+          import java.io.BufferedReader;
+          import java.io.InputStream;
+          import java.io.InputStreamReader;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          public class NoticeCheck extends BroadcastReceiver {
+              static final String URL_JSON = "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonaat/main/update.json";
+              static final String NP = "notice_prefs";
+              static final long EVERY = 3L * 3600 * 1000;
+
+              @Override
+              public void onReceive(final Context c, Intent in) {
+                  final PendingResult pr = goAsync();
+                  new Thread(new Runnable() {
+                      public void run() {
+                          try { check(c, false); } catch (Throwable e) { }
+                          try { pr.finish(); } catch (Throwable e) { }
+                      }
+                  }).start();
+              }
+
+              static PendingIntent alarmPi(Context c) {
+                  Intent i = new Intent(c, NoticeCheck.class);
+                  return PendingIntent.getBroadcast(c, 7100, i, Scheduler.piFlags());
+              }
+
+              static void schedule(Context c) {
+                  try {
+                      AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+                      if (am == null) return;
+                      SharedPreferences p = c.getSharedPreferences(NP, Context.MODE_PRIVATE);
+                      if (p.getBoolean("off", false)) { am.cancel(alarmPi(c)); return; }
+                      am.setInexactRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 10 * 60 * 1000L, EVERY, alarmPi(c));
+                  } catch (Throwable e) { }
+              }
+
+              static void sync(Context c, String json) {
+                  try {
+                      JSONObject o = new JSONObject(json);
+                      SharedPreferences.Editor ed = c.getSharedPreferences(NP, Context.MODE_PRIVATE).edit();
+                      ed.putString("ver", o.optString("ver", "0"));
+                      ed.putBoolean("off", o.optBoolean("off", false));
+                      ed.putString("seen", o.optJSONArray("seen") == null ? "[]" : o.optJSONArray("seen").toString());
+                      ed.putString("uhide", o.optString("uhide", ""));
+                      ed.apply();
+                      schedule(c);
+                  } catch (Throwable e) { }
+              }
+
+              static int cmp(String a, String b) {
+                  String[] x = a.split("\\."), y = b.split("\\.");
+                  for (int i = 0; i < Math.max(x.length, y.length); i++) {
+                      int u = 0, v = 0;
+                      try { u = i < x.length ? Integer.parseInt(x[i].replaceAll("[^0-9]", "")) : 0; } catch (Exception e) { }
+                      try { v = i < y.length ? Integer.parseInt(y[i].replaceAll("[^0-9]", "")) : 0; } catch (Exception e) { }
+                      if (u != v) return u > v ? 1 : -1;
+                  }
+                  return 0;
+              }
+
+              static boolean seen(SharedPreferences p, String id) {
+                  try {
+                      JSONArray a = new JSONArray(p.getString("seen", "[]"));
+                      for (int i = 0; i < a.length(); i++) if (id.equals(a.optString(i))) return true;
+                  } catch (Exception e) { }
+                  return false;
+              }
+
+              static String fetch() throws Exception {
+                  HttpURLConnection h = (HttpURLConnection) new URL(URL_JSON + "?t=" + System.currentTimeMillis()).openConnection();
+                  h.setConnectTimeout(15000);
+                  h.setReadTimeout(15000);
+                  h.setUseCaches(false);
+                  if (h.getResponseCode() != 200) return null;
+                  InputStream is = h.getInputStream();
+                  BufferedReader r = new BufferedReader(new InputStreamReader(is, "UTF-8"));
+                  StringBuilder sb = new StringBuilder();
+                  String l;
+                  while ((l = r.readLine()) != null) { sb.append(l).append('\n'); if (sb.length() > 400000) break; }
+                  r.close();
+                  return sb.toString();
+              }
+
+              static void post(Context c, int id, String title, String text, String url) {
+                  try {
+                      Scheduler.channels(c);
+                      NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return;
+                      if (Build.VERSION.SDK_INT >= 24 && !nm.areNotificationsEnabled()) return;
+                      PendingIntent pi;
+                      if (url != null && url.startsWith("https://")) {
+                          Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                          i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                          pi = PendingIntent.getActivity(c, id, i, Scheduler.piFlags());
+                      } else pi = Scheduler.openApp(c);
+                      android.app.Notification.Builder b = Scheduler.builder(c, Scheduler.CH_REMIND)
+                              .setContentTitle(title).setContentText(text)
+                              .setStyle(new android.app.Notification.BigTextStyle().bigText(text))
+                              .setAutoCancel(true).setContentIntent(pi).setShowWhen(true);
+                      nm.notify(id, b.build());
+                  } catch (Throwable e) { }
+              }
+
+              /** Runs in a background thread; works even when the app is closed. */
+              static void check(Context c, boolean force) throws Exception {
+                  SharedPreferences p = c.getSharedPreferences(NP, Context.MODE_PRIVATE);
+                  if (p.getBoolean("off", false)) return;
+                  long now = System.currentTimeMillis();
+                  if (!force && now - p.getLong("last", 0) < 2L * 3600 * 1000) return;
+                  String body = fetch();
+                  if (body == null) return;
+                  p.edit().putLong("last", now).apply();
+                  JSONObject j = new JSONObject(body);
+                  String ver = p.getString("ver", "0");
+                  SharedPreferences.Editor ed = p.edit();
+                  String nv = j.optString("version", "");
+                  if (j.optBoolean("approved", false) && nv.length() > 0 && cmp(nv, ver) > 0 && !nv.equals(p.getString("uhide", ""))) {
+                      if (now - p.getLong("uAt", 0) > 24L * 3600 * 1000 || !nv.equals(p.getString("uVer", ""))) {
+                          String fa = j.optString("notes_fa", "نسخهٔ جدید برنامه آماده است. برای دریافت لمس کنید.");
+                          post(c, 7001, "نسخهٔ جدید " + nv + " آماده است", fa, j.optString("url", "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk"));
+                          ed.putLong("uAt", now).putString("uVer", nv);
+                      }
+                  }
+                  JSONArray ns = j.optJSONArray("notices");
+                  if (ns != null) {
+                      int shown = 0;
+                      for (int i = 0; i < ns.length() && shown < 3; i++) {
+                          JSONObject n = ns.optJSONObject(i);
+                          if (n == null || !n.optBoolean("approved", false)) continue;
+                          String id = n.optString("id", "");
+                          if (id.length() == 0 || seen(p, id)) continue;
+                          String until = n.optString("until", "");
+                          if (until.length() >= 10) {
+                              try {
+                                  java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+                                  java.util.Date d = f.parse(until.substring(0, 10));
+                                  if (d != null && d.getTime() + 24L * 3600 * 1000 < now) continue;
+                              } catch (Exception e) { }
+                          }
+                          String key = "n_" + id;
+                          if (now - p.getLong(key, 0) < 24L * 3600 * 1000) continue;
+                          post(c, 7002 + (Math.abs(id.hashCode()) % 500), n.optString("title_fa", "اطلاعیه"), n.optString("text_fa", ""), n.optString("url", ""));
+                          ed.putLong(key, now);
+                          shown++;
+                      }
+                  }
+                  ed.apply();
+              }
           }
           EOF
 
@@ -2004,6 +2186,7 @@ jobs:
 
               static void scheduleNext(Context c) {
                   channels(c);
+                  try { NoticeCheck.schedule(c); } catch (Throwable e) { }
                   SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
                   JSONObject o = opts(p);
                   boolean adhanOn = o.optBoolean("adhanOn", p.getBoolean("adhanOn", false));
@@ -2361,6 +2544,29 @@ jobs:
           PY
           python3 /tmp/conv.py $D
           ls -la $D
+
+      - name: Offline Surah Yasin (text + audio)
+        continue-on-error: true
+        run: |
+          mkdir -p android/app/src/main/assets
+          if [ -f yasin_user.mp3 ]; then cp yasin_user.mp3 android/app/src/main/assets/yasin_user.mp3; fi
+          dl() { curl -fsSL --retry 3 -o "/tmp/$1.json" "$2"; }
+          dl y_ar "https://api.alquran.cloud/v1/surah/36/quran-uthmani"
+          dl y_fa "https://api.alquran.cloud/v1/surah/36/fa.fooladvand"
+          dl y_en "https://api.alquran.cloud/v1/surah/36/en.sahih"
+          cat > /tmp/yas.py <<'PY'
+          import json
+          def g(n):
+              d=json.load(open("/tmp/%s.json"%n))["data"]["ayahs"]
+              return [a["text"].lstrip("\ufeff") for a in sorted(d,key=lambda a:a["numberInSurah"])]
+          ar=g("y_ar")
+          assert len(ar)==83
+          out={"ar":ar,"fa":g("y_fa"),"en":g("y_en")}
+          json.dump(out,open("android/app/src/main/assets/yasin.json","w"),ensure_ascii=False,separators=(",",":"))
+          print("yasin ok",len(ar))
+          PY
+          python3 /tmp/yas.py
+          ls -la android/app/src/main/assets | head -20
 
       - name: Add custom adhan (offline)
         run: |
