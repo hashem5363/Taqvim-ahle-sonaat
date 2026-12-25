@@ -1300,7 +1300,7 @@ jobs:
                   JSONArray ns = j.optJSONArray("notices");
                   if (ns != null) {
                       int shown = 0;
-                      for (int i = 0; i < ns.length() && shown < 3; i++) {
+                      for (int i = 0; i < ns.length() && shown < 1; i++) {
                           JSONObject n = ns.optJSONObject(i);
                           if (n == null || !n.optBoolean("approved", false)) continue;
                           String id = n.optString("id", "");
@@ -1314,7 +1314,7 @@ jobs:
                               } catch (Exception e) { }
                           }
                           String key = "n_" + id;
-                          if (now - p.getLong(key, 0) < 24L * 3600 * 1000) continue;
+                          if (now - p.getLong(key, 0) < 72L * 3600 * 1000) continue;
                           post(c, 7002 + (Math.abs(id.hashCode()) % 500), n.optString("title_fa", "اطلاعیه"), n.optString("text_fa", ""), n.optString("url", ""));
                           ed.putLong(key, now);
                           shown++;
@@ -2544,6 +2544,29 @@ jobs:
           PY
           python3 /tmp/conv.py $D
           ls -la $D
+
+      - name: Offline Surah Yasin (text + audio)
+        continue-on-error: true
+        run: |
+          mkdir -p android/app/src/main/assets
+          if [ -f yasin_user.mp3 ]; then cp yasin_user.mp3 android/app/src/main/assets/yasin_user.mp3; fi
+          dl() { curl -fsSL --retry 3 -o "/tmp/$1.json" "$2"; }
+          dl y_ar "https://api.alquran.cloud/v1/surah/36/quran-uthmani"
+          dl y_fa "https://api.alquran.cloud/v1/surah/36/fa.fooladvand"
+          dl y_en "https://api.alquran.cloud/v1/surah/36/en.sahih"
+          cat > /tmp/yas.py <<'PY'
+          import json
+          def g(n):
+              d=json.load(open("/tmp/%s.json"%n))["data"]["ayahs"]
+              return [a["text"].lstrip("\ufeff") for a in sorted(d,key=lambda a:a["numberInSurah"])]
+          ar=g("y_ar")
+          assert len(ar)==83
+          out={"ar":ar,"fa":g("y_fa"),"en":g("y_en")}
+          json.dump(out,open("android/app/src/main/assets/yasin.json","w"),ensure_ascii=False,separators=(",",":"))
+          print("yasin ok",len(ar))
+          PY
+          python3 /tmp/yas.py
+          ls -la android/app/src/main/assets | head -20
 
       - name: Add custom adhan (offline)
         run: |
