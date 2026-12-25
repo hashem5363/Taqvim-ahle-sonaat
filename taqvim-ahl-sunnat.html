@@ -1377,7 +1377,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_qaida:vQaida,t_assist:vAssist,t_adab:vAdab,t_admin:vAdmin,t_fast:vFast,t_hajj:vHajj,t_women:vWomen,t_fiqh:vFiqh,t_rahm:v_t_rahm,t_kalimas:v_t_kalimas,t_aqeedah:v_t_aqeedah,t_names:v_t_names,t_arkan:v_t_arkan,t_fadail:v_t_fadail,t_qiyamah:v_t_qiyamah,t_eid:vEid,t_qada:vQada,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_qaida:vQaida,t_assist:vAssist,t_adab:vAdab,t_admin:vAdmin,t_fast:vFast,t_hajj:vHajj,t_women:vWomen,t_fiqh:vFiqh,t_tawba:v_t_tawba,t_nikah:v_t_nikah,t_akhlaq:v_t_akhlaq,t_kabair:v_t_kabair,t_qduas:v_t_qduas,t_rahm:v_t_rahm,t_kalimas:v_t_kalimas,t_aqeedah:v_t_aqeedah,t_names:v_t_names,t_arkan:v_t_arkan,t_fadail:v_t_fadail,t_qiyamah:v_t_qiyamah,t_eid:vEid,t_qada:vQada,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -7912,6 +7912,348 @@ items:[
 [3,"کلمهٔ چهارم: توحید","Fourth Kalima: Tawhid","لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ","تلفظ: لا اِلٰهَ اِلّا الله وحدَهُ لا شریکَ لَه، لَهُ المُلکُ ولَهُ الحمد، یُحیی و یُمیت و هو حَیٌّ لا یموت اَبداً اَبداً، ذو الجلال و الاکرام، بیدِهِ الخیر و هو علی کلِّ شیءٍ قدیر. معنی: معبودی جز الله نیست، یگانه و بی‌شریک؛ فرمانروایی و ستایش از آن اوست، زنده می‌کند و می‌میراند و او زنده‌ای است که هرگز نمی‌میرد، صاحب بزرگی و بزرگواری؛ همهٔ خوبی‌ها به دست اوست و بر هر کاری تواناست. (اصل بخش اول در حدیث آمده؛ این صورت کامل در تعلیم سنتی رایج است.)","Meaning: No god but Allah alone, without partner; His is the dominion and praise; He gives life and death and He is Ever-Living who never dies, Owner of Majesty and Honor; in His hand is all good and He is over all things capable. (The opening is in hadith; the full form is the traditional teaching.)","ترمذی ۳۴۲۹ (بخش اول)"],
 [4,"کلمهٔ پنجم: استغفار","Fifth Kalima: Istighfar","أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ","معنی: از الله، پروردگارم، برای هر گناهی که دانسته یا نادانسته، پنهان یا آشکار انجام داده‌ام آمرزش می‌خواهم و از گناهی که می‌دانم و نمی‌دانم به سوی او توبه می‌کنم. تو دانای رازها، پوشانندهٔ عیب‌ها و آمرزندهٔ گناهانی. نیرو و توانی جز با الله نیست. پیامبر ﷺ فرمود: «به الله توبه کنید؛ من روزی صد بار توبه می‌کنم.»","Meaning: I seek forgiveness from Allah, my Lord, for every sin I committed knowingly or unknowingly, secretly or openly, and I repent for what I know and do not know. You are Knower of the unseen, Concealer of faults, Forgiver of sins. There is no power but with Allah.","مسلم ۲۷۰۲"],
 [5,"کلمهٔ ششم: ردّ کفر","Sixth Kalima: Radd-e-Kufr","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ","معنی: خدایا، از اینکه دانسته برایت شریک بگیرم به تو پناه می‌برم و برای آنچه نمی‌دانم آمرزش می‌خواهم. از کفر، شرک، دروغ، غیبت، بدعت، سخن‌چینی، بی‌حیایی، تهمت و همهٔ گناهان توبه کردم و بیزاری جستم، مسلمان شدم و می‌گویم: لا اله الا الله محمد رسول الله. اصل این دعا در حدیث «اللهم إني أعوذ بك أن أشرك بك وأنا أعلم…» آمده است.","Meaning: O Allah, I seek refuge from knowingly associating anything with You and seek forgiveness for what I do not know. I repent from disbelief, shirk, lying, backbiting, innovation, slander, indecency, false accusation and all sins; I submit and say: La ilaha illallah Muhammadur rasulullah. (Core in Ahmad's hadith.)","احمد ۱۹۶۰۶ (اصل دعا)"]
+]});
+})();
+
+/* ===== مناسبت‌های بیشتر (اسلامی، ایران، افغانستان، جهان) ===== */
+(function(){
+// [type,key,cat,fa,ps,en,kw]  — kw: اگر مناسبتی با این کلمه در همان روز باشد اضافه نشود
+const R=[
+["h","9-17","dini","غزوهٔ بدر؛ نخستین پیروزی بزرگ مسلمانان (۱۷ رمضان ۲ هـ)","د بدر غزا (۱۷ رمضان ۲ هـ)","Battle of Badr (17 Ramadan, 2 AH)","بدر"],
+["h","9-20","dini","فتح مکه (۲۰ رمضان ۸ هـ)","د مکې فتحه (۲۰ رمضان ۸ هـ)","Conquest of Makkah (20 Ramadan, 8 AH)","فتح مکه"],
+["h","10-7","dini","غزوهٔ احد (۷ شوال ۳ هـ)","د احد غزا (۷ شوال ۳ هـ)","Battle of Uhud (7 Shawwal, 3 AH)","احد"],
+["h","8-15","dini","تحویل قبله از بیت‌المقدس به کعبه (روایت مشهور ۲ هـ)","د قبلې بدلون (مشهوره روایت)","Change of qibla to the Kaaba (commonly narrated, 2 AH)","تحویل قبله"],
+["h","10-2","dini","آغاز روزهٔ سنت شش روز شوال","د شوال شپږ ورځې روژې پیل","Start of the six days of Shawwal fasting","شش روز"],
+["h","9-21","dini","آغاز ده شب آخر رمضان و اعتکاف","د رمضان د وروستیو لسو شپو پیل","Start of the last ten nights of Ramadan","ده شب آخر"],
+["h","12-1","dini","آغاز ده روز نخست ذی‌الحجه؛ بهترین روزهای سال","د ذوالحجې لومړۍ لس ورځې","First ten days of Dhul Hijjah","ده روز"],
+["h","12-8","dini","روز ترویه؛ آغاز مناسک حج","د ترویې ورځ","Day of Tarwiyah, start of Hajj rites","ترویه"],
+["h","7-1","dini","آغاز ماه حرام رجب","د رجب میاشتې پیل","Start of sacred month Rajab","آغاز ماه حرام رجب"],
+["h","11-1","dini","آغاز ماه حرام ذی‌القعده","د ذوالقعدې پیل","Start of sacred month Dhul Qa'da","ذی‌القعده"],
+["h","8-1","dini","آغاز ماه شعبان؛ ماه آماده‌شدن برای رمضان","د شعبان میاشتې پیل","Start of Shaban, preparing for Ramadan","آغاز ماه شعبان"],
+["h","9-1","dini","آغاز ماه مبارک رمضان","د رمضان مبارکې میاشتې پیل","Start of blessed Ramadan","آغاز ماه مبارک رمضان"],
+["h","1-9","dini","روزهٔ تاسوعا (۹ محرم) همراه عاشورا سنت است","د تاسوعا روژه","Fasting 9th Muharram (with Ashura) is Sunnah","تاسوعا"],
+["s","2-1","farhangi","بزرگداشت سعدی شیرازی (۱ اردیبهشت)","د سعدي لمانځنه","Saadi Shirazi commemoration","سعدی"],
+["s","2-11","ejtemai","روز جهانی کارگر (۱۱ اردیبهشت در ایران)","د کارګر نړیواله ورځ","Workers' Day in Iran","کارگر"],
+["s","2-12","ejtemai","روز معلم (۱۲ اردیبهشت، سالروز شهادت استاد مطهری در ایران)","د ښوونکي ورځ (ایران)","Teachers' Day in Iran","معلم"],
+["s","2-25","farhangi","بزرگداشت فردوسی و روز زبان فارسی","د فردوسي لمانځنه او د فارسي ژبې ورځ","Ferdowsi commemoration & Persian Language Day","فردوسی"],
+["s","2-28","farhangi","بزرگداشت حکیم عمر خیام","د عمر خیام لمانځنه","Omar Khayyam commemoration","خیام"],
+["s","6-1","ejtemai","بزرگداشت ابن‌سینا و روز پزشک","د ابن سینا لمانځنه او د ډاکټر ورځ","Avicenna Day & Physician Day","ابن‌سینا"],
+["s","7-8","farhangi","بزرگداشت مولانا جلال‌الدین بلخی (مولوی)","د مولانا جلال الدین بلخي لمانځنه","Rumi commemoration (8 Mehr)","مولوی"],
+["s","7-20","farhangi","بزرگداشت حافظ شیرازی","د حافظ شیرازي لمانځنه","Hafez commemoration","حافظ"],
+["s","12-5","ejtemai","روز جهانی خاک و درخت‌کاری؛ روز درختکاری در ایران (۱۵ اسفند)","د ونو کښینولو ورځ","Tree Planting Day (Iran, 15 Esfand)","درخت"],
+["g","2-21","farhangi","روز جهانی زبان مادری","د مورنۍ ژبې نړیواله ورځ","International Mother Language Day","زبان مادری"],
+["g","3-8","ejtemai","روز جهانی زن","د ښځو نړیواله ورځ","International Women's Day","روز جهانی زن"],
+["g","3-22","ejtemai","روز جهانی آب","د اوبو نړیواله ورځ","World Water Day","روز جهانی آب"],
+["g","4-7","ejtemai","روز جهانی سلامت","د روغتیا نړیواله ورځ","World Health Day","سلامت"],
+["g","4-22","ejtemai","روز جهانی زمین","د ځمکې نړیواله ورځ","Earth Day","روز جهانی زمین"],
+["g","5-1","ejtemai","روز جهانی کارگر","د کارګر نړیواله ورځ","International Workers' Day","روز جهانی کارگر"],
+["g","5-3","ejtemai","روز جهانی آزادی مطبوعات","د رسنیو د آزادۍ نړیواله ورځ","World Press Freedom Day","مطبوعات"],
+["g","5-31","ejtemai","روز جهانی بدون دخانیات","د تنباکو پرته نړیواله ورځ","World No Tobacco Day","دخانیات"],
+["g","6-5","ejtemai","روز جهانی محیط زیست","د چاپیریال نړیواله ورځ","World Environment Day","محیط زیست"],
+["g","6-20","ejtemai","روز جهانی پناهنده","د کډوالو نړیواله ورځ","World Refugee Day","پناهنده"],
+["g","8-12","ejtemai","روز جهانی جوانان","د ځوانانو نړیواله ورځ","International Youth Day","جوانان"],
+["g","9-8","farhangi","روز جهانی سواد‌آموزی","د سواد نړیواله ورځ","International Literacy Day","سواد"],
+["g","9-21","ejtemai","روز جهانی صلح","د سولې نړیواله ورځ","International Day of Peace","صلح"],
+["g","10-1","ejtemai","روز جهانی سالمندان","د بوډاګانو نړیواله ورځ","International Day of Older Persons","سالمند"],
+["g","10-5","ejtemai","روز جهانی معلم","د ښوونکي نړیواله ورځ","World Teachers' Day","روز جهانی معلم"],
+["g","10-16","ejtemai","روز جهانی غذا","د خوراکي توکو نړیواله ورځ","World Food Day","غذا"],
+["g","11-20","ejtemai","روز جهانی کودک","د ماشومانو نړیواله ورځ","Universal Children's Day","کودک"],
+["g","12-1","ejtemai","روز جهانی مبارزه با ایدز","د ایډز ضد نړیواله ورځ","World AIDS Day","ایدز"],
+["g","12-3","ejtemai","روز جهانی افراد دارای معلولیت","د معلولینو نړیواله ورځ","International Day of Persons with Disabilities","معلولیت"],
+["g","12-10","ejtemai","روز جهانی حقوق بشر","د بشري حقونو نړیواله ورځ","Human Rights Day","حقوق بشر"],
+["g","12-18","farhangi","روز جهانی زبان عربی","د عربي ژبې نړیواله ورځ","World Arabic Language Day","زبان عربی"],
+["g","1-1","ejtemai","آغاز سال نو میلادی","د میلادي کال پیل","New Year's Day","سال نو"],
+["g","1-9","siasi","روز ملی پنجاب پاکستان؟","","",""]
+].filter(r=>r[5]);
+R.forEach(r=>{const day=(CATEV[r[0]]=CATEV[r[0]]||{})[r[1]]||[];
+  if(day.some(e=>e.fa===r[3]||(r[6]&&String(e.fa).includes(r[6]))))return;
+  (CATEV[r[0]][r[1]]=CATEV[r[0]][r[1]]||[]).push({c:r[2],fa:r[3],ps:r[4]||r[3],en:r[5]})});
+window.__occ2=R.length;
+})();
+
+/* ===== سرگرمی: سؤال‌های بیشتر، سطح و پیشرفت؛ ترجمه: زبان‌های بیشتر ===== */
+(function(){
+/* زبان‌های بیشتر برای ترجمه */
+try{const have=new Set(TRLANGS.map(x=>x[0]));
+[["az","Azərbaycan"],["tk","Türkmen"],["kk","Қазақша"],["ky","Кыргызча"],["ug","ئۇيغۇرچە"],["ms","Melayu"],["it","Italiano"],["pt","Português"],["nl","Nederlands"],["pl","Polski"],["uk","Українська"],["ja","日本語"],["ko","한국어"],["vi","Tiếng Việt"],["th","ไทย"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["gu","ગુજરાતી"],["pa","ਪੰਜਾਬੀ"],["sd","سنڌي"],["ne","नेपाली"],["si","සිංහල"],["he","עברית"],["el","Ελληνικά"],["sv","Svenska"],["sq","Shqip"],["bs","Bosanski"],["am","አማርኛ"],["ha","Hausa"],["yo","Yorùbá"],["ro","Română"],["cs","Čeština"],["hu","Magyar"],["bg","Български"],["sr","Српски"],["fil","Filipino"],["ml","മലയാളം"],["kn","ಕನ್ನಡ"],["my","မြန်မာ"],["km","ខ្មែរ"],["zh-TW","中文(繁體)"],["fa-AF","—"]].forEach(l=>{if(l[1]!=="—"&&!have.has(l[0]))TRLANGS.push(l)})}catch(e){}
+
+/* سؤال‌های تازه: [fa,en,optsFa,optsEn,correct] */
+const X=[
+["نخستین وحی بر پیامبر ﷺ با کدام سوره بود؟","The first revelation came with which surah?",["مدثر","علق","مزمل","فاتحه"],["Al-Muddaththir","Al-Alaq","Al-Muzzammil","Al-Fatiha"],1],
+["پیامبر ﷺ در کدام شهر متولد شد؟","In which city was the Prophet ﷺ born?",["مدینه","طائف","مکه","قدس"],["Madinah","Ta'if","Makkah","Jerusalem"],2],
+["هجرت پیامبر ﷺ به کدام شهر بود؟","The Prophet ﷺ migrated to which city?",["حبشه","مدینه","طائف","یمن"],["Abyssinia","Madinah","Ta'if","Yemen"],1],
+["نام مادر پیامبر ﷺ چه بود؟","Name of the Prophet's mother?",["حلیمه","آمنه","خدیجه","فاطمه"],["Halima","Amina","Khadija","Fatima"],1],
+["نخستین همسر پیامبر ﷺ کیست؟","The first wife of the Prophet ﷺ?",["عایشه","حفصه","خدیجه","زینب"],["Aisha","Hafsa","Khadija","Zaynab"],2],
+["نخستین مؤذن اسلام کیست؟","The first muezzin of Islam?",["بلال","عمر","علی","ابوبکر"],["Bilal","Umar","Ali","Abu Bakr"],0],
+["نخستین خلیفهٔ راشدین کیست؟","The first of the Rightly Guided Caliphs?",["عمر","ابوبکر","عثمان","علی"],["Umar","Abu Bakr","Uthman","Ali"],1],
+["غزوهٔ بدر در کدام ماه بود؟","The Battle of Badr was in which month?",["رجب","رمضان","محرم","شوال"],["Rajab","Ramadan","Muharram","Shawwal"],1],
+["غزوهٔ احد در کدام سال هجری بود؟","The Battle of Uhud occurred in?",["۱ هـ","۲ هـ","۳ هـ","۵ هـ"],["1 AH","2 AH","3 AH","5 AH"],2],
+["پیمان صلح حدیبیه در چه سالی بود؟","Treaty of Hudaybiyyah year?",["۴ هـ","۶ هـ","۸ هـ","۱۰ هـ"],["4 AH","6 AH","8 AH","10 AH"],1],
+["مکه در کدام سال هجری فتح شد؟","Makkah was conquered in?",["۶ هـ","۷ هـ","۸ هـ","۹ هـ"],["6 AH","7 AH","8 AH","9 AH"],2],
+["خطبهٔ حجة‌الوداع در کدام سال بود؟","The Farewell Pilgrimage year?",["۸ هـ","۹ هـ","۱۰ هـ","۱۱ هـ"],["8 AH","9 AH","10 AH","11 AH"],2],
+["پیامبر ﷺ در چه سنی وفات کرد؟","The Prophet ﷺ passed away at age?",["۶۰","۶۳","۶۵","۷۰"],["60","63","65","70"],1],
+["نخستین مسجد در اسلام کدام است؟","First mosque built in Islam?",["مسجد النبی","قبا","الاقصی","قبلتین"],["Prophet's Mosque","Quba","Al-Aqsa","Qiblatayn"],1],
+["قبلهٔ نخست مسلمانان کجا بود؟","First qibla of Muslims?",["کعبه","مسجد الاقصی","مدینه","طور سینا"],["Kaaba","Al-Aqsa","Madinah","Mount Sinai"],1],
+["سورهٔ «یس» به چه لقبی معروف است؟","Surah Yasin is known as?",["قلب قرآن","مادر قرآن","عروس قرآن","نور قرآن"],["Heart of the Quran","Mother of the Quran","Bride of the Quran","Light of the Quran"],0],
+["«ام‌الکتاب» نام کدام سوره است؟","Umm al-Kitab refers to?",["بقره","فاتحه","اخلاص","یس"],["Al-Baqarah","Al-Fatiha","Al-Ikhlas","Ya-Sin"],1],
+["آیة‌الکرسی در کدام سوره است؟","Ayat al-Kursi is in?",["آل‌عمران","نساء","بقره","مائده"],["Al Imran","An-Nisa","Al-Baqarah","Al-Ma'idah"],2],
+["کدام سوره «بسم الله» را دو بار دارد؟","Which surah has Bismillah twice?",["نمل","هود","نحل","طه"],["An-Naml","Hud","An-Nahl","Ta-Ha"],0],
+["کدام پیامبر «خلیل الله» لقب دارد؟","Which prophet is Khalilullah?",["موسی","عیسی","ابراهیم","نوح"],["Musa","Isa","Ibrahim","Nuh"],2],
+["کدام پیامبر «کلیم الله» نام دارد؟","Which prophet is Kalimullah?",["موسی","داود","یونس","آدم"],["Musa","Dawud","Yunus","Adam"],0],
+["کتاب آسمانی داود کدام است؟","The scripture given to Dawud?",["تورات","انجیل","زبور","صحف"],["Torah","Injil","Zabur","Scrolls"],2],
+["کتاب آسمانی عیسی علیه‌السلام؟","The scripture given to Isa?",["تورات","زبور","انجیل","قرآن"],["Torah","Zabur","Injil","Quran"],2],
+["فرشتهٔ مأمور وحی کیست؟","The angel of revelation?",["میکائیل","اسرافیل","جبرئیل","عزرائیل"],["Mikail","Israfil","Jibril","Azrael"],2],
+["دمیدن در صور بر عهدهٔ کدام فرشته است؟","Who blows the Horn?",["جبرئیل","میکائیل","اسرافیل","منکر"],["Jibril","Mikail","Israfil","Munkar"],2],
+["ارکان ایمان چند تا است؟","How many articles of faith are there?",["چهار","پنج","شش","هفت"],["Four","Five","Six","Seven"],2],
+["ارکان اسلام چند تا است؟","Pillars of Islam?",["۳","۴","۵","۶"],["3","4","5","6"],2],
+["نصاب زکات طلا چند مثقال/گرم تقریباً است؟","Zakat nisab of gold (approx.)?",["۲۰ مثقال (۸۵ گرم)","۵ گرم","۱۰۰ گرم","۲۰۰ گرم"],["85 grams","5 grams","100 grams","200 grams"],0],
+["زکات‌الفطر در چه وقتی واجب می‌شود؟","Zakat al-Fitr becomes due at?",["اول رمضان","غروب آخر رمضان","روز عرفه","محرم"],["Start of Ramadan","Sunset of last Ramadan","Day of Arafah","Muharram"],1],
+["روز عرفه چه تاریخی است؟","The Day of Arafah date?",["۸ ذی‌الحجه","۹ ذی‌الحجه","۱۰ ذی‌الحجه","۱۱ ذی‌الحجه"],["8 Dhul Hijjah","9 Dhul Hijjah","10 Dhul Hijjah","11 Dhul Hijjah"],1],
+["عید قربان چه تاریخی است؟","Eid al-Adha date?",["۹ ذی‌الحجه","۱۰ ذی‌الحجه","۱ شوال","۱۲ ربیع‌الاول"],["9 Dhul Hijjah","10 Dhul Hijjah","1 Shawwal","12 Rabi al-Awwal"],1],
+["عید فطر چه تاریخی است؟","Eid al-Fitr date?",["۱ رمضان","۱ شوال","۱۰ ذی‌الحجه","۱ محرم"],["1 Ramadan","1 Shawwal","10 Dhul Hijjah","1 Muharram"],1],
+["روزهٔ عاشورا در کدام روز است؟","Day of Ashura?",["۹ محرم","۱۰ محرم","۱۵ شعبان","۱۲ رمضان"],["9 Muharram","10 Muharram","15 Shaban","12 Ramadan"],1],
+["شب قدر در کدام ماه است؟","Laylat al-Qadr is in?",["رجب","شعبان","رمضان","شوال"],["Rajab","Shaban","Ramadan","Shawwal"],2],
+["سورهٔ قدر چند آیه دارد؟","How many verses in Surah Al-Qadr?",["۳","۵","۷","۹"],["3","5","7","9"],1],
+["سورهٔ اخلاص چند آیه دارد؟","Verses in Surah Al-Ikhlas?",["۳","۴","۵","۶"],["3","4","5","6"],1],
+["سورهٔ فاتحه چند آیه دارد؟","Verses in Surah Al-Fatiha?",["۵","۶","۷","۸"],["5","6","7","8"],2],
+["سورهٔ بقره چند آیه دارد؟","Verses in Surah Al-Baqarah?",["۲۸۶","۲۰۰","۱۷۶","۳۰۰"],["286","200","176","300"],0],
+["جزء سی‌ام قرآن چه نام دارد؟","The 30th juz is called?",["عم","تبارک","قد سمع","الم"],["Amma","Tabarak","Qad Sami'a","Alif Lam Mim"],0],
+["نماز جمعه چند رکعت است؟","Rak'ahs of Jumu'ah prayer?",["۲","۳","۴","۶"],["2","3","4","6"],0],
+["نماز مغرب چند رکعت فرض است؟","Rak'ahs of Maghrib fard?",["۲","۳","۴","۵"],["2","3","4","5"],1],
+["تکبیر تحریمه چیست؟","Takbir tahrima is?",["اذان","الله اکبر آغاز نماز","اقامه","تشهد"],["Adhan","Opening Allahu Akbar","Iqama","Tashahhud"],1],
+["غسل جنابت چند فرض دارد (حنفی)؟","Fard acts in ghusl (Hanafi)?",["۱","۲","۳","۴"],["1","2","3","4"],2],
+["وضو چند فرض دارد (حنفی)؟","Fard acts in wudu (Hanafi)?",["۲","۳","۴","۵"],["2","3","4","5"],2],
+["ثواب نماز جماعت چند برابر است؟","Reward of congregational prayer vs alone?",["۷","۱۷","۲۷","۳۷"],["7","17","27","37"],2],
+["مسجدالحرام در کدام شهر است؟","Al-Masjid al-Haram is in?",["مدینه","مکه","قدس","جده"],["Madinah","Makkah","Jerusalem","Jeddah"],1],
+["چاه زمزم در کجاست؟","Where is Zamzam?",["مدینه","مکه","طائف","عرفات"],["Madinah","Makkah","Ta'if","Arafat"],1],
+["سعی بین کدام دو کوه است؟","Sa'i is between which hills?",["احد و ثور","صفا و مروه","حرا و ثور","عرفه و منا"],["Uhud and Thawr","Safa and Marwa","Hira and Thawr","Arafah and Mina"],1],
+["غار حرا کجاست؟","Where is the cave of Hira?",["مدینه","نزدیک مکه","طائف","یمن"],["Madinah","Near Makkah","Ta'if","Yemen"],1],
+["امام ابوحنیفه چه سالی متولد شد؟","Imam Abu Hanifa was born in?",["۸۰ هـ","۱۵۰ هـ","۲۰۰ هـ","۱۰۰ هـ"],["80 AH","150 AH","200 AH","100 AH"],0],
+["مؤلف صحیح بخاری کیست؟","Author of Sahih al-Bukhari?",["مسلم","ترمذی","بخاری","نسائی"],["Muslim","Tirmidhi","Bukhari","Nasai"],2],
+["مؤلف «ریاض‌الصالحین» کیست؟","Author of Riyad as-Salihin?",["نووی","غزالی","ابن‌کثیر","طبری"],["An-Nawawi","Al-Ghazali","Ibn Kathir","At-Tabari"],0],
+["مؤلف «احیاء علوم الدین»؟","Author of Ihya Ulum al-Din?",["غزالی","نووی","رازی","ابن‌سینا"],["Al-Ghazali","An-Nawawi","Ar-Razi","Ibn Sina"],0],
+["نام کامل پیامبر ﷺ؟","The full name of the Prophet ﷺ?",["محمد بن عبدالله بن عبدالمطلب","احمد بن ابوطالب","محمد بن حمزه","محمد بن علی"],["Muhammad ibn Abdullah ibn Abd al-Muttalib","Ahmad ibn Abi Talib","Muhammad ibn Hamza","Muhammad ibn Ali"],0],
+["لقب ابوبکر چیست؟","Title of Abu Bakr?",["فاروق","صدیق","ذوالنورین","اسدالله"],["Al-Faruq","As-Siddiq","Dhun-Nurayn","Asadullah"],1],
+["لقب عمر چیست؟","Title of Umar?",["صدیق","فاروق","ذوالنورین","سیف‌الله"],["As-Siddiq","Al-Faruq","Dhun-Nurayn","Sayfullah"],1],
+["لقب عثمان چیست؟","Title of Uthman?",["فاروق","صدیق","ذوالنورین","مرتضی"],["Al-Faruq","As-Siddiq","Dhun-Nurayn","Murtada"],2],
+["لقب خالد بن ولید؟","Title of Khalid ibn al-Walid?",["سیف‌الله","فاروق","حیدر","حبیب"],["Sayfullah","Al-Faruq","Haydar","Habib"],0],
+["قرآن در چند سال نازل شد؟","Over how many years was the Quran revealed (approx.)?",["۱۰","۲۳","۴۰","۶۳"],["10","23","40","63"],1],
+["اولین کسی که قرآن را جمع کرد (در مصحف) به دستور کدام خلیفه بود؟","The Quran was first compiled in a book under which caliph?",["ابوبکر","عمر","عثمان","علی"],["Abu Bakr","Umar","Uthman","Ali"],0],
+["مصحف عثمانی به دستور کدام خلیفه تکثیر شد؟","The standard copies were made under?",["ابوبکر","عمر","عثمان","علی"],["Abu Bakr","Umar","Uthman","Ali"],2],
+["کاتب وحی معروف که قرآن را جمع کرد؟","Famous scribe of revelation?",["زید بن ثابت","ابوهریره","بلال","سلمان"],["Zayd ibn Thabit","Abu Hurayra","Bilal","Salman"],0],
+["بیشترین راوی حدیث از صحابه؟","Most prolific hadith narrator?",["ابوهریره","عمر","علی","عایشه"],["Abu Hurayra","Umar","Ali","Aisha"],0],
+["نام شتر معروف پیامبر ﷺ چه بود؟","Name of the Prophet's famous she-camel?",["قصواء","برّاق","دلدل","شهباء"],["Qaswa","Buraq","Duldul","Shahba"],0],
+["«براق» چیست؟","What is Buraq?",["مرکب شب معراج","شمشیر","کوه","مسجد"],["Night-journey steed","Sword","Mountain","Mosque"],0],
+["اسراء و معراج در کدام ماه است (مشهور)؟","Isra and Miraj (commonly said) month?",["رجب","شعبان","رمضان","محرم"],["Rajab","Shaban","Ramadan","Muharram"],0],
+["نماز پنج‌گانه در شب معراج فرض شد. اصل آن چند نماز بود؟","Originally prayers were enjoined as?",["۵۰","۳۰","۱۰","۷"],["50","30","10","7"],0],
+["نخستین شهید زن در اسلام؟","First female martyr in Islam?",["سمیه","خدیجه","فاطمه","عایشه"],["Sumayya","Khadija","Fatima","Aisha"],0],
+["سردار اسلام در جنگ یرموک؟","Muslim commander at Yarmouk?",["خالد بن ولید","ابوعبیده","سعد","عمرو"],["Khalid ibn al-Walid","Abu Ubayda","Sad","Amr"],0],
+["فاتح قادسیه؟","Commander at Qadisiyyah?",["سعد بن ابی‌وقاص","خالد","عمرو","علی"],["Sad ibn Abi Waqqas","Khalid","Amr","Ali"],0],
+["فاتح قسطنطنیه؟","Conqueror of Constantinople?",["محمد فاتح","صلاح‌الدین","هارون","احمد‌شاه"],["Mehmed II","Saladin","Harun","Ahmad Shah"],0],
+["فاتح بیت‌المقدس در جنگ‌های صلیبی؟","Liberator of Jerusalem in 1187?",["صلاح‌الدین ایوبی","محمود","بایزید","طارق"],["Saladin","Mahmud","Bayezid","Tariq"],0],
+["احمدشاه ابدالی بنیانگذار کدام کشور است؟","Ahmad Shah Durrani founded?",["افغانستان","ایران","پاکستان","ترکیه"],["Afghanistan","Iran","Pakistan","Turkey"],0],
+["مولانا جلال‌الدین بلخی اهل کدام شهر است؟","Rumi was born in?",["بلخ","نیشابور","هرات","قونیه"],["Balkh","Nishapur","Herat","Konya"],0],
+["رابعهٔ بلخی شاعرهٔ مشهور اهل کدام شهر بود؟","Rabia Balkhi the poet was from?",["بلخ","هرات","مرو","غزنین"],["Balkh","Herat","Merv","Ghazni"],0],
+["جامع‌ترین کتاب فقه حنفی «هدایه» اثر کیست؟","Author of Al-Hidaya?",["مرغینانی","نووی","شافعی","ابن‌قدامه"],["Al-Marghinani","An-Nawawi","Ash-Shafii","Ibn Qudama"],0],
+["ماه‌های حرام کدام‌اند؟","Which are sacred months?",["ذی‌القعده، ذی‌الحجه، محرم، رجب","رمضان، شوال، شعبان، رجب","صفر، ربیع، جمادی، شعبان","محرم، صفر، رمضان، رجب"],["Dhul Qa'da, Dhul Hijja, Muharram, Rajab","Ramadan, Shawwal, Shaban, Rajab","Safar, Rabi, Jumada, Shaban","Muharram, Safar, Ramadan, Rajab"],0],
+["بهترین روز هفته؟","The best day of the week?",["جمعه","شنبه","دوشنبه","پنج‌شنبه"],["Friday","Saturday","Monday","Thursday"],0],
+["سنت روزه‌های هفتگی؟","Sunnah weekly fasting days?",["دوشنبه و پنجشنبه","شنبه و یکشنبه","سه‌شنبه و چهارشنبه","جمعه و شنبه"],["Monday and Thursday","Sat and Sun","Tue and Wed","Fri and Sat"],0],
+["ایام بیض چه روزهایی است؟","Ayyam al-Bid are days?",["۱۳، ۱۴، ۱۵ هر ماه قمری","۱، ۲، ۳","۲۰، ۲۱، ۲۲","۲۷، ۲۸، ۲۹"],["13,14,15 of each lunar month","1,2,3","20,21,22","27,28,29"],0],
+["صله رحم یعنی؟","Silat al-rahm means?",["پیوند با خویشاوندان","روزه گرفتن","حج رفتن","قربانی"],["Keeping family ties","Fasting","Hajj","Sacrifice"],0],
+["«حسبنا الله و نعم الوکیل» دعای کیست؟","Hasbunallah wa ni'mal wakil was said by?",["ابراهیم علیه‌السلام در آتش","نوح","موسی","یونس"],["Ibrahim in the fire","Nuh","Musa","Yunus"],0],
+["ذکر «لا حول ولا قوة الا بالله» گنجی از کدام است؟","La hawla wa la quwwata illa billah is a treasure of?",["بهشت","جهنم","دنیا","برزخ"],["Paradise","Hellfire","This world","Barzakh"],0],
+["سیدالاستغفار کدام است؟","What is Sayyid al-Istighfar?",["اللهم أنت ربي لا إله إلا أنت خلقتني...","سبحان الله","الحمد لله","الله أكبر"],["Allahumma anta rabbi la ilaha illa ant...","Subhanallah","Alhamdulillah","Allahu Akbar"],0],
+];
+try{X.forEach(q=>QUIZ.push(q));GENQ=null}catch(e){}
+
+/* سطح و پیشرفت */
+const LV=[["🌱","تازه‌کار","Beginner",0],["📗","دانش‌آموز","Student",100],["📘","طالب علم","Seeker",300],["📙","آگاه","Informed",700],["🏅","دانشمند","Scholar",1500],["🌟","حافظ دانش","Master",3000],["👑","استاد","Sage",6000]];
+function lvl(xp){let i=0;for(let k=0;k<LV.length;k++)if(xp>=LV[k][3])i=k;return i}
+function stat(){let s=S.qst;if(!s||typeof s!=="object")s=S.qst={a:0,c:0,days:{},best:0,streak:0,last:""};return s}
+function progHtml(){
+  const xp=S.xp||0,i=lvl(xp),cur=LV[i],nx=LV[i+1],st=stat();
+  const pct=nx?Math.round((xp-cur[3])/(nx[3]-cur[3])*100):100,acc=st.a?Math.round(st.c/st.a*100):0;
+  const days=Object.keys(st.days||{}).length;
+  const badges=[[st.a>=10,"🎯",tx("۱۰ سؤال","10 answered")],[st.c>=50,"💡",tx("۵۰ پاسخ درست","50 correct")],[st.best>=5,"🔥",tx("۵ پیاپی","5 in a row")],[st.streak>=3,"📅",tx("۳ روز پیاپی","3-day streak")],[xp>=500,"🏆",tx("۵۰۰ امتیاز","500 XP")],[acc>=80&&st.a>=30,"🧠",tx("دقت ۸۰٪","80% accuracy")]];
+  return `<div class="card" style="margin-bottom:12px;padding:12px"><div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:18px">${cur[0]} ${esc(tx(cur[1],cur[2]))}</b><span class="muted">${N(xp)} XP</span></div>
+  <div style="height:10px;border-radius:8px;background:rgba(0,0,0,.12);overflow:hidden;margin:8px 0"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#13a6a0,#2e7d32)"></div></div>
+  <div class="muted" style="font-size:12px">${nx?esc(tx("تا سطح بعد: ","To next level: "))+N(nx[3]-xp)+" XP · "+nx[0]+" "+esc(tx(nx[1],nx[2])):esc(tx("بالاترین سطح 🎉","Top level 🎉"))}</div>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px"><span>✅ ${N(st.c)}/${N(st.a)}</span><span>🎯 ${N(acc)}٪</span><span>🔥 ${N(st.streak||0)} ${esc(tx("روز","d"))}</span><span>⭐ ${N(st.best||0)} ${esc(tx("پیاپی","best run"))}</span><span>📅 ${N(days)} ${esc(tx("روز فعال","active days"))}</span></div>
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${badges.map(b=>`<span class="chip" style="opacity:${b[0]?1:.35}">${b[1]} ${esc(b[2])}</span>`).join("")}</div></div>`}
+let run=0;
+document.addEventListener("click",ev=>{
+  try{const b=ev.target.closest&&ev.target.closest(".qz .opt");if(!b||b.disabled)return;
+    setTimeout(()=>{try{const ok=!!document.querySelector(".qz .opt.no")?false:true;const st=stat(),d=new Date().toISOString().slice(0,10);
+      st.a++;if(ok){st.c++;run++;if(run>st.best)st.best=run}else run=0;
+      st.days[d]=(st.days[d]||0)+1;
+      if(st.last!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);st.streak=st.last===y?(st.streak||0)+1:1;st.last=d}
+      saveS();const el=document.getElementById("qzProg");if(el)el.outerHTML=progHtml().replace('<div class="card"','<div id="qzProg" class="card"')}catch(e){}},0)}catch(e){}
+},true);
+const _vf=vFun;
+vFun=function(v){
+  _vf.apply(this,arguments);
+  try{if(fTab==="quiz"){const q=v.querySelector(".qz");if(q&&!document.getElementById("qzProg")){const w=document.createElement("div");w.innerHTML=progHtml().replace('<div class="card"','<div id="qzProg" class="card"');q.parentNode.insertBefore(w.firstChild,q)}}}catch(e){}
+};
+})();
+
+/* ===== توبه و بازگشت به سوی خدا ===== */
+(function(){
+__ctMake({id:"t_tawba",icon:"🕊️",title:["توبه و بازگشت به سوی خدا","Repentance & Returning to Allah"],
+intro:["دروازهٔ توبه تا پیش از جان‌دادن و طلوع خورشید از مغرب باز است. در این بخش: آیات، احادیث، داستان‌های توبه‌کنندگان، سخن سلف، شرط‌ها و گام‌های عملی و دعاها. هر مطلب را می‌توانید نشان کنید، بشنوید و به زبان‌های دنیا ترجمه کنید.","The door of repentance stays open until death or the sun rises from the west. Verses, hadith, stories of repentant people, sayings of the righteous, practical steps and duas."],
+chapters:[["آیات توبه","Verses"],["احادیث","Hadith"],["داستان‌ها","Stories"],["شرط‌ها و گام‌ها","Conditions & steps"],["سخن سلف","Sayings"],["دعاها","Duas"],["موانع و وسوسه‌ها","Obstacles"]],
+items:[
+[0,"ناامید نشوید","Do not despair","قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ","بگو: ای بندگان من که بر خود زیاده‌روی کردید، از رحمت الله ناامید نشوید؛ الله همهٔ گناهان را می‌آمرزد، که او آمرزندهٔ مهربان است. امیدبخش‌ترین آیهٔ قرآن در این باره است.","Say: O My servants who have transgressed against themselves, do not despair of the mercy of Allah; Allah forgives all sins.","زمر ۵۳"],
+[0,"توبهٔ نصوح","Sincere repentance","يَا أَيُّهَا الَّذِينَ آمَنُوا تُوبُوا إِلَى اللَّهِ تَوْبَةً نَّصُوحًا عَسَىٰ رَبُّكُمْ أَن يُكَفِّرَ عَنكُمْ سَيِّئَاتِكُمْ","ای مؤمنان، به سوی الله توبهٔ خالص و راستین کنید؛ باشد که پروردگارتان بدی‌هایتان را بپوشاند.","O believers, repent to Allah with sincere repentance; perhaps your Lord will remove your misdeeds.","تحریم ۸"],
+[0,"الله توبه‌کنندگان را دوست دارد","Allah loves those who repent","إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ","الله توبه‌کنندگان و پاکیزگان را دوست دارد.","Indeed Allah loves those who repent and loves those who purify themselves.","بقره ۲۲۲"],
+[0,"او توبه را می‌پذیرد","He accepts repentance","وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَيَعْفُو عَنِ السَّيِّئَاتِ","او کسی است که توبه را از بندگانش می‌پذیرد و از بدی‌ها در می‌گذرد.","It is He who accepts repentance from His servants and pardons misdeeds.","شوری ۲۵"],
+[0,"بدی‌ها به نیکی بدل می‌شود","Evil deeds replaced by good","إِلَّا مَن تَابَ وَآمَنَ وَعَمِلَ عَمَلًا صَالِحًا فَأُولَٰئِكَ يُبَدِّلُ اللَّهُ سَيِّئَاتِهِمْ حَسَنَاتٍ","مگر کسی که توبه کند، ایمان آورد و کار شایسته کند؛ الله بدی‌هایشان را به نیکی بدل می‌کند.","Except one who repents, believes and does righteous work; Allah will replace their evil deeds with good.","فرقان ۷۰"],
+[0,"شتاب در توبه","Hasten to repentance","إِنَّمَا التَّوْبَةُ عَلَى اللَّهِ لِلَّذِينَ يَعْمَلُونَ السُّوءَ بِجَهَالَةٍ ثُمَّ يَتُوبُونَ مِن قَرِيبٍ","پذیرش توبه برای کسانی است که از روی نادانی بدی می‌کنند و زود توبه می‌کنند. توبه در آستانهٔ مرگ پذیرفته نمی‌شود.","Acceptance of repentance is for those who do wrong out of ignorance then repent soon after.","نساء ۱۷–۱۸"],
+[0,"از گناه اصرار نکنید","Do not persist","وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ وَلَمْ يُصِرُّوا عَلَىٰ مَا فَعَلُوا","پرهیزگاران وقتی گناهی کنند الله را یاد می‌کنند، آمرزش می‌خواهند و بر آن اصرار نمی‌ورزند.","When they commit an immorality they remember Allah, seek forgiveness and do not persist.","آل‌عمران ۱۳۵"],
+[0,"آدم و حوا","Adam and Hawwa","فَتَلَقَّىٰ آدَمُ مِن رَّبِّهِ كَلِمَاتٍ فَتَابَ عَلَيْهِ","آدم از پروردگارش کلماتی آموخت و الله توبه‌اش را پذیرفت.","Adam received from his Lord words and He accepted his repentance.","بقره ۳۷"],
+[1,"شادی الله به توبه","Allah's joy at repentance","لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ مِنْ أَحَدِكُمْ سَقَطَ عَلَىٰ بَعِيرِهِ وَقَدْ أَضَلَّهُ فِي أَرْضٍ فَلَاةٍ","شادی الله از توبهٔ بنده‌اش از شادی کسی بیشتر است که در بیابان شتر و توشه‌اش گم شود و پس از ناامیدی دوباره آن را بیابد.","Allah is more pleased with the repentance of His servant than a man who finds his lost camel in the desert.","بخاری ۶۳۰۸؛ مسلم ۲۷۴۴"],
+[1,"دست رحمت در شب و روز","Hand extended night and day","إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ حَتَّىٰ تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا","الله شب دستش را می‌گشاید تا بدکار روز توبه کند و روز دستش را می‌گشاید تا بدکار شب توبه کند، تا آنگاه که خورشید از مغرب برآید.","Allah extends His hand at night for the sinner of the day to repent and by day for the sinner of the night, until the sun rises from the west.","مسلم ۲۷۵۹"],
+[1,"تا پیش از جان‌کندن","Until the death rattle","إِنَّ اللَّهَ يَقْبَلُ تَوْبَةَ الْعَبْدِ مَا لَمْ يُغَرْغِرْ","الله توبهٔ بنده را می‌پذیرد تا زمانی که جانش به گلو نرسیده باشد.","Allah accepts the repentance of a servant as long as the death rattle has not reached his throat.","ترمذی ۳۵۳۷ (حسن)"],
+[1,"توبهٔ گنهکاران همه","All children of Adam err","كُلُّ بَنِي آدَمَ خَطَّاءٌ وَخَيْرُ الْخَطَّائِينَ التَّوَّابُونَ","همهٔ فرزندان آدم خطاکارند و بهترین خطاکاران توبه‌کنندگان‌اند.","Every son of Adam errs, and the best of those who err are those who repent often.","ترمذی ۲۴۹۹؛ ابن‌ماجه ۴۲۵۱ (حسن)"],
+[1,"توبه از گناه مانند بی‌گناهی","Repentance erases","التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ","کسی که از گناه توبه کند مانند کسی است که گناهی ندارد.","The one who repents from sin is like one who has no sin.","ابن‌ماجه ۴۲۵۰ (حسن)"],
+[1,"پیامبر روزی صد بار","The Prophet, a hundred times daily","يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ","ای مردم، به سوی الله توبه کنید که من هر روز صد بار به سوی او توبه می‌کنم.","O people, repent to Allah; I repent to Him a hundred times a day.","مسلم ۲۷۰۲"],
+[1,"اگر گناه نمی‌کردید","If you did not sin","وَالَّذِي نَفْسِي بِيَدِهِ لَوْ لَمْ تُذْنِبُوا لَذَهَبَ اللَّهُ بِكُمْ وَلَجَاءَ بِقَوْمٍ يُذْنِبُونَ فَيَسْتَغْفِرُونَ اللَّهَ فَيَغْفِرُ لَهُمْ","به آن‌که جانم در دست اوست، اگر گناه نمی‌کردید الله شما را می‌برد و قومی می‌آورد که گناه کنند و آمرزش بخواهند و او بیامرزدشان. (این به معنای تشویق به گناه نیست؛ بیان وسعت رحمت و بنده‌بودن انسان است.)","If you did not sin Allah would replace you with people who sin, seek forgiveness and are forgiven. (Not encouragement to sin; it shows the vastness of mercy.)","مسلم ۲۷۴۹"],
+[1,"هر گناهی با آمرزش","Forgiveness despite the size","يَا ابْنَ آدَمَ لَوْ بَلَغَتْ ذُنُوبُكَ عَنَانَ السَّمَاءِ ثُمَّ اسْتَغْفَرْتَنِي غَفَرْتُ لَكَ وَلَا أُبَالِي","ای فرزند آدم، اگر گناهانت به ابرهای آسمان برسد و از من آمرزش بخواهی تو را می‌آمرزم و باکی ندارم.","O son of Adam, if your sins reach the clouds of the sky and you ask forgiveness, I will forgive you.","ترمذی ۳۵۴۰ (حسن)"],
+[1,"بازگشت خورشید از مغرب","The sun from the west","لَا تَنْقَطِعُ الْهِجْرَةُ حَتَّىٰ تَنْقَطِعَ التَّوْبَةُ وَلَا تَنْقَطِعُ التَّوْبَةُ حَتَّىٰ تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا","درِ توبه بسته نمی‌شود تا آن‌که خورشید از مغرب طلوع کند؛ آن‌گاه ایمان یا توبهٔ تازه سودی ندارد.","Repentance does not end until the sun rises from the west.","ابوداود ۲۴۷۹ (صحیح)"],
+[1,"گناه سنگین و توبه","Sins like a mountain","إِنَّ الْمُؤْمِنَ يَرَىٰ ذُنُوبَهُ كَأَنَّهُ قَاعِدٌ تَحْتَ جَبَلٍ يَخَافُ أَنْ يَقَعَ عَلَيْهِ","مؤمن گناهانش را چون کوهی می‌بیند که ترس دارد بر سرش فرو ریزد و فاجر گناه را مانند مگسی می‌بیند که بر بینی‌اش نشسته. این احساس، نشانهٔ زندگی دل است.","A believer sees his sins as if sitting under a mountain afraid it will fall on him.","بخاری ۶۳۰۸"],
+[2,"مردی که نود و نه نفر را کشت","The man who killed ninety-nine","فَقَالَ لَهُ: وَمَنْ يَحُولُ بَيْنَكَ وَبَيْنَ التَّوْبَةِ؟ انْطَلِقْ إِلَىٰ أَرْضِ كَذَا وَكَذَا","در امت‌های پیشین مردی نود و نه نفر را کشت. عابدی گفت توبه‌ای نیست؛ او را هم کشت و صد نفر کرد. از عالمی پرسید: «آیا توبه‌ای هست؟» گفت: «چه کسی میان تو و توبه حایل می‌شود؟ به سرزمینی برو که مردمش خدا را می‌پرستند و آن دیار بد را رها کن.» مرد رفت و میانهٔ راه مُرد؛ فرشتگان رحمت و عذاب بر سرش مجادله کردند و الله فرمود فاصله را اندازه بگیرید؛ به سرزمین نیکان نزدیک‌تر بود و آمرزیده شد. درس: دیار و همنشین بد را باید ترک کرد.","A man killed ninety-nine, asked a scholar if repentance was possible and was told: who stands between you and repentance? Leave your evil land. He died on the way, nearer to the good land, and was forgiven.","بخاری ۳۴۷۰؛ مسلم ۲۷۶۶"],
+[2,"کعب بن مالک و توبهٔ پنجاه روز","Ka'b ibn Malik","وَعَلَى الثَّلَاثَةِ الَّذِينَ خُلِّفُوا حَتَّىٰ إِذَا ضَاقَتْ عَلَيْهِمُ الْأَرْضُ بِمَا رَحُبَتْ","کعب بدون عذر از غزوهٔ تبوک ماند. هنگام بازگشت پیامبر ﷺ راست گفت و دروغ نگفت. مسلمانان پنجاه روز با او و دو یار دیگرش سخن نگفتند و زمین بر آنان تنگ شد. سرانجام آیهٔ پذیرش توبه نازل شد و کعب از شادی بهترین جامهٔ خود را بخشید. او می‌گفت: «الله مرا با راستگویی نجات داد.»","Ka'b stayed behind from Tabuk, told the truth, was boycotted for fifty days, then his repentance was accepted by revelation. He said: Allah saved me through truthfulness.","توبه ۱۱۸؛ بخاری ۴۴۱۸"],
+[2,"زن غامدیه","The woman of Ghamid","لَقَدْ تَابَتْ تَوْبَةً لَوْ قُسِمَتْ بَيْنَ سَبْعِينَ مِنْ أَهْلِ الْمَدِينَةِ لَوَسِعَتْهُمْ","زنی از قبیلهٔ غامد با صدق دل نزد پیامبر ﷺ آمد و حد الهی را خواست، با آنکه گناه را می‌توانست پنهان کند. پیامبر ﷺ فرمود: «توبه‌ای کرد که اگر میان هفتاد نفر از مردم مدینه تقسیم شود برایشان کافی است.» (نکته: پنهان‌داشتن گناه و توبه در خلوت راه برتر است و اظهار گناه توصیه نمی‌شود.)","She came sincerely asking for the legal punishment; the Prophet ﷺ said she made a repentance that would suffice seventy of Madinah. (Concealing one's sin and repenting privately is preferred.)","مسلم ۱۶۹۵"],
+[2,"فضیل بن عیاض","Fudayl ibn Iyad","أَلَمْ يَأْنِ لِلَّذِينَ آمَنُوا أَن تَخْشَعَ قُلُوبُهُمْ لِذِكْرِ اللَّهِ","فضیل در جوانی راهزن بود. شبی هنگام بالا رفتن از دیوار خانه‌ای عاشقانه، شنید کسی آیهٔ «آیا وقت آن نرسیده که دل‌های مؤمنان برای ذکر الله خاشع شود؟» را می‌خواند. گفت: «پروردگارا، رسید!» برگشت، توبه کرد و یکی از بزرگ‌ترین زاهدان و عالمان حرم مکه شد. (روایتی مشهور در کتاب‌های سیره)","Fudayl was a highway robber; hearing 'Has the time not come for the hearts of believers to humble themselves?' he said: Yes, my Lord! He repented and became a great scholar and ascetic. (A famous account from biographical works.)","حلیة الأولیاء (روایت مشهور)"],
+[2,"عمر فاروق، از دشمن تا خلیفه","Umar's change","وَقَدْ كَانَ عُمَرُ يَشْتَدُّ عَلَى الْمُسْلِمِينَ قَبْلَ إِسْلَامِهِ","عمر پیش از اسلام بر مسلمانان سخت‌گیر بود. با شنیدن آیات سورهٔ طه در خانهٔ خواهرش دلش نرم شد و مسلمان شد. اسلام گذشته را پاک می‌کند: «الاسلام یَهدِم ما کان قبله».","Umar was harsh before Islam; after hearing Surah Ta-Ha his heart softened. Islam wipes out what came before it.","مسلم ۱۲۱؛ سیرهٔ ابن‌هشام"],
+[2,"یونس در شکم ماهی","Yunus in the whale","فَنَادَىٰ فِي الظُّلُمَاتِ أَن لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","یونس علیه‌السلام بدون اذن قومش را ترک کرد و ماهی او را بلعید. در تاریکی‌های دریا و شب و شکم ماهی گفت: «لا إله إلا أنت سبحانک إنی کنت من الظالمین.» الله دعایش را پذیرفت و نجاتش داد: «و کذلک ننجی المؤمنین».","Yunus left his people, was swallowed by the whale and called out in the darkness; Allah saved him: thus We save the believers.","انبیاء ۸۷–۸۸"],
+[2,"سه نفر در غار","The three in the cave","اللَّهُمَّ إِنْ كُنْتُ فَعَلْتُ ذَٰلِكَ ابْتِغَاءَ وَجْهِكَ فَافْرُجْ عَنَّا مَا نَحْنُ فِيهِ","سه نفر در غاری گرفتار شدند و سنگی دهانه را بست. هر یک به عمل خالص خود توسل کرد: نیکی به پدر و مادر، پرهیز از زنا به‌خاطر خدا با وجود توانایی، و امانت‌داری. سنگ کنار رفت. درس: عمل صالح خالص وسیلهٔ گشایش است.","Three men trapped in a cave each invoked a sincere deed — kindness to parents, abstaining from zina for Allah, and trustworthiness — and the rock moved.","بخاری ۲۲۷۲؛ مسلم ۲۷۴۳"],
+[2,"زنی که سگ را آب داد","The woman and the dog","غُفِرَ لِامْرَأَةٍ مُومِسَةٍ مَرَّتْ بِكَلْبٍ عَلَىٰ رَأْسِ رَكِيٍّ يَلْهَثُ","زنی بدکار سگی تشنه را کنار چاه دید، با موزه‌اش برایش آب کشید و الله او را آمرزید. هیچ کار نیکی کوچک نیست؛ مهربانی با آفریده‌ها سبب آمرزش است.","A sinful woman gave water to a thirsty dog and was forgiven. No good deed is small.","بخاری ۳۴۶۷؛ مسلم ۲۲۴۵"],
+[2,"ابوبکر و مسطح","Abu Bakr and Mistah","أَلَا تُحِبُّونَ أَن يَغْفِرَ اللَّهُ لَكُمْ","وقتی مسطح در ماجرای تهمت به عایشه دست داشت، ابوبکر سوگند خورد دیگر به او کمک نکند. آیهٔ «آیا دوست ندارید الله شما را بیامرزد؟» نازل شد و ابوبکر گفت: «آری، دوست دارم» و کمک او را از سر گرفت.","Abu Bakr vowed to stop supporting Mistah; the verse 'Would you not love that Allah forgive you?' came down and he resumed.","نور ۲۲؛ بخاری ۴۷۵۰"],
+[3,"چهار شرط توبه","Four conditions","فَمَن تَابَ مِن بَعْدِ ظُلْمِهِ وَأَصْلَحَ فَإِنَّ اللَّهَ يَتُوبُ عَلَيْهِ","۱) دست‌کشیدن از گناه. ۲) پشیمانی قلبی. ۳) تصمیم بر بازنگشتن. ۴) اگر به حق مردم مربوط است: ادای حق یا گرفتن حلالیت. توبه باید برای رضای الله باشد، نه از ترس آبرو.","1) Stop the sin 2) Regret 3) Resolve not to return 4) Restore people's rights if involved. It must be for Allah's sake.","مائده ۳۹؛ ریاض‌الصالحین، نووی"],
+[3,"گام‌های عملی بعد از گناه","Steps right after a sin","وَأَقِمِ الصَّلَاةَ طَرَفَيِ النَّهَارِ وَزُلَفًا مِّنَ اللَّيْلِ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ","فوراً وضو بگیر، دو رکعت نماز توبه بخوان و استغفار کن؛ سپس کار نیک بکن، صدقه بده و از محیط و ابزار گناه فاصله بگیر.","Make wudu, pray two rak'ahs of repentance, seek forgiveness, then do good deeds and stay away from the causes.","هود ۱۱۴؛ ترمذی ۴۰۶ (حسن)"],
+[3,"نماز توبه","Prayer of repentance","مَا مِنْ رَجُلٍ يُذْنِبُ ذَنْبًا ثُمَّ يَقُومُ فَيَتَطَهَّرُ ثُمَّ يُصَلِّي ثُمَّ يَسْتَغْفِرُ اللَّهَ إِلَّا غَفَرَ اللَّهُ لَهُ","هر که گناهی کند، سپس وضو بگیرد، نماز بخواند و از الله آمرزش بخواهد، الله او را می‌آمرزد.","Whoever sins then makes wudu, prays and asks forgiveness, Allah forgives him.","ابوداود ۱۵۲۱؛ ترمذی ۴۰۶ (حسن)"],
+[3,"گناه پنهان را فاش نکن","Do not expose your sin","كُلُّ أُمَّتِي مُعَافًى إِلَّا الْمُجَاهِرِينَ","همهٔ امت من بخشوده می‌شوند جز آشکارکنندگان گناه. اگر الله گناهی را پوشانده، آن را در شبکه‌ها و میان مردم بازگو نکن؛ فقط نزد الله توبه کن.","All my nation will be forgiven except those who publicize their sins.","بخاری ۶۰۶۹؛ مسلم ۲۹۹۰"],
+[3,"حلالیت از مردم","Seeking people's pardon","مَنْ كَانَتْ لَهُ مَظْلَمَةٌ لِأَخِيهِ فَلْيَتَحَلَّلْهُ مِنْهَا الْيَوْمَ قَبْلَ أَلَّا يَكُونَ دِينَارٌ وَلَا دِرْهَمٌ","هر که حقی از برادرش بر گردن دارد امروز حلالیت بگیرد، پیش از آن‌که دینار و درهمی نباشد و از نیکی‌هایش به مظلوم داده شود.","Whoever has wronged his brother should seek his pardon today before there is no dinar or dirham.","بخاری ۲۴۴۹"],
+[3,"استغفار و صدقه و روزه","Istighfar, charity, fasting","وَالصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ كَمَا يُطْفِئُ الْمَاءُ النَّارَ","صدقه گناه را خاموش می‌کند چنان‌که آب آتش را. روزه سپر است و نماز در دل شب نور.","Charity extinguishes sin as water extinguishes fire.","ترمذی ۲۶۱۶ (صحیح)"],
+[3,"اگر دوباره گناه کردی","If you relapse","إِنَّ عَبْدًا أَصَابَ ذَنْبًا فَقَالَ: رَبِّ أَذْنَبْتُ فَاغْفِرْ لِي، فَقَالَ رَبُّهُ: عَلِمَ عَبْدِي أَنَّ لَهُ رَبًّا يَغْفِرُ الذَّنْبَ وَيَأْخُذُ بِهِ، غَفَرْتُ لِعَبْدِي","بنده‌ای گناه می‌کند و آمرزش می‌خواهد؛ الله می‌فرماید بنده‌ام دانست که پروردگاری دارد که می‌آمرزد و مؤاخذه می‌کند، او را آمرزیدم. این تا سه بار آمد و فرمود: «هر چه می‌خواهد بکند.» یعنی تا وقتی هر بار صادقانه توبه کند. ناامید نشو و دوباره برخیز.","A servant sinned and sought forgiveness; Allah forgave him, again and again, as long as he repents each time.","بخاری ۷۵۰۷؛ مسلم ۲۷۵۸"],
+[4,"حسن بصری","Hasan al-Basri","اسْتَغْفِرُ اللَّهَ","مردی از خشکسالی شکایت کرد، گفت: استغفار کن. دیگری از فقر، دیگری از بی‌فرزندی و دیگری از باغ خشک؛ به همه گفت: استغفار کن. و دلیلش آیهٔ «فقلت استغفروا ربکم إنه کان غفارا یرسل السماء علیکم مدرارا» (نوح ۱۰–۱۲) بود.","Hasan al-Basri told everyone who complained — of drought, poverty, no children — to seek forgiveness, citing Surah Nuh 10–12.","تفسیر قرطبی (روایت مشهور)"],
+[4,"ابن قیم دربارهٔ توبه","Ibn al-Qayyim","—","گاه گناه سبب شکستگی و فروتنی دل می‌شود و بنده را از خودبینی طاعت نجات می‌دهد؛ پس بنده‌ای که با توبه به سوی الله بازگردد از آن‌که بدون گناه ولی مغرور است برتر است. (مضمون سخن ابن قیم در مدارج السالکین)","Sometimes a sin leads to brokenness and humility, saving one from the pride of obedience. (Idea from Ibn al-Qayyim's Madarij.)","مدارج السالکین (مضمون)"],
+[5,"استغفار کوتاه","Short istighfar","أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ","از الله بزرگ که معبودی جز او نیست، زنده و پاینده، آمرزش می‌خواهم و به سوی او توبه می‌کنم. هر که بگوید آمرزیده می‌شود هرچند از میدان جنگ گریخته باشد.","I seek forgiveness from Allah the Great, the Ever-Living, and repent to Him.","ابوداود ۱۵۱۷؛ ترمذی ۳۵۷۷ (صحیح)"],
+[5,"سیدالاستغفار","Sayyid al-Istighfar","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","بهترین صیغهٔ آمرزش‌خواهی؛ هر که صبح یا شب با یقین بخواند و در همان روز یا شب بمیرد از اهل بهشت است.","The master of seeking forgiveness; whoever says it with firm faith and dies that day or night enters Paradise.","بخاری ۶۳۰۶"],
+[5,"دعای بخشش و عافیت","Forgiveness and well-being","رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ","پروردگارا، مرا بیامرز و توبه‌ام را بپذیر که تو بسیار توبه‌پذیر و مهربانی. پیامبر ﷺ این را در یک مجلس صد بار می‌گفت.","My Lord, forgive me and accept my repentance; You are the Accepting of repentance, Merciful.","ترمذی ۳۴۳۴؛ ابوداود ۱۵۱۶ (صحیح)"],
+[5,"دعای آدم","Dua of Adam","رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","پروردگارا، به خود ستم کردیم و اگر ما را نیامرزی و رحم نکنی از زیانکاران خواهیم بود.","Our Lord, we have wronged ourselves; if You do not forgive us and have mercy we will be among the losers.","اعراف ۲۳"],
+[5,"دعای ثبات دل","Firmness of heart","يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ","ای دگرگون‌کنندهٔ دل‌ها، قلبم را بر دینت استوار بدار. پیامبر ﷺ بسیار این را می‌خواند.","O Turner of hearts, keep my heart firm upon Your religion.","ترمذی ۲۱۴۰ (صحیح)"],
+[5,"دعای پوشاندن عیب","Concealing faults","اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي","خدایا عیب‌هایم را بپوشان و ترس‌هایم را به آرامش بدل کن.","O Allah, conceal my faults and calm my fears.","ابوداود ۵۰۷۴؛ ابن‌ماجه (صحیح)"],
+[6,"وسوسهٔ ناامیدی","The whisper of despair","إِنَّهُ لَا يَيْأَسُ مِن رَّوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ","ناامیدی از رحمت الله از وسوسه‌های شیطان است. گناه هر قدر بزرگ باشد از رحمت الله کوچک‌تر است.","None despairs of Allah's mercy except the disbelieving people.","یوسف ۸۷"],
+[6,"وسوسهٔ تأخیر","The whisper of delay","وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ","شیطان می‌گوید «بعداً»؛ ولی مرگ ناگهان می‌آید. همین حالا توبه کن و برنامهٔ تغییر بنویس.","Hasten to forgiveness from your Lord.","آل‌عمران ۱۳۳"],
+[6,"وسوسهٔ ریا و آبرو","Hiding behind reputation","—","توبه‌ای که فقط برای آبرو یا ترس از مردم باشد کامل نیست. نیت را خالص کن و میان خود و الله بازگرد.","Repentance only to protect reputation is incomplete; purify the intention.","نظر علما"],
+[6,"گناهان کوچک را کوچک نشمار","Do not belittle small sins","إِيَّاكُمْ وَمُحَقَّرَاتِ الذُّنُوبِ","از گناهان کوچک بپرهیزید که جمع می‌شوند تا انسان را هلاک کنند. (سند این روایت قوی است و در مسند احمد آمده)","Beware of small sins; they accumulate until they destroy a person.","احمد ۳۸۱۸ (صحیح)"],
+[6,"همنشین نیک","Good company","الْمَرْءُ عَلَىٰ دِينِ خَلِيلِهِ فَلْيَنْظُرْ أَحَدُكُمْ مَنْ يُخَالِلُ","انسان بر دین دوست خود است؛ پس بنگرید با که دوستی می‌کنید. یکی از راه‌های ماندگاری توبه، دوری از همنشین بد و پیوستن به نیکان است.","A man is upon the religion of his close friend, so look at whom you befriend.","ابوداود ۴۸۳۳؛ ترمذی ۲۳۷۸ (حسن)"],
+[6,"گناهی که بار دیگر می‌آید","Relapse and perseverance","وَاصْبِرْ نَفْسَكَ مَعَ الَّذِينَ يَدْعُونَ رَبَّهُم بِالْغَدَاةِ وَالْعَشِيِّ","اگر لغزیدی دوباره بپا خیز: هر بار پشیمانی و استغفار. نماز و ذکر صبح و شام و پیوستن به حلقهٔ نیکان دل را زنده نگه می‌دارد.","Keep yourself with those who call upon their Lord morning and evening.","کهف ۲۸"]
+]});
+})();
+
+/* ===== ابزارهای تازه ===== */
+(function(){
+__ctMake({id:"t_qduas",icon:"🤲",title:["دعاهای قرآنی","Quranic Duas"],
+intro:["دعاهایی که در قرآن آمده، با متن عربی، معنی و جایگاه آیه. بخوانید، نشان کنید، بشنوید و به هر زبان ترجمه کنید.","Duas from the Quran with Arabic text, meaning and reference."],
+chapters:[["دنیا و آخرت","Dunya & Akhirah"],["خانواده","Family"],["آمرزش و هدایت","Forgiveness & guidance"],["علم و کار","Knowledge & affairs"],["پناه‌بردن","Refuge"]],
+items:[
+[0,"دعای نیکی در دنیا و آخرت","Good in this life and the next","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","پروردگارا، در دنیا و آخرت به ما نیکی عطا کن و ما را از عذاب آتش نگه دار. این پرتکرارترین دعای پیامبر ﷺ بود.","Our Lord, give us good in this world and good in the Hereafter and protect us from the Fire.","بقره ۲۰۱"],
+[0,"دعای پایداری","Steadfastness","رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ","پروردگارا، شکیبایی بر ما فرو ریز، قدم‌هایمان را استوار دار و ما را یاری کن.","Our Lord, pour upon us patience, plant firmly our feet and give us victory.","بقره ۲۵۰"],
+[0,"دعای عدم مؤاخذه","Do not hold us for errors","رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا","پروردگارا، اگر فراموش کردیم یا خطا کردیم ما را مؤاخذه نکن. (از پایان سورهٔ بقره)","Our Lord, do not impose blame upon us if we have forgotten or erred. (end of Al-Baqarah)","بقره ۲۸۶"],
+[0,"دعای ثبات دل","A steadfast heart","رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً","پروردگارا، پس از آنکه ما را هدایت کردی دل‌هایمان را منحرف نکن و از نزد خود رحمتی به ما ببخش.","Our Lord, let not our hearts deviate after You have guided us and grant us mercy.","آل‌عمران ۸"],
+[0,"دعای خیر دنیا و آخرت (سلیمان)","Gratitude (Sulayman)","رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ","پروردگارا، توفیقم ده تا شکر نعمتی را که به من و پدر و مادرم دادی بجا آورم و کار شایسته‌ای کنم که تو را خشنود کند.","My Lord, enable me to be grateful for Your favor upon me and my parents.","نمل ۱۹"],
+[1,"دعای پدر و مادر","For parents","رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","پروردگارا، بر آن دو رحم کن چنان‌که مرا در کودکی پروردند.","My Lord, have mercy upon them as they brought me up when I was small.","اسراء ۲۴"],
+[1,"دعا برای همسر و فرزند","Spouse and children","رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","پروردگارا، همسران و فرزندانمان را مایهٔ روشنی چشم ما قرار ده و ما را پیشوای پرهیزگاران کن.","Our Lord, grant us comfort in our spouses and offspring and make us leaders of the righteous.","فرقان ۷۴"],
+[1,"دعای فرزند صالح","A righteous child","رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ","پروردگارا، از نزد خود فرزندی پاک به من ببخش که تو شنوای دعایی. (دعای زکریا)","My Lord, grant me from Yourself good offspring; You are the Hearer of supplication. (Zakariyya)","آل‌عمران ۳۸"],
+[1,"دعای ابراهیم برای نماز و فرزندان","Prayer for descendants","رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ","پروردگارا، مرا و فرزندانم را برپادارندهٔ نماز کن و دعایم را بپذیر.","My Lord, make me an establisher of prayer, and from my descendants; accept my supplication.","ابراهیم ۴۰"],
+[2,"دعای یونس","Dua of Yunus","لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","معبودی جز تو نیست، پاکی تو را؛ من از ستمکاران بودم. پیامبر ﷺ فرمود هر مسلمانی با این دعا بخواند، الله پاسخش می‌دهد.","There is no deity except You; exalted are You. Indeed I have been of the wrongdoers.","انبیاء ۸۷؛ ترمذی ۳۵۰۵"],
+[2,"دعای آدم و حوا","Adam and Hawwa","رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","پروردگارا، بر خود ستم کردیم و اگر ما را نیامرزی و رحم نکنی از زیانکاران خواهیم بود.","Our Lord, we have wronged ourselves; if You do not forgive us and have mercy, we will be among the losers.","اعراف ۲۳"],
+[2,"دعای راه راست","Guidance","اهدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","ما را به راه راست هدایت کن. هر روز در نماز می‌خوانیم.","Guide us to the straight path. We recite it daily in prayer.","فاتحه ۶"],
+[2,"دعای گشایش سینه (موسی)","Ease of heart (Musa)","رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","پروردگارا، سینه‌ام را بگشا و کارم را بر من آسان کن.","My Lord, expand for me my chest and ease my task.","طه ۲۵–۲۶"],
+[3,"دعای افزایش علم","Increase in knowledge","رَّبِّ زِدْنِي عِلْمًا","پروردگارا، دانشم را بیفزای.","My Lord, increase me in knowledge.","طه ۱۱۴"],
+[3,"دعای ورود و خروج نیکو","Good entering and exiting","رَّبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَل لِّي مِن لَّدُنكَ سُلْطَانًا نَّصِيرًا","پروردگارا، مرا به شیوهٔ درست وارد کن و به شیوهٔ درست بیرون ببر و از نزد خود یاوری قرار ده.","My Lord, make my entry sound and my exit sound and grant me support from You.","اسراء ۸۰"],
+[3,"دعای نیاز و رزق (موسی)","Need of good (Musa)","رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ","پروردگارا، من به هر خیری که بر من فرستی نیازمندم.","My Lord, I am in need of whatever good You send down to me.","قصص ۲۴"],
+[3,"توکل","Reliance","حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ","الله مرا بس است، معبودی جز او نیست، بر او توکل کردم و او پروردگار عرش بزرگ است.","Sufficient for me is Allah; there is no deity except Him; upon Him I rely.","توبه ۱۲۹"],
+[4,"پناه از وسوسه‌های شیطان","Refuge from Shaytan","رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ","پروردگارا، از وسوسه‌های شیطان‌ها به تو پناه می‌برم و از اینکه نزد من حاضر شوند.","My Lord, I seek refuge in You from the incitements of the devils.","مؤمنون ۹۷–۹۸"],
+[4,"دعای دفع ستم","Rescue from oppressors","رَبَّنَا أَخْرِجْنَا مِنْ هَٰذِهِ الْقَرْيَةِ الظَّالِمِ أَهْلُهَا وَاجْعَل لَّنَا مِن لَّدُنكَ وَلِيًّا","پروردگارا، ما را از این دیار ستمگر بیرون ببر و از نزد خود سرپرستی برای ما قرار ده.","Our Lord, take us out of this city of oppressive people and appoint for us a protector.","نساء ۷۵"],
+[4,"دعای پایان نیک","A good end","رَبَّنَا آمَنَّا فَاكْتُبْنَا مَعَ الشَّاهِدِينَ","پروردگارا، ایمان آوردیم؛ ما را با گواهان بنویس.","Our Lord, we have believed, so register us among the witnesses.","مائده ۸۳"],
+[4,"دعای مرگ با ایمان","Dying as a Muslim","رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ","پروردگارا، صبر بر ما فرو ریز و ما را مسلمان بمیران.","Our Lord, pour upon us patience and cause us to die as Muslims.","اعراف ۱۲۶"]
+]});
+
+__ctMake({id:"t_kabair",icon:"⚠️",title:["گناهان بزرگ و توبه","Major Sins & Repentance"],
+intro:["شناخت گناهان بزرگ برای پرهیز از آن‌ها و راه توبه و بازگشت. هدف هشدار و امید است؛ رحمت الله از همه چیز فراتر است.","Learn the major sins to avoid them, and the path of repentance. The purpose is warning and hope; Allah's mercy is vast."],
+chapters:[["هفت گناه هلاک‌کننده","Seven destructive sins"],["گناهان زبان و قلب","Tongue & heart"],["حقوق مردم","Rights of people"],["توبهٔ نصوح","Sincere repentance"]],
+items:[
+[0,"هفت گناه هلاک‌کننده","The seven destructive sins","اجْتَنِبُوا السَّبْعَ الْمُوبِقَاتِ","پیامبر ﷺ فرمود: از هفت چیز هلاک‌کننده دوری کنید: شریک‌گرفتن برای الله، جادو، کشتن ناحق انسان، خوردن ربا، خوردن مال یتیم، فرار از میدان جنگ و تهمت به زنان پاک‌دامن.","Avoid the seven destructive sins: shirk, magic, killing unjustly, riba, an orphan's wealth, fleeing battle and slandering chaste women.","بخاری ۲۷۶۶؛ مسلم ۸۹"],
+[0,"بزرگ‌ترین گناهان","The greatest sins","أَلَا أُنَبِّئُكُمْ بِأَكْبَرِ الْكَبَائِرِ الْإِشْرَاكُ بِاللَّهِ وَعُقُوقُ الْوَالِدَيْنِ","شرک به الله، نافرمانی از پدر و مادر، و گواهی دروغ از بزرگ‌ترین گناهان‌اند.","Shirk, disobeying parents and false testimony are among the greatest sins.","بخاری ۵۹۷۶؛ مسلم ۸۷"],
+[0,"ربا","Riba (usury)","وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا","الله خرید و فروش را حلال و ربا را حرام کرده است. پیامبر ﷺ خورندهٔ ربا، دهنده، نویسنده و دو شاهدش را لعنت کرد.","Allah has permitted trade and forbidden riba; the Prophet ﷺ cursed all parties to it.","بقره ۲۷۵؛ مسلم ۱۵۹۸"],
+[0,"زنا و نزدیک‌شدن به آن","Zina","وَلَا تَقْرَبُوا الزِّنَىٰ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا","به زنا نزدیک نشوید که کار زشتی و راه بدی است. راه پرهیز: چشم‌پوشی، ازدواج آسان، حفظ حجاب و دوری از محیط‌های گناه.","Do not approach zina; it is an immorality and an evil way.","اسراء ۳۲"],
+[0,"شراب و مواد مخدر","Intoxicants","إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ","شراب، قمار، بت‌ها و تیرهای قرعه پلید و از کار شیطان‌اند، پس دوری کنید تا رستگار شوید. هر چه عقل را از بین ببرد حرام است.","Intoxicants and gambling are filth from Satan's work; avoid them that you may succeed.","مائده ۹۰"],
+[1,"غیبت و تهمت","Backbiting","وَلَا يَغْتَب بَّعْضُكُم بَعْضًا أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا","غیبت یعنی گفتن چیزی دربارهٔ برادرت که اگر بشنود ناراحت می‌شود، هرچند راست باشد. اگر دروغ باشد تهمت است. توبه‌اش: پشیمانی، پوزش و دعای خیر برای او.","Backbiting is saying about your brother what he dislikes; if false it is slander.","حجرات ۱۲؛ مسلم ۲۵۸۹"],
+[1,"دروغ","Lying","إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ","راستگویی به نیکی و دروغ به گناه می‌کشاند و بنده آن‌قدر دروغ می‌گوید که نزد الله دروغگو ثبت می‌شود.","Truthfulness leads to righteousness; lying leads to wickedness.","بخاری ۶۰۹۴؛ مسلم ۲۶۰۷"],
+[1,"کبر و خودپسندی","Arrogance","لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ","کسی که در دلش به اندازهٔ ذره‌ای کبر باشد وارد بهشت نمی‌شود. کبر یعنی ردّ حق و تحقیر مردم.","Whoever has an atom's weight of arrogance in his heart will not enter Paradise.","مسلم ۹۱"],
+[1,"حسد و کینه","Envy and malice","إِيَّاكُمْ وَالْحَسَدَ فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ","از حسد بپرهیزید که نیکی‌ها را می‌خورد چنان‌که آتش هیزم را. (سند این روایت ضعیف است؛ ولی نهی از حسد در حدیث صحیح آمده است: «لا تحاسدوا»)","Avoid envy. (This narration is weak, but 'do not envy one another' is authentic.)","ابوداود ۴۹۰۳ (ضعیف)؛ مسلم ۲۵۶۴"],
+[1,"ریا","Showing off","إِنَّ أَخْوَفَ مَا أَخَافُ عَلَيْكُمُ الشِّرْكُ الْأَصْغَرُ الرِّيَاءُ","ترسناک‌ترین چیز بر شما شرک کوچک است: ریا. عمل را فقط برای الله انجام دهید.","What I fear most for you is minor shirk: showing off.","احمد ۲۳۶۳۰ (صحیح)"],
+[2,"ظلم و حق مردم","Oppression","اتَّقُوا الظُّلْمَ فَإِنَّ الظُّلْمَ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ","از ظلم بپرهیزید که ظلم در قیامت تاریکی‌هاست. حق مردم با توبه به‌تنهایی بخشیده نمی‌شود؛ باید ادا یا حلالیت گرفته شود.","Beware of oppression; it will be darkness on the Day of Resurrection.","مسلم ۲۵۷۸"],
+[2,"خوردن مال یتیم","Orphan's wealth","إِنَّ الَّذِينَ يَأْكُلُونَ أَمْوَالَ الْيَتَامَىٰ ظُلْمًا إِنَّمَا يَأْكُلُونَ فِي بُطُونِهِمْ نَارًا","کسانی که مال یتیمان را به ستم می‌خورند در شکم خود آتش می‌خورند.","Those who consume orphans' wealth unjustly consume only fire in their bellies.","نساء ۱۰"],
+[2,"رشوه","Bribery","لَعَنَ رَسُولُ اللَّهِ ﷺ الرَّاشِيَ وَالْمُرْتَشِيَ","پیامبر ﷺ هم رشوه‌دهنده و هم رشوه‌گیرنده را لعنت کرد.","The Prophet ﷺ cursed the giver and taker of bribes.","ابوداود ۳۵۸۰؛ ترمذی ۱۳۳۷ (صحیح)"],
+[2,"عاق والدین و قطع رحم","Parents & kin","فَهَلْ عَسَيْتُمْ إِن تَوَلَّيْتُمْ أَن تُفْسِدُوا فِي الْأَرْضِ وَتُقَطِّعُوا أَرْحَامَكُمْ","نافرمانی از پدر و مادر و قطع رحم از گناهان بزرگ‌اند؛ با عذرخواهی و صله جبران کنید.","Disobeying parents and cutting kinship are major sins; repair them.","محمد ۲۲"],
+[3,"شرط‌های توبه","Conditions of repentance","وَتُوبُوا إِلَى اللَّهِ جَمِيعًا أَيُّهَ الْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ","توبه سه شرط دارد: دست‌کشیدن از گناه، پشیمانی از گذشته، و تصمیم بر بازنگشتن. اگر به حق مردم مربوط است، چهارم: ادای حق یا حلالیت.","Stop the sin, regret it, resolve not to return; and restore people's rights if involved.","نور ۳۱"],
+[3,"درِ توبه باز است","The door is open","قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا","از رحمت الله ناامید نشوید؛ او همهٔ گناهان را می‌آمرزد. الله توبهٔ بنده را تا پیش از جان‌دادن می‌پذیرد.","Do not despair of Allah's mercy; He forgives all sins.","زمر ۵۳؛ ترمذی ۳۵۳۷"],
+[3,"گناه را با نیکی بپوشان","Follow evil with good","وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا","پس از گناه فوراً کار نیک انجام بده تا آن را پاک کند: نماز دو رکعت، صدقه، استغفار.","Follow a bad deed with a good one and it will erase it.","ترمذی ۱۹۸۷ (حسن)"],
+[3,"سیدالاستغفار","Master of istighfar","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","بهترین دعای آمرزش‌خواهی؛ هر که صبح یا شب با یقین بخواند و بمیرد از اهل بهشت است.","The best way of seeking forgiveness; whoever says it with certainty and dies that day is of the people of Paradise.","بخاری ۶۳۰۶"]
+]});
+
+__ctMake({id:"t_akhlaq",icon:"💎",title:["اخلاق نیکو","Good Character"],
+intro:["اخلاق نیکوی پیامبر ﷺ و راه آراستن خود به آن؛ هر مطلب با آیه یا حدیث و توضیح عملی.","The noble character of the Prophet ﷺ and practical ways to adopt it."],
+chapters:[["صفات پایه","Core virtues"],["معاشرت","Social conduct"],["کنترل نفس","Self-control"],["کار و زندگی","Work & life"]],
+items:[
+[0,"خلق عظیم","A great character","وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ","الله خلق پیامبر ﷺ را ستود. عایشه رضی‌الله‌عنها گفت: اخلاق او قرآن بود.","Allah praised the Prophet's character; Aisha said his character was the Quran.","قلم ۴؛ مسلم ۷۴۶"],
+[0,"سنگین‌ترین چیز در میزان","Heaviest on the scale","مَا مِنْ شَيْءٍ أَثْقَلُ فِي الْمِيزَانِ مِنْ حُسْنِ الْخُلُقِ","هیچ چیز در ترازوی عمل از خوش‌اخلاقی سنگین‌تر نیست.","Nothing is heavier on the scale than good character.","ترمذی ۲۰۰۲؛ ابوداود ۴۷۹۹ (صحیح)"],
+[0,"صداقت و امانت","Honesty and trust","عَلَيْكُمْ بِالصِّدْقِ","به راستگویی چنگ بزنید که به نیکی می‌رساند و به بهشت. امانت را به صاحبش بازگردانید.","Hold to truthfulness; it leads to righteousness and Paradise.","بخاری ۶۰۹۴"],
+[0,"حیا","Modesty","الْحَيَاءُ لَا يَأْتِي إِلَّا بِخَيْرٍ","حیا جز خیر نمی‌آورد و حیا شعبه‌ای از ایمان است.","Modesty brings nothing but good; it is a branch of faith.","بخاری ۶۱۱۷؛ مسلم ۳۷"],
+[0,"مهربانی و رحمت","Mercy","الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَٰنُ ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ","مهربانان را رحمان مهربانی می‌کند؛ به اهل زمین مهربانی کنید تا آسمانیان به شما مهربان باشند.","The merciful are shown mercy by the Most Merciful.","ترمذی ۱۹۲۴؛ ابوداود ۴۹۴۱ (صحیح)"],
+[1,"لبخند صدقه است","A smile is charity","تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ","لبخند به روی برادرت صدقه است.","Your smile in the face of your brother is charity.","ترمذی ۱۹۵۶ (صحیح)"],
+[1,"سلام و غذا دادن","Spread salam","أَفْشُوا السَّلَامَ وَأَطْعِمُوا الطَّعَامَ","سلام را رواج دهید و غذا بدهید تا با سلامت وارد بهشت شوید.","Spread salam and feed people.","ترمذی ۱۸۵۵؛ ابن‌ماجه ۳۲۵۱ (صحیح)"],
+[1,"همسایه","Neighbors","مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ حَتَّىٰ ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ","جبرئیل چنان دربارهٔ همسایه سفارش می‌کرد که گمان کردم او را وارث می‌کند.","Jibril kept advising me about the neighbor until I thought he would make him an heir.","بخاری ۶۰۱۴؛ مسلم ۲۶۲۴"],
+[1,"گفتار نیک یا سکوت","Speak good or be silent","مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ","هر که به الله و روز آخرت ایمان دارد سخن نیک بگوید یا سکوت کند.","Let him speak good or keep silent.","بخاری ۶۰۱۸؛ مسلم ۴۷"],
+[1,"مهمان‌نوازی","Hospitality","مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ","مهمان را گرامی بدارید.","Honor your guest.","بخاری ۶۰۱۸"],
+[2,"خشم","Anger","لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ","قوی کسی نیست که پهلوان کشتی باشد؛ قوی کسی است که هنگام خشم خود را نگه دارد. راه‌ها: پناه‌بردن به الله، وضو، نشستن یا خوابیدن.","The strong one controls himself in anger.","بخاری ۶۱۱۴؛ مسلم ۲۶۰۹"],
+[2,"صبر","Patience","وَلَنَبْلُوَنَّكُمْ بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ وَبَشِّرِ الصَّابِرِينَ","شما را با ترس، گرسنگی و کاهش مال می‌آزماییم؛ صبرکنندگان را مژده بده. صبر در سه جا: طاعت، دوری از گناه، مصیبت.","We will test you; give good tidings to the patient.","بقره ۱۵۵"],
+[2,"بخشش و گذشت","Forgiveness","وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ وَاللَّهُ يُحِبُّ الْمُحْسِنِينَ","فروبرندگان خشم و بخشندگان مردم را الله دوست دارد.","Those who restrain anger and pardon people; Allah loves the doers of good.","آل‌عمران ۱۳۴"],
+[2,"تواضع","Humility","مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ","هر کس برای الله فروتنی کند، الله او را بالا می‌برد.","Whoever humbles himself for Allah, Allah raises him.","مسلم ۲۵۸۸"],
+[3,"کار حلال و اتقان","Honest work","إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ","الله دوست دارد وقتی کسی کاری می‌کند آن را محکم و درست انجام دهد.","Allah loves that when one of you does a job he perfects it.","بیهقی (حسن)"],
+[3,"کسب حلال","Lawful earning","مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ","هیچ‌کس غذایی بهتر از آنچه با دست‌رنج خود به‌دست آورده نخورده است.","No one has eaten better food than what he earned by his own hands.","بخاری ۲۰۷۲"],
+[3,"وفای به عهد","Keeping promises","وَأَوْفُوا بِالْعَهْدِ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا","به پیمان وفا کنید که از پیمان پرسیده می‌شود.","Fulfil the covenant; the covenant is questioned.","اسراء ۳۴"],
+[3,"میانه‌روی","Moderation","وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ","نه بخل بورز و نه اسراف؛ میانه‌رو باش.","Neither tie your hand to your neck nor extend it fully.","اسراء ۲۹"]
+]});
+
+__ctMake({id:"t_nikah",icon:"💍",title:["ازدواج و تربیت فرزند","Marriage & Parenting"],
+intro:["آداب ازدواج و خانوادهٔ اسلامی و تربیت فرزند بر پایهٔ قرآن و سنت، با نکتهٔ عملی. برای مسائل دقیق فقهی از عالم دینی بپرسید.","Islamic etiquette of marriage and raising children from the Quran and Sunnah. Consult a scholar for detailed rulings."],
+chapters:[["انتخاب همسر","Choosing a spouse"],["زندگی مشترک","Married life"],["فرزندان","Children"],["مشکلات","Difficulties"]],
+items:[
+[0,"ازدواج، سنت پیامبران","Marriage is a Sunnah","النِّكَاحُ مِنْ سُنَّتِي","ازدواج سنت پیامبر ﷺ است و عفت و آرامش می‌آورد. «ای جوانان، هر که توان دارد ازدواج کند.»","Marriage is part of my Sunnah. Whoever can afford it should marry.","ابن‌ماجه ۱۸۴۶؛ بخاری ۵۰۶۶"],
+[0,"دین و اخلاق، معیار اصلی","Religion and character","إِذَا أَتَاكُمْ مَنْ تَرْضَوْنَ دِينَهُ وَخُلُقَهُ فَزَوِّجُوهُ","اگر کسی که دین و اخلاقش را می‌پسندید خواستگاری آمد، او را همسر دهید. دین‌دار بودن را بر مال و زیبایی مقدم کنید.","If one whose religion and character you approve proposes, marry him.","ترمذی ۱۰۸۴ (حسن)"],
+[0,"استخاره و مشورت","Istikhara and consultation","اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ","پیش از تصمیم بزرگ، دو رکعت نماز استخاره بخوان و دعای آن را بخوان و با اهل مشورت مشورت کن.","Pray two rak'ahs and make istikhara before big decisions.","بخاری ۱۱۶۲"],
+[0,"نگاه به خواستگار","Seeing the proposed","انْظُرْ إِلَيْهَا فَإِنَّهُ أَحْرَى أَنْ يُؤْدَمَ بَيْنَكُمَا","به او نگاه کن تا الفت بیشتر شود. دیدار باید با حضور محرم و حدود شرعی باشد.","Look at her; it is more likely to create love between you.","ترمذی ۱۰۸۷ (صحیح)"],
+[0,"مهریه آسان","Easy mahr","خَيْرُ الصَّدَاقِ أَيْسَرُهُ","بهترین مهر آسان‌ترین آن است؛ سنگین‌کردن مهر و هزینه‌ها برکت را می‌برد.","The best mahr is the easiest.","ابوداود ۲۱۱۷؛ حاکم (صحیح)"],
+[0,"ولیمه","Walima","أَوْلِمْ وَلَوْ بِشَاةٍ","ولیمه بده، هرچند با یک گوسفند؛ بدون اسراف.","Hold a walima even with a sheep, without extravagance.","بخاری ۵۱۶۷؛ مسلم ۱۴۲۷"],
+[1,"مودت و رحمت","Love and mercy","وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً","الله میان زن و شوهر دوستی و مهربانی قرار داده است.","He placed between you affection and mercy.","روم ۲۱"],
+[1,"بهترین شما برای خانواده","Best to his family","خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ وَأَنَا خَيْرُكُمْ لِأَهْلِي","بهترین شما بهترین شما برای خانوادهٔ خویش است و من بهترین شما برای خانوادهٔ خود هستم.","The best of you is the best to his family.","ترمذی ۳۸۹۵ (صحیح)"],
+[1,"معاشرت نیکو","Kind companionship","وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ","با همسر به نیکی رفتار کنید؛ اگر چیزی را نپسندید، شاید الله در آن خیر فراوان نهاده باشد.","Live with them in kindness.","نساء ۱۹"],
+[1,"حقوق متقابل","Mutual rights","وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ","زنان همان‌گونه که وظایفی دارند حقوقی هم دارند؛ مرد سرپرست و مسئول نفقه است و در خانه مشورت و احترام لازم است.","Women have rights similar to their obligations.","بقره ۲۲۸"],
+[1,"مشورت و گفتگو","Consultation","وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ","کارها را با مشورت حل کنید؛ پیامبر ﷺ در کارهای خانه کمک می‌کرد.","Decide with consultation; the Prophet ﷺ helped at home.","شوری ۳۸؛ بخاری ۶۰۳۹"],
+[2,"فرزند، نعمت و امانت","Children are a trust","الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا","فرزند آرایش زندگی و امانت الله است. در تربیت او مسئولیم.","Wealth and children are adornment of worldly life.","کهف ۴۶"],
+[2,"نام نیکو و اذان","Good name and adhan","وُلِدَ لِي غُلَامٌ فَسَمَّيْتُهُ","نام نیکو بگذارید، در گوشش اذان بگویید و روز هفتم عقیقه کنید.","Give a good name and make adhan in the ear; aqiqah on the seventh day.","ابوداود ۵۱۰۵؛ ترمذی ۱۵۲۲"],
+[2,"عدالت میان فرزندان","Fairness among children","اتَّقُوا اللَّهَ وَاعْدِلُوا بَيْنَ أَوْلَادِكُمْ","از الله بترسید و میان فرزندانتان عدالت کنید.","Fear Allah and be just among your children.","بخاری ۲۵۸۷؛ مسلم ۱۶۲۳"],
+[2,"نماز را از هفت‌سالگی","Prayer at seven","مُرُوا أَوْلَادَكُمْ بِالصَّلَاةِ وَهُمْ أَبْنَاءُ سَبْعِ سِنِينَ","فرزندان را از هفت‌سالگی به نماز فرمان دهید و در ده‌سالگی (با مدارا) بر آن بخواهید.","Order your children to pray at seven.","ابوداود ۴۹۵ (حسن)"],
+[2,"مهربانی با کودکان","Kindness to children","مَنْ لَا يَرْحَمْ لَا يُرْحَمْ","هر که رحم نکند بر او رحم نمی‌شود. پیامبر ﷺ نوه‌هایش را می‌بوسید و بازی می‌داد.","Whoever is not merciful will not be shown mercy.","بخاری ۵۹۹۷؛ مسلم ۲۳۱۸"],
+[2,"دعا برای فرزند","Du'a for children","رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ","همیشه برای فرزندانتان دعا کنید؛ دعای والدین رد نمی‌شود.","Always pray for your children.","صافات ۱۰۰؛ ابوداود ۱۵۳۶"],
+[3,"اختلاف در خانه","Disputes","فَإِن تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ","در اختلاف، آرامش، مدارا و رجوع به قرآن و سنت و ریش‌سفیدان خانواده. از بدگویی در برابر فرزندان بپرهیزید.","In disputes refer to Allah and His Messenger and to wise elders.","نساء ۵۹"],
+[3,"اصلاح میان زوجین","Reconciliation","وَإِنْ خِفْتُمْ شِقَاقَ بَيْنِهِمَا فَابْعَثُوا حَكَمًا مِّنْ أَهْلِهِ وَحَكَمًا مِّنْ أَهْلِهَا","اگر از جدایی ترسیدید، داوری از خانوادهٔ مرد و داوری از خانوادهٔ زن بفرستید.","Send an arbitrator from his family and one from hers.","نساء ۳۵"],
+[3,"طلاق، آخرین راه","Divorce is the last resort","أَبْغَضُ الْحَلَالِ إِلَى اللَّهِ الطَّلَاقُ","ناپسندترین حلال نزد الله طلاق است (سند آن اختلاف دارد). پیش از آن صبر، مشورت و میانجی‌گری کنید و احکام را از عالم بپرسید.","The most disliked lawful thing is divorce (graded differently). Exhaust patience and mediation first.","ابوداود ۲۱۷۸ (اختلاف سند)"]
 ]});
 })();
 
