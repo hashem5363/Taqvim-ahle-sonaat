@@ -583,6 +583,20 @@ jobs:
                   try {
                       org.json.JSONObject o = new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getString("opts", "{}"));
                       if (!o.optBoolean("duaOn", true)) { stopSelf(); return; }
+                      boolean rndTts = false;
+                      try {
+                          org.json.JSONArray dl = o.optJSONArray("duaList");
+                          if (o.optBoolean("duaRand", false) && dl != null && dl.length() > 0) {
+                              int pk = new java.util.Random().nextInt(dl.length());
+                              org.json.JSONObject rj = dl.getJSONObject(pk);
+                              rndTts = pk != 0;
+                              o.put("duaTxt", rj.optString("a", ""));
+                              o.put("duaFa", rj.optString("fa", ""));
+                              o.put("duaEn", rj.optString("en", ""));
+                              o.put("duaSrc", rndTts ? "tts" : "bundle");
+                              getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).edit().putString("opts", o.toString()).apply();
+                          }
+                      } catch (Exception e3) { }
                       if (!o.optBoolean("duaLock", true) && screenLocked()) { stopSelf(); return; }
                       setNote("🤲 دعای بعد از اذان — " + o.optString("duaTxt", ""));
                       boolean enl = "en".equals(o.optString("lng", "fa"));
@@ -593,7 +607,7 @@ jobs:
                       int rid = getResources().getIdentifier("dua_user", "raw", getPackageName());
                       java.io.File f = new java.io.File(getFilesDir(), "adhan_100.bin");
                       if (rid != 0 && !"tts".equals(o.optString("duaSrc", "bundle"))) { duaFile = f.exists() && f.length() > 1000 ? f : null; play(Uri.parse("android.resource://" + getPackageName() + "/" + rid), false); return; }
-                      if (f.exists() && f.length() > 1000) { duaFile = null; play(Uri.fromFile(f), false); return; }
+                      if (!rndTts && f.exists() && f.length() > 1000) { duaFile = null; play(Uri.fromFile(f), false); return; }
                       duaTts();
                   } catch (Exception e) { stopSelf(); }
               }
@@ -612,7 +626,7 @@ jobs:
                               int lr = tts.setLanguage(new java.util.Locale("ar"));
                               if (lr < 0) lr = tts.setLanguage(new java.util.Locale("ar", "SA"));
                               if (lr < 0) lr = tts.setLanguage(new java.util.Locale("fa"));
-                              if (lr < 0) { AdhanActivity.phase("🤲 (صدای عربی در گوشی نصب نیست؛ فایل صوتی دعا را از پنل اذان دانلود کنید)"); h.postDelayed(() -> stopSelf(), 6000); return; }
+                              if (lr < 0) { try { int rid2 = getResources().getIdentifier("dua_user", "raw", getPackageName()); if (rid2 != 0) { duaFile = null; play(Uri.parse("android.resource://" + getPackageName() + "/" + rid2), false); return; } } catch (Exception e2) { } AdhanActivity.phase("🤲 (صدای عربی در گوشی نصب نیست؛ فایل صوتی دعا را از پنل اذان دانلود کنید)"); h.postDelayed(() -> stopSelf(), 6000); return; }
                               h.postDelayed(() -> stopSelf(), 90000);
                               tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
                                   @Override public void onStart(String id) { }

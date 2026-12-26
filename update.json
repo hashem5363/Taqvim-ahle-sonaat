@@ -1,9 +1,9 @@
 {
-  "version": "6.9",
-  "approved": false,
+  "version": "7.0",
+  "approved": true,
   "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
-  "notes_fa": "رفع باگ ذخیرهٔ جدول رمضان، دکمهٔ شناور اطلاعیه‌ها، اعلان بهتر، ویجت‌های جدید و مطالب آموزشی، حدیث و داستان بیشتر.",
-  "notes_en": "Ramadan table save fix, notices floating button, better notifications, new widgets, more lessons, hadith and stories.",
+  "notes_fa": "ظاهر جدید شیشه‌ای، جستجوی سراسری، دعای تصادفی بعد از اذان، حالت افغانستان، جستجوی هوشمند مکان، عکس واضح جدول رمضان، احکام و چهل حدیث، سؤال‌های بیشتر و رفع باگ‌ها.",
+  "notes_en": "New glass look, global search, random dua after adhan, Afghanistan mode, smarter place search, sharper Ramadan image, rulings & hadiths, more quiz questions and bug fixes.",
   "notices": [
     {
       "id": "promo-2",
