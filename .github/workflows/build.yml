@@ -724,6 +724,34 @@ jobs:
                                   .setContentIntent(Scheduler.openApp(c));
                           if (Build.VERSION.SDK_INT < 26) b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)).setPriority(Notification.PRIORITY_HIGH);
                           if (nm != null) try { nm.notify(Scheduler.REMIND_ID + (int) ((t / 60000) % 500), b.build()); } catch (Exception e) { }
+                          final String spk = in.getStringExtra("sp");
+                          if (spk != null && spk.length() > 0) {
+                              try {
+                                  final PendingResult pr = goAsync();
+                                  final android.content.Context ac = c.getApplicationContext();
+                                  final android.speech.tts.TextToSpeech[] ts = new android.speech.tts.TextToSpeech[1];
+                                  final android.os.Handler hd = new android.os.Handler(android.os.Looper.getMainLooper());
+                                  final Runnable fin = new Runnable() { public void run() { try { if (ts[0] != null) ts[0].shutdown(); } catch (Exception e) { } try { pr.finish(); } catch (Exception e) { } } };
+                                  hd.postDelayed(fin, 25000);
+                                  ts[0] = new android.speech.tts.TextToSpeech(ac, new android.speech.tts.TextToSpeech.OnInitListener() {
+                                      public void onInit(int st) {
+                                          if (st != android.speech.tts.TextToSpeech.SUCCESS) { hd.removeCallbacks(fin); fin.run(); return; }
+                                          try {
+                                              int r = ts[0].setLanguage(new java.util.Locale("fa", "IR"));
+                                              if (r < 0) ts[0].setLanguage(java.util.Locale.getDefault());
+                                              ts[0].setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                                                  public void onStart(String id) { }
+                                                  public void onDone(String id) { hd.removeCallbacks(fin); hd.post(fin); }
+                                                  public void onError(String id) { hd.removeCallbacks(fin); hd.post(fin); }
+                                              });
+                                              android.os.Bundle bb = new android.os.Bundle();
+                                              bb.putInt(android.speech.tts.TextToSpeech.Engine.KEY_PARAM_STREAM, android.media.AudioManager.STREAM_ALARM);
+                                              ts[0].speak(spk + ". " + spk, android.speech.tts.TextToSpeech.QUEUE_FLUSH, bb, "sp1");
+                                          } catch (Exception e) { hd.removeCallbacks(fin); fin.run(); }
+                                      }
+                                  });
+                              } catch (Exception e) { }
+                          }
                       }
                   }
                   Scheduler.scheduleNext(c);
@@ -2234,6 +2262,7 @@ jobs:
                       it.putExtra("u", next.optString("u"));
                       it.putExtra("a", next.optBoolean("a"));
                       it.putExtra("k", next.optString("k", "p"));
+                      it.putExtra("sp", next.optString("sp"));
                       it.putExtra("pi", next.optInt("pi", -1));
                       it.putExtra("snz", next.optBoolean("snz"));
                   }

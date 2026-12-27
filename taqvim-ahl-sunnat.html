@@ -1858,7 +1858,7 @@ function syncNative(){
       for(const a of (S.alarms||[])){if(!a.on)continue;const any=a.days&&a.days.some(Boolean);if(any&&!a.days[wi])continue;
         if(a.ram&&hijri(dt)[1]!==9)continue;const m=a.mag?tt[4]-(+a.before||0):a.fajr?tt[0]-(+a.before||0):a.h*60+a.m;const ms=at(m);if(ms<=nowMs)continue;
         al.push({t:ms,k:"alarm",n:"⏰ "+(a.label||t("alarmT")),u:a.snd==="adhan"?(ADHAN_URLS[0]||""):"",a:true})}
-      for(const x of itemsOn(dt).map(o=>o.x)){if(!x.tm||x.d||!x.rem||!["t","rm","ap","md","bd"].includes(x.k||"t")||(S.ngK||{})[x.k||"t"]===false)continue;const [h,m]=x.tm.split(":").map(Number);const ms=at(h*60+m);if(ms>nowMs)al.push({t:ms,k:"task",n:((TKIND.find(a=>a[0]===(x.k||"t"))||[])[1]||"")+" "+x.s,a:false})}
+      for(const x of itemsOn(dt).map(o=>o.x)){if(!x.tm||x.d||!x.rem||!["t","rm","ap","md","bd"].includes(x.k||"t")||(S.ngK||{})[x.k||"t"]===false)continue;const [h,m]=x.tm.split(":").map(Number);const ms=at(h*60+m);if(ms>nowMs)al.push({t:ms,k:"task",n:((TKIND.find(a=>a[0]===(x.k||"t"))||[])[1]||"")+" "+x.s,sp:S.taskSpeak===false?"":({bd:(S.lang==="en"?"Happy birthday, ":"تولدت مبارک، "),md:(S.lang==="en"?"Time for your medicine, ":"وقت مصرف دارو است، "),ap:(S.lang==="en"?"Appointment reminder, ":"یادآوری قرار ملاقات، "),rm:(S.lang==="en"?"Reminder, ":"یادآوری، ")}[x.k||"t"]||"")+(["bd","md","ap","rm"].includes(x.k||"t")?x.s:""),a:false})}
       const cb=S.calBase,others=["solar","hijri","greg"].filter(c=>c!==cb),ev=evForNotif(dt);
       const mid=(tt[4]+tt[0]+1440)/2;
       stt.push({qs:quotePack(dt,d),rm:d<3?rmWidgetText(dt):"",d0,d1,num:N(CALF[cb](dt)[2]),l1:L().wd[wi]+" "+dateLine(cb,dt),l2:others.map(c=>dateLine(c,dt)).join(" · "),
@@ -3843,7 +3843,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="7.2";
+const APP_VER="7.3";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -6353,7 +6353,7 @@ TOOLS.unshift(["t_qada","⏳","t_qada"]);TOOLS.unshift(["t_eid","🕌","t_eid"])
 try{const c0=eval("CATS");}catch(e){}
 /* ---------- آخرین نسخه در درباره ---------- */
 const DL="https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",PG="https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest";
-const NEW=[["۷٫۲",tx("فهرست کامل ایران (۴۸۴ شهرستان، ۱۶۷۲ شهر، حدود ۹۹ هزار آبادی) و افغانستان (ولایت، ولسوالی، روستا با مختصات) به‌صورت آفلاین در جستجوی مکان.","Full Iran (484 counties, 1672 cities, ~99k villages) and Afghanistan (provinces, districts, villages with coordinates) offline in place search.")],["۷٫۱",tx("دکمهٔ بازگشت گوشی در همهٔ بخش‌ها، بخش بانوان و دختران (حجاب، محرم، آرایش)، آیکون جدید، جستجوی صوتی/گوگل/ترجمه، ابزار ساخت سایت و فروشگاه، مسیریاب، «ادامه از آخرین جا» شیشه‌ای.","Phone Back button everywhere, women & girls section, new icon, voice/Google/translate search, site & shop builders, route finder, glass resume button.")],["۷٫۰",tx("ظاهر جدید شیشه‌ای 🎨، جستجوی سراسری 🔍، دعای تصادفی بعد از اذان 🎲، حالت افغانستان 🇦🇫، جستجوی هوشمند مکان و زدن روی نام شهر برای تشخیص خودکار، عکس جدول رمضان واضح و کم‌حجم، پیشرفت داستان‌ها، احکام و چهل حدیث، سؤال‌های بی‌پایان تاریخی و افغانستانی، شهرهای بیشتر ایران.","Glass look 🎨, global search 🔍, random dua after adhan 🎲, Afghanistan mode 🇦🇫, smarter place search & tap-city auto location, sharper Ramadan image, story progress, rulings & short hadiths, endless historical/Afghan quiz, more Iranian cities.")],["۶٫۹",tx("مناسبت‌های ایران طبق تقویم رسمی ایران، مناسبت‌های افغانستان و جهان، ارکان اسلام و ایمان، فضایل، قیامت و نشانه‌های آن، حیات صحابه و بانوان نمونه، زندگینامهٔ بزرگان، نام‌های اسلامی و افغانی، قبله‌نمای ارتقایافته و تسبیح‌شمار زیباتر.","Iran occasions by Iran official calendar, Afghanistan & world occasions, pillars of Islam, virtues, the Hour & its signs, lives of the Companions & exemplary women, biographies, Islamic & Afghan names, upgraded qibla compass and a prettier tasbih counter.")],["۶٫۶",tx("نوار اعلان فیروزه‌ای واحد، تم‌های فانوس/کرم/هلال، خوانایی متن ورودی‌ها در همهٔ تم‌ها، احادیث و داستان‌های صحیح تازه، اطلاعیهٔ آنلاین.","Unified turquoise status card, lantern/cream/crescent themes, readable inputs in all themes, more sahih hadith & stories, online notices.")],["۶٫۵",tx("دکمهٔ «ادامه از آخرین جا»، ارتقای دکمهٔ شناور، جدول و رؤیت هلال رمضان در ابتدای صفحه.","Resume button, upgraded floating button, Ramadan table & moon sighting at top.")],["۶٫۴",tx("داشبورد روز: حلقهٔ شمارش معکوس تا اذان، ثبت نمازهای روزانه و زنجیرهٔ روزهای پیاپی.","Day dashboard: adhan countdown ring, daily prayer tracker and streak.")],["۶٫۳",tx("فقه جامع چهار مذهب با ترجمه به هر زبان، ویجت آیه و حدیث تصادفی، اعلان نسخهٔ جدید با تأیید مدیر.","Fiqh of four schools with translation, random ayah/hadith widget, admin-approved update notice.")],["۶٫۲",tx("۸ تم گرافیکی تازه، دکمهٔ شناور جمع‌شونده برای همهٔ بخش‌ها، پنل کلیدهای فعال/غیرفعال در هر صفحه، ۱۴۸ زبان، نمای جدید تقویم (ماه/هفته/سال) و ۳ ویجت جدید گوشی.","8 new themes, collapsible floating button, per-page switches panel, 148 languages, new calendar views and 3 new phone widgets.")],["۶٫۱",tx("مرکز مدیریت و عیب‌یابی (سلامت برنامه، پشتیبان‌گیری و بازیابی، گزارش خطا)، روزه‌های سنت با ثبت و پیاپی‌ها، راهنمای حج و عمره.","Admin & diagnostics centre (health check, backup/restore, report), Sunnah fasts log, Hajj & Umrah guide.")],["۶٫۰",tx("به‌روزرسانی خودکار موقعیت و اوقات، جدول رمضان جدید (ساده/کامل، شمارش معکوس، تعدیل هلال و شب قدر)، ۱۶۰ داستان و حکایت تازه، آموزش نماز عید و نماز قضا با شمارنده، باتری اختیاری.","Auto location & times, new Ramadan table, 160+ new stories, Eid prayer & Qada tools, optional battery setting.")],
+const NEW=[["۷٫۳",tx("هشدار گویای تولد، دارو و قرار ملاقات («تولدت مبارک …») 🎂، درس‌های موضوعی و آزمون کوتاه برای ۱۲ زبان، داستان‌های بیشتر بخش توبه.","Spoken birthday/medicine/appointment alarms 🎂, topic lessons and quick quiz for 12 languages, more repentance stories.")],["۷٫۲",tx("فهرست کامل ایران (۴۸۴ شهرستان، ۱۶۷۲ شهر، حدود ۹۹ هزار آبادی) و افغانستان (ولایت، ولسوالی، روستا با مختصات) به‌صورت آفلاین در جستجوی مکان.","Full Iran (484 counties, 1672 cities, ~99k villages) and Afghanistan (provinces, districts, villages with coordinates) offline in place search.")],["۷٫۱",tx("دکمهٔ بازگشت گوشی در همهٔ بخش‌ها، بخش بانوان و دختران (حجاب، محرم، آرایش)، آیکون جدید، جستجوی صوتی/گوگل/ترجمه، ابزار ساخت سایت و فروشگاه، مسیریاب، «ادامه از آخرین جا» شیشه‌ای.","Phone Back button everywhere, women & girls section, new icon, voice/Google/translate search, site & shop builders, route finder, glass resume button.")],["۷٫۰",tx("ظاهر جدید شیشه‌ای 🎨، جستجوی سراسری 🔍، دعای تصادفی بعد از اذان 🎲، حالت افغانستان 🇦🇫، جستجوی هوشمند مکان و زدن روی نام شهر برای تشخیص خودکار، عکس جدول رمضان واضح و کم‌حجم، پیشرفت داستان‌ها، احکام و چهل حدیث، سؤال‌های بی‌پایان تاریخی و افغانستانی، شهرهای بیشتر ایران.","Glass look 🎨, global search 🔍, random dua after adhan 🎲, Afghanistan mode 🇦🇫, smarter place search & tap-city auto location, sharper Ramadan image, story progress, rulings & short hadiths, endless historical/Afghan quiz, more Iranian cities.")],["۶٫۹",tx("مناسبت‌های ایران طبق تقویم رسمی ایران، مناسبت‌های افغانستان و جهان، ارکان اسلام و ایمان، فضایل، قیامت و نشانه‌های آن، حیات صحابه و بانوان نمونه، زندگینامهٔ بزرگان، نام‌های اسلامی و افغانی، قبله‌نمای ارتقایافته و تسبیح‌شمار زیباتر.","Iran occasions by Iran official calendar, Afghanistan & world occasions, pillars of Islam, virtues, the Hour & its signs, lives of the Companions & exemplary women, biographies, Islamic & Afghan names, upgraded qibla compass and a prettier tasbih counter.")],["۶٫۶",tx("نوار اعلان فیروزه‌ای واحد، تم‌های فانوس/کرم/هلال، خوانایی متن ورودی‌ها در همهٔ تم‌ها، احادیث و داستان‌های صحیح تازه، اطلاعیهٔ آنلاین.","Unified turquoise status card, lantern/cream/crescent themes, readable inputs in all themes, more sahih hadith & stories, online notices.")],["۶٫۵",tx("دکمهٔ «ادامه از آخرین جا»، ارتقای دکمهٔ شناور، جدول و رؤیت هلال رمضان در ابتدای صفحه.","Resume button, upgraded floating button, Ramadan table & moon sighting at top.")],["۶٫۴",tx("داشبورد روز: حلقهٔ شمارش معکوس تا اذان، ثبت نمازهای روزانه و زنجیرهٔ روزهای پیاپی.","Day dashboard: adhan countdown ring, daily prayer tracker and streak.")],["۶٫۳",tx("فقه جامع چهار مذهب با ترجمه به هر زبان، ویجت آیه و حدیث تصادفی، اعلان نسخهٔ جدید با تأیید مدیر.","Fiqh of four schools with translation, random ayah/hadith widget, admin-approved update notice.")],["۶٫۲",tx("۸ تم گرافیکی تازه، دکمهٔ شناور جمع‌شونده برای همهٔ بخش‌ها، پنل کلیدهای فعال/غیرفعال در هر صفحه، ۱۴۸ زبان، نمای جدید تقویم (ماه/هفته/سال) و ۳ ویجت جدید گوشی.","8 new themes, collapsible floating button, per-page switches panel, 148 languages, new calendar views and 3 new phone widgets.")],["۶٫۱",tx("مرکز مدیریت و عیب‌یابی (سلامت برنامه، پشتیبان‌گیری و بازیابی، گزارش خطا)، روزه‌های سنت با ثبت و پیاپی‌ها، راهنمای حج و عمره.","Admin & diagnostics centre (health check, backup/restore, report), Sunnah fasts log, Hajj & Umrah guide.")],["۶٫۰",tx("به‌روزرسانی خودکار موقعیت و اوقات، جدول رمضان جدید (ساده/کامل، شمارش معکوس، تعدیل هلال و شب قدر)، ۱۶۰ داستان و حکایت تازه، آموزش نماز عید و نماز قضا با شمارنده، باتری اختیاری.","Auto location & times, new Ramadan table, 160+ new stories, Eid prayer & Qada tools, optional battery setting.")],
  ["۵٫۸",tx("تب قاریان با ۳۸ قاری و سبک‌های مختلف.","Reciters tab with 38 reciters.")],
  ["۵٫۷",tx("آموزش قرآن و قاعدهٔ بغدادی، تجوید رنگی، دستیار هوشمند، صفحهٔ دسته‌بندی‌شدهٔ ابزارها.","Qaida & Tajweed, smart assistant, categorized tools page.")]];
 const _ab=vAbout;
@@ -10230,6 +10230,140 @@ window.v_t_nav=function(v){
   setTimeout(load,6000);
 })();
 /*V73_END*/
+/*V74_BEGIN*/
+(function(){
+const COLS=["en","ar","ps","prs","ur","tr","ru","fr","de","es","zh","hi"];
+// [fa,en,ar,ps,prs,ur,tr,ru,fr,de,es,zh,hi]
+const CATS=[
+["🔢","اعداد","Numbers",[
+["یک","one","واحد","یو","یک","ایک","bir","один","un","eins","uno","一","एक"],
+["دو","two","اثنان","دوه","دو","دو","iki","два","deux","zwei","dos","二","दो"],
+["سه","three","ثلاثة","درې","سه","تین","üç","три","trois","drei","tres","三","तीन"],
+["چهار","four","أربعة","څلور","چهار","چار","dört","четыре","quatre","vier","cuatro","四","चार"],
+["پنج","five","خمسة","پنځه","پنج","پانچ","beş","пять","cinq","fünf","cinco","五","पाँच"],
+["شش","six","ستة","شپږ","شش","چھ","altı","шесть","six","sechs","seis","六","छह"],
+["هفت","seven","سبعة","اووه","هفت","سات","yedi","семь","sept","sieben","siete","七","सात"],
+["هشت","eight","ثمانية","اته","هشت","آٹھ","sekiz","восемь","huit","acht","ocho","八","आठ"],
+["نه","nine","تسعة","نهه","نه","نو","dokuz","девять","neuf","neun","nueve","九","नौ"],
+["ده","ten","عشرة","لس","ده","دس","on","десять","dix","zehn","diez","十","दस"]]],
+["📅","روزهای هفته","Days",[
+["شنبه","Saturday","السبت","شنبه","شنبه","ہفتہ","Cumartesi","суббота","samedi","Samstag","sábado","星期六","शनिवार"],
+["یکشنبه","Sunday","الأحد","یکشنبه","یکشنبه","اتوار","Pazar","воскресенье","dimanche","Sonntag","domingo","星期日","रविवार"],
+["دوشنبه","Monday","الاثنين","دوشنبه","دوشنبه","پیر","Pazartesi","понедельник","lundi","Montag","lunes","星期一","सोमवार"],
+["سه‌شنبه","Tuesday","الثلاثاء","سه‌شنبه","سه‌شنبه","منگل","Salı","вторник","mardi","Dienstag","martes","星期二","मंगलवार"],
+["چهارشنبه","Wednesday","الأربعاء","چهارشنبه","چهارشنبه","بدھ","Çarşamba","среда","mercredi","Mittwoch","miércoles","星期三","बुधवार"],
+["پنجشنبه","Thursday","الخميس","پنجشنبه","پنجشنبه","جمعرات","Perşembe","четверг","jeudi","Donnerstag","jueves","星期四","गुरुवार"],
+["جمعه","Friday","الجمعة","جمعه","جمعه","جمعہ","Cuma","пятница","vendredi","Freitag","viernes","星期五","शुक्रवार"],
+["امروز","Today","اليوم","نن","امروز","آج","Bugün","сегодня","aujourd'hui","heute","hoy","今天","आज"],
+["فردا","Tomorrow","غداً","سبا","فردا","کل","Yarın","завтра","demain","morgen","mañana","明天","कल"]]],
+["👨‍👩‍👧","خانواده","Family",[
+["پدر","father","أب","پلار","پدر","والد","baba","отец","père","Vater","padre","父亲","पिता"],
+["مادر","mother","أم","مور","مادر","والدہ","anne","мать","mère","Mutter","madre","母亲","माता"],
+["برادر","brother","أخ","ورور","برادر","بھائی","kardeş (erkek)","брат","frère","Bruder","hermano","兄弟","भाई"],
+["خواهر","sister","أخت","خور","خواهر","بہن","kız kardeş","сестра","sœur","Schwester","hermana","姐妹","बहन"],
+["پسر","son","ابن","زوی","پسر","بیٹا","oğul","сын","fils","Sohn","hijo","儿子","बेटा"],
+["دختر","daughter","بنت","لور","دختر","بیٹی","kız","дочь","fille","Tochter","hija","女儿","बेटी"],
+["همسر","spouse","زوج","میړه / ښځه","همسر","شریکِ حیات","eş","супруг","époux","Ehepartner","cónyuge","配偶","जीवनसाथी"],
+["دوست","friend","صديق","ملګری","دوست","دوست","arkadaş","друг","ami","Freund","amigo","朋友","दोस्त"]]],
+["🍽️","غذا و نوشیدنی","Food",[
+["آب","water","ماء","اوبه","آب","پانی","su","вода","eau","Wasser","agua","水","पानी"],
+["نان","bread","خبز","ډوډۍ","نان","روٹی","ekmek","хлеб","pain","Brot","pan","面包","रोटी"],
+["برنج","rice","أرز","وریجې","برنج","چاول","pirinç","рис","riz","Reis","arroz","米饭","चावल"],
+["گوشت","meat","لحم","غوښه","گوشت","گوشت","et","мясо","viande","Fleisch","carne","肉","मांस"],
+["چای","tea","شاي","چای","چای","چائے","çay","чай","thé","Tee","té","茶","चाय"],
+["میوه","fruit","فاكهة","میوه","میوه","پھل","meyve","фрукты","fruit","Obst","fruta","水果","फल"],
+["گرسنه‌ام","I am hungry","أنا جائع","زه وږی یم","گرسنه هستم","مجھے بھوک لگی ہے","Açım","Я голоден","J'ai faim","Ich habe Hunger","Tengo hambre","我饿了","मुझे भूख लगी है"],
+["حلال است؟","Is it halal?","هل هو حلال؟","ایا دا حلال دی؟","آیا حلال است؟","کیا یہ حلال ہے؟","Helal mi?","Это халяль?","Est-ce halal ?","Ist das halal?","¿Es halal?","这是清真的吗？","क्या यह हलाल है?"]]],
+["🧭","سفر و مسیر","Travel",[
+["کجا است…؟","Where is…?","أين …؟","چیرته دی…؟","کجاست…؟","…کہاں ہے؟","… nerede?","Где …?","Où est … ?","Wo ist …?","¿Dónde está …?","……在哪里？","… कहाँ है?"],
+["مسجد","mosque","مسجد","جومات","مسجد","مسجد","cami","мечеть","mosquée","Moschee","mezquita","清真寺","मस्जिद"],
+["فرودگاه","airport","مطار","هوایي ډګر","میدان هوایی","ہوائی اڈا","havalimanı","аэропорт","aéroport","Flughafen","aeropuerto","机场","हवाई अड्डा"],
+["بلیت","ticket","تذكرة","ټکټ","تکت","ٹکٹ","bilet","билет","billet","Fahrkarte","billete","票","टिकट"],
+["راست","right","يمين","ښي","راست","دائیں","sağ","направо","droite","rechts","derecha","右","दाएँ"],
+["چپ","left","يسار","کیڅ","چپ","بائیں","sol","налево","gauche","links","izquierda","左","बाएँ"],
+["من گم شده‌ام","I am lost","أنا تائه","زه ورک شوی یم","من گم شده‌ام","میں کھو گیا ہوں","Kayboldum","Я заблудился","Je suis perdu","Ich habe mich verirrt","Estoy perdido","我迷路了","मैं खो गया हूँ"],
+["پاسپورت","passport","جواز سفر","پاسپورټ","پاسپورت","پاسپورٹ","pasaport","паспорт","passeport","Reisepass","pasaporte","护照","पासपोर्ट"]]],
+["🛒","خرید و بازار","Shopping",[
+["قیمتش چقدر است؟","How much is it?","بكم هذا؟","بیه یې څومره ده؟","قیمتش چند است؟","اس کی قیمت کیا ہے؟","Fiyatı ne kadar?","Сколько это стоит?","Combien ça coûte ?","Wie viel kostet das?","¿Cuánto cuesta?","多少钱？","इसकी कीमत कितनी है?"],
+["گران است","It is expensive","غالٍ","ګران دی","گران است","مہنگا ہے","Pahalı","Дорого","C'est cher","Das ist teuer","Es caro","太贵了","महँगा है"],
+["ارزان","cheap","رخيص","ارزانه","ارزان","سستا","ucuz","дёшево","bon marché","billig","barato","便宜","सस्ता"],
+["تخفیف می‌دهید؟","Can you give a discount?","هل من تخفيض؟","تخفیف کوئ؟","تخفیف می‌دهید؟","کچھ رعایت کریں گے؟","İndirim yapar mısınız?","Можно скидку?","Pouvez-vous faire une réduction ?","Gibt es einen Rabatt?","¿Hace descuento?","能便宜点吗？","कुछ छूट मिलेगी?"],
+["می‌خرم","I will buy it","سأشتريه","زه یې اخلم","می‌خرم","میں خریدوں گا","Alıyorum","Я куплю","Je le prends","Ich nehme es","Lo compro","我买了","मैं खरीदूँगा"],
+["پول","money","مال","پیسې","پول","پیسے","para","деньги","argent","Geld","dinero","钱","पैसे"],
+["رسید","receipt","إيصال","رسید","رسید","رسید","fiş","чек","reçu","Quittung","recibo","收据","रसीद"]]],
+["🏥","سلامت و اضطرار","Health & emergency",[
+["کمک کنید!","Help!","النجدة!","مرسته وکړئ!","کمک کنید!","مدد کریں!","İmdat!","Помогите!","Au secours !","Hilfe!","¡Ayuda!","救命！","मदद करो!"],
+["مریض هستم","I am sick","أنا مريض","زه ناروغ یم","من مریض هستم","میں بیمار ہوں","Hastayım","Я болен","Je suis malade","Ich bin krank","Estoy enfermo","我生病了","मैं बीमार हूँ"],
+["دکتر","doctor","طبيب","ډاکټر","داکتر","ڈاکٹر","doktor","врач","médecin","Arzt","médico","医生","डॉक्टर"],
+["دارو","medicine","دواء","درمل","دوا","دوا","ilaç","лекарство","médicament","Medikament","medicina","药","दवा"],
+["بیمارستان","hospital","مستشفى","روغتون","شفاخانه","ہسپتال","hastane","больница","hôpital","Krankenhaus","hospital","医院","अस्पताल"],
+["سرم درد می‌کند","I have a headache","عندي صداع","زما سر درد کوي","سرم درد می‌کند","میرے سر میں درد ہے","Başım ağrıyor","У меня болит голова","J'ai mal à la tête","Ich habe Kopfschmerzen","Me duele la cabeza","我头痛","मेरे सिर में दर्द है"],
+["پلیس","police","شرطة","پولیس","پولیس","پولیس","polis","полиция","police","Polizei","policía","警察","पुलिस"],
+["آمبولانس بخواهید","Call an ambulance","اطلبوا الإسعاف","امبولانس راوغواړئ","آمبولانس بخواهید","ایمبولینس بلائیں","Ambulans çağırın","Вызовите скорую","Appelez une ambulance","Rufen Sie einen Krankenwagen","Llamen a una ambulancia","请叫救护车","एम्बुलेंस बुलाओ"]]],
+["🕌","اصطلاحات اسلامی","Islamic phrases",[
+["بسم الله","In the name of Allah","بسم الله","په نوم د الله","بسم الله","اللہ کے نام سے","Bismillah","Во имя Аллаха","Au nom d'Allah","Im Namen Allahs","En el nombre de Alá","奉真主之名","अल्लाह के नाम से"],
+["الحمدلله","Praise be to Allah","الحمد لله","ثنا د الله","الحمدلله","اللہ کا شکر ہے","Elhamdülillah","Хвала Аллаху","Louange à Dieu","Gelobt sei Allah","Alabado sea Dios","赞美真主","अल्हम्दुलिल्लाह"],
+["ان‌شاءالله","If Allah wills","إن شاء الله","ان‌شاءالله","ان‌شاءالله","ان شاء اللہ","İnşallah","Иншаллах","Inchallah","So Gott will","Si Dios quiere","如果真主意欲","इंशा अल्लाह"],
+["سلام علیکم","Peace be upon you","السلام عليكم","السلام علیکم","السلام علیکم","السلام علیکم","Selamün aleyküm","Мир вам","Que la paix soit sur vous","Friede sei mit euch","La paz sea contigo","愿你平安","अस्सलामु अलैकुम"],
+["عید مبارک","Blessed Eid","عيد مبارك","اختر مو مبارک شه","عید مبارک","عید مبارک","Bayramınız mübarek olsun","С праздником Ид","Aïd Moubarak","Gesegnetes Eid","Eid Mubarak","开斋节快乐","ईद मुबारक"],
+["نماز","prayer","صلاة","لمونځ","نماز","نماز","namaz","молитва","prière","Gebet","oración","礼拜","नमाज़"],
+["روزه","fasting","صوم","روژه","روزه","روزہ","oruç","пост","jeûne","Fasten","ayuno","斋戒","रोज़ा"],
+["قبله کجاست؟","Where is the qibla?","أين القبلة؟","قبله چیرته ده؟","قبله کجاست؟","قبلہ کس طرف ہے؟","Kıble nerede?","Где кибла?","Où est la qibla ?","Wo ist die Qibla?","¿Dónde está la quibla?","朝向在哪里？","क़िबला किस तरफ़ है?"]]]
+];
+const TIPS={
+en:"گرامر ساده: ترتیب جمله «فاعل – فعل – مفعول» است (I eat bread). فعل to be: I am, you are, he/she is. جمع معمولاً با s ساخته می‌شود. برای سؤال از Do/Does یا Wh-words (what, where, when, who, why, how) استفاده کنید.",
+ar:"گرامر ساده: عربی از راست به چپ نوشته می‌شود. جمله اسمیه (مبتدا + خبر) فعل «است» ندارد: «أنا طالب». اسم‌ها مذکر و مؤنث دارند (مؤنث معمولاً با ـة). «ال» حرف تعریف است.",
+ps:"گرامر ساده: پښتو دارای مذکر و مؤنث است و فعل بعد از مفعول می‌آید (زه کتاب لولم). ضمایر: زه (من)، ته (تو)، هغه (او)، موږ (ما)، تاسو (شما).",
+prs:"گرامر ساده: فارسی دری ترتیب «فاعل–مفعول–فعل» دارد. زمان حال با «می» ساخته می‌شود (می‌روم). «است» فعل ربطی است. افعال با شناسه صرف می‌شوند.",
+ur:"گرامر ساده: اردو ترتیب «فاعل–مفعول–فعل» دارد (میں کتاب پڑھتا ہوں). فعل «ہونا» (ہوں، ہے، ہیں). اسم‌ها مذکر/مؤنث دارند.",
+tr:"گرامر ساده: ترکی پسوندی است؛ هر پسوند یک معنا دارد (ev → evler → evlerde). ترتیب جمله فاعل–مفعول–فعل. هماهنگی واکه (ä/a) در پسوندها مهم است.",
+ru:"گرامر ساده: روسی ۶ حالت دستوری دارد و اسم‌ها سه جنس (مذکر، مؤنث، خنثی). فعل «بودن» در زمان حال حذف می‌شود («Я студент»). الفبای سیریلیک را اول یاد بگیرید.",
+fr:"گرامر ساده: اسم‌ها مذکر/مؤنث دارند (le/la). فعل être: je suis, tu es, il est. صفت معمولاً بعد از اسم می‌آید. در سؤال از «est-ce que» استفاده کنید.",
+de:"گرامر ساده: آلمانی سه جنس (der/die/das) و چهار حالت دارد. فعل در جملهٔ خبری در جایگاه دوم می‌آید. همهٔ اسم‌ها با حرف بزرگ نوشته می‌شوند.",
+es:"گرامر ساده: اسپانیایی مذکر/مؤنث دارد (el/la). فعل ser/estar هر دو «بودن» اند: ser برای ویژگی ثابت، estar برای حالت. سؤال با ¿ شروع می‌شود.",
+zh:"گرامر ساده: چینی گرامر ساده بدون صرف فعل دارد؛ ترتیب «فاعل–فعل–مفعول». چهار آوای (تن) معنا را عوض می‌کنند: mā, má, mǎ, mà. با «吗» سؤال بله/خیر می‌سازید.",
+hi:"گرامر ساده: هندی ترتیب «فاعل–مفعول–فعل» دارد (मैं किताब पढ़ता हूँ). فعل «होना»: हूँ، है، हैं. اسم‌ها مذکر/مؤنث دارند. خط دیوناگری از چپ به راست است."
+};
+let cat=0;
+const o=vLang;
+vLang=function(v){
+  o.apply(this,arguments);
+  try{
+    const ci=COLS.indexOf(lgTab2)+1,cur=LGS.find(x=>x[0]===lgTab2)||LGS[0],rtl=["ar","ps","prs","ur"].includes(lgTab2);
+    const C=CATS[cat];const w=document.createElement("div");w.className="card";w.style.marginTop="12px";
+    w.innerHTML=`<h3 style="margin:0 0 8px">📚 ${esc(tx("درس‌های موضوعی","Topic lessons"))} · ${esc(cur[1])}</h3>
+     <div class="chips" style="margin-bottom:8px">${CATS.map((c,i)=>`<button class="chip" data-lc="${i}" aria-pressed="${i===cat}">${c[0]} ${esc(tx(c[1],c[2]))}</button>`).join("")}</div>
+     <div class="phr">${C[3].map((p,i)=>`<div><span>${esc(p[0])}</span><b ${rtl?'class="ar"':'dir="ltr"'}>${esc(p[ci])}</b><button class="btn sm alt" data-lp="${i}" aria-label="speak">🔊</button></div>`).join("")}</div>
+     <div class="evlist" style="margin-top:10px"><div class="ev">💡 ${esc(TIPS[lgTab2]||"")}</div></div>
+     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm alt" id="lqz">🎯 ${esc(tx("آزمون کوتاه","Quick quiz"))}</button></div><div id="lqB"></div>`;
+    v.appendChild(w);
+    w.querySelectorAll("[data-lc]").forEach(b=>b.onclick=()=>{cat=+b.dataset.lc;renderView()});
+    w.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>speak(C[3][+b.dataset.lp][ci],cur[2]));
+    $("lqz").onclick=()=>{const L=C[3],a=L[Math.floor(Math.random()*L.length)];let opts=[a];while(opts.length<4){const x=L[Math.floor(Math.random()*L.length)];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);
+      $("lqB").innerHTML=`<p style="margin:10px 0 6px"><b>${esc(a[0])}</b> ${esc(tx("به "+cur[1]+" چیست؟","in "+cur[1]+"?"))}</p>`+opts.map((x,i)=>`<button class="btn alt" style="display:block;width:100%;margin:4px 0" data-qo="${i}" ${rtl?'dir="rtl"':'dir="ltr"'}>${esc(x[ci])}</button>`).join("");
+      $("lqB").querySelectorAll("[data-qo]").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.qo]===a;toast(ok?"✅ "+tx("آفرین!","Correct!"):"❌ "+a[ci]);if(ok)setTimeout(()=>$("lqz").click(),700)})};
+  }catch(e){}
+};
+})();
+/*V74_END*/
+/*V75_BEGIN*/
+(function(){const T=window.__CTR&&window.__CTR.t_tawba;if(!T)return;
+T.cfg.items.push(
+[2,"وحشی؛ قاتل حمزه و توبهٔ او","Wahshi's repentance","وَالَّذِينَ لَا يَدْعُونَ مَعَ اللَّهِ إِلَٰهًا آخَرَ وَلَا يَقْتُلُونَ النَّفْسَ الَّتِي حَرَّمَ اللَّهُ إِلَّا بِالْحَقِّ… إِلَّا مَن تَابَ وَآمَنَ وَعَمِلَ عَمَلًا صَالِحًا","وحشی بن حرب (حبشی) در احد حمزه، عموی پیامبر ﷺ را کشت. بعد مسلمان شد و پرسید آیا توبه‌اش پذیرفته است؛ آیات فرقان ۶۸ تا ۷۰ (جز کسی که توبه کند و ایمان آورد و کار نیک کند) و زمر ۵۳ را برایش خواندند. او سال‌ها بعد در جنگ با مسیلمه کذاب شرکت کرد. روایت بخاری دربارهٔ قتل حمزه آمده است.","Wahshi killed Hamza at Uhud, later became Muslim and was taught that repentance, faith and good deeds wipe out even such a sin (Furqan 68–70).","بخاری ۴۰۷۲؛ فرقان ۶۸–۷۰"],
+[2,"توبهٔ عمرو بن عاص","Amr ibn al-As","","عمرو بن عاص پیش از اسلام دشمن سرسخت بود. هنگام اسلام آوردن گفت: «دستت را بده تا بیعت کنم.» پیامبر ﷺ فرمود: «ای عمرو، آیا نمی‌دانی که اسلام آنچه پیش از آن بوده را نابود می‌کند و هجرت و حج نیز؟» (مسلم)","Before Islam Amr was an enemy. The Prophet ﷺ told him: Islam wipes out what came before it, and so do hijrah and Hajj.","مسلم ۱۲۱"],
+[2,"ماعز و فروتنی در برابر گناه","Ma'iz","","ماعز بن مالک اسلمی گناهی کرد و خود نزد پیامبر ﷺ آمد و درخواست پاک‌شدن کرد. پیامبر ﷺ چند بار روی گرداند و او را از اقرار بازداشت، ولی او اصرار کرد. پس از اجرای حد، پیامبر ﷺ دربارهٔ او فرمود: «توبه‌ای کرد که اگر میان گروهی تقسیم می‌شد، همه را بس بود.» (مسلم). نکته: پنهان‌داشتن گناه و توبه در خلوت راه اصلی است و افشای گناه تشویق نشده است.","Ma'iz came confessing; the Prophet ﷺ said his repentance would suffice for a whole people. Concealing sins and repenting privately is the normal path.","مسلم ۱۶۹۵"],
+[2,"توبهٔ داوود علیه‌السلام","Dawud","فَاسْتَغْفَرَ رَبَّهُ وَخَرَّ رَاكِعًا وَأَنَابَ فَغَفَرْنَا لَهُ ذَٰلِكَ","داوود دانست که او را آزموده‌ایم؛ از پروردگارش آمرزش خواست، به رکوع افتاد و بازگشت. پس آن را بر او بخشیدیم. (سورهٔ ص آیات ۲۴–۲۵؛ سجدهٔ تلاوت)","David sought forgiveness, fell down prostrating and turned back; We forgave him.","ص ۲۴–۲۵"],
+[2,"توبهٔ موسی علیه‌السلام","Musa","قَالَ رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي فَغَفَرَ لَهُ ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ","موسی گفت: پروردگارا، من بر خود ستم کردم؛ مرا بیامرز. پس او را آمرزید که او آمرزندهٔ مهربان است.","Musa said: My Lord, I have wronged myself, so forgive me. So He forgave him; He is the Forgiving, Merciful.","قصص ۱۶"],
+[2,"برادران یوسف و بخشش","Yusuf's brothers","قَالَ لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ ۖ يَغْفِرُ اللَّهُ لَكُمْ ۖ وَهُوَ أَرْحَمُ الرَّاحِمِينَ","برادران یوسف پس از خطای بزرگ اعتراف کردند. یوسف گفت: امروز بر شما سرزنشی نیست؛ خدا شما را می‌آمرزد و او مهربان‌ترین مهربانان است. درس: توبهٔ صادقانه و بخشیدن دیگران.","Yusuf said: No blame upon you today; may Allah forgive you, He is the most merciful.","یوسف ۹۲"],
+[2,"ابولبابه و ستون مسجد (روایت تفسیری)","Abu Lubaba (reported in tafsir)","","در تفسیرها آمده ابولبابه رضی‌الله‌عنه خطایی کرد و خود را به ستون مسجد بست تا توبه‌اش پذیرفته شود. این ماجرا در منابع تفسیر و سیره نقل شده و اسناد آن به اندازهٔ احادیث صحیح قوی نیست؛ پس به‌عنوان نمونهٔ مورد بحث در نظر بگیرید.","Tafsir and seerah report that Abu Lubaba tied himself to a pillar in repentance. The chains are not as strong as sahih hadith.","تفاسیر و سیره؛ سند ضعیف‌تر"],
+[1,"بنده‌ای که گناه کرد","The servant who sinned","أَذْنَبَ عَبْدٌ ذَنْبًا فَقَالَ: اللَّهُمَّ اغْفِرْ لِي ذَنْبِي. فَقَالَ تَبَارَكَ وَتَعَالَى: أَذْنَبَ عَبْدِي ذَنْبًا فَعَلِمَ أَنَّ لَهُ رَبًّا يَغْفِرُ الذَّنْبَ وَيَأْخُذُ بِالذَّنْبِ","بنده‌ای گناه کرد و گفت: خدایا گناهم را بیامرز. الله فرمود: بنده‌ام گناهی کرد و دانست که پروردگاری دارد که می‌آمرزد و مؤاخذه می‌کند؛ بنده‌ام را آمرزیدم. (تکرار گناه و توبه نیز همین‌گونه است.)","A servant sinned and asked forgiveness; Allah said: My servant knows he has a Lord who forgives and takes to account; I have forgiven him.","بخاری ۷۵۰۷؛ مسلم ۲۷۵۸"],
+[1,"اگر گناه نمی‌کردید…","If you did not sin…","لَوْ لَمْ تُذْنِبُوا لَذَهَبَ اللَّهُ بِكُمْ وَلَجَاءَ بِقَوْمٍ يُذْنِبُونَ فَيَسْتَغْفِرُونَ اللَّهَ فَيَغْفِرُ لَهُمْ","اگر گناه نمی‌کردید، الله شما را می‌برد و گروهی می‌آورد که گناه می‌کنند، آمرزش می‌خواهند و او می‌آمرزدشان. (این به معنی تشویق به گناه نیست؛ یعنی رحمت خدا گسترده است و بنده نباید ناامید شود.)","If you did not sin, Allah would bring a people who sin and seek forgiveness and He would forgive them. (Not an encouragement to sin: it shows His wide mercy.)","مسلم ۲۷۴۹"],
+[3,"چرخهٔ بازگشت پس از لغزش","After a slip","","۱) بلافاصله دست از گناه بکش. ۲) پشیمان شو. ۳) عزم کن که برنگردی. ۴) حق مردم را برگردان یا طلب بخشش کن. ۵) بعد از گناه کار نیکی بکن («بدی را با نیکی دنبال کن»، ترمذی). ۶) اگر دوباره لغزیدی، دوباره برگرد؛ ناامید نشو.","Stop, regret, resolve, return rights, do a good deed, and if you slip again, return again.","ترمذی ۱۹۸۷"],
+[6,"وسوسه: «من خیلی گناه کرده‌ام»","Whisper: I sinned too much","","شیطان می‌خواهد بگوید راه برگشت بسته است. آیهٔ زمر ۵۳ جواب اوست: «از رحمت خدا ناامید نشوید؛ خدا همهٔ گناهان را می‌آمرزد.» ناامیدی از رحمت خدا خودش گناه بزرگ است.","Satan says there is no way back; Zumar 53 answers him. Despair of Allah's mercy is itself a major sin.","زمر ۵۳"]
+);
+try{T.reset&&T.reset()}catch(e){}
+})();
+/*V75_END*/
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.backgroundImage=`url(${BG[0]})`;sp.innerHTML=`<b>${esc(t("brand"))}</b>`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
