@@ -7312,7 +7312,7 @@ async function pull(force){
     if(S.noticeOff||navigator.onLine===false)return;
     if(!force&&S.noticeChk&&Date.now()-S.noticeChk<6*3600e3)return;
     const j=JSON.parse(await httpText(URL_J+"?n="+Date.now()));S.noticeChk=Date.now();
-    const list=(j&&j.notices||[]).filter(n=>n&&n.approved===true&&n.id&&!S.noticeSeen[n.id]&&(!n.until||Date.parse(n.until)>Date.now()));
+    const list=((j&&j.notices||[]).concat(j&&j.queue||[])).filter(n=>n&&n.approved===true&&n.id&&!S.noticeSeen[n.id]&&(!n.from||Date.parse(n.from)<=Date.now())&&(!n.until||Date.parse(n.until)>Date.now()));
     S.noticeCur=list[0]||null;
     if(S.noticeCur&&S.noticeNotified!==S.noticeCur.id&&(!S.noticeLastAt||Date.now()-S.noticeLastAt>24*3600e3)){
       S.noticeNotified=S.noticeCur.id;S.noticeLastAt=Date.now();const n=S.noticeCur;
