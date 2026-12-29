@@ -1,8 +1,8 @@
 {
-  "version": "8.1",
+  "version": "8.2",
   "approved": true,
   "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
-  "notes_fa": "نسخه 8.1: دکمه شناور اطلاعیه (بازشو، جابه‌جایی، یادآوری جای آخر)، ویرایش یادداشت‌ها و خویشاوندان، جستجوی مکان‌ها، قرآن خطی با صوت و ترجمه، پرش جدول رمضان، ابزارهای دسته‌بندی‌شده",
+  "notes_fa": "نسخه 8.2: رفع مشکل افزودن شماره (اعداد فارسی) و عکس در صله رحم، حفظ اطلاعات فرم هنگام انتخاب عکس",
   "notes_en": "Version 8.0: lined Indo-Pak Quran, Hanafi guide, new home, qibla skins, moon phase and fixes.",
   "notices": [
     {
