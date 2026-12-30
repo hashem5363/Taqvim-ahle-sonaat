@@ -1,22 +1,22 @@
 {
-  "version": "8.9",
-  "approved": true,
-  "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
-  "notes_fa": "نسخه 8.9: دکمهٔ شناور و متحرک «ادامه از آخرین جا» همیشه روی صفحه، بالای نوار تب‌ها (قابل جابه‌جایی)",
-  "notes_en": "Version 8.0: lined Indo-Pak Quran, Hanafi guide, new home, qibla skins, moon phase and fixes.",
-  "notices": [
-    {
-      "approved": true,
-      "title_fa": "⏰ اذان دقیق و قبله‌نمای پیشرفته",
-      "title_en": "⏰ Accurate adhan & advanced qibla",
-      "text_fa": "اوقات نماز بر اساس شهر یا GPS، اذان در پس‌زمینه و روی صفحهٔ قفل، دعای بعد از اذان، و قبله‌نمایی با نماد کعبه که همیشه رو به قبله است. به دوستانتان هم معرفی کنید.",
-      "text_en": "Prayer times by city or GPS, background adhan, post-adhan dua and a qibla compass with a Kaaba symbol. Share it with friends.",
-      "btn_fa": "دانلود و معرفی به دوستان",
-      "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
-      "img": "",
-      "id": "auto-2026-12-28",
-      "until": "2027-01-04"
-    }
-  ],
-  "irStarts": {}
+ "version": "9.0",
+ "approved": true,
+ "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
+ "notes_fa": "نسخه 9.0: بیش از ۱۰۰ مناسبت تازه (جهانی، تاریخی، دینی)، تبلیغ تصویری آنلاین امکانات نو، نوار تب تک‌خطی، دکمهٔ ادامه از آخرین جا",
+ "notes_en": "Version 8.0: lined Indo-Pak Quran, Hanafi guide, new home, qibla skins, moon phase and fixes.",
+ "notices": [
+  {
+   "approved": true,
+   "title_fa": "🕌 خانهٔ اسلامی چرخان «اسلام نوین»",
+   "title_en": "🕌 خانهٔ اسلامی چرخان «اسلام نوین»",
+   "text_fa": "همهٔ بخش‌ها روی مدارهای گردان با آیکون‌های گرد طلایی؛ با یک لمس به هر بخش بروید. برنامه را تازه کنید و با دوستان شریک سازید.",
+   "text_en": "همهٔ بخش‌ها روی مدارهای گردان با آیکون‌های گرد طلایی؛ با یک لمس به هر بخش بروید. برنامه را تازه کنید و با دوستان شریک سازید.",
+   "btn_fa": "دانلود و معرفی به دوستان",
+   "url": "https://github.com/hashem5363/Taqvim-ahle-sonaat/releases/latest/download/TaqvimAhlSunnat.apk",
+   "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonaat/main/promo/orbit.png",
+   "id": "promo-2026-12-30",
+   "until": "2027-01-06"
+  }
+ ],
+ "irStarts": {}
 }
