@@ -121,7 +121,7 @@ jobs:
               <uses-feature android:name="android.hardware.location.gps" android:required="false" />
               <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
               <application
-                  android:label="تقویم و اعمال روزانه اهل‌سنت"
+                  android:label="تقویم نوین اسلامی"
                   android:icon="@mipmap/ic_launcher"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:usesCleartextTraffic="false"
@@ -2546,7 +2546,7 @@ jobs:
                               rv.setTextViewText(W_T[i], t != null ? t.optString(i) : "");
                           }
                       } else {
-                          rv.setTextViewText(R.id.w_l1, "تقویم و اعمال روزانه اهل‌سنت");
+                          rv.setTextViewText(R.id.w_l1, "تقویم نوین اسلامی");
                           rv.setTextViewText(R.id.w_l2, "برای به‌روزرسانی، برنامه را یک بار باز کنید");
                       }
                       rv.setTextViewText(R.id.w_next, nextP != null ? nextP.optString("st") : "");
@@ -2661,7 +2661,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v3.${{ github.run_number }}
-          name: "تقویم و اعمال روزانه اهل‌سنت - نسخه ${{ github.run_number }}"
+          name: "تقویم نوین اسلامی - نسخه ${{ github.run_number }}"
           files: |
             TaqvimAhlSunnat.apk
             TaqvimAhlSunnat.aab
